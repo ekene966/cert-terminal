@@ -1,0 +1,824 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.1",
+   "question": "What is the primary purpose of a VLAN?",
+   "options": [
+    "Increase the speed of each port",
+    "Segment a switch into separate Layer 2 broadcast domains",
+    "Encrypt traffic between switches",
+    "Replace the need for routing, since hosts in different VLANs can communicate at Layer 2 directly"
+   ],
+   "correctIndex": 1,
+   "explanation": "VLANs logically divide a switched network so broadcasts are contained and groups can be isolated without extra switches.",
+   "wrong": [
+    "VLANs do not change link speed.",
+    "",
+    "VLANs separate traffic but do not encrypt it.",
+    "Inter-VLAN traffic still needs a Layer 3 device."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.1",
+   "question": "Which command assigns a switch interface to VLAN 20 as an untagged access port?",
+   "options": [
+    "switchport trunk allowed vlan 20",
+    "switchport access vlan 20",
+    "vlan 20 access",
+    "switchport mode trunk vlan 20"
+   ],
+   "correctIndex": 1,
+   "explanation": "With the port in access mode, switchport access vlan sets the VLAN for untagged traffic.",
+   "wrong": [
+    "That restricts which VLANs a trunk carries.",
+    "",
+    "That is not valid IOS syntax.",
+    "That is not valid syntax."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.1",
+   "question": "Which command creates VLAN 30 and gives it the name SALES in global configuration mode?",
+   "options": [
+    "interface vlan 30, then name SALES",
+    "switchport vlan 30 name SALES",
+    "create vlan 30 SALES",
+    "vlan 30, then name SALES"
+   ],
+   "correctIndex": 3,
+   "explanation": "The vlan command enters VLAN configuration mode, where name assigns the label.",
+   "wrong": [
+    "interface vlan creates an SVI, which is not the Layer 2 VLAN itself.",
+    "That is not valid syntax.",
+    "IOS has no create vlan command.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.1",
+   "question": "Which range is the normal-range VLAN IDs on a Cisco switch?",
+   "options": [
+    "1 to 1005",
+    "1 to 255",
+    "1006 to 4094",
+    "0 to 4095"
+   ],
+   "correctIndex": 0,
+   "explanation": "Normal-range VLANs are 1-1005; extended range is 1006-4094.",
+   "wrong": [
+    "",
+    "That is too small.",
+    "That is the extended range.",
+    "VLAN 0 and 4095 are reserved."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.1",
+   "question": "A switch port is assigned to a VLAN that does not exist in the VLAN database. What happens?",
+   "options": [
+    "The port moves to VLAN 1 automatically",
+    "The VLAN is created automatically on all switches",
+    "The port is inactive until the VLAN is created",
+    "The port becomes a trunk"
+   ],
+   "correctIndex": 2,
+   "explanation": "Cisco switches show the port as inactive for a nonexistent VLAN; frames are not forwarded.",
+   "wrong": [
+    "It does not fall back to VLAN 1.",
+    "VLAN creation is not automatic (without VTP).",
+    "",
+    "Port mode does not change."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.1",
+   "question": "Which command displays a summary of VLANs and the ports assigned to them?",
+   "options": [
+    "show interfaces trunk",
+    "show ip interface brief",
+    "show vlan brief",
+    "show spanning-tree"
+   ],
+   "correctIndex": 2,
+   "explanation": "show vlan brief lists VLAN IDs, names, status and access ports.",
+   "wrong": [
+    "That lists trunk ports and allowed VLANs.",
+    "That lists Layer 3 interface addressing.",
+    "",
+    "That shows STP state."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.1",
+   "question": "What is a common use of a voice VLAN configured on an access port?",
+   "options": [
+    "Separate IP phone traffic from the data traffic of the PC behind the phone",
+    "Encrypt voice calls",
+    "Increase the PoE budget",
+    "Prevent spanning tree from running on the port so that the phone and PC can both attach safely"
+   ],
+   "correctIndex": 0,
+   "explanation": "A voice VLAN lets the phone tag its traffic while the attached PC stays untagged in the data VLAN.",
+   "wrong": [
+    "",
+    "A voice VLAN does not encrypt.",
+    "Power is unrelated to the VLAN.",
+    "A voice VLAN does not disable STP."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.2",
+   "question": "Which protocol is the industry-standard method for tagging frames on a trunk link?",
+   "options": [
+    "ISL",
+    "IEEE 802.3ad",
+    "IEEE 802.1X",
+    "IEEE 802.1Q"
+   ],
+   "correctIndex": 3,
+   "explanation": "802.1Q inserts a 4-byte tag containing the VLAN ID into the Ethernet frame.",
+   "wrong": [
+    "ISL is the older Cisco-proprietary method and is largely unsupported.",
+    "That is link aggregation (LACP).",
+    "That is port-based authentication.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.2",
+   "question": "On an 802.1Q trunk, which VLAN's traffic is sent untagged by default?",
+   "options": [
+    "VLAN 1000",
+    "The native VLAN",
+    "The voice VLAN",
+    "The management VLAN always"
+   ],
+   "correctIndex": 1,
+   "explanation": "The native VLAN carries untagged frames, and both ends of the trunk must agree on it.",
+   "wrong": [
+    "No VLAN is untagged by that default.",
+    "",
+    "The voice VLAN is normally tagged.",
+    "The native VLAN is independent of management."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.2",
+   "question": "A native VLAN mismatch between two trunked switches typically produces what result?",
+   "options": [
+    "The trunk automatically renegotiates and agrees on a matching native VLAN within a few seconds",
+    "CDP/STP mismatch messages and possible traffic leakage between VLANs",
+    "The trunk link goes down permanently",
+    "All VLANs are merged into one"
+   ],
+   "correctIndex": 1,
+   "explanation": "Mismatched native VLANs cause log messages and can let untagged traffic land in the wrong VLAN.",
+   "wrong": [
+    "The native VLAN is not auto-corrected.",
+    "",
+    "The link usually stays up but behaves incorrectly.",
+    "VLANs stay separate; only the untagged VLAN is affected."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.2",
+   "question": "Which command restricts a trunk so it carries only VLANs 10 and 20?",
+   "options": [
+    "switchport access vlan 10,20",
+    "switchport trunk native vlan 10,20",
+    "vlan allowed 10,20",
+    "switchport trunk allowed vlan 10,20"
+   ],
+   "correctIndex": 3,
+   "explanation": "The allowed vlan list defines which VLANs may cross the trunk.",
+   "wrong": [
+    "Access ports hold a single VLAN.",
+    "The native VLAN is a single VLAN.",
+    "That is not valid IOS syntax.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.2",
+   "question": "Which command displays the trunking status, native VLAN and allowed VLANs of interfaces?",
+   "options": [
+    "show interfaces trunk",
+    "show vlan brief",
+    "show cdp neighbors",
+    "show mac address-table"
+   ],
+   "correctIndex": 0,
+   "explanation": "show interfaces trunk lists trunk ports, encapsulation, native VLAN and the VLANs allowed and active.",
+   "wrong": [
+    "",
+    "That shows access port assignment, not trunks.",
+    "That lists directly connected devices.",
+    "That lists learned MAC addresses."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.2",
+   "question": "What does 'router on a stick' (ROAS) use to route between VLANs?",
+   "options": [
+    "One dedicated physical router interface per VLAN, connected to its own access port on the switch",
+    "A Layer 2 switch alone",
+    "A single physical router interface divided into dot1Q subinterfaces",
+    "A wireless controller"
+   ],
+   "correctIndex": 2,
+   "explanation": "Each subinterface is tagged with a VLAN and has an IP address that serves as that VLAN's gateway.",
+   "wrong": [
+    "That is the older multi-interface method, not ROAS.",
+    "A Layer 2 switch cannot route between VLANs.",
+    "",
+    "A WLC does not perform this routing."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.2",
+   "question": "Which feature disables DTP negotiation on a trunk port to avoid unwanted trunk formation?",
+   "options": [
+    "spanning-tree portfast",
+    "switchport port-security",
+    "switchport nonegotiate",
+    "no cdp enable"
+   ],
+   "correctIndex": 2,
+   "explanation": "Combined with a static mode, nonegotiate stops the port sending DTP frames.",
+   "wrong": [
+    "PortFast speeds up access ports, not DTP.",
+    "That limits MAC addresses.",
+    "",
+    "That disables CDP, not DTP."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.3",
+   "question": "Which Cisco command lists directly connected Cisco devices along with their platform and connecting ports?",
+   "options": [
+    "show cdp neighbors",
+    "show arp",
+    "show interfaces status",
+    "show version"
+   ],
+   "correctIndex": 0,
+   "explanation": "CDP shares device ID, platform and port information between directly connected Cisco devices.",
+   "wrong": [
+    "",
+    "That maps IP to MAC addresses.",
+    "That shows port state and speed.",
+    "That shows hardware and software details of the local device."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.3",
+   "question": "What is the key difference between CDP and LLDP?",
+   "options": [
+    "CDP works across all vendors and standards, while LLDP is a Cisco-only protocol limited to routers",
+    "LLDP works at Layer 3 only",
+    "CDP is enabled only on routers",
+    "CDP is Cisco-proprietary and LLDP is an open IEEE 802.1AB standard"
+   ],
+   "correctIndex": 3,
+   "explanation": "LLDP works across vendors; CDP discovers only Cisco (and compatible) devices.",
+   "wrong": [
+    "That is reversed: CDP is Cisco-proprietary and LLDP is vendor-neutral.",
+    "Both operate at Layer 2.",
+    "CDP runs on switches and routers.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.3",
+   "question": "Why is it often recommended to disable CDP on interfaces facing untrusted networks?",
+   "options": [
+    "It consumes all link bandwidth",
+    "It advertises device details that could help an attacker",
+    "It prevents VLANs from working properly and consumes most of the bandwidth on the link",
+    "It disables spanning tree"
+   ],
+   "correctIndex": 1,
+   "explanation": "CDP reveals hostnames, platforms and IOS versions, which aids reconnaissance.",
+   "wrong": [
+    "CDP traffic is tiny.",
+    "",
+    "CDP and VLANs are unrelated, and CDP traffic is tiny.",
+    "CDP does not affect STP."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.3",
+   "question": "Which command globally enables LLDP on a Cisco device?",
+   "options": [
+    "cdp run",
+    "lldp run",
+    "enable lldp",
+    "lldp enable-all"
+   ],
+   "correctIndex": 1,
+   "explanation": "LLDP is off by default on many Cisco devices and is enabled with lldp run.",
+   "wrong": [
+    "That enables CDP.",
+    "",
+    "That is not valid IOS syntax.",
+    "That is not valid IOS syntax."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.4",
+   "question": "What is the main benefit of EtherChannel?",
+   "options": [
+    "Create additional VLANs",
+    "Encrypt link traffic",
+    "Increase the maximum cable length between switches by combining several copper links together",
+    "Bundle multiple physical links into one logical link for more bandwidth and redundancy"
+   ],
+   "correctIndex": 3,
+   "explanation": "EtherChannel aggregates links so spanning tree treats them as one and traffic is load-balanced.",
+   "wrong": [
+    "That is a VLAN feature.",
+    "EtherChannel does not encrypt.",
+    "Aggregation does not extend cable distance limits.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.4",
+   "question": "Which EtherChannel negotiation protocol is the IEEE standard?",
+   "options": [
+    "LACP",
+    "PAgP",
+    "DTP",
+    "VTP"
+   ],
+   "correctIndex": 0,
+   "explanation": "Link Aggregation Control Protocol (802.3ad/802.1AX) is vendor-neutral; PAgP is Cisco-proprietary.",
+   "wrong": [
+    "",
+    "PAgP is Cisco-proprietary.",
+    "DTP negotiates trunking, not aggregation.",
+    "VTP distributes VLAN information."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.4",
+   "question": "Which pair of LACP modes can form an EtherChannel?",
+   "options": [
+    "Passive and passive",
+    "Auto and desirable",
+    "Active and passive",
+    "On and active"
+   ],
+   "correctIndex": 2,
+   "explanation": "At least one side must be active; two passive sides never initiate and so no channel forms.",
+   "wrong": [
+    "Neither side initiates negotiation.",
+    "Those are PAgP modes.",
+    "",
+    "'On' does not negotiate, so it cannot form with LACP active."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.4",
+   "question": "Which pair of PAgP modes forms an EtherChannel?",
+   "options": [
+    "Auto and auto",
+    "Active and passive",
+    "Desirable and auto",
+    "On and desirable"
+   ],
+   "correctIndex": 2,
+   "explanation": "Desirable actively negotiates and auto responds, so the pair forms a channel; auto/auto does not.",
+   "wrong": [
+    "Neither side initiates.",
+    "Those are LACP modes.",
+    "",
+    "'On' does not run PAgP, so negotiation fails."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.4",
+   "question": "What must match on all physical member links of an EtherChannel?",
+   "options": [
+    "Speed, duplex and VLAN/trunk configuration",
+    "Port descriptions",
+    "The MAC address of each port",
+    "The CDP version"
+   ],
+   "correctIndex": 0,
+   "explanation": "Inconsistent member settings prevent the bundle from forming or cause members to be suspended.",
+   "wrong": [
+    "",
+    "Descriptions are cosmetic.",
+    "Each port has its own MAC address.",
+    "That does not need to match."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.4",
+   "question": "Which command shows the status and member ports of EtherChannels?",
+   "options": [
+    "show interfaces trunk",
+    "show spanning-tree summary",
+    "show vlan brief",
+    "show etherchannel summary"
+   ],
+   "correctIndex": 3,
+   "explanation": "The summary lists each port-channel, protocol and member flags such as (P) bundled.",
+   "wrong": [
+    "That lists trunk ports only.",
+    "That shows STP totals.",
+    "That shows VLAN-to-port mappings.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.5",
+   "question": "How does a switch become the root bridge in spanning tree?",
+   "options": [
+    "It has the highest bridge ID",
+    "It has the lowest bridge ID (priority, then MAC address)",
+    "It has the most connected ports and the highest overall bandwidth to the other switches",
+    "It was powered on last"
+   ],
+   "correctIndex": 1,
+   "explanation": "The bridge ID combines priority and MAC address; the lowest value wins the election.",
+   "wrong": [
+    "The lowest, not the highest, wins.",
+    "",
+    "Port count and bandwidth do not decide the election.",
+    "Boot order does not decide."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.5",
+   "question": "What is the default spanning-tree bridge priority on a Cisco switch?",
+   "options": [
+    "0",
+    "32768",
+    "4096",
+    "65535"
+   ],
+   "correctIndex": 1,
+   "explanation": "The default priority is 32768, plus the VLAN ID (extended system ID) in PVST+.",
+   "wrong": [
+    "0 is the lowest and wins, but is not the default.",
+    "",
+    "That is a possible configured value, not the default.",
+    "That is not the default priority."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.5",
+   "question": "Which STP port role forwards traffic toward the root bridge from a non-root switch?",
+   "options": [
+    "Designated port",
+    "Alternate port",
+    "Backup port",
+    "Root port"
+   ],
+   "correctIndex": 3,
+   "explanation": "Each non-root bridge elects one root port, the port with the lowest cost path to the root.",
+   "wrong": [
+    "Designated ports forward traffic away from the root toward segments.",
+    "Alternate ports are blocking backups to the root port in Rapid PVST+.",
+    "Backup ports are redundant paths to a segment already served by the same switch.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.5",
+   "question": "What is the main advantage of Rapid PVST+ over classic PVST+?",
+   "options": [
+    "Much faster convergence after a topology change",
+    "It removes the need for a root bridge",
+    "It uses one tree for all VLANs",
+    "It eliminates loops by disabling all redundant links"
+   ],
+   "correctIndex": 0,
+   "explanation": "RSTP replaces timer-based transitions with proposal/agreement handshakes, converging in seconds or less.",
+   "wrong": [
+    "",
+    "A root bridge is still elected.",
+    "That describes MST.",
+    "Redundant links are kept as alternate ports."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.5",
+   "question": "Which feature should be enabled on access ports connected to end hosts so they move to forwarding immediately?",
+   "options": [
+    "BPDU Guard",
+    "Root Guard",
+    "PortFast",
+    "EtherChannel"
+   ],
+   "correctIndex": 2,
+   "explanation": "PortFast skips the listening and learning delay on edge ports where no switches are expected.",
+   "wrong": [
+    "BPDU Guard shuts down a PortFast port that receives a BPDU.",
+    "Root Guard protects the root bridge placement.",
+    "",
+    "That aggregates links."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.5",
+   "question": "What does BPDU Guard do when a BPDU arrives on a PortFast-enabled port?",
+   "options": [
+    "Forwards the BPDU to the root bridge",
+    "Elects the port as root",
+    "Places the port in the err-disabled state",
+    "Ignores the BPDU silently"
+   ],
+   "correctIndex": 2,
+   "explanation": "BPDU Guard assumes the port should only face hosts and shuts it down to prevent loops or rogue switches.",
+   "wrong": [
+    "It does not forward the BPDU.",
+    "That would be the opposite of protection.",
+    "",
+    "It reacts by disabling the port."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.5",
+   "question": "Two switches have the same priority. Which one becomes root?",
+   "options": [
+    "The one with the lower MAC address",
+    "The one with the higher MAC address",
+    "The one with more VLANs",
+    "The one with the faster uplink"
+   ],
+   "correctIndex": 0,
+   "explanation": "When priorities tie, the lowest MAC address in the bridge ID breaks the tie.",
+   "wrong": [
+    "",
+    "Lower wins.",
+    "VLAN count is not used.",
+    "Link speed is not part of the bridge ID."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.6",
+   "question": "In a Cisco autonomous AP deployment, how is the AP managed?",
+   "options": [
+    "By a WLC using CAPWAP",
+    "By the cloud only",
+    "It cannot be managed",
+    "Each AP is configured and managed individually"
+   ],
+   "correctIndex": 3,
+   "explanation": "Autonomous APs run a full IOS image and are configured one at a time (or with a management tool).",
+   "wrong": [
+    "That describes lightweight APs.",
+    "That describes a cloud-managed design.",
+    "Autonomous APs can be managed directly.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.6",
+   "question": "Which protocol do lightweight APs use to tunnel to a WLC?",
+   "options": [
+    "LACP",
+    "CAPWAP",
+    "OSPF",
+    "DTP"
+   ],
+   "correctIndex": 1,
+   "explanation": "CAPWAP carries control and data traffic between a lightweight AP and its controller.",
+   "wrong": [
+    "That aggregates links.",
+    "",
+    "That is a routing protocol.",
+    "That negotiates trunking."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.6",
+   "question": "Which AP mode lets an AP monitor the RF environment and detect rogue devices instead of serving clients?",
+   "options": [
+    "Local mode",
+    "Monitor mode",
+    "FlexConnect mode",
+    "Bridge mode"
+   ],
+   "correctIndex": 1,
+   "explanation": "Monitor mode dedicates the AP to scanning for rogue APs and interference.",
+   "wrong": [
+    "Local mode serves clients and also scans off-channel periodically.",
+    "",
+    "FlexConnect allows local switching at a remote site.",
+    "Bridge mode connects wired networks over wireless."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.6",
+   "question": "What is the benefit of FlexConnect mode for a branch office?",
+   "options": [
+    "It disables the need for any controller",
+    "It converts the AP to a firewall",
+    "It increases the number of SSIDs the branch can broadcast and removes the need for a controller at the branch site",
+    "Clients stay connected and local traffic is switched locally even if the WAN link to the WLC fails"
+   ],
+   "correctIndex": 3,
+   "explanation": "FlexConnect supports local switching and authentication fallback at the remote site.",
+   "wrong": [
+    "The AP still joins a controller.",
+    "FlexConnect is not a firewall.",
+    "FlexConnect APs still join a controller; it does not change SSID limits that way.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.7",
+   "question": "A lightweight AP connects to a switch port. How should that switch port normally be configured?",
+   "options": [
+    "As an access port in the AP's management VLAN",
+    "As a trunk carrying every VLAN, always",
+    "As a routed port with no VLAN",
+    "Shut down"
+   ],
+   "correctIndex": 0,
+   "explanation": "With local-mode APs, client traffic is tunnelled to the WLC, so the AP port is usually an access port.",
+   "wrong": [
+    "",
+    "A trunk is used for FlexConnect local switching, not by default.",
+    "APs need Layer 2 connectivity in a VLAN.",
+    "The AP would have no connectivity."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.7",
+   "question": "How are WLC ports commonly connected to the switching infrastructure for redundancy and bandwidth?",
+   "options": [
+    "A single access port",
+    "Console cable only",
+    "Bundled as a LAG on a trunk",
+    "Wireless backhaul only"
+   ],
+   "correctIndex": 2,
+   "explanation": "A link aggregation group on a trunk provides resilience and capacity for carrying many WLAN VLANs.",
+   "wrong": [
+    "That would be a bottleneck and single point of failure.",
+    "The console is for management, not data.",
+    "",
+    "Controllers use wired connections."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.8",
+   "question": "Which management access methods to a WLC are considered secure?",
+   "options": [
+    "Telnet and HTTP",
+    "Telnet and HTTPS",
+    "SSH and HTTPS",
+    "HTTP and SSH"
+   ],
+   "correctIndex": 2,
+   "explanation": "SSH and HTTPS encrypt the management session; Telnet and HTTP send credentials in clear text.",
+   "wrong": [
+    "These are unencrypted.",
+    "Telnet is unencrypted.",
+    "",
+    "HTTP is unencrypted."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.8",
+   "question": "An organisation wants WLC administrator logins authenticated centrally with command authorisation. Which protocol fits best?",
+   "options": [
+    "TACACS+",
+    "DHCP",
+    "NTP",
+    "SNMPv1"
+   ],
+   "correctIndex": 0,
+   "explanation": "TACACS+ separates authentication, authorisation and accounting and supports per-command authorisation.",
+   "wrong": [
+    "",
+    "That assigns addresses.",
+    "That synchronises clocks.",
+    "That manages devices and is not an AAA server protocol."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.9",
+   "question": "When creating a new WLAN on a Cisco WLC through the GUI, what must be defined first?",
+   "options": [
+    "The router's OSPF process",
+    "The switch STP priority",
+    "The NTP stratum",
+    "The profile name, SSID and interface/VLAN mapping"
+   ],
+   "correctIndex": 3,
+   "explanation": "A WLAN is defined by its SSID and profile, then mapped to a VLAN interface and given security settings.",
+   "wrong": [
+    "Routing is not part of WLAN creation.",
+    "That is a switching setting.",
+    "That is a time setting.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.9",
+   "question": "On a WLC, which setting controls how traffic is prioritised for a WLAN, for example Platinum for voice?",
+   "options": [
+    "Band select",
+    "QoS profile",
+    "Layer 2 security",
+    "Mobility group"
+   ],
+   "correctIndex": 1,
+   "explanation": "Platinum, Gold, Silver and Bronze QoS profiles apply different priority levels to the WLAN's traffic.",
+   "wrong": [
+    "That steers dual-band clients to 5 GHz.",
+    "",
+    "That sets authentication and encryption.",
+    "That groups controllers for roaming."
+   ]
+  }
+ ]
+}

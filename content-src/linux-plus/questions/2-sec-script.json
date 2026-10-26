@@ -1,0 +1,764 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which command sets the permissions of script.sh to read/write/execute for the owner and read/execute for group and others?",
+   "options": [
+    "chmod 644 script.sh",
+    "chmod 577 script.sh",
+    "chmod 700 script.sh",
+    "chmod 755 script.sh"
+   ],
+   "correctIndex": 3,
+   "explanation": "7 = rwx for owner, 5 = r-x for group and others.",
+   "wrong": [
+    "644 gives no execute permission to anyone.",
+    "That gives the owner only read and execute.",
+    "That gives group and others no access.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "What does the setuid bit on an executable do?",
+   "options": [
+    "It runs the program with the file owner's privileges",
+    "It prevents the file from being deleted",
+    "It makes new files created in the same directory inherit the group of the directory",
+    "It encrypts the file contents"
+   ],
+   "correctIndex": 0,
+   "explanation": "For example, /usr/bin/passwd is setuid root so users can update their own password entry.",
+   "wrong": [
+    "",
+    "That is the sticky bit on directories.",
+    "That describes the setgid bit on a directory; setuid runs a program as its owner.",
+    "Permissions do not encrypt files."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "What does the sticky bit on a shared directory such as /tmp do?",
+   "options": [
+    "It runs files with owner privileges",
+    "It hides files from other users",
+    "It lets only a file's owner (or root) delete or rename files inside",
+    "It makes the directory read-only to everyone except root, so that no files can be added by users"
+   ],
+   "correctIndex": 2,
+   "explanation": "That stops users removing each other's files in a world-writable directory.",
+   "wrong": [
+    "That is setuid.",
+    "It does not hide files.",
+    "",
+    "The sticky bit restricts deletion and renaming, not who can add files."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "What does the umask value 022 produce for new files created by a process, which start from 666?",
+   "options": [
+    "755",
+    "600",
+    "644",
+    "666"
+   ],
+   "correctIndex": 2,
+   "explanation": "The umask removes bits: 666 minus write for group and others gives 644.",
+   "wrong": [
+    "That would be new directories (777 minus 022).",
+    "That requires a umask of 077.",
+    "",
+    "That would require a umask of 000."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which SELinux mode logs policy violations but does not block them?",
+   "options": [
+    "Permissive",
+    "Enforcing",
+    "Disabled",
+    "Targeted"
+   ],
+   "correctIndex": 0,
+   "explanation": "Permissive helps troubleshoot policy issues without denying access.",
+   "wrong": [
+    "",
+    "Enforcing blocks and logs violations.",
+    "Disabled turns SELinux off entirely.",
+    "Targeted is a policy type, not a mode."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which command shows the current SELinux mode?",
+   "options": [
+    "setenforce",
+    "sestatus -v only",
+    "selinuxctl mode",
+    "getenforce"
+   ],
+   "correctIndex": 3,
+   "explanation": "getenforce prints Enforcing, Permissive or Disabled.",
+   "wrong": [
+    "setenforce changes the mode.",
+    "sestatus shows more detail, but getenforce is the direct mode query.",
+    "That is not a standard command.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "A file's SELinux context is wrong after being moved into a web server directory. Which command restores the default context?",
+   "options": [
+    "chmod -R 755 /var/www/html",
+    "restorecon -Rv /var/www/html",
+    "setenforce 0",
+    "chown -R apache /var/www/html"
+   ],
+   "correctIndex": 1,
+   "explanation": "restorecon resets labels to match the loaded policy; chcon sets a label manually.",
+   "wrong": [
+    "chmod changes permission bits, not SELinux labels.",
+    "",
+    "That switches SELinux to permissive globally.",
+    "chown changes ownership, not SELinux labels."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which Linux mandatory access control framework is the default on Ubuntu?",
+   "options": [
+    "SELinux",
+    "AppArmor",
+    "iptables",
+    "PAM"
+   ],
+   "correctIndex": 1,
+   "explanation": "AppArmor confines programs using path-based profiles; RHEL-family systems use SELinux.",
+   "wrong": [
+    "SELinux is the default on RHEL-family systems.",
+    "",
+    "iptables is a packet filter.",
+    "PAM handles authentication modules."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which command allows inbound HTTP traffic permanently with firewalld?",
+   "options": [
+    "firewall-cmd --zone=public --add-service=http --timeout=0",
+    "firewall-cmd --list-all",
+    "ufw allow http",
+    "firewall-cmd --permanent --add-service=http"
+   ],
+   "correctIndex": 3,
+   "explanation": "--permanent stores the rule; a --reload applies it to the running configuration.",
+   "wrong": [
+    "Without --permanent the rule is lost when the firewall reloads.",
+    "That displays the configuration.",
+    "ufw is a different firewall front end.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which command allows SSH through the Ubuntu firewall front end ufw?",
+   "options": [
+    "ufw allow 22/tcp",
+    "ufw permit ssh-all",
+    "iptables --allow 22",
+    "firewall-cmd --add-port=22"
+   ],
+   "correctIndex": 0,
+   "explanation": "ufw is a simplified interface to netfilter.",
+   "wrong": [
+    "",
+    "That is not valid ufw syntax.",
+    "iptables has no --allow option.",
+    "That is firewalld syntax and incomplete."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which iptables rule appends a rule allowing established and related inbound connections?",
+   "options": [
+    "iptables -I OUTPUT -j DROP",
+    "iptables -F",
+    "iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT",
+    "iptables -P INPUT ACCEPT"
+   ],
+   "correctIndex": 2,
+   "explanation": "The conntrack module matches connection state so return traffic is permitted.",
+   "wrong": [
+    "That drops all outbound traffic.",
+    "-F flushes (deletes) all rules in the chain.",
+    "",
+    "That sets the default policy to accept everything."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which SSH setting should be disabled to prevent direct root login over SSH?",
+   "options": [
+    "PasswordAuthentication yes",
+    "PermitEmptyPasswords yes",
+    "PermitRootLogin no",
+    "X11Forwarding yes"
+   ],
+   "correctIndex": 2,
+   "explanation": "Set it in /etc/ssh/sshd_config and reload sshd.",
+   "wrong": [
+    "That allows password logins.",
+    "That allows empty passwords.",
+    "",
+    "That enables forwarding of graphical sessions."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which command generates an SSH key pair for key-based authentication?",
+   "options": [
+    "ssh-keygen",
+    "ssh-copy-id",
+    "ssh-add",
+    "sshd -k"
+   ],
+   "correctIndex": 0,
+   "explanation": "ssh-keygen creates private and public keys, by default stored in ~/.ssh.",
+   "wrong": [
+    "",
+    "That installs a public key on a remote host.",
+    "That adds a key to the SSH agent.",
+    "sshd is the server daemon."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which command installs your public key on a remote server for passwordless SSH login?",
+   "options": [
+    "ssh-keygen -t server",
+    "scp ~/.ssh/id_rsa user@server:",
+    "ssh-add user@server",
+    "ssh-copy-id user@server"
+   ],
+   "correctIndex": 3,
+   "explanation": "It appends the key to the remote ~/.ssh/authorized_keys.",
+   "wrong": [
+    "That creates a key pair.",
+    "Copying the private key to a server is unsafe and not the standard method.",
+    "ssh-add loads keys into the local agent.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "What are the correct permissions for a private SSH key file?",
+   "options": [
+    "644, readable by everyone",
+    "600, readable and writable only by the owner",
+    "777, accessible to everyone, so that scripts running as any user can load the key",
+    "000, no access for anyone"
+   ],
+   "correctIndex": 1,
+   "explanation": "SSH refuses to use private keys that are accessible by other users.",
+   "wrong": [
+    "SSH rejects keys readable by others.",
+    "",
+    "SSH refuses private keys that other users can read.",
+    "The owner must be able to read the key."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which tool temporarily bans IP addresses after repeated failed login attempts by reading logs?",
+   "options": [
+    "logrotate",
+    "fail2ban",
+    "rsync",
+    "cron"
+   ],
+   "correctIndex": 1,
+   "explanation": "fail2ban updates firewall rules to block offending addresses for a period.",
+   "wrong": [
+    "logrotate manages log file rotation.",
+    "",
+    "rsync copies and synchronises files.",
+    "cron schedules jobs."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which service records security-relevant events such as file access and system calls according to configurable rules?",
+   "options": [
+    "rsyslogd",
+    "crond",
+    "chronyd",
+    "auditd"
+   ],
+   "correctIndex": 3,
+   "explanation": "The Linux Audit daemon writes events to /var/log/audit/audit.log; ausearch queries them.",
+   "wrong": [
+    "rsyslog handles general system logging.",
+    "crond runs scheduled jobs.",
+    "chronyd keeps time synchronised.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which command lists recent logins and reboots from /var/log/wtmp?",
+   "options": [
+    "last",
+    "lastlog -a",
+    "who -b",
+    "w -r"
+   ],
+   "correctIndex": 0,
+   "explanation": "last shows previous logins, their source and duration.",
+   "wrong": [
+    "",
+    "lastlog reports each account's most recent login.",
+    "who -b shows the last boot time only.",
+    "w shows who is logged in now."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which tool scans a system for rootkits and suspicious files?",
+   "options": [
+    "lsblk",
+    "traceroute",
+    "rkhunter or chkrootkit",
+    "tcpdump"
+   ],
+   "correctIndex": 2,
+   "explanation": "These tools compare files against known indicators and check for common rootkit signs.",
+   "wrong": [
+    "lsblk lists block devices.",
+    "traceroute shows network paths.",
+    "",
+    "tcpdump captures packets."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which command shows listening network services that could be an unnecessary exposure?",
+   "options": [
+    "ss -s",
+    "ip route",
+    "ss -tuln",
+    "ps -e"
+   ],
+   "correctIndex": 2,
+   "explanation": "Reviewing listening sockets helps reduce the attack surface.",
+   "wrong": [
+    "-s prints summary statistics only.",
+    "That shows the routing table.",
+    "",
+    "That lists processes without socket details."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sec",
+   "question": "Which type of encryption protects data on a Linux disk or partition at rest?",
+   "options": [
+    "LUKS (dm-crypt)",
+    "TLS",
+    "SSH",
+    "GPG for network traffic"
+   ],
+   "correctIndex": 0,
+   "explanation": "LUKS provides full-disk and partition encryption with key management.",
+   "wrong": [
+    "",
+    "TLS protects data in transit.",
+    "SSH protects remote sessions.",
+    "GPG encrypts files and messages."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "What should the first line of a Bash script contain so it runs with Bash?",
+   "options": [
+    "//bin/bash",
+    "bash: /bin",
+    "#bash /bin",
+    "#!/bin/bash"
+   ],
+   "correctIndex": 3,
+   "explanation": "The shebang names the interpreter used to execute the script.",
+   "wrong": [
+    "That is not a shebang.",
+    "That is not valid.",
+    "A shebang begins with #! followed by the path.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which command makes a script executable by its owner?",
+   "options": [
+    "chmod u-x script.sh",
+    "chmod u+x script.sh",
+    "chown +x script.sh",
+    "exec script.sh"
+   ],
+   "correctIndex": 1,
+   "explanation": "u+x adds the execute permission for the user (owner).",
+   "wrong": [
+    "That removes execute permission.",
+    "",
+    "chown changes ownership.",
+    "exec replaces the shell with the program."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "In a Bash script, what does $? contain?",
+   "options": [
+    "The process ID of the script and of the shell that started it",
+    "The exit status of the last command",
+    "The number of arguments",
+    "The name of the script"
+   ],
+   "correctIndex": 1,
+   "explanation": "0 normally means success; non-zero means failure.",
+   "wrong": [
+    "The script's PID is $$; $? holds the last exit status.",
+    "",
+    "That is $#.",
+    "That is $0."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "In a Bash script, what does $1 represent?",
+   "options": [
+    "The script name",
+    "All arguments",
+    "The exit status",
+    "The first command-line argument"
+   ],
+   "correctIndex": 3,
+   "explanation": "$1, $2 and so on hold positional parameters.",
+   "wrong": [
+    "That is $0.",
+    "That is $@ or $*.",
+    "That is $?.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which loop construct iterates over a list of items in Bash?",
+   "options": [
+    "for item in a b c; do echo \"$item\"; done",
+    "loop item in a b c; do echo \"$item\"; done; end loop",
+    "foreach item (a b c) echo $item",
+    "repeat a b c { echo $item }"
+   ],
+   "correctIndex": 0,
+   "explanation": "A for loop assigns each word in the list to the variable in turn.",
+   "wrong": [
+    "",
+    "That is not Bash syntax; Bash uses for ... in ... do ... done.",
+    "That is csh syntax.",
+    "That is not Bash syntax."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which test checks whether a file exists and is a regular file in a Bash if statement?",
+   "options": [
+    "[ -d /path/file ]",
+    "[ -z /path/file ]",
+    "[ -f /path/file ]",
+    "[ -x /path/file ]"
+   ],
+   "correctIndex": 2,
+   "explanation": "-f tests for a regular file; -d tests for a directory.",
+   "wrong": [
+    "-d tests for a directory.",
+    "-z tests for an empty string.",
+    "",
+    "-x tests for execute permission."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which command extracts the second whitespace-separated field from each line of input?",
+   "options": [
+    "sed -n 2p",
+    "cut -d' ' -f0",
+    "awk '{print $2}'",
+    "grep -w 2"
+   ],
+   "correctIndex": 2,
+   "explanation": "awk splits lines into fields and prints the selected one.",
+   "wrong": [
+    "That prints line 2, not field 2.",
+    "Field numbering with cut starts at 1.",
+    "",
+    "grep searches for matching lines."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which command replaces all occurrences of 'foo' with 'bar' in a stream?",
+   "options": [
+    "sed 's/foo/bar/g'",
+    "sed 'foo/bar/g'",
+    "awk 's/foo/bar/'",
+    "tr foo bar"
+   ],
+   "correctIndex": 0,
+   "explanation": "The s command substitutes and the g flag applies it to every match on a line.",
+   "wrong": [
+    "",
+    "That is missing the s command.",
+    "That is not awk's substitute syntax.",
+    "tr translates characters, not whole words."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "How do you redirect both standard output and standard error of a command to a file in Bash?",
+   "options": [
+    "command 2>&1 > file",
+    "command >> file 1>2",
+    "command | file",
+    "command > file 2>&1"
+   ],
+   "correctIndex": 3,
+   "explanation": "2>&1 sends stderr to wherever stdout is currently going.",
+   "wrong": [
+    "The order matters; stderr would still go to the terminal.",
+    "That is not the correct form.",
+    "A pipe sends output to another command, not a file.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "What does the crontab entry '30 2 * * 1' mean?",
+   "options": [
+    "Run at 02:30 on the first of every month",
+    "Run at 02:30 every Monday",
+    "Run every 30 minutes on Monday",
+    "Run at 30:02 every day"
+   ],
+   "correctIndex": 1,
+   "explanation": "Fields are minute, hour, day of month, month, day of week; 1 is Monday.",
+   "wrong": [
+    "That would use 1 in the day-of-month field.",
+    "",
+    "That would be */30.",
+    "The hour field cannot be 30."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which command edits the current user's cron table?",
+   "options": [
+    "crontab -l",
+    "crontab -e",
+    "cron -e",
+    "at -e"
+   ],
+   "correctIndex": 1,
+   "explanation": "-e opens the table in the default editor; -l lists it.",
+   "wrong": [
+    "-l only lists entries.",
+    "",
+    "cron is the daemon, not an editing tool.",
+    "at schedules one-time jobs."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which systemd feature can schedule recurring tasks as an alternative to cron?",
+   "options": [
+    "Socket units",
+    "Mount units",
+    "Path units for firewall",
+    "Timer units"
+   ],
+   "correctIndex": 3,
+   "explanation": "A .timer unit activates a matching .service on a schedule or after boot.",
+   "wrong": [
+    "Sockets activate services on connections.",
+    "Mount units manage filesystem mounts.",
+    "Path units trigger on filesystem changes.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which Git command records staged changes to the local repository with a message?",
+   "options": [
+    "git commit -m \"message\"",
+    "git push -m \"message\"",
+    "git add -m \"message\"",
+    "git stash -m \"message\""
+   ],
+   "correctIndex": 0,
+   "explanation": "Commit saves a snapshot of the staging area; push sends commits to a remote.",
+   "wrong": [
+    "",
+    "Push uploads commits and takes no message.",
+    "Add stages files.",
+    "Stash saves work in progress without committing."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which Git command downloads changes from a remote and merges them into the current branch?",
+   "options": [
+    "git fetch",
+    "git clone",
+    "git pull",
+    "git push"
+   ],
+   "correctIndex": 2,
+   "explanation": "pull is fetch followed by merge (or rebase).",
+   "wrong": [
+    "Fetch downloads without merging.",
+    "Clone copies a whole repository.",
+    "",
+    "Push uploads local commits."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which Ansible term describes a file of tasks written in YAML that is applied to managed hosts?",
+   "options": [
+    "Manifest",
+    "Recipe",
+    "Playbook",
+    "Dockerfile"
+   ],
+   "correctIndex": 2,
+   "explanation": "A playbook contains plays that map groups of hosts to tasks.",
+   "wrong": [
+    "That is a Puppet term.",
+    "That is a Chef term.",
+    "",
+    "That builds container images."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Why is Ansible described as agentless?",
+   "options": [
+    "It manages hosts over SSH without requiring software installed on them",
+    "It needs no network connection",
+    "It runs entirely inside the control node's kernel and never makes a network connection to other hosts",
+    "It requires an agent on every host"
+   ],
+   "correctIndex": 0,
+   "explanation": "Control nodes connect to managed nodes and run modules remotely.",
+   "wrong": [
+    "",
+    "It uses network connections.",
+    "Ansible connects to managed hosts, usually over SSH.",
+    "That would make it agent-based."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which tool defines infrastructure declaratively using HashiCorp Configuration Language and tracks state?",
+   "options": [
+    "Ansible",
+    "Make",
+    "Bash",
+    "Terraform"
+   ],
+   "correctIndex": 3,
+   "explanation": "Terraform plans and applies changes to match the desired configuration and records the result in state.",
+   "wrong": [
+    "Ansible is primarily procedural configuration management in YAML.",
+    "Make builds software from rules.",
+    "Bash is a shell.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which kubectl command lists pods in the current namespace?",
+   "options": [
+    "kubectl list pods",
+    "kubectl get pods",
+    "kubectl show pods",
+    "kubectl run pods"
+   ],
+   "correctIndex": 1,
+   "explanation": "kubectl get displays resources of the requested type.",
+   "wrong": [
+    "list is not a kubectl verb.",
+    "",
+    "show is not a kubectl verb.",
+    "run creates a pod."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Script",
+   "question": "Which Python statement reads a file named data.txt and prints each line?",
+   "options": [
+    "print(file('data.txt'))",
+    "for line in open('data.txt'): print(line)",
+    "open('data.txt').print()",
+    "read data.txt | print"
+   ],
+   "correctIndex": 1,
+   "explanation": "Iterating over a file object yields lines; a with statement is preferred to close the file.",
+   "wrong": [
+    "file() was removed in Python 3.",
+    "",
+    "File objects have no print method.",
+    "That is not Python syntax."
+   ]
+  }
+ ]
+}

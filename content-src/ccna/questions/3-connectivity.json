@@ -1,0 +1,744 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "In a Cisco routing table, which code letter marks a route learned through OSPF?",
+   "options": [
+    "O",
+    "D",
+    "R",
+    "S"
+   ],
+   "correctIndex": 0,
+   "explanation": "OSPF routes are labelled O; C is connected, L is local, S is static and D is EIGRP.",
+   "wrong": [
+    "",
+    "D marks routes learned from EIGRP.",
+    "R marks routes learned from RIP.",
+    "S marks a static route."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "What is the default administrative distance of a directly connected route?",
+   "options": [
+    "1",
+    "90",
+    "0",
+    "110"
+   ],
+   "correctIndex": 2,
+   "explanation": "Connected networks are the most trusted source with an administrative distance of 0.",
+   "wrong": [
+    "A static route has a distance of 1.",
+    "Internal EIGRP uses 90.",
+    "",
+    "OSPF uses 110."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "Which of these routing sources is the most trusted (lowest default administrative distance)?",
+   "options": [
+    "OSPF",
+    "RIP",
+    "Static route to a next-hop address",
+    "Internal EIGRP"
+   ],
+   "correctIndex": 2,
+   "explanation": "A static route has an administrative distance of 1, lower than any dynamic protocol's default.",
+   "wrong": [
+    "OSPF is 110.",
+    "RIP is 120.",
+    "",
+    "Internal EIGRP is 90."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "What is the default administrative distance of OSPF?",
+   "options": [
+    "110",
+    "90",
+    "120",
+    "170"
+   ],
+   "correctIndex": 0,
+   "explanation": "OSPF routes carry an administrative distance of 110 by default.",
+   "wrong": [
+    "",
+    "Internal EIGRP uses 90.",
+    "RIP uses 120.",
+    "External EIGRP uses 170."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "In the output '10.1.1.0/24 [110/20] via 192.168.1.2', what does the value 20 represent?",
+   "options": [
+    "The administrative distance",
+    "The hop count to the router",
+    "The prefix length",
+    "The metric (cost) of the route"
+   ],
+   "correctIndex": 3,
+   "explanation": "In the [AD/metric] pair, 110 is the administrative distance and 20 is the OSPF cost.",
+   "wrong": [
+    "That is the first number, 110.",
+    "OSPF uses cost, not hop count.",
+    "The prefix length is /24.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "What does 'Gateway of last resort is 192.0.2.1 to network 0.0.0.0' tell you?",
+   "options": [
+    "The router has no route to any network",
+    "A default route exists and unmatched traffic is sent to 192.0.2.1",
+    "192.0.2.1 is the local loopback",
+    "The router will drop all traffic for unknown destinations, and 192.0.2.1 is only a monitoring address"
+   ],
+   "correctIndex": 1,
+   "explanation": "A route to 0.0.0.0/0 is the default, used when no more specific route matches.",
+   "wrong": [
+    "A default route is present.",
+    "",
+    "It is a next-hop address.",
+    "A default route exists, so unknown traffic is forwarded to the next hop."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "Which routing table code letter marks a local host route for the router's own interface address?",
+   "options": [
+    "C",
+    "L",
+    "S",
+    "B"
+   ],
+   "correctIndex": 1,
+   "explanation": "Modern IOS adds an L route (/32) for each interface IP; C marks the connected network.",
+   "wrong": [
+    "C marks the connected network, not the /32 host route.",
+    "",
+    "S marks a static route.",
+    "B marks a BGP route."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.2",
+   "question": "A router has routes to 10.1.0.0/16, 10.1.1.0/24 and 10.1.1.128/25. Which route is used to forward a packet to 10.1.1.200?",
+   "options": [
+    "10.1.0.0/16",
+    "10.1.1.0/24",
+    "The default route",
+    "10.1.1.128/25"
+   ],
+   "correctIndex": 3,
+   "explanation": "The longest matching prefix wins; 10.1.1.200 falls within the /25 range 128-255.",
+   "wrong": [
+    "That matches, but is less specific.",
+    "That matches, but the /25 is longer.",
+    "A specific match always beats the default route.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.2",
+   "question": "Two different routing protocols advertise the same prefix with the same mask. How does the router choose?",
+   "options": [
+    "It prefers the route with the lower administrative distance",
+    "It compares the metrics from each protocol directly and installs the route with the lowest value",
+    "It installs both and load-balances",
+    "It prefers the older route"
+   ],
+   "correctIndex": 0,
+   "explanation": "Administrative distance ranks the believability of different route sources for identical prefixes.",
+   "wrong": [
+    "",
+    "Metrics from different protocols are not comparable; administrative distance decides.",
+    "Different sources are not load-balanced.",
+    "Route age is not the deciding factor."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.2",
+   "question": "Within a single routing protocol, two paths to the same prefix have different metrics. Which one is installed?",
+   "options": [
+    "The path with the higher metric",
+    "The path learned first",
+    "The path with the lower metric",
+    "The path with the lower hop count only"
+   ],
+   "correctIndex": 2,
+   "explanation": "After the prefix length and administrative distance tie, the lower metric is the best path.",
+   "wrong": [
+    "A higher metric is a worse path.",
+    "Order of arrival does not decide.",
+    "",
+    "The protocol's own metric decides, not hop count."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.2",
+   "question": "What happens to a packet when the router has no matching route and no default route?",
+   "options": [
+    "It is flooded out all interfaces",
+    "It is held until a route appears",
+    "It is dropped and an ICMP unreachable is typically sent",
+    "It is forwarded to the first neighbour"
+   ],
+   "correctIndex": 2,
+   "explanation": "Without any matching route, the router discards the packet and may notify the sender.",
+   "wrong": [
+    "Routers do not flood unknown packets.",
+    "Routers do not queue unroutable packets.",
+    "",
+    "There is no such behaviour."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "Which command configures a default route out through the next hop 203.0.113.1?",
+   "options": [
+    "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+    "ip default 203.0.113.1",
+    "ip route 203.0.113.1 0.0.0.0 0.0.0.0",
+    "route add default 203.0.113.1"
+   ],
+   "correctIndex": 0,
+   "explanation": "A destination and mask of all zeros matches every address; the final argument is the next hop.",
+   "wrong": [
+    "",
+    "That is not valid IOS syntax.",
+    "The destination and next hop are in the wrong places.",
+    "That is a host OS command, not IOS."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "Which command creates a static route to network 172.16.20.0/24 via 10.0.0.2?",
+   "options": [
+    "ip route 172.16.20.0/24 10.0.0.2",
+    "ip route 10.0.0.2 172.16.20.0 255.255.255.0",
+    "network 172.16.20.0 mask 255.255.255.0",
+    "ip route 172.16.20.0 255.255.255.0 10.0.0.2"
+   ],
+   "correctIndex": 3,
+   "explanation": "The syntax is ip route <network> <mask> <next-hop or exit interface>.",
+   "wrong": [
+    "IOS static routes use a dotted mask here, not prefix notation.",
+    "The next hop must be last.",
+    "That is routing protocol syntax.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "A floating static route is created by doing what?",
+   "options": [
+    "Setting the administrative distance to 0 so that the static route always wins over every dynamic route",
+    "Configuring a static route with an administrative distance higher than the primary route's",
+    "Using a lower metric than the primary",
+    "Making it a /32 host route"
+   ],
+   "correctIndex": 1,
+   "explanation": "The backup stays out of the table until the more trusted route disappears.",
+   "wrong": [
+    "A distance of 0 is reserved for connected networks, and a floating route needs a higher distance.",
+    "",
+    "Static routes are chosen by distance, not a metric.",
+    "A host route is more specific, not a backup."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "Which command enables IPv6 packet forwarding on a Cisco router?",
+   "options": [
+    "ipv6 enable",
+    "ipv6 unicast-routing",
+    "ipv6 routing on",
+    "ip routing ipv6"
+   ],
+   "correctIndex": 1,
+   "explanation": "Routers do not forward IPv6 traffic until ipv6 unicast-routing is enabled globally.",
+   "wrong": [
+    "That enables IPv6 on one interface, not forwarding.",
+    "",
+    "That is not valid IOS syntax.",
+    "That is not valid IOS syntax."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "Which command adds an IPv6 default route toward 2001:db8:1::1?",
+   "options": [
+    "ipv6 route 0.0.0.0/0 2001:db8:1::1",
+    "ip route ::/0 2001:db8:1::1",
+    "ipv6 default 2001:db8:1::1",
+    "ipv6 route ::/0 2001:db8:1::1"
+   ],
+   "correctIndex": 3,
+   "explanation": "::/0 is the IPv6 default route, followed by the next-hop address.",
+   "wrong": [
+    "0.0.0.0/0 is the IPv4 default.",
+    "IPv6 routes use the ipv6 route command.",
+    "That is not valid IOS syntax.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "A static route is configured with only an exit interface on an Ethernet link instead of a next-hop address. What is a possible drawback?",
+   "options": [
+    "The router may need to ARP for every destination, increasing load",
+    "The route cannot be added to the table",
+    "The route is preferred over connected routes",
+    "The route is advertised automatically to all OSPF neighbours as an external route with a metric of 20"
+   ],
+   "correctIndex": 0,
+   "explanation": "On multi-access links an exit-interface-only route makes the router ARP for each destination address.",
+   "wrong": [
+    "",
+    "It is accepted.",
+    "Distance is still 1, higher than connected.",
+    "Static routes are not advertised automatically."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "A host route to a single server 10.5.5.10 would use which mask?",
+   "options": [
+    "255.255.255.0",
+    "255.255.255.254",
+    "255.255.255.255",
+    "0.0.0.0"
+   ],
+   "correctIndex": 2,
+   "explanation": "A /32 mask identifies exactly one address.",
+   "wrong": [
+    "That covers 256 addresses.",
+    "That covers two addresses (/31).",
+    "",
+    "That matches every address."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "Which multicast address do OSPF routers use to send hello packets?",
+   "options": [
+    "224.0.0.6",
+    "224.0.0.9",
+    "224.0.0.5",
+    "224.0.0.10"
+   ],
+   "correctIndex": 2,
+   "explanation": "224.0.0.5 is AllSPFRouters; 224.0.0.6 is AllDRouters.",
+   "wrong": [
+    "That is used to reach the DR and BDR.",
+    "RIPv2 uses that address.",
+    "",
+    "EIGRP uses that address."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "What are the default OSPF hello and dead timers on a broadcast network?",
+   "options": [
+    "Hello 10 seconds, dead 40 seconds",
+    "Hello 30 seconds, dead 120 seconds",
+    "Hello 5 seconds, dead 15 seconds",
+    "Hello 10 seconds, dead 30 seconds"
+   ],
+   "correctIndex": 0,
+   "explanation": "Broadcast and point-to-point networks use 10/40; non-broadcast networks use 30/120.",
+   "wrong": [
+    "",
+    "That is for non-broadcast networks.",
+    "Those are not the defaults.",
+    "The dead interval defaults to four times the hello."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "Which router becomes the designated router (DR) on an OSPF broadcast segment?",
+   "options": [
+    "The router with the lowest router ID, regardless of priority, because it has been running longest",
+    "The router with the most interfaces",
+    "The first router to boot, always",
+    "The router with the highest priority, then the highest router ID"
+   ],
+   "correctIndex": 3,
+   "explanation": "Election uses priority first and router ID as the tie-breaker; priority 0 makes a router ineligible.",
+   "wrong": [
+    "Highest priority wins, then the highest router ID.",
+    "Interface count is not used.",
+    "Boot order matters only without a preemption-style election.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "How does an OSPF router choose its router ID when none is manually configured?",
+   "options": [
+    "The lowest MAC address",
+    "The highest IPv4 address on an active loopback, otherwise the highest active interface address",
+    "The IP address of the management VLAN interface, and if none exists the router refuses to start OSPF",
+    "The lowest IP on any interface"
+   ],
+   "correctIndex": 1,
+   "explanation": "Loopbacks are preferred because they do not go down with a physical link.",
+   "wrong": [
+    "MAC addresses are not used.",
+    "",
+    "OSPF picks a loopback or interface address and does not require a management VLAN.",
+    "The highest, not lowest, is used."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "Which OSPF network type elects a DR and BDR by default?",
+   "options": [
+    "Point-to-point",
+    "Broadcast (Ethernet)",
+    "Loopback",
+    "Virtual link"
+   ],
+   "correctIndex": 1,
+   "explanation": "Multi-access Ethernet segments use a DR and BDR to reduce adjacency count.",
+   "wrong": [
+    "Point-to-point links do not elect a DR.",
+    "",
+    "Loopbacks are not adjacency links.",
+    "Virtual links are an area 0 extension, not a segment type."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "How is the default OSPF interface cost calculated?",
+   "options": [
+    "Hop count to the destination",
+    "Delay plus load",
+    "Interface MTU divided by delay",
+    "Reference bandwidth divided by interface bandwidth"
+   ],
+   "correctIndex": 3,
+   "explanation": "With the default 100 Mbps reference bandwidth, FastEthernet has cost 1 and GigabitEthernet also rounds to 1.",
+   "wrong": [
+    "OSPF does not use hop count.",
+    "That is part of EIGRP's composite metric.",
+    "That is not the OSPF formula.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "Which command correctly enables OSPF process 1 on interfaces in 10.1.1.0/24 for area 0?",
+   "options": [
+    "network 10.1.1.0 0.0.0.255 area 0",
+    "network 10.1.1.0 255.255.255.0 area 0",
+    "network 10.1.1.0/24 area 0",
+    "area 0 network 10.1.1.0 0.0.0.255"
+   ],
+   "correctIndex": 0,
+   "explanation": "OSPF network statements use a wildcard mask and the area number.",
+   "wrong": [
+    "",
+    "A subnet mask is not used here; a wildcard mask is.",
+    "Prefix notation is not accepted in this command.",
+    "The keyword order is wrong."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "Which command verifies OSPF neighbour adjacencies and their state?",
+   "options": [
+    "show ip route ospf",
+    "show ip protocols",
+    "show ip ospf neighbor",
+    "show ip ospf database"
+   ],
+   "correctIndex": 2,
+   "explanation": "It lists neighbour router IDs, priority, state (for example FULL), dead time and interface.",
+   "wrong": [
+    "That lists OSPF-learned routes.",
+    "That summarises active routing protocols.",
+    "",
+    "That shows the link-state database."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "Two OSPF neighbours are stuck in the INIT state. What is a likely cause?",
+   "options": [
+    "The routers use different OSPF process IDs, so they refuse to accept each other's hello packets",
+    "OSPF is working normally",
+    "One router is not receiving hello packets that list its own router ID",
+    "The DR election has completed"
+   ],
+   "correctIndex": 2,
+   "explanation": "INIT means a hello was received but two-way communication has not been confirmed, often a one-way connectivity or ACL problem.",
+   "wrong": [
+    "Process IDs are locally significant and need not match.",
+    "Normal adjacencies reach FULL or 2-WAY.",
+    "",
+    "That is not what INIT means."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "OSPF neighbours fail to form an adjacency. Which parameter mismatch would be a cause?",
+   "options": [
+    "Hello and dead timers or area ID",
+    "The hostname of each router",
+    "The interface descriptions",
+    "The router process ID"
+   ],
+   "correctIndex": 0,
+   "explanation": "Hello/dead intervals, area ID, authentication and subnet must match between neighbours.",
+   "wrong": [
+    "",
+    "Hostnames do not matter.",
+    "Descriptions are cosmetic.",
+    "The process ID is locally significant."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "What does the OSPF priority value 0 on an interface mean?",
+   "options": [
+    "The router becomes the DR automatically",
+    "OSPF is disabled on the interface",
+    "The interface cost is zero",
+    "The router can never become DR or BDR on that segment"
+   ],
+   "correctIndex": 3,
+   "explanation": "Priority 0 removes the router from the DR/BDR election.",
+   "wrong": [
+    "That is the reverse.",
+    "OSPF still runs.",
+    "Priority and cost are separate settings.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "What type of protocol is OSPF?",
+   "options": [
+    "Distance-vector interior gateway protocol",
+    "Link-state interior gateway protocol",
+    "Path-vector exterior gateway protocol",
+    "Static routing protocol"
+   ],
+   "correctIndex": 1,
+   "explanation": "OSPF routers share link-state advertisements and each runs SPF to compute best paths.",
+   "wrong": [
+    "That describes RIP.",
+    "",
+    "That describes BGP.",
+    "OSPF is dynamic."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "Which command sets a manual OSPF router ID of 1.1.1.1?",
+   "options": [
+    "ospf router-id 1.1.1.1",
+    "router-id 1.1.1.1",
+    "ip router-id 1.1.1.1",
+    "network 1.1.1.1 area 0 id"
+   ],
+   "correctIndex": 1,
+   "explanation": "Under the router ospf process, router-id sets the ID; it takes effect after the process is reset.",
+   "wrong": [
+    "That is not the command in router configuration mode.",
+    "",
+    "That is not valid IOS syntax.",
+    "That is not valid IOS syntax."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "What problem do first-hop redundancy protocols solve?",
+   "options": [
+    "Slow DNS resolution",
+    "Duplicate IP addresses on a LAN that cause hosts to lose their connection to the default gateway",
+    "Excessive broadcast traffic",
+    "A single default gateway failure leaving hosts without off-subnet connectivity"
+   ],
+   "correctIndex": 3,
+   "explanation": "FHRPs present a virtual gateway address that a standby router takes over if the active one fails.",
+   "wrong": [
+    "FHRPs do not affect DNS.",
+    "Duplicate addressing is not what FHRPs address.",
+    "That is a VLAN or STP topic.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "Which first-hop redundancy protocol is an open standard rather than Cisco-proprietary?",
+   "options": [
+    "VRRP",
+    "HSRP",
+    "GLBP",
+    "EIGRP"
+   ],
+   "correctIndex": 0,
+   "explanation": "VRRP is defined by the IETF; HSRP and GLBP are Cisco protocols.",
+   "wrong": [
+    "",
+    "HSRP is Cisco-proprietary.",
+    "GLBP is Cisco-proprietary.",
+    "EIGRP is a routing protocol."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "What is the default HSRP priority?",
+   "options": [
+    "1",
+    "255",
+    "100",
+    "50"
+   ],
+   "correctIndex": 2,
+   "explanation": "Routers default to priority 100; the highest priority becomes active.",
+   "wrong": [
+    "That is not the default.",
+    "That is the maximum, not the default.",
+    "",
+    "That is not the default."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "In HSRP, what does the virtual IP address serve as for hosts?",
+   "options": [
+    "The DNS server address",
+    "The DHCP relay target",
+    "Their default gateway",
+    "The broadcast address of the subnet"
+   ],
+   "correctIndex": 2,
+   "explanation": "Hosts point at the shared virtual IP so the gateway role can move between routers transparently.",
+   "wrong": [
+    "DNS is unrelated.",
+    "DHCP relay is separate.",
+    "",
+    "The virtual IP is a unicast address."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "What does the HSRP 'preempt' option do?",
+   "options": [
+    "Lets a higher-priority router take back the active role after it recovers",
+    "Forces the standby router to reload so that the higher-priority router can resume the active role",
+    "Disables hello messages",
+    "Shares load across both routers"
+   ],
+   "correctIndex": 0,
+   "explanation": "Without preempt, a recovered router stays standby even if it has the higher priority.",
+   "wrong": [
+    "",
+    "Preempt does not reload any router.",
+    "Hellos continue.",
+    "That describes GLBP."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "Which first-hop redundancy protocol provides load balancing across multiple gateways by default?",
+   "options": [
+    "HSRP",
+    "VRRP",
+    "STP",
+    "GLBP"
+   ],
+   "correctIndex": 3,
+   "explanation": "GLBP assigns different virtual MAC addresses so several routers forward traffic at once.",
+   "wrong": [
+    "HSRP uses one active forwarder per group.",
+    "VRRP uses one master per group.",
+    "STP prevents loops; it is not a gateway protocol.",
+    ""
+   ]
+  }
+ ]
+}

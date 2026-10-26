@@ -1,0 +1,304 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.1",
+   "question": "A retailer needs ten times its normal capacity for one week each year and does not want idle servers the rest of the time. Which cloud benefit addresses this?",
+   "options": [
+    "Owning enough hardware to handle the peak week and keeping it running all year round",
+    "Scalability and elasticity with pay-as-you-go pricing",
+    "A fixed multi-year hardware lease",
+    "Moving traffic to a single larger server"
+   ],
+   "correctIndex": 1,
+   "explanation": "Capacity can be raised for the peak and released afterwards, so you pay only while it is used.",
+   "wrong": [
+    "That leaves most of the capacity idle.",
+    "",
+    "That locks in capacity and cost.",
+    "A single server still cannot flex on demand."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.1",
+   "question": "What is meant by 'agility' as a cloud benefit?",
+   "options": [
+    "Running servers without any security controls so that new environments can be launched more quickly",
+    "Quickly provisioning resources and experimenting with low cost and risk",
+    "Buying hardware in advance to avoid delays",
+    "Avoiding all changes to an application"
+   ],
+   "correctIndex": 1,
+   "explanation": "Teams can try ideas and ship faster because resources are available on demand.",
+   "wrong": [
+    "Agility does not remove security.",
+    "",
+    "That slows rather than speeds delivery.",
+    "Agility supports change."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.2",
+   "question": "A team tests recovery by automatically failing over to another Availability Zone every quarter. Which Well-Architected pillar is this practice mainly about?",
+   "options": [
+    "Cost optimization",
+    "Sustainability",
+    "Performance efficiency",
+    "Reliability"
+   ],
+   "correctIndex": 3,
+   "explanation": "Testing recovery procedures builds confidence that the workload withstands failures.",
+   "wrong": [
+    "That concerns reducing unnecessary spending.",
+    "That concerns environmental impact.",
+    "That concerns using resources efficiently for the workload.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.2",
+   "question": "Which Well-Architected pillar encourages using the right resource types and sizes and adopting serverless where suitable?",
+   "options": [
+    "Performance efficiency",
+    "Operational excellence",
+    "Security",
+    "Reliability"
+   ],
+   "correctIndex": 0,
+   "explanation": "It focuses on selecting resource types and sizes that meet requirements and keeping them efficient as demand changes.",
+   "wrong": [
+    "",
+    "That concerns running and improving operations.",
+    "That concerns protecting data and systems.",
+    "That concerns recovery and meeting demand."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.3",
+   "question": "In the six Rs of migration, what does 'retire' mean?",
+   "options": [
+    "Move the application unchanged to the cloud",
+    "Keep the application on premises for now",
+    "Turn off applications that are no longer needed",
+    "Rewrite the application for cloud-native services"
+   ],
+   "correctIndex": 2,
+   "explanation": "Retiring removes redundant or unused applications instead of migrating them.",
+   "wrong": [
+    "That is rehost.",
+    "That is retain.",
+    "",
+    "That is refactor."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.4",
+   "question": "Which cost consideration is part of the cloud's 'economies of scale' benefit?",
+   "options": [
+    "Customers pay a fixed price per server",
+    "Prices always increase with usage",
+    "AWS passes savings from large aggregate usage on to customers as lower prices",
+    "Customers must negotiate each price individually, and larger customers are given the biggest discounts"
+   ],
+   "correctIndex": 2,
+   "explanation": "Volume purchasing and efficient operations reduce AWS's per-unit costs.",
+   "wrong": [
+    "Cloud services are usually metered.",
+    "Scale tends to lower the unit price.",
+    "",
+    "Prices are published and tiered, not negotiated service by service."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.1",
+   "question": "A company runs a web app on Amazon EC2. Which of these is the customer's responsibility?",
+   "options": [
+    "Configuring security groups and keeping the guest OS and application patched",
+    "Maintaining the hypervisor",
+    "Protecting the physical servers",
+    "Operating the global network backbone and the physical hardware that hosts the web application"
+   ],
+   "correctIndex": 0,
+   "explanation": "On EC2, the customer manages everything above the hypervisor, including OS patches and network access rules.",
+   "wrong": [
+    "",
+    "AWS maintains the virtualisation layer.",
+    "AWS secures the data centres.",
+    "AWS operates its infrastructure."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.1",
+   "question": "Which task is AWS responsible for under the shared responsibility model?",
+   "options": [
+    "Setting IAM permissions for the customer's staff",
+    "Encrypting data the customer chooses to store",
+    "Deciding which customer data is sensitive",
+    "Replacing failed hardware in its data centres"
+   ],
+   "correctIndex": 3,
+   "explanation": "Hardware, facilities and global infrastructure belong to the 'security of the cloud' side.",
+   "wrong": [
+    "That is the customer's task.",
+    "The customer decides on and configures encryption.",
+    "Data classification is the customer's duty.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "A company must show auditors proof that AWS meets certain compliance standards. Where should it look?",
+   "options": [
+    "Amazon CloudWatch dashboards",
+    "AWS Artifact reports and agreements",
+    "AWS Budgets reports",
+    "Amazon S3 access logs"
+   ],
+   "correctIndex": 1,
+   "explanation": "Artifact provides on-demand access to AWS's compliance reports and agreements.",
+   "wrong": [
+    "That shows metrics and logs.",
+    "",
+    "That shows spending.",
+    "That records bucket requests."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "Which service helps a company automatically assess whether its resources comply with internal rules, such as all S3 buckets being encrypted?",
+   "options": [
+    "AWS CloudTrail",
+    "AWS Config rules",
+    "Amazon Route 53",
+    "AWS Snowball"
+   ],
+   "correctIndex": 1,
+   "explanation": "Config rules evaluate resource configurations continuously and flag non-compliant resources.",
+   "wrong": [
+    "That logs API calls without evaluating configuration against rules.",
+    "",
+    "That is a DNS service.",
+    "That transfers data physically."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "A user needs to administer EC2 instances but must not be able to change billing settings. How should access be granted?",
+   "options": [
+    "Share the root user credentials",
+    "Give the user an administrator policy so that every EC2 task can be completed without further permission requests",
+    "Disable MFA for the user",
+    "Attach an IAM policy that allows EC2 actions and does not allow billing actions"
+   ],
+   "correctIndex": 3,
+   "explanation": "Fine-grained IAM permissions let you grant only what each person needs.",
+   "wrong": [
+    "The root user can change everything.",
+    "That would also allow billing changes, breaking least privilege.",
+    "That weakens security without limiting permissions.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "What does an IAM password policy let you define?",
+   "options": [
+    "Rules such as minimum length, complexity and rotation for IAM user passwords",
+    "Which Regions the account may use and which services each user is allowed to create in them",
+    "The monthly spending limit",
+    "Which instance types to run"
+   ],
+   "correctIndex": 0,
+   "explanation": "The policy enforces password requirements across the account.",
+   "wrong": [
+    "",
+    "Region and service limits use IAM or service control policies.",
+    "Budgets handle spending.",
+    "That is not defined by a password policy."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "A company wants to detect when someone scans its AWS resources or makes unusual API calls. Which service is designed to alert on such threats?",
+   "options": [
+    "AWS Artifact",
+    "Amazon Cognito",
+    "Amazon GuardDuty",
+    "AWS Direct Connect"
+   ],
+   "correctIndex": 2,
+   "explanation": "GuardDuty analyses logs with threat intelligence and machine learning to flag suspicious behaviour.",
+   "wrong": [
+    "That provides compliance reports.",
+    "That handles end-user identity.",
+    "",
+    "That provides a dedicated network link."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "Which service lets you create and enforce encryption policies for data in many AWS storage services, using keys you control?",
+   "options": [
+    "AWS Shield",
+    "AWS CloudTrail",
+    "AWS Key Management Service",
+    "Amazon Macie"
+   ],
+   "correctIndex": 2,
+   "explanation": "KMS integrates with services such as S3, EBS and RDS so customers manage keys centrally.",
+   "wrong": [
+    "That mitigates DDoS.",
+    "That logs API calls.",
+    "",
+    "That identifies sensitive data."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "A web application's public endpoint is being flooded with traffic from many sources to knock it offline. Which service category helps defend against this?",
+   "options": [
+    "DDoS protection such as AWS Shield with CloudFront",
+    "Data classification such as Amazon Macie",
+    "Compliance reporting such as AWS Artifact",
+    "Cost management such as AWS Budgets"
+   ],
+   "correctIndex": 0,
+   "explanation": "Shield, usually combined with CloudFront and Route 53, absorbs and mitigates volumetric attacks.",
+   "wrong": [
+    "",
+    "That finds sensitive data in S3.",
+    "That provides documents.",
+    "That tracks spend."
+   ]
+  }
+ ]
+}

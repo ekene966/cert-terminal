@@ -1,0 +1,1104 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.1",
+   "question": "Which method lets you manage AWS services with commands typed in a terminal or run from scripts?",
+   "options": [
+    "AWS Command Line Interface",
+    "AWS Management Console",
+    "AWS Artifact",
+    "AWS Marketplace"
+   ],
+   "correctIndex": 0,
+   "explanation": "The AWS CLI provides commands for AWS services that can be scripted and automated.",
+   "wrong": [
+    "",
+    "The console is the web-based graphical interface.",
+    "That provides compliance documents.",
+    "That is a catalogue of third-party software."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.1",
+   "question": "Developers want to call AWS services from within their Java and Python applications. Which tool helps?",
+   "options": [
+    "AWS CloudTrail",
+    "AWS Config",
+    "AWS SDKs",
+    "AWS Direct Connect"
+   ],
+   "correctIndex": 2,
+   "explanation": "Software development kits provide language-specific libraries for AWS APIs.",
+   "wrong": [
+    "That logs API activity.",
+    "That records resource configuration.",
+    "",
+    "That is a dedicated network connection."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.1",
+   "question": "What does infrastructure as code with AWS CloudFormation allow?",
+   "options": [
+    "Manually clicking through the console to create each resource, so that a record of every step is kept",
+    "Encrypting S3 buckets only",
+    "Provisioning and updating resources from a template in a repeatable way",
+    "Monitoring CPU utilisation"
+   ],
+   "correctIndex": 2,
+   "explanation": "Templates describe resources, and CloudFormation creates them as a stack.",
+   "wrong": [
+    "That is not infrastructure as code; it is manual and not repeatable.",
+    "CloudFormation provisions many resource types.",
+    "",
+    "That is CloudWatch."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.1",
+   "question": "A company keeps some workloads in its own data centre and others in AWS, connected together. Which deployment model is this?",
+   "options": [
+    "Hybrid",
+    "All-in cloud",
+    "On-premises only",
+    "Edge only"
+   ],
+   "correctIndex": 0,
+   "explanation": "A hybrid deployment links on-premises infrastructure with cloud resources.",
+   "wrong": [
+    "",
+    "All-in means everything runs in the cloud.",
+    "That uses no cloud.",
+    "Edge describes processing close to data sources."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.1",
+   "question": "Which AWS service makes it easy to deploy and scale web applications by uploading code, while AWS handles provisioning and load balancing?",
+   "options": [
+    "AWS Snowball",
+    "Amazon Route 53",
+    "AWS CloudTrail",
+    "AWS Elastic Beanstalk"
+   ],
+   "correctIndex": 3,
+   "explanation": "Beanstalk automates deployment of the underlying EC2, load balancing and scaling resources.",
+   "wrong": [
+    "That moves data physically.",
+    "That is DNS.",
+    "That records API calls.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.1",
+   "question": "Which option provides a dedicated, private network connection from a customer's premises to AWS?",
+   "options": [
+    "AWS Site-to-Site VPN",
+    "AWS Direct Connect",
+    "Amazon CloudFront",
+    "Amazon Route 53"
+   ],
+   "correctIndex": 1,
+   "explanation": "Direct Connect bypasses the public internet using a dedicated link for consistent performance.",
+   "wrong": [
+    "That uses encrypted tunnels over the public internet.",
+    "",
+    "That is a content delivery network.",
+    "That is DNS."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.1",
+   "question": "Which service sends notifications and lets you monitor metrics and set alarms across AWS resources?",
+   "options": [
+    "AWS CloudTrail",
+    "Amazon CloudWatch",
+    "AWS Config",
+    "AWS Artifact"
+   ],
+   "correctIndex": 1,
+   "explanation": "CloudWatch collects metrics, logs and events and can trigger alarms.",
+   "wrong": [
+    "That records API activity.",
+    "",
+    "That tracks configuration state.",
+    "That provides compliance reports."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.2",
+   "question": "What is an AWS Availability Zone?",
+   "options": [
+    "A geographic area, such as a continent, that contains at least one Region and several edge locations",
+    "An edge location for content delivery",
+    "A single server rack",
+    "One or more discrete data centres with redundant power and networking within a Region"
+   ],
+   "correctIndex": 3,
+   "explanation": "AZs are isolated from each other but connected with low-latency links.",
+   "wrong": [
+    "A Region contains AZs, not the reverse.",
+    "Edge locations are used by CloudFront.",
+    "An AZ is far larger than a rack.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.2",
+   "question": "To make an application highly available, how should it be deployed?",
+   "options": [
+    "Across multiple Availability Zones",
+    "In a single Availability Zone",
+    "On a single large instance",
+    "Only on edge locations"
+   ],
+   "correctIndex": 0,
+   "explanation": "If one AZ fails, instances in other AZs keep serving traffic.",
+   "wrong": [
+    "",
+    "That creates a single point of failure.",
+    "One instance is a single point of failure.",
+    "Edge locations serve cached content, not full applications."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.2",
+   "question": "What is the main reason to choose a particular AWS Region?",
+   "options": [
+    "The colour of the data centre",
+    "Which Region is closest to the company's head office and has the largest number of its employees",
+    "Latency to users, data residency requirements, service availability and cost",
+    "The Region name alphabetically"
+   ],
+   "correctIndex": 2,
+   "explanation": "Regions differ in location, compliance fit, features available and pricing.",
+   "wrong": [
+    "That is irrelevant.",
+    "Latency to users, residency, availability and cost drive the choice.",
+    "",
+    "Names are not a criterion."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.2",
+   "question": "What do edge locations primarily support?",
+   "options": [
+    "Running relational databases",
+    "Hosting the AWS Management Console and running customers' relational databases close to users",
+    "Delivering content with low latency through services like Amazon CloudFront",
+    "Storing compliance reports"
+   ],
+   "correctIndex": 2,
+   "explanation": "Edge locations cache content close to viewers around the world.",
+   "wrong": [
+    "Databases run in Regions.",
+    "Edge locations cache content; databases run in Regions.",
+    "",
+    "Reports are in AWS Artifact."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.2",
+   "question": "Which AWS offering extends AWS infrastructure and services to a customer's own data centre with AWS-managed hardware?",
+   "options": [
+    "AWS Outposts",
+    "AWS Snowball",
+    "Amazon CloudFront",
+    "AWS Direct Connect"
+   ],
+   "correctIndex": 0,
+   "explanation": "Outposts racks bring AWS services on premises for low-latency and local data processing needs.",
+   "wrong": [
+    "",
+    "That transfers data.",
+    "That caches content.",
+    "That provides a network link."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.2",
+   "question": "Which statement about AWS Regions is correct?",
+   "options": [
+    "AWS automatically replicates all customer data to every Region so that it is available worldwide at all times",
+    "A Region contains only one data centre",
+    "All Regions have identical services at the same time",
+    "Each Region is isolated from others, and data stays in a Region unless the customer moves it"
+   ],
+   "correctIndex": 3,
+   "explanation": "Region isolation supports fault containment and data sovereignty.",
+   "wrong": [
+    "Data stays in a Region unless the customer moves or replicates it.",
+    "Regions have multiple AZs.",
+    "Service availability varies by Region.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.3",
+   "question": "Which service provides resizable virtual servers in the cloud?",
+   "options": [
+    "Amazon S3",
+    "Amazon EC2",
+    "AWS Lambda",
+    "Amazon RDS"
+   ],
+   "correctIndex": 1,
+   "explanation": "EC2 offers virtual machines in many instance types.",
+   "wrong": [
+    "That is object storage.",
+    "",
+    "That runs code without managing servers.",
+    "That is a managed relational database service."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.3",
+   "question": "A developer wants to run code in response to events without provisioning or managing servers. Which service fits?",
+   "options": [
+    "Amazon EC2",
+    "AWS Lambda",
+    "Amazon Lightsail",
+    "AWS Direct Connect"
+   ],
+   "correctIndex": 1,
+   "explanation": "Lambda runs functions on demand and bills for the compute time used.",
+   "wrong": [
+    "EC2 requires choosing and managing instances.",
+    "",
+    "That provides simple virtual servers.",
+    "That is a network service."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.3",
+   "question": "Which EC2 feature automatically adds or removes instances according to demand?",
+   "options": [
+    "Elastic Load Balancing",
+    "Amazon CloudFront",
+    "AWS CloudFormation",
+    "Amazon EC2 Auto Scaling"
+   ],
+   "correctIndex": 3,
+   "explanation": "Auto Scaling adjusts capacity based on policies and health checks.",
+   "wrong": [
+    "That distributes traffic among targets.",
+    "That caches content.",
+    "That provisions infrastructure from templates.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.3",
+   "question": "What does Elastic Load Balancing do?",
+   "options": [
+    "Distributes incoming traffic across multiple targets such as EC2 instances",
+    "Stores objects in buckets",
+    "Translates domain names to IP addresses and routes users to the Region with the lowest latency",
+    "Encrypts data at rest"
+   ],
+   "correctIndex": 0,
+   "explanation": "Load balancers improve availability and fault tolerance by spreading requests.",
+   "wrong": [
+    "",
+    "That is Amazon S3.",
+    "That is Amazon Route 53.",
+    "That is performed by KMS-integrated services."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.3",
+   "question": "Which service lets you run Docker containers without managing the underlying servers?",
+   "options": [
+    "Amazon EC2 with self-managed Docker",
+    "AWS Snowball",
+    "AWS Fargate",
+    "Amazon Glacier"
+   ],
+   "correctIndex": 2,
+   "explanation": "Fargate is a serverless compute engine for ECS and EKS containers.",
+   "wrong": [
+    "That requires managing the instances.",
+    "That is a data transfer appliance.",
+    "",
+    "That is archive storage."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.3",
+   "question": "Which managed service runs Kubernetes on AWS?",
+   "options": [
+    "Amazon ECS",
+    "AWS Lambda",
+    "Amazon EKS",
+    "Amazon Lightsail"
+   ],
+   "correctIndex": 2,
+   "explanation": "Elastic Kubernetes Service provides a managed Kubernetes control plane.",
+   "wrong": [
+    "ECS is AWS's own container orchestration service.",
+    "That runs functions.",
+    "",
+    "That provides simple virtual servers."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.3",
+   "question": "Which EC2 instance family is optimised for memory-intensive workloads such as in-memory databases?",
+   "options": [
+    "Memory optimised",
+    "Compute optimised",
+    "Storage optimised",
+    "General purpose"
+   ],
+   "correctIndex": 0,
+   "explanation": "Memory-optimised instances provide a high ratio of memory to vCPU.",
+   "wrong": [
+    "",
+    "These suit CPU-bound workloads.",
+    "These suit high I/O to local storage.",
+    "These balance compute, memory and networking."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.4",
+   "question": "Which service is a managed relational database service supporting engines such as MySQL and PostgreSQL?",
+   "options": [
+    "Amazon DynamoDB",
+    "Amazon Redshift",
+    "Amazon ElastiCache",
+    "Amazon RDS"
+   ],
+   "correctIndex": 3,
+   "explanation": "RDS automates provisioning, patching, backup and recovery for relational databases.",
+   "wrong": [
+    "That is a NoSQL key-value and document database.",
+    "That is a data warehouse.",
+    "That is an in-memory cache.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.4",
+   "question": "Which AWS database is a serverless NoSQL key-value and document database with single-digit millisecond performance?",
+   "options": [
+    "Amazon RDS",
+    "Amazon DynamoDB",
+    "Amazon Aurora",
+    "Amazon Neptune"
+   ],
+   "correctIndex": 1,
+   "explanation": "DynamoDB scales automatically and is managed by AWS.",
+   "wrong": [
+    "That is relational.",
+    "",
+    "That is a relational database engine.",
+    "That is a graph database."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.4",
+   "question": "Which service is a data warehouse optimised for analytics queries across large data sets?",
+   "options": [
+    "Amazon DynamoDB",
+    "Amazon Redshift",
+    "Amazon RDS",
+    "Amazon Aurora"
+   ],
+   "correctIndex": 1,
+   "explanation": "Redshift runs complex analytical queries across petabytes of structured data.",
+   "wrong": [
+    "That is optimised for fast key lookups.",
+    "",
+    "That is for transactional workloads.",
+    "That is a relational OLTP engine."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.4",
+   "question": "Which service provides a MySQL- and PostgreSQL-compatible relational database built for the cloud with high performance?",
+   "options": [
+    "Amazon DocumentDB",
+    "Amazon Redshift",
+    "Amazon Neptune",
+    "Amazon Aurora"
+   ],
+   "correctIndex": 3,
+   "explanation": "Aurora offers improved performance and availability compared with standard engines.",
+   "wrong": [
+    "That is compatible with MongoDB.",
+    "That is a data warehouse.",
+    "That is a graph database.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.4",
+   "question": "Which service speeds up applications by caching frequently accessed data in memory?",
+   "options": [
+    "Amazon ElastiCache",
+    "Amazon S3 Glacier",
+    "Amazon Redshift",
+    "AWS Snowball"
+   ],
+   "correctIndex": 0,
+   "explanation": "ElastiCache supports Redis and Memcached for low-latency access.",
+   "wrong": [
+    "",
+    "That is archive storage.",
+    "That is a data warehouse.",
+    "That moves data physically."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.4",
+   "question": "Which service migrates databases to AWS and can convert schemas between different engines with a companion tool?",
+   "options": [
+    "Amazon Redshift Spectrum, which converts database schemas and copies the data into S3",
+    "AWS Direct Connect",
+    "AWS Database Migration Service with the Schema Conversion Tool",
+    "Amazon QuickSight"
+   ],
+   "correctIndex": 2,
+   "explanation": "DMS moves data and SCT converts schemas for heterogeneous migrations.",
+   "wrong": [
+    "Spectrum queries S3 data from Redshift; it is not a migration service.",
+    "That is a network link.",
+    "",
+    "That is a BI service."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.5",
+   "question": "What is an Amazon VPC?",
+   "options": [
+    "A physical network cable that connects two AWS data centres and carries customer traffic between them",
+    "A DNS service",
+    "A logically isolated virtual network in the AWS Cloud that you define",
+    "A content delivery network"
+   ],
+   "correctIndex": 2,
+   "explanation": "A VPC lets you control IP ranges, subnets, route tables and gateways.",
+   "wrong": [
+    "A VPC is a virtual network, not hardware.",
+    "That is Route 53.",
+    "",
+    "That is CloudFront."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.5",
+   "question": "Which component allows resources in a public subnet to communicate with the internet?",
+   "options": [
+    "Internet gateway",
+    "NAT gateway in a private subnet",
+    "Virtual private gateway",
+    "Network ACL"
+   ],
+   "correctIndex": 0,
+   "explanation": "An internet gateway enables two-way internet access for resources with public IP addresses.",
+   "wrong": [
+    "",
+    "A NAT gateway enables outbound-only access for private subnets.",
+    "That terminates a VPN connection.",
+    "That filters traffic but does not provide internet connectivity."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.5",
+   "question": "Instances in a private subnet need to download updates from the internet but must not accept inbound connections. What should be used?",
+   "options": [
+    "An internet gateway attached directly to the instance",
+    "AWS Direct Connect",
+    "Amazon CloudFront",
+    "A NAT gateway"
+   ],
+   "correctIndex": 3,
+   "explanation": "A NAT gateway allows outbound access while blocking unsolicited inbound traffic.",
+   "wrong": [
+    "That would allow inbound access.",
+    "That is a dedicated link to on-premises.",
+    "That is a content delivery network.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.5",
+   "question": "Which service is a scalable DNS web service that can also route traffic based on health checks?",
+   "options": [
+    "Amazon CloudFront",
+    "Amazon Route 53",
+    "AWS Direct Connect",
+    "Elastic Load Balancing"
+   ],
+   "correctIndex": 1,
+   "explanation": "Route 53 provides domain registration, DNS and routing policies.",
+   "wrong": [
+    "That is a CDN.",
+    "",
+    "That is a dedicated network link.",
+    "That distributes traffic across targets."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.5",
+   "question": "Which service delivers content with low latency by caching it at edge locations worldwide?",
+   "options": [
+    "Amazon Route 53",
+    "Amazon CloudFront",
+    "Amazon S3",
+    "AWS Global Accelerator"
+   ],
+   "correctIndex": 1,
+   "explanation": "CloudFront is a CDN that serves content from the location closest to the user.",
+   "wrong": [
+    "That provides DNS.",
+    "",
+    "That stores objects in a Region.",
+    "That improves routing performance to application endpoints but does not cache content."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.5",
+   "question": "Which service creates an encrypted tunnel between a company's network and AWS over the public internet?",
+   "options": [
+    "AWS Direct Connect",
+    "Amazon Route 53",
+    "AWS Shield",
+    "AWS Site-to-Site VPN"
+   ],
+   "correctIndex": 3,
+   "explanation": "VPN connections use IPsec over the internet, unlike the private path of Direct Connect.",
+   "wrong": [
+    "That uses a dedicated private connection.",
+    "That is DNS.",
+    "That mitigates DDoS.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.5",
+   "question": "Which service acts as a central hub to connect multiple VPCs and on-premises networks?",
+   "options": [
+    "AWS Transit Gateway",
+    "Internet gateway",
+    "Elastic IP address",
+    "Amazon CloudFront"
+   ],
+   "correctIndex": 0,
+   "explanation": "Transit Gateway simplifies network topology by acting as a regional router.",
+   "wrong": [
+    "",
+    "That connects a VPC to the internet.",
+    "That is a static public IP.",
+    "That is a CDN."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.6",
+   "question": "Which service provides virtually unlimited object storage with high durability?",
+   "options": [
+    "Amazon EBS",
+    "Amazon EFS",
+    "Amazon S3",
+    "Amazon RDS"
+   ],
+   "correctIndex": 2,
+   "explanation": "S3 stores objects in buckets and is designed for 11 nines of durability.",
+   "wrong": [
+    "That provides block volumes for EC2.",
+    "That provides shared file storage.",
+    "",
+    "That is a managed relational database service."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.6",
+   "question": "Which storage service provides block-level volumes that attach to EC2 instances?",
+   "options": [
+    "Amazon S3",
+    "Amazon EFS",
+    "Amazon EBS",
+    "Amazon Glacier"
+   ],
+   "correctIndex": 2,
+   "explanation": "EBS volumes act like hard drives attached to a single instance in an AZ.",
+   "wrong": [
+    "That is object storage.",
+    "That is shared network file storage.",
+    "",
+    "That is archive storage."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.6",
+   "question": "Which service offers a shared, scalable file system that many Linux EC2 instances can mount at once?",
+   "options": [
+    "Amazon EFS",
+    "Amazon EBS",
+    "Amazon S3 Glacier",
+    "AWS Storage Gateway"
+   ],
+   "correctIndex": 0,
+   "explanation": "EFS provides elastic NFS file storage accessible from multiple instances.",
+   "wrong": [
+    "",
+    "EBS volumes attach to one instance at a time in most configurations.",
+    "That is archival object storage.",
+    "That connects on-premises systems to cloud storage."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.6",
+   "question": "Which S3 storage class is intended for long-term archive with the lowest cost and retrieval measured in hours?",
+   "options": [
+    "S3 Standard",
+    "S3 Intelligent-Tiering",
+    "S3 One Zone-IA",
+    "S3 Glacier Deep Archive"
+   ],
+   "correctIndex": 3,
+   "explanation": "Deep Archive is the lowest-cost class, designed for rarely accessed data.",
+   "wrong": [
+    "That is for frequently accessed data.",
+    "That moves data between tiers automatically.",
+    "That stores infrequently accessed data in a single AZ.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.6",
+   "question": "A company has data with unknown or changing access patterns and wants S3 to move it between tiers automatically. Which class fits?",
+   "options": [
+    "S3 Standard",
+    "S3 Intelligent-Tiering",
+    "S3 Glacier Deep Archive",
+    "S3 One Zone-IA"
+   ],
+   "correctIndex": 1,
+   "explanation": "It monitors access and moves objects between frequent and infrequent tiers to save cost.",
+   "wrong": [
+    "That does not move data between tiers.",
+    "",
+    "That is for archives.",
+    "That stores in one AZ for infrequent access."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.6",
+   "question": "Which service moves large amounts of data into AWS using physical, ruggedised devices?",
+   "options": [
+    "Amazon S3 Transfer Acceleration",
+    "AWS Snow Family",
+    "AWS Direct Connect",
+    "Amazon Kinesis"
+   ],
+   "correctIndex": 1,
+   "explanation": "Snowcone, Snowball and Snowmobile transfer data offline when networks are too slow.",
+   "wrong": [
+    "That speeds uploads over the internet.",
+    "",
+    "That is a network link.",
+    "That ingests streaming data."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.6",
+   "question": "Which feature of Amazon S3 keeps previous versions of an object so it can be recovered after accidental deletion or overwrite?",
+   "options": [
+    "S3 Select",
+    "S3 Transfer Acceleration",
+    "S3 Static Website Hosting",
+    "S3 Versioning"
+   ],
+   "correctIndex": 3,
+   "explanation": "With versioning enabled, S3 stores every version of an object.",
+   "wrong": [
+    "That retrieves a subset of data from an object.",
+    "That speeds up transfers.",
+    "That serves content over HTTP.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.7",
+   "question": "Which service is a fully managed platform for building, training and deploying machine learning models?",
+   "options": [
+    "Amazon SageMaker",
+    "Amazon Rekognition",
+    "Amazon Polly",
+    "Amazon Athena"
+   ],
+   "correctIndex": 0,
+   "explanation": "SageMaker covers the machine learning lifecycle in one managed service.",
+   "wrong": [
+    "",
+    "That analyses images and video.",
+    "That converts text to speech.",
+    "That queries data in S3 with SQL."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.7",
+   "question": "Which service analyses images and video to identify objects, people and text?",
+   "options": [
+    "Amazon Comprehend",
+    "Amazon Transcribe",
+    "Amazon Rekognition",
+    "Amazon Lex"
+   ],
+   "correctIndex": 2,
+   "explanation": "Rekognition provides image and video analysis through an API.",
+   "wrong": [
+    "That analyses text.",
+    "That converts speech to text.",
+    "",
+    "That builds conversational interfaces."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.7",
+   "question": "Which service converts speech in audio files into text?",
+   "options": [
+    "Amazon Polly",
+    "Amazon Translate",
+    "Amazon Transcribe",
+    "Amazon Textract"
+   ],
+   "correctIndex": 2,
+   "explanation": "Transcribe provides automatic speech recognition.",
+   "wrong": [
+    "That converts text to speech.",
+    "That translates text between languages.",
+    "",
+    "That extracts text from scanned documents."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.7",
+   "question": "Which service lets you query data stored in Amazon S3 using standard SQL without managing servers?",
+   "options": [
+    "Amazon Athena",
+    "Amazon Redshift",
+    "Amazon RDS",
+    "Amazon ElastiCache"
+   ],
+   "correctIndex": 0,
+   "explanation": "Athena is a serverless interactive query service billed per query.",
+   "wrong": [
+    "",
+    "That is a managed data warehouse cluster.",
+    "That is a relational database service.",
+    "That is an in-memory cache."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.7",
+   "question": "Which service provides business intelligence dashboards and visualisations?",
+   "options": [
+    "Amazon Athena",
+    "AWS Glue",
+    "Amazon Kinesis",
+    "Amazon QuickSight"
+   ],
+   "correctIndex": 3,
+   "explanation": "QuickSight builds interactive dashboards from data sources.",
+   "wrong": [
+    "That runs SQL queries.",
+    "That performs data integration and ETL.",
+    "That processes streaming data.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.7",
+   "question": "Which service ingests and processes real-time streaming data such as clickstreams?",
+   "options": [
+    "Amazon S3 Glacier",
+    "Amazon Kinesis",
+    "AWS Snowball",
+    "Amazon QuickSight"
+   ],
+   "correctIndex": 1,
+   "explanation": "Kinesis collects and analyses streaming data as it arrives.",
+   "wrong": [
+    "That is archive storage.",
+    "",
+    "That transfers data physically.",
+    "That visualises data."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.7",
+   "question": "Which service gives access to foundation models from several providers through a single API for building generative AI applications?",
+   "options": [
+    "Amazon Lex",
+    "Amazon Bedrock",
+    "Amazon Rekognition",
+    "AWS Glue"
+   ],
+   "correctIndex": 1,
+   "explanation": "Bedrock is a managed service for building applications with foundation models.",
+   "wrong": [
+    "That builds chatbots.",
+    "",
+    "That analyses images.",
+    "That performs ETL."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.8",
+   "question": "Which service decouples application components using a message queue?",
+   "options": [
+    "Amazon SNS",
+    "Amazon Route 53",
+    "AWS Lambda",
+    "Amazon SQS"
+   ],
+   "correctIndex": 3,
+   "explanation": "Simple Queue Service lets producers and consumers work independently.",
+   "wrong": [
+    "That sends notifications to subscribers (pub/sub).",
+    "That is DNS.",
+    "That runs code without servers.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.8",
+   "question": "Which service sends notifications to many subscribers using a publish/subscribe model?",
+   "options": [
+    "Amazon SNS",
+    "Amazon SQS",
+    "Amazon Kinesis",
+    "AWS Config"
+   ],
+   "correctIndex": 0,
+   "explanation": "Simple Notification Service fans out messages to email, SMS, queues and functions.",
+   "wrong": [
+    "",
+    "That is a message queue.",
+    "That ingests streaming data.",
+    "That tracks configuration."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.8",
+   "question": "Which service coordinates multiple AWS services into serverless workflows with visual state machines?",
+   "options": [
+    "Amazon EventBridge",
+    "AWS CodeDeploy",
+    "AWS Step Functions",
+    "Amazon SNS"
+   ],
+   "correctIndex": 2,
+   "explanation": "Step Functions orchestrates steps and handles retries and branching.",
+   "wrong": [
+    "That routes events between services.",
+    "That automates application deployments.",
+    "",
+    "That sends notifications."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.8",
+   "question": "Which service provides virtual desktops that users access from anywhere?",
+   "options": [
+    "Amazon EC2 Auto Scaling",
+    "Amazon Connect",
+    "Amazon WorkSpaces",
+    "AWS Direct Connect"
+   ],
+   "correctIndex": 2,
+   "explanation": "WorkSpaces is a managed desktop-as-a-service offering.",
+   "wrong": [
+    "That adjusts instance counts.",
+    "That provides a cloud contact centre.",
+    "",
+    "That is a network link."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.8",
+   "question": "Which service is a cloud-based contact centre solution?",
+   "options": [
+    "Amazon Connect",
+    "Amazon WorkSpaces",
+    "Amazon SES",
+    "AWS Direct Connect"
+   ],
+   "correctIndex": 0,
+   "explanation": "Amazon Connect handles customer calls and chats with pay-as-you-go pricing.",
+   "wrong": [
+    "",
+    "That provides virtual desktops.",
+    "That sends email.",
+    "That is a dedicated network link."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.8",
+   "question": "Which service helps set up and govern a secure multi-account AWS environment based on best practices?",
+   "options": [
+    "AWS Config",
+    "Amazon Cognito",
+    "AWS Snowball",
+    "AWS Control Tower"
+   ],
+   "correctIndex": 3,
+   "explanation": "Control Tower automates a landing zone with guardrails across accounts.",
+   "wrong": [
+    "That tracks resource configuration.",
+    "That handles app user identity.",
+    "That transfers data.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.8",
+   "question": "Which service provides a unified interface to view operational data and automate tasks across AWS resources, such as patching?",
+   "options": [
+    "AWS CloudTrail",
+    "AWS Systems Manager",
+    "Amazon Inspector",
+    "AWS Artifact"
+   ],
+   "correctIndex": 1,
+   "explanation": "Systems Manager provides tools like Patch Manager, Run Command and Parameter Store.",
+   "wrong": [
+    "That records API calls.",
+    "",
+    "That scans for vulnerabilities.",
+    "That provides compliance reports."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Tech",
+   "objective": "3.8",
+   "question": "Which service connects IoT devices to the cloud securely?",
+   "options": [
+    "AWS Direct Connect",
+    "AWS IoT Core",
+    "Amazon SQS",
+    "AWS Glue"
+   ],
+   "correctIndex": 1,
+   "explanation": "IoT Core lets devices connect and interact with cloud applications.",
+   "wrong": [
+    "That is a dedicated network link.",
+    "",
+    "That is a message queue.",
+    "That is a data integration service."
+   ]
+  }
+ ]
+}

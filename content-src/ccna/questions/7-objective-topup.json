@@ -1,0 +1,324 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.7",
+   "question": "A branch router uses NAT to let hosts addressed 10.20.0.0/16 reach the internet. Why can't 10.20.0.0/16 addresses be routed across the public internet unchanged?",
+   "options": [
+    "They are reserved for IPv6 transition mechanisms and blocked from IPv4 use by the IETF on public networks",
+    "They are blocked by TCP",
+    "They are automatically encrypted",
+    "RFC 1918 private ranges are not advertised by ISPs and are reused by many networks"
+   ],
+   "correctIndex": 3,
+   "explanation": "Private addresses are only locally significant, so they must be translated to public addresses.",
+   "wrong": [
+    "RFC 1918 ranges are ordinary private IPv4 space.",
+    "TCP does not filter by address range.",
+    "Addressing does not provide encryption.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.10",
+   "question": "On a Linux host, which command shows the IP address, mask and interface state?",
+   "options": [
+    "ip addr show",
+    "ipconfig /all",
+    "show ip interface brief",
+    "nbtstat -n"
+   ],
+   "correctIndex": 0,
+   "explanation": "The ip command from iproute2 displays addresses; older systems use ifconfig.",
+   "wrong": [
+    "",
+    "That is the Windows command.",
+    "That is a Cisco IOS command.",
+    "That is a Windows NetBIOS command."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.13",
+   "question": "A switch receives a broadcast frame (destination FFFF.FFFF.FFFF) in VLAN 10. What does it do?",
+   "options": [
+    "Forwards it only to the router port",
+    "Drops it because the broadcast address is not in the MAC table and so no port can be chosen",
+    "Floods it out all ports in VLAN 10 except the ingress port",
+    "Floods it out all ports in every VLAN"
+   ],
+   "correctIndex": 2,
+   "explanation": "Broadcast frames are always flooded within the VLAN's broadcast domain.",
+   "wrong": [
+    "Broadcasts go to every port in the VLAN.",
+    "Broadcast frames are always flooded within the VLAN.",
+    "",
+    "Flooding is limited to the frame's own VLAN."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.7",
+   "question": "A lightweight AP is powered by a switch port. Which feature supplies power over the Ethernet cable?",
+   "options": [
+    "PortFast",
+    "EtherChannel",
+    "PoE (Power over Ethernet)",
+    "VTP"
+   ],
+   "correctIndex": 2,
+   "explanation": "The switch port provides power over the same cable that carries data to the AP.",
+   "wrong": [
+    "PortFast speeds up STP convergence on access ports.",
+    "EtherChannel aggregates links.",
+    "",
+    "VTP distributes VLAN information."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.8",
+   "question": "Which console-based or in-band management method gives secure encrypted CLI access to a WLC?",
+   "options": [
+    "SSH",
+    "Telnet",
+    "HTTP",
+    "TFTP"
+   ],
+   "correctIndex": 0,
+   "explanation": "SSH encrypts the session; Telnet and HTTP do not.",
+   "wrong": [
+    "",
+    "Telnet sends data in clear text.",
+    "HTTP is unencrypted web management.",
+    "TFTP transfers files without a secure login."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Access",
+   "objective": "2.9",
+   "question": "On a Cisco WLC, which setting maps a WLAN to the wired VLAN used by its clients?",
+   "options": [
+    "The AP mode",
+    "The NTP server",
+    "The syslog level",
+    "The interface/interface group assigned to the WLAN"
+   ],
+   "correctIndex": 3,
+   "explanation": "The WLAN's interface determines the VLAN where client traffic is placed.",
+   "wrong": [
+    "AP mode defines how the AP operates.",
+    "NTP sets time only.",
+    "Syslog level controls log verbosity.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.6",
+   "question": "A router interface should hand out addresses to its LAN using the router's own DHCP service. Which command starts a pool configuration?",
+   "options": [
+    "ip helper-address LAN",
+    "ip dhcp pool LAN",
+    "service dhcp pool LAN",
+    "dhcp server enable LAN"
+   ],
+   "correctIndex": 1,
+   "explanation": "ip dhcp pool creates a named pool where network, default-router and dns-server are configured.",
+   "wrong": [
+    "helper-address relays DHCP to a server.",
+    "",
+    "That is not valid IOS syntax.",
+    "That is not valid IOS syntax."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.6",
+   "question": "Which command prevents the router from handing out the gateway address 192.168.1.1 to clients?",
+   "options": [
+    "ip dhcp reserve 192.168.1.1",
+    "ip dhcp excluded-address 192.168.1.1",
+    "ip dhcp deny 192.168.1.1",
+    "no ip address 192.168.1.1"
+   ],
+   "correctIndex": 1,
+   "explanation": "Excluded addresses are removed from the pool before leases are given out.",
+   "wrong": [
+    "That is not valid IOS syntax.",
+    "",
+    "That is not valid IOS syntax.",
+    "That removes an interface address."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.8",
+   "question": "Before enabling SSH on a Cisco switch, which two values must be configured so RSA keys can be generated?",
+   "options": [
+    "An OSPF process ID and area",
+    "A VLAN ID and a trunk mode",
+    "An NTP server and a syslog server",
+    "A hostname other than the default and a domain name"
+   ],
+   "correctIndex": 3,
+   "explanation": "The key name is derived from the hostname and domain name.",
+   "wrong": [
+    "These are unrelated to SSH keys.",
+    "These are unrelated to SSH keys.",
+    "These are not prerequisites for key generation.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.9",
+   "question": "Which protocol is typically used to copy an IOS image to a router's flash from a server with no authentication?",
+   "options": [
+    "TFTP",
+    "SCP",
+    "HTTPS",
+    "SNMP"
+   ],
+   "correctIndex": 0,
+   "explanation": "TFTP is simple and unauthenticated; FTP, SCP or SFTP provide login and, for SCP/SFTP, encryption.",
+   "wrong": [
+    "",
+    "SCP runs over SSH with authentication.",
+    "HTTPS is used for web access with TLS.",
+    "SNMP is for monitoring and management."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.2",
+   "question": "Which security program element teaches employees to recognise phishing and report incidents?",
+   "options": [
+    "Port security",
+    "Access control lists",
+    "User awareness training",
+    "Spanning tree"
+   ],
+   "correctIndex": 2,
+   "explanation": "Awareness programmes reduce risk from social engineering.",
+   "wrong": [
+    "That limits MAC addresses on switch ports.",
+    "ACLs filter packets.",
+    "",
+    "STP prevents switching loops."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.10",
+   "question": "In the WLC GUI, which security option on a WLAN enables WPA2 with a shared passphrase?",
+   "options": [
+    "802.1X key management",
+    "Web authentication only",
+    "WPA+WPA2 with PSK authentication key management",
+    "None (open)"
+   ],
+   "correctIndex": 2,
+   "explanation": "PSK key management lets clients join using a pre-shared passphrase; 802.1X would use a RADIUS server.",
+   "wrong": [
+    "That authenticates users with RADIUS.",
+    "That redirects to a login page and does not set the Wi-Fi encryption.",
+    "",
+    "That provides no security."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.10",
+   "question": "A WLAN is configured with WPA2 PSK but a client cannot join. What is the most likely configuration error to check first?",
+   "options": [
+    "A mismatched passphrase between the client and the WLAN",
+    "A mismatched OSPF area",
+    "A wrong NTP stratum",
+    "A duplicate VTP domain name"
+   ],
+   "correctIndex": 0,
+   "explanation": "A wrong pre-shared key prevents the 4-way handshake from completing.",
+   "wrong": [
+    "",
+    "OSPF has no role in WLAN association.",
+    "Time sync does not affect PSK association.",
+    "VTP does not affect wireless association."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.1",
+   "question": "A team uses a script to push the same VLAN configuration to 40 switches. Which impact of automation does this show?",
+   "options": [
+    "More configuration drift",
+    "Higher chance of typos on each device",
+    "A requirement for more administrators",
+    "Consistency and speed across many devices"
+   ],
+   "correctIndex": 3,
+   "explanation": "Automation removes repetitive manual steps and variation between devices.",
+   "wrong": [
+    "Automation reduces drift.",
+    "Scripts type the same commands every time.",
+    "Automation typically lowers manual effort.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.3",
+   "question": "In an SD-Access fabric, which technology is commonly used to build the overlay with VXLAN data plane encapsulation?",
+   "options": [
+    "STP",
+    "VXLAN",
+    "CDP",
+    "PoE"
+   ],
+   "correctIndex": 1,
+   "explanation": "VXLAN tunnels Layer 2 frames over the Layer 3 underlay to build virtual networks.",
+   "wrong": [
+    "STP prevents loops.",
+    "",
+    "CDP discovers neighbours.",
+    "PoE supplies power."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.4",
+   "question": "With Cisco DNA Center, how are new switches commonly added to the network with minimal manual setup?",
+   "options": [
+    "Typing each configuration at the console",
+    "Plug and Play onboarding and template-based provisioning",
+    "Telnet to each device and paste configs",
+    "Configuring each switch one by one through SNMP set requests sent from a management workstation"
+   ],
+   "correctIndex": 1,
+   "explanation": "PnP lets new devices discover the controller and receive their configuration automatically.",
+   "wrong": [
+    "That is the traditional method.",
+    "",
+    "That is manual and insecure.",
+    "That is not the standard DNA Center onboarding approach."
+   ]
+  }
+ ]
+}

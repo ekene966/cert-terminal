@@ -1,0 +1,37 @@
+{
+ "cert": "AWS CCP",
+ "checked": "2026-10-25",
+ "note": "Domain names and weights (24/30/34/12) were confirmed against published summaries of the AWS CLF-C02 exam guide. Task-statement titles are summarised from that guide, not verbatim; AWS's exam-guide page could not be read directly while building this, so check it before relying on exact wording.",
+ "versions": {
+  "CLF-C02": {
+   "label": "AWS Certified Cloud Practitioner (CLF-C02)",
+   "status": "current exam",
+   "source": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+   "domains": [
+    {"id": "1.0", "short": "CCP-Cloud", "title": "Cloud Concepts", "weight": 24, "objectives": [
+     {"id": "1.1", "title": "Define the benefits of the AWS Cloud"},
+     {"id": "1.2", "title": "Identify design principles of the AWS Cloud (Well-Architected Framework)"},
+     {"id": "1.3", "title": "Benefits of and strategies for migration to the AWS Cloud"},
+     {"id": "1.4", "title": "Concepts of cloud economics"}]},
+    {"id": "2.0", "short": "CCP-Sec", "title": "Security and Compliance", "weight": 30, "objectives": [
+     {"id": "2.1", "title": "The AWS shared responsibility model"},
+     {"id": "2.2", "title": "AWS Cloud security, governance and compliance concepts"},
+     {"id": "2.3", "title": "AWS access management capabilities"},
+     {"id": "2.4", "title": "Components and resources for security"}]},
+    {"id": "3.0", "short": "CCP-Tech", "title": "Cloud Technology and Services", "weight": 34, "objectives": [
+     {"id": "3.1", "title": "Methods of deploying and operating in the AWS Cloud"},
+     {"id": "3.2", "title": "The AWS global infrastructure"},
+     {"id": "3.3", "title": "AWS compute services"},
+     {"id": "3.4", "title": "AWS database services"},
+     {"id": "3.5", "title": "AWS network services"},
+     {"id": "3.6", "title": "AWS storage services"},
+     {"id": "3.7", "title": "AWS AI/ML and analytics services"},
+     {"id": "3.8", "title": "Services from other in-scope AWS service categories"}]},
+    {"id": "4.0", "short": "CCP-Bill", "title": "Billing, Pricing, and Support", "weight": 12, "objectives": [
+     {"id": "4.1", "title": "Compare AWS pricing models"},
+     {"id": "4.2", "title": "Resources for billing, budget and cost management"},
+     {"id": "4.3", "title": "AWS technical resources and AWS Support options"}]}
+   ]
+  }
+ }
+}

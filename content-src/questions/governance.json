@@ -1,0 +1,1060 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "Which document gives step-by-step instructions for carrying out a specific task, such as onboarding a new user account?",
+   "options": [
+    "Policy",
+    "Standard",
+    "Procedure",
+    "Guideline"
+   ],
+   "correctIndex": 2,
+   "explanation": "Procedures detail the exact steps to perform a task consistently.",
+   "wrong": [
+    "A policy states high-level intent and rules.",
+    "A standard sets mandatory specific requirements such as a minimum password length.",
+    "",
+    "A guideline offers optional recommendations."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "A document says all passwords must be at least 14 characters and include a mix of character types. What is this document type?",
+   "options": [
+    "Standard",
+    "Guideline",
+    "Procedure",
+    "Charter"
+   ],
+   "correctIndex": 0,
+   "explanation": "Standards define mandatory, measurable requirements that support a policy.",
+   "wrong": [
+    "",
+    "Guidelines are recommendations rather than requirements.",
+    "Procedures describe the steps to do something.",
+    "A charter authorises a team or project."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "Which governance document is OPTIONAL advice, such as suggested tips for choosing memorable passphrases?",
+   "options": [
+    "Policy",
+    "Standard",
+    "Regulation",
+    "Guideline"
+   ],
+   "correctIndex": 3,
+   "explanation": "Guidelines are recommended practices that staff may follow but are not mandated.",
+   "wrong": [
+    "Policies are mandatory.",
+    "Standards are mandatory.",
+    "Regulations are legally binding.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "A policy that defines what employees may and may not do with company computers, email and internet access is called what?",
+   "options": [
+    "Business continuity plan",
+    "Acceptable use policy",
+    "Data retention schedule",
+    "Change request form"
+   ],
+   "correctIndex": 1,
+   "explanation": "An AUP sets expectations for appropriate use of organisational resources.",
+   "wrong": [
+    "That addresses keeping operations running.",
+    "",
+    "That sets how long data is kept.",
+    "That documents proposed changes."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "Which plan describes how a business will continue its critical functions during and after a disruption?",
+   "options": [
+    "Incident response plan",
+    "Business continuity plan",
+    "Acceptable use policy",
+    "Password standard"
+   ],
+   "correctIndex": 1,
+   "explanation": "A BCP keeps essential operations going, covering people, processes and alternate arrangements.",
+   "wrong": [
+    "That handles the security incident itself.",
+    "",
+    "That governs user behaviour.",
+    "That sets credential requirements."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "Employees must complete a formal process before using personal devices for work, covering approval and security settings. This process is usually governed by which policy?",
+   "options": [
+    "Clean desk policy",
+    "Retention policy",
+    "Onboarding checklist only",
+    "Bring-your-own-device policy"
+   ],
+   "correctIndex": 3,
+   "explanation": "A BYOD policy sets conditions for personal devices, such as MDM enrolment and data separation.",
+   "wrong": [
+    "That covers leaving sensitive material out.",
+    "That covers how long records are kept.",
+    "A checklist does not set the rules.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "A rule that says desks must be cleared of sensitive documents and screens locked when leaving is part of which policy?",
+   "options": [
+    "Clean desk policy",
+    "Mandatory vacation policy",
+    "Separation of duties policy",
+    "Job rotation policy"
+   ],
+   "correctIndex": 0,
+   "explanation": "It reduces the chance of unauthorised viewing or theft of information left in the open.",
+   "wrong": [
+    "",
+    "That forces staff to take leave.",
+    "That splits tasks among people.",
+    "That moves staff between roles."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "Which agreement defines the specific performance levels, such as uptime, a service provider commits to deliver?",
+   "options": [
+    "Non-disclosure agreement",
+    "Memorandum of understanding",
+    "Service level agreement",
+    "Acceptable use policy"
+   ],
+   "correctIndex": 2,
+   "explanation": "An SLA sets measurable service expectations and often penalties for missing them.",
+   "wrong": [
+    "That protects confidential information.",
+    "That records intent between parties without necessarily setting measurable service levels.",
+    "",
+    "That covers user behaviour."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "Two companies sign a document stating they will not share confidential information they learn while working together. Which agreement is this?",
+   "options": [
+    "Service level agreement",
+    "Business partnership agreement",
+    "Non-disclosure agreement",
+    "Statement of work"
+   ],
+   "correctIndex": 2,
+   "explanation": "An NDA legally obliges parties to keep specified information confidential.",
+   "wrong": [
+    "That defines service performance.",
+    "That covers the commercial relationship overall.",
+    "",
+    "That defines the work to be done."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "Which type of governance structure ensures that security decisions are made by a group with representation from across the business?",
+   "options": [
+    "Governance board or committee",
+    "A single junior administrator",
+    "An external attacker",
+    "A vendor sales team"
+   ],
+   "correctIndex": 0,
+   "explanation": "Boards and committees give oversight and ensure decisions consider business needs and risks.",
+   "wrong": [
+    "",
+    "One person lacks cross-business perspective.",
+    "Not a governance body.",
+    "Their interests are commercial."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "A company installs a firewall to reduce the likelihood of a successful network attack. Which risk response is this?",
+   "options": [
+    "Acceptance",
+    "Transference",
+    "Avoidance",
+    "Mitigation"
+   ],
+   "correctIndex": 3,
+   "explanation": "Mitigation applies controls to reduce the likelihood or impact of a risk.",
+   "wrong": [
+    "Acceptance takes no action beyond acknowledging the risk.",
+    "That shifts the cost, for example with insurance.",
+    "That removes the activity that creates the risk.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "A company stops offering a service entirely because its risks outweigh the benefits. Which risk response is this?",
+   "options": [
+    "Mitigation",
+    "Avoidance",
+    "Acceptance",
+    "Transference"
+   ],
+   "correctIndex": 1,
+   "explanation": "Avoidance eliminates the risk by not engaging in the risky activity.",
+   "wrong": [
+    "That reduces risk while continuing the activity.",
+    "",
+    "That keeps the activity and tolerates the risk.",
+    "That moves the financial impact to another party."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "Management reviews a low-cost, low-impact risk and decides to document it and take no further action. Which response is this?",
+   "options": [
+    "Mitigation",
+    "Acceptance",
+    "Avoidance",
+    "Transference"
+   ],
+   "correctIndex": 1,
+   "explanation": "Risk acceptance acknowledges the exposure and chooses to live with it, ideally with documented approval.",
+   "wrong": [
+    "That adds controls.",
+    "",
+    "That drops the activity.",
+    "That shifts the loss to a third party."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "What is annualised loss expectancy (ALE) if a single loss event costs $20,000 (SLE) and is expected twice a year (ARO)?",
+   "options": [
+    "$10,000",
+    "$20,000",
+    "$22,000",
+    "$40,000"
+   ],
+   "correctIndex": 3,
+   "explanation": "ALE = SLE × ARO = $20,000 × 2 = $40,000 per year.",
+   "wrong": [
+    "That divides rather than multiplies.",
+    "That is only the single loss expectancy.",
+    "That does not follow from the formula.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "An asset is worth $200,000 and a given threat would destroy 25% of its value. What is the single loss expectancy?",
+   "options": [
+    "$50,000",
+    "$25,000",
+    "$100,000",
+    "$800,000"
+   ],
+   "correctIndex": 0,
+   "explanation": "SLE = asset value × exposure factor = $200,000 × 0.25 = $50,000.",
+   "wrong": [
+    "",
+    "That uses the wrong value.",
+    "That corresponds to 50%.",
+    "That multiplies by four instead of 0.25."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "Which document lists identified risks, their owners, likelihood, impact and planned treatment?",
+   "options": [
+    "Asset disposal log",
+    "Network diagram",
+    "Risk register",
+    "Access control list"
+   ],
+   "correctIndex": 2,
+   "explanation": "A risk register is the central record used to track and manage risks over time.",
+   "wrong": [
+    "That tracks retired equipment.",
+    "That shows topology.",
+    "",
+    "That defines permissions."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "A business impact analysis (BIA) is mainly used to do what?",
+   "options": [
+    "Test whether employee passwords meet complexity rules",
+    "Assign and track IP addresses across business units",
+    "Identify critical functions and the effect and cost of their disruption",
+    "Scan application source code for security flaws and report them to developers before release"
+   ],
+   "correctIndex": 2,
+   "explanation": "The BIA determines what must be recovered first and sets targets such as RTO and RPO.",
+   "wrong": [
+    "That is credential testing.",
+    "That is network configuration.",
+    "",
+    "That is application security testing."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "Risk that remains after controls have been applied is called what?",
+   "options": [
+    "Residual risk",
+    "Inherent risk",
+    "Transferred risk",
+    "Risk avoidance"
+   ],
+   "correctIndex": 0,
+   "explanation": "Residual risk is what is left after mitigation, and it must be within the organisation's risk appetite.",
+   "wrong": [
+    "",
+    "That is the risk before controls.",
+    "That is risk shifted to a third party, for example by insurance.",
+    "That is a response, not remaining exposure."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "Risk appetite refers to what?",
+   "options": [
+    "The number of security controls an organisation has installed",
+    "The annual cost of the organisation's cyber insurance premiums",
+    "The frequency with which internal and external audits are performed and reported to the board",
+    "The amount and type of risk an organisation is willing to pursue or accept"
+   ],
+   "correctIndex": 3,
+   "explanation": "Appetite sets the boundaries for acceptable risk-taking in pursuit of objectives.",
+   "wrong": [
+    "That counts controls; appetite is about willingness to take risk.",
+    "That is a financial figure, not a risk boundary.",
+    "That is an assurance activity, not a risk boundary.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "Qualitative risk analysis differs from quantitative analysis because it does what?",
+   "options": [
+    "Always uses SLE and ALE formulas to produce dollar values",
+    "Uses descriptive ratings such as high, medium and low rather than monetary values",
+    "Eliminates the need for expert judgement by scoring every risk automatically from historical loss figures",
+    "Only applies to hardware assets, not people or processes"
+   ],
+   "correctIndex": 1,
+   "explanation": "Qualitative analysis ranks risks by judgement, while quantitative analysis calculates numeric costs.",
+   "wrong": [
+    "That describes quantitative analysis.",
+    "",
+    "Qualitative analysis depends on expert judgement.",
+    "It applies to any risk."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "Which assessment helps an organisation decide whether a prospective supplier has appropriate security controls before signing a contract?",
+   "options": [
+    "Penetration of the vendor without consent",
+    "Vendor security assessment (due diligence)",
+    "Wireless site survey",
+    "Disk defragmentation"
+   ],
+   "correctIndex": 1,
+   "explanation": "Due diligence reviews the vendor's controls, certifications and history before engagement.",
+   "wrong": [
+    "Testing without authorisation is illegal.",
+    "",
+    "That maps Wi-Fi coverage.",
+    "That optimises storage."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "A contract clause that lets the customer inspect or audit the supplier's security practices is known as what?",
+   "options": [
+    "Non-compete clause",
+    "Force majeure clause",
+    "Termination for convenience",
+    "Right-to-audit clause"
+   ],
+   "correctIndex": 3,
+   "explanation": "A right-to-audit clause provides contractual authority to verify supplier controls.",
+   "wrong": [
+    "That restricts competing business.",
+    "That excuses performance in extraordinary events.",
+    "That allows ending the contract.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "Which risk is most associated with relying on a single supplier for a critical component or service?",
+   "options": [
+    "Supply disruption or concentration risk",
+    "Increased redundancy",
+    "Greater negotiating power",
+    "Lower attack surface in all cases"
+   ],
+   "correctIndex": 0,
+   "explanation": "If the single supplier fails or is compromised, the organisation has no alternative.",
+   "wrong": [
+    "",
+    "A single supplier reduces redundancy.",
+    "Dependence usually reduces leverage.",
+    "Third parties add exposure."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "A managed service provider has access to many customers' networks. A breach at the provider could therefore do what?",
+   "options": [
+    "Affect only the provider's own payroll",
+    "Improve customer security",
+    "Give attackers a path into all of its customers",
+    "Have no effect on customers"
+   ],
+   "correctIndex": 2,
+   "explanation": "Compromising a trusted provider allows downstream attacks through legitimate access.",
+   "wrong": [
+    "Customer access is the concern.",
+    "The opposite is true.",
+    "",
+    "Shared access links the risks."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "A statement of work (SOW) in a vendor engagement is used to do what?",
+   "options": [
+    "Set the encryption algorithm for the company",
+    "Authorise penetration testing of any unrelated systems that the vendor can reach from the project network",
+    "Define the specific tasks, deliverables and timelines of the work",
+    "Replace the master agreement"
+   ],
+   "correctIndex": 2,
+   "explanation": "An SOW details what will be delivered, by when and to what standard.",
+   "wrong": [
+    "That is a technical standard.",
+    "Scope is limited to the engagement.",
+    "",
+    "It works under the master agreement."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "Why should an organisation continue to monitor a vendor after onboarding?",
+   "options": [
+    "The vendor's security posture and risk can change over time",
+    "Vendors never change",
+    "Monitoring replaces the contract",
+    "It removes the need for an internal incident response capability because the vendor handles incidents"
+   ],
+   "correctIndex": 0,
+   "explanation": "Ongoing monitoring catches new breaches, expiring certifications and changes in ownership or practices.",
+   "wrong": [
+    "",
+    "They often do.",
+    "It supports the contract.",
+    "Both are needed."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.4",
+   "question": "A European customer asks to have their personal data deleted. Which regulation gives individuals this right in the EU?",
+   "options": [
+    "PCI DSS",
+    "SOX",
+    "HIPAA",
+    "GDPR"
+   ],
+   "correctIndex": 3,
+   "explanation": "The General Data Protection Regulation includes rights to erasure, access and portability.",
+   "wrong": [
+    "That protects payment card data.",
+    "That concerns financial reporting.",
+    "That is a US healthcare law.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.4",
+   "question": "Which standard applies to organisations that store, process or transmit payment card data?",
+   "options": [
+    "HIPAA",
+    "PCI DSS",
+    "FERPA",
+    "GLBA"
+   ],
+   "correctIndex": 1,
+   "explanation": "The Payment Card Industry Data Security Standard sets requirements for protecting cardholder data.",
+   "wrong": [
+    "That is for health information.",
+    "",
+    "That covers student education records.",
+    "That covers US financial institutions' customer data."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.4",
+   "question": "A US healthcare provider must protect patients' health information. Which law applies?",
+   "options": [
+    "PCI DSS",
+    "HIPAA",
+    "SOX",
+    "COPPA"
+   ],
+   "correctIndex": 1,
+   "explanation": "The Health Insurance Portability and Accountability Act governs protected health information in the US.",
+   "wrong": [
+    "That is for payment cards.",
+    "",
+    "That is for financial reporting.",
+    "That protects children's online privacy."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.4",
+   "question": "What is a likely consequence of failing to comply with a data protection regulation?",
+   "options": [
+    "Automatic certification",
+    "Lower insurance costs",
+    "A faster network",
+    "Fines, sanctions and reputational damage"
+   ],
+   "correctIndex": 3,
+   "explanation": "Non-compliance can result in financial penalties, legal action and loss of trust.",
+   "wrong": [
+    "Non-compliance does not earn credit.",
+    "The opposite is likely.",
+    "Unrelated.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.4",
+   "question": "In privacy terms, what is the role of the data controller?",
+   "options": [
+    "Determines the purposes and means of processing personal data",
+    "Processes personal data only on behalf of another organisation and never decides why it is used",
+    "Is the person the data refers to",
+    "Stores backups for the company"
+   ],
+   "correctIndex": 0,
+   "explanation": "The controller decides why and how personal data is processed and is primarily accountable.",
+   "wrong": [
+    "",
+    "That is the data processor.",
+    "That is the data subject.",
+    "That is a custodial or processor function."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.4",
+   "question": "A company collects only the personal data it needs for a stated purpose and no more. Which principle is this?",
+   "options": [
+    "Data replication",
+    "Data hoarding",
+    "Data minimisation",
+    "Data deduplication"
+   ],
+   "correctIndex": 2,
+   "explanation": "Minimisation limits data collection to what is necessary, reducing exposure and compliance burden.",
+   "wrong": [
+    "That copies data for resilience.",
+    "That is the opposite.",
+    "",
+    "That removes duplicate copies."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.5",
+   "question": "An authorised team simulates a real attack against a company's systems to find exploitable weaknesses. What is this called?",
+   "options": [
+    "Vulnerability scan",
+    "Tabletop exercise",
+    "Penetration test",
+    "Gap analysis"
+   ],
+   "correctIndex": 2,
+   "explanation": "Penetration tests actively exploit weaknesses under agreed rules to show real risk.",
+   "wrong": [
+    "That identifies weaknesses without exploiting them.",
+    "That is a discussion-based drill.",
+    "",
+    "That compares current state with a target."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.5",
+   "question": "Before a penetration test, the parties document what systems may be tested, when, and how. What is this document?",
+   "options": [
+    "Rules of engagement",
+    "Incident response plan",
+    "Risk register",
+    "Change log"
+   ],
+   "correctIndex": 0,
+   "explanation": "The rules of engagement set scope, limits, timing and communications to keep testing legal and safe.",
+   "wrong": [
+    "",
+    "That is for real incidents.",
+    "That records risks.",
+    "That records changes."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.5",
+   "question": "A penetration tester is given full network diagrams, source code and credentials before testing. What type of test is this?",
+   "options": [
+    "Unknown-environment (black-box) test",
+    "Partially known (grey-box) test",
+    "Passive reconnaissance only",
+    "Known-environment (white-box) test"
+   ],
+   "correctIndex": 3,
+   "explanation": "With full knowledge of the environment, testers can be thorough and efficient.",
+   "wrong": [
+    "Black-box testers start with no information.",
+    "Grey-box gives limited information.",
+    "That uses public information without interacting.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.5",
+   "question": "Which testing approach starts with no prior knowledge of the target, similar to an external attacker?",
+   "options": [
+    "Known-environment (white-box) test",
+    "Unknown-environment (black-box) test",
+    "Compliance audit",
+    "Configuration review"
+   ],
+   "correctIndex": 1,
+   "explanation": "Testers must discover everything themselves, mirroring an outside attacker.",
+   "wrong": [
+    "That gives full information.",
+    "",
+    "That checks against standards.",
+    "That inspects settings with access."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.5",
+   "question": "What is the difference between an internal audit and an external audit?",
+   "options": [
+    "Internal audits are always performed by government regulators",
+    "Internal audits are done by the organisation's own staff; external audits are done by an independent third party",
+    "External audits are carried out by the team that designed the controls, while internal audits are done by regulators",
+    "They are identical in scope, independence and who performs them"
+   ],
+   "correctIndex": 1,
+   "explanation": "External audits provide independent assurance, while internal audits support ongoing improvement.",
+   "wrong": [
+    "Regulators are external.",
+    "",
+    "That reverses the roles: external audits are independent, and regulators are not internal auditors.",
+    "Independence is the main difference."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.5",
+   "question": "A framework such as the NIST Cybersecurity Framework is used by organisations primarily to do what?",
+   "options": [
+    "Replace the need for technical controls by documenting policies that every employee must read",
+    "Encrypt sensitive data stored in cloud services",
+    "Guarantee that an organisation can never be breached",
+    "Organise and improve their security programme using common functions and outcomes"
+   ],
+   "correctIndex": 3,
+   "explanation": "Frameworks provide a structured approach to identify gaps and mature security practices.",
+   "wrong": [
+    "Frameworks guide rather than replace controls.",
+    "Frameworks are not technologies.",
+    "No framework can.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.6",
+   "question": "A company sends fake phishing emails to staff and tracks who clicks, then provides extra training to those users. What is this activity?",
+   "options": [
+    "Phishing simulation",
+    "Penetration of the mail server",
+    "Spam filtering",
+    "Mail archiving"
+   ],
+   "correctIndex": 0,
+   "explanation": "Simulations measure susceptibility and provide teachable moments to improve behaviour.",
+   "wrong": [
+    "",
+    "That tests the server, not staff.",
+    "That blocks unwanted mail.",
+    "That stores messages."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.6",
+   "question": "Which is a recommended action for an employee who receives a suspicious email?",
+   "options": [
+    "Forward it to all colleagues straight away so that everyone knows what to avoid",
+    "Open the attachment to check",
+    "Report it through the designated channel without clicking links",
+    "Reply with their password to verify"
+   ],
+   "correctIndex": 2,
+   "explanation": "Prompt reporting lets the security team investigate and protect others.",
+   "wrong": [
+    "That spreads the risk; report it through the proper channel instead.",
+    "That could infect the device.",
+    "",
+    "Never send credentials."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.6",
+   "question": "Why is security awareness training repeated regularly rather than done once?",
+   "options": [
+    "Regulations forbid single sessions",
+    "Employees enjoy it more each time",
+    "Threats change and knowledge fades without reinforcement",
+    "It replaces technical controls"
+   ],
+   "correctIndex": 2,
+   "explanation": "Regular training keeps staff current and sustains good habits.",
+   "wrong": [
+    "That is not generally true.",
+    "Enjoyment is not the reason.",
+    "",
+    "It complements them."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.6",
+   "question": "A training module teaches staff to recognise unusual requests, urgent tone and unexpected links. Which attack type is this training mainly addressing?",
+   "options": [
+    "Social engineering",
+    "Buffer overflow",
+    "Hardware failure",
+    "Packet fragmentation"
+   ],
+   "correctIndex": 0,
+   "explanation": "Awareness helps people spot manipulation tactics designed to bypass technical controls.",
+   "wrong": [
+    "",
+    "A software flaw.",
+    "Not an attack type.",
+    "A network-level technique."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.6",
+   "question": "New employees are required to read and acknowledge the acceptable use policy during onboarding. What is the main purpose?",
+   "options": [
+    "Increase their salary",
+    "Remove the need for training",
+    "Give them administrator rights",
+    "Ensure they know the rules and create accountability"
+   ],
+   "correctIndex": 3,
+   "explanation": "Acknowledgement documents that staff were informed of expectations.",
+   "wrong": [
+    "Not related.",
+    "Training is still required.",
+    "Policy acknowledgement does not grant access.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.6",
+   "question": "Role-based security training means what?",
+   "options": [
+    "Every employee receives the same general slides, whatever their job",
+    "Different groups, such as developers and executives, receive content relevant to their risks",
+    "Only the IT and security teams are trained, since other staff pose very little technical risk to the business",
+    "Training is optional for senior managers, who already know the risks"
+   ],
+   "correctIndex": 1,
+   "explanation": "Tailoring training to roles makes it more relevant and effective.",
+   "wrong": [
+    "That ignores role-specific risks.",
+    "",
+    "All staff face threats such as phishing.",
+    "Managers are often prime targets."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  }
+ ]
+}

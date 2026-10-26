@@ -1,0 +1,304 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "A router's table shows 'S* 0.0.0.0/0 [1/0] via 198.51.100.1'. What does the asterisk indicate?",
+   "options": [
+    "The route is currently down",
+    "The route was learned from OSPF",
+    "The route has a metric of zero only",
+    "The route is a candidate default route"
+   ],
+   "correctIndex": 3,
+   "explanation": "An asterisk marks the route chosen as the gateway of last resort.",
+   "wrong": [
+    "A down route is removed from the table.",
+    "The leading S marks a static route.",
+    "The asterisk concerns the default route, not the metric.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "Which command displays only the OSPF-learned routes in the routing table?",
+   "options": [
+    "show ip ospf route",
+    "show ip route ospf",
+    "show ip protocols ospf",
+    "show running-config | ospf"
+   ],
+   "correctIndex": 1,
+   "explanation": "Adding a protocol name filters the routing table to that source.",
+   "wrong": [
+    "That is not the standard command.",
+    "",
+    "That summarises protocol settings.",
+    "That is not valid pipe syntax."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "What does the command 'show ip route 10.1.1.5' display?",
+   "options": [
+    "Every route in the table",
+    "The route the router would use to reach 10.1.1.5",
+    "The ARP entry for 10.1.1.5",
+    "The interface configuration of 10.1.1.5"
+   ],
+   "correctIndex": 1,
+   "explanation": "Supplying an address shows the longest-prefix match entry and its next hop.",
+   "wrong": [
+    "That requires show ip route without an address.",
+    "",
+    "ARP entries come from show ip arp.",
+    "That would be show interfaces."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.2",
+   "question": "A router has both a static route 192.168.50.0/24 via 10.0.0.2 and an OSPF route to the same prefix. Which is installed?",
+   "options": [
+    "The OSPF route, because dynamic routes are more current and always override a manually configured static route",
+    "Both routes, load-balanced",
+    "Neither, because of a conflict",
+    "The static route, because its administrative distance of 1 is lower than 110"
+   ],
+   "correctIndex": 3,
+   "explanation": "With identical prefix lengths, the lower administrative distance wins.",
+   "wrong": [
+    "Administrative distance decides, and a static route (1) beats OSPF (110).",
+    "Different sources are not combined.",
+    "The router resolves it by administrative distance.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.2",
+   "question": "A packet is destined for 172.16.8.40. The table contains 172.16.0.0/16 via R1 and 172.16.8.0/22 via R2. Where is it sent?",
+   "options": [
+    "R2, because the /22 is the longer matching prefix",
+    "R1, because it was configured first",
+    "R1, because a /16 covers more addresses",
+    "Both, load-balanced"
+   ],
+   "correctIndex": 0,
+   "explanation": "172.16.8.0/22 covers 172.16.8.0-172.16.11.255 and includes the destination, and it is more specific than the /16.",
+   "wrong": [
+    "",
+    "Configuration order does not matter.",
+    "The longest prefix match wins, not the widest.",
+    "Different prefix lengths are never load-balanced."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "A static route is entered as 'ip route 10.20.0.0 255.255.0.0 192.168.1.2 200'. What does the final 200 do?",
+   "options": [
+    "Sets the metric to 200",
+    "Limits the route so it can be used by at most 200 hosts on the destination network",
+    "Sets the administrative distance, making it a floating static route",
+    "Sets the route's tag to 200"
+   ],
+   "correctIndex": 2,
+   "explanation": "A number after the next hop sets the route's administrative distance.",
+   "wrong": [
+    "Static routes do not use a configurable metric this way.",
+    "Host limits are not set that way.",
+    "",
+    "A tag uses the keyword tag."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "What is a risk of a static route whose next hop is unreachable but still in the configuration?",
+   "options": [
+    "The route stays installed in the table and silently drops traffic until an administrator removes the command",
+    "OSPF immediately redistributes it",
+    "The route is removed from the table and traffic uses a less specific route or is dropped",
+    "The router reloads"
+   ],
+   "correctIndex": 2,
+   "explanation": "If the next hop cannot be resolved, the static route is not installed.",
+   "wrong": [
+    "A static route with an unresolved next hop is withdrawn from the routing table.",
+    "Static routes are not redistributed automatically.",
+    "",
+    "A bad route does not reload the router."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "Which IPv6 static route is a valid network route to 2001:db8:10::/48 via a next hop of 2001:db8:1::2?",
+   "options": [
+    "ipv6 route 2001:db8:10::/48 2001:db8:1::2",
+    "ipv6 route 2001:db8:1::2 2001:db8:10::/48",
+    "ip route 2001:db8:10::/48 2001:db8:1::2",
+    "ipv6 route 2001:db8:10::/48 /64 2001:db8:1::2"
+   ],
+   "correctIndex": 0,
+   "explanation": "The ipv6 route command takes the destination prefix then the next hop.",
+   "wrong": [
+    "",
+    "The prefix comes before the next hop.",
+    "IPv6 routes use ipv6 route.",
+    "A separate mask is not used."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "OSPF routers on a point-to-point serial link are configured. Which statement about DR/BDR is true?",
+   "options": [
+    "A DR and BDR are always elected on every link",
+    "The router with the lowest ID becomes DR",
+    "Only a BDR is elected",
+    "No DR or BDR is elected on point-to-point links"
+   ],
+   "correctIndex": 3,
+   "explanation": "With only two routers on the link, there is no need for a designated router.",
+   "wrong": [
+    "Election occurs only on multi-access networks.",
+    "No DR is elected on point-to-point.",
+    "Neither DR nor BDR is elected.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "Why does OSPF use areas in a large network?",
+   "options": [
+    "To encrypt routing updates",
+    "To limit the size of the link-state database and contain the effect of topology changes",
+    "To replace the need for routing tables",
+    "To allow RIP and EIGRP routes to run natively inside the OSPF process without any redistribution"
+   ],
+   "correctIndex": 1,
+   "explanation": "Areas let routers keep detailed information only about their own area, summarising the rest.",
+   "wrong": [
+    "Areas do not encrypt.",
+    "",
+    "Every router still has a routing table.",
+    "Areas do not run other routing protocols."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "In multi-area OSPF, which area must all other areas connect to?",
+   "options": [
+    "Area 1",
+    "Area 0, the backbone",
+    "The area with the highest router ID",
+    "Any area, since all areas are equal"
+   ],
+   "correctIndex": 1,
+   "explanation": "Inter-area traffic passes through the backbone area, area 0.",
+   "wrong": [
+    "No other area has that role.",
+    "",
+    "Router IDs do not designate the backbone.",
+    "The backbone is special."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "What is the effect of the command 'passive-interface g0/2' under OSPF?",
+   "options": [
+    "The interface is shut down",
+    "OSPF stops advertising the interface network and the interface is removed from the routing process entirely",
+    "The interface becomes the DR",
+    "The interface's network is advertised but no OSPF hellos are sent or adjacencies formed on it"
+   ],
+   "correctIndex": 3,
+   "explanation": "Passive interfaces are useful on LAN-facing ports to stop neighbour formation while still advertising the subnet.",
+   "wrong": [
+    "It stays up.",
+    "The connected network is still advertised; only hellos and adjacencies are suppressed.",
+    "Passive interfaces form no adjacencies.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "An OSPF neighbour state shows '2-WAY/DROTHER'. What does this mean?",
+   "options": [
+    "The neighbour is neither DR nor BDR, and the routers have not formed a full adjacency by design",
+    "The adjacency has failed",
+    "The neighbour is the DR",
+    "The routers have different area IDs and so the adjacency has failed to progress beyond the two-way state"
+   ],
+   "correctIndex": 0,
+   "explanation": "On multi-access networks, DROther routers form full adjacency only with the DR and BDR.",
+   "wrong": [
+    "",
+    "It is a normal state on broadcast networks.",
+    "The DR would be shown as DR.",
+    "Mismatched area IDs prevent neighbour formation altogether."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "Which multicast address do HSRPv2 routers use for hellos?",
+   "options": [
+    "224.0.0.2",
+    "224.0.0.5",
+    "224.0.0.102",
+    "224.0.0.18"
+   ],
+   "correctIndex": 2,
+   "explanation": "HSRPv2 uses 224.0.0.102; HSRPv1 uses 224.0.0.2.",
+   "wrong": [
+    "That is the HSRPv1 address.",
+    "That is OSPF.",
+    "",
+    "That is VRRP."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "In VRRP, what is the active gateway router called?",
+   "options": [
+    "Active",
+    "Primary",
+    "Master",
+    "Designated"
+   ],
+   "correctIndex": 2,
+   "explanation": "VRRP uses master and backup roles; HSRP uses active and standby.",
+   "wrong": [
+    "That is HSRP terminology.",
+    "That is not a VRRP role name.",
+    "",
+    "That is OSPF terminology."
+   ]
+  }
+ ]
+}

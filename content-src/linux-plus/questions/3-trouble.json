@@ -1,0 +1,460 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "A server reports 'No space left on device' but df -h shows free space. What should be checked next?",
+   "options": [
+    "Swap usage with free -h",
+    "Inode usage with df -i",
+    "The routing table with ip route",
+    "The hostname with hostname -f"
+   ],
+   "correctIndex": 1,
+   "explanation": "A filesystem can run out of inodes, for example from millions of tiny files, even with free blocks.",
+   "wrong": [
+    "Swap does not cause that error on a filesystem.",
+    "",
+    "Routing is unrelated to disk space.",
+    "The hostname is unrelated."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "Which command shows which directories consume the most space under /var?",
+   "options": [
+    "df -h /var/*",
+    "du -sh /var/* | sort -h",
+    "ls -l /var",
+    "free -h /var"
+   ],
+   "correctIndex": 1,
+   "explanation": "du -sh summarises each directory and sort -h orders human-readable sizes.",
+   "wrong": [
+    "df reports filesystem usage, not directory sizes.",
+    "",
+    "ls shows sizes of entries only, not recursive totals.",
+    "free reports memory."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "A deleted log file is still consuming disk space because a process holds it open. Which command finds the process?",
+   "options": [
+    "lsblk +L1",
+    "ps -L1",
+    "find / -deleted",
+    "lsof +L1"
+   ],
+   "correctIndex": 3,
+   "explanation": "lsof +L1 lists open files with a link count below one, meaning they are deleted but still open.",
+   "wrong": [
+    "lsblk lists block devices.",
+    "That shows threads of a process.",
+    "find has no such test.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "A system is slow and the load average is high, but CPU usage is low and processes are in uninterruptible sleep (D state). What is the likely cause?",
+   "options": [
+    "Processes waiting on slow I/O such as a failing disk or NFS server",
+    "The CPU is overheating",
+    "The shell is misconfigured, so every command is taking longer to start and raising the load average",
+    "The DNS server is offline"
+   ],
+   "correctIndex": 0,
+   "explanation": "D-state processes wait on I/O and add to load without using CPU.",
+   "wrong": [
+    "",
+    "That would show high CPU use or throttling.",
+    "D-state processes point to I/O waits, not a shell setting.",
+    "DNS failure does not cause D-state load."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "Which command shows CPU, memory and I/O statistics over time, including swap in and out?",
+   "options": [
+    "uptime",
+    "whoami",
+    "vmstat 5",
+    "hostid"
+   ],
+   "correctIndex": 2,
+   "explanation": "vmstat reports processes, memory, swap, I/O and CPU at the given interval.",
+   "wrong": [
+    "uptime shows only load averages.",
+    "whoami prints the current user.",
+    "",
+    "hostid prints a host identifier."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "Which tool shows per-device disk I/O statistics such as utilisation and wait times?",
+   "options": [
+    "netstat -s",
+    "lsblk -f",
+    "iostat -x",
+    "blkid"
+   ],
+   "correctIndex": 2,
+   "explanation": "iostat -x gives extended device statistics, helping to spot saturated disks.",
+   "wrong": [
+    "That shows network statistics.",
+    "That shows filesystems and labels.",
+    "",
+    "That prints block device attributes."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "Memory is nearly full, swap is heavily used and processes are being killed. Which kernel mechanism is killing them?",
+   "options": [
+    "The OOM killer",
+    "The watchdog timer",
+    "The cron daemon",
+    "The OOM reaper in userspace only"
+   ],
+   "correctIndex": 0,
+   "explanation": "When memory is exhausted, the kernel's out-of-memory killer terminates processes to free it.",
+   "wrong": [
+    "",
+    "That reboots hung systems.",
+    "cron runs scheduled jobs.",
+    "The decision is made by the kernel's OOM killer."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "Where can you see messages about the OOM killer terminating a process?",
+   "options": [
+    "/etc/passwd",
+    "/proc/cpuinfo",
+    "~/.bashrc",
+    "dmesg or journalctl -k"
+   ],
+   "correctIndex": 3,
+   "explanation": "Kernel messages are available from the ring buffer and the journal.",
+   "wrong": [
+    "That stores account information.",
+    "That describes the CPU.",
+    "That holds shell settings.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "Which command displays the last 100 lines of a service's journal and follows new entries, for a unit named nginx?",
+   "options": [
+    "journalctl nginx --tail",
+    "journalctl -u nginx -n 100 -f",
+    "systemctl log nginx",
+    "tail /var/log/nginx -f 100"
+   ],
+   "correctIndex": 1,
+   "explanation": "-u selects the unit, -n limits lines and -f follows output.",
+   "wrong": [
+    "That is not valid syntax.",
+    "",
+    "systemctl has no log command.",
+    "The arguments are incorrect for tail."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "A systemd service fails to start. Which command gives its status and the most recent log lines?",
+   "options": [
+    "systemctl list-units",
+    "systemctl status servicename",
+    "systemctl daemon-reload",
+    "systemctl enable servicename"
+   ],
+   "correctIndex": 1,
+   "explanation": "status shows active state, recent journal entries and the main process.",
+   "wrong": [
+    "That lists loaded units without details of one failure.",
+    "",
+    "That reloads unit definitions.",
+    "That configures start at boot."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "After editing a unit file, which command makes systemd re-read unit definitions?",
+   "options": [
+    "systemctl restart systemd",
+    "systemctl reboot-units",
+    "service reload units",
+    "systemctl daemon-reload"
+   ],
+   "correctIndex": 3,
+   "explanation": "systemd caches unit files, so changes need a reload before restarting the service.",
+   "wrong": [
+    "That is not the correct way to reload units.",
+    "That is not a valid command.",
+    "That is not a valid usage.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "A server boots to emergency mode because of a bad entry in /etc/fstab. What is the best fix?",
+   "options": [
+    "Edit /etc/fstab to correct or comment out the bad line, then reboot",
+    "Delete /etc/passwd",
+    "Reinstall GRUB only",
+    "Increase the swap size and then reinstall the boot loader so the system tries the mount again"
+   ],
+   "correctIndex": 0,
+   "explanation": "A missing or mistyped device in fstab can block boot; fix the entry or add nofail.",
+   "wrong": [
+    "",
+    "That would make the situation worse.",
+    "The boot loader is not the cause.",
+    "Swap and the boot loader are not the cause; the fstab entry is."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "Which option in /etc/fstab lets the system boot even if a non-critical filesystem is missing?",
+   "options": [
+    "noauto",
+    "ro",
+    "nofail",
+    "defaults"
+   ],
+   "correctIndex": 2,
+   "explanation": "nofail stops a mount failure from dropping the system into emergency mode.",
+   "wrong": [
+    "noauto prevents automatic mounting at boot.",
+    "ro mounts read-only.",
+    "",
+    "defaults is the standard option set and does not tolerate failures."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "A host can ping 8.8.8.8 but cannot resolve example.com. What is the likely problem?",
+   "options": [
+    "The default gateway is missing",
+    "The network cable is unplugged",
+    "DNS resolution is failing",
+    "The firewall blocks all ICMP"
+   ],
+   "correctIndex": 2,
+   "explanation": "IP connectivity works, so check /etc/resolv.conf, systemd-resolved and the DNS server.",
+   "wrong": [
+    "Pinging 8.8.8.8 shows routing works.",
+    "The ping succeeded.",
+    "",
+    "ICMP to 8.8.8.8 worked."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "Which command queries a specific DNS server for the A record of example.com?",
+   "options": [
+    "dig @8.8.8.8 example.com A",
+    "ping @8.8.8.8 example.com",
+    "traceroute -d example.com",
+    "nslookup -mx 8.8.8.8"
+   ],
+   "correctIndex": 0,
+   "explanation": "dig lets you choose the server and record type.",
+   "wrong": [
+    "",
+    "ping tests reachability, not DNS records.",
+    "That traces the network path.",
+    "That is not valid syntax for this purpose."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "A web server is running but remote clients cannot connect to port 443. Which first check confirms the service is listening?",
+   "options": [
+    "ip link show",
+    "uptime",
+    "lsmod | grep 443",
+    "ss -tlnp | grep :443"
+   ],
+   "correctIndex": 3,
+   "explanation": "If nothing is listening on 443, the service or its configuration is the problem; if it is, check firewall rules.",
+   "wrong": [
+    "That shows interface state.",
+    "That shows load averages.",
+    "Modules are not ports.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "Which command traces the path packets take to a destination and shows each hop?",
+   "options": [
+    "ping",
+    "traceroute",
+    "arp",
+    "nslookup"
+   ],
+   "correctIndex": 1,
+   "explanation": "traceroute lists routers along the path, helping locate where connectivity fails.",
+   "wrong": [
+    "ping tests reachability to a single host.",
+    "",
+    "arp shows the neighbour table.",
+    "nslookup queries DNS."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "A user cannot write to a shared directory although the permissions look correct for their group. They were just added to the group. What is the likely cause?",
+   "options": [
+    "The directory needs setuid",
+    "Their current session has not picked up the new group membership",
+    "The kernel is out of date",
+    "The file system is encrypted, so only users who unlocked it at boot can write to shared directories"
+   ],
+   "correctIndex": 1,
+   "explanation": "Group membership is read at login; the user must log out and in again or use newgrp.",
+   "wrong": [
+    "setuid does not apply to directories this way.",
+    "",
+    "That would not cause this.",
+    "Encryption would not block just one newly added user."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "A script fails with 'Permission denied' when run as ./deploy.sh. Which is the most likely cause?",
+   "options": [
+    "The script contains more lines than the shell is willing to read from a file",
+    "The terminal is too small",
+    "The script name contains a dot",
+    "The script does not have the execute permission"
+   ],
+   "correctIndex": 3,
+   "explanation": "Fix with chmod +x deploy.sh or run it with bash deploy.sh.",
+   "wrong": [
+    "Script length is not a cause of this error.",
+    "That is irrelevant.",
+    "File names may contain dots.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "A script fails with 'bad interpreter: No such file or directory' after being edited on Windows. What is a likely cause?",
+   "options": [
+    "Windows line endings (CRLF) in the shebang line",
+    "The script is too large",
+    "Missing execute permission on the script, which prevents the interpreter from being located",
+    "An outdated kernel"
+   ],
+   "correctIndex": 0,
+   "explanation": "The carriage return becomes part of the interpreter path; convert with dos2unix.",
+   "wrong": [
+    "",
+    "Size does not cause this error.",
+    "A missing execute bit gives 'Permission denied', not 'bad interpreter'.",
+    "The kernel version is irrelevant."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "A user cannot log in via SSH and the server logs show 'Permission denied (publickey)'. What should be checked?",
+   "options": [
+    "The DNS server configuration on the SSH server, which prevents the client name from being resolved",
+    "The system's swap partition",
+    "The user's ~/.ssh and authorized_keys permissions and ownership",
+    "The printer queue"
+   ],
+   "correctIndex": 2,
+   "explanation": "StrictModes rejects keys when the home directory, .ssh or authorized_keys are writable by others.",
+   "wrong": [
+    "DNS does not affect key authentication.",
+    "Swap is unrelated.",
+    "",
+    "Printing is unrelated."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "Which command checks the syntax of the SSH daemon configuration without restarting the service?",
+   "options": [
+    "sshd -d",
+    "ssh -t",
+    "sshd -t",
+    "sshd --check-restart"
+   ],
+   "correctIndex": 2,
+   "explanation": "-t runs a test mode and reports configuration errors.",
+   "wrong": [
+    "-d runs in debug mode.",
+    "ssh -t forces a pseudo-terminal.",
+    "",
+    "That is not a valid option."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "After a kernel update, the system fails to boot. What is a common recovery step?",
+   "options": [
+    "Select the previous kernel from the GRUB menu",
+    "Delete /boot",
+    "Format the root partition and reinstall the operating system from the original installation media",
+    "Disable the network"
+   ],
+   "correctIndex": 0,
+   "explanation": "Distributions keep older kernels so you can boot a known-good one and investigate.",
+   "wrong": [
+    "",
+    "That would destroy the boot files.",
+    "That erases the system; selecting the previous kernel is the safe first step.",
+    "Networking is not the cause."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Trouble",
+   "question": "Which command checks and repairs an unmounted ext4 filesystem?",
+   "options": [
+    "mount -o repair /dev/sdb1",
+    "mkfs.ext4 /dev/sdb1",
+    "resize2fs /dev/sdb1",
+    "fsck.ext4 /dev/sdb1"
+   ],
+   "correctIndex": 3,
+   "explanation": "fsck should be run on unmounted (or read-only) filesystems.",
+   "wrong": [
+    "mount has no repair option.",
+    "That creates a new filesystem and erases the data.",
+    "That resizes a filesystem.",
+    ""
+   ]
+  }
+ ]
+}

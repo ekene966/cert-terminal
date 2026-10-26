@@ -1,0 +1,544 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.1",
+   "question": "Which NAT type maps many inside private addresses to a single public address by using different source port numbers?",
+   "options": [
+    "PAT (NAT overload)",
+    "Static NAT",
+    "Dynamic NAT with a pool",
+    "Destination NAT only"
+   ],
+   "correctIndex": 0,
+   "explanation": "Port Address Translation tracks each session by port so one public IP can serve many hosts.",
+   "wrong": [
+    "",
+    "Static NAT maps one inside address to one outside address.",
+    "Dynamic NAT uses a pool of addresses, one per host at a time.",
+    "That translates the destination, not the shared source."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.1",
+   "question": "In Cisco NAT terminology, what is the 'inside global' address?",
+   "options": [
+    "The private address configured on the inside host",
+    "The address of an outside server as it appears to hosts on the inside network after translation",
+    "The address of the NAT router's console",
+    "The public address that represents an inside host to the outside world"
+   ],
+   "correctIndex": 3,
+   "explanation": "Inside local is the host's private address; inside global is how it appears externally.",
+   "wrong": [
+    "That is the inside local address.",
+    "That is the outside local address.",
+    "NAT does not define a console address.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.1",
+   "question": "Which command defines an interface as the NAT inside interface?",
+   "options": [
+    "nat inside enable",
+    "ip nat inside",
+    "ip nat source inside",
+    "ip inside nat"
+   ],
+   "correctIndex": 1,
+   "explanation": "Applied in interface configuration mode to mark the interface facing the private network.",
+   "wrong": [
+    "That is not valid IOS syntax.",
+    "",
+    "That is not valid syntax on an interface.",
+    "The keyword order is wrong."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.1",
+   "question": "Which keyword in 'ip nat inside source list 1 interface g0/1 overload' enables many-to-one translation?",
+   "options": [
+    "interface",
+    "overload",
+    "list",
+    "source"
+   ],
+   "correctIndex": 1,
+   "explanation": "The overload keyword turns on port-based translation so one address supports many sessions.",
+   "wrong": [
+    "That names the translated address source.",
+    "",
+    "That selects traffic with an ACL.",
+    "That specifies source translation."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.1",
+   "question": "A host cannot reach the internet and 'show ip nat translations' is empty. What should you check first?",
+   "options": [
+    "The OSPF hello timer",
+    "The native VLAN configured on the trunk that connects the router to the distribution switch",
+    "The NTP server",
+    "That the inside and outside interfaces are marked and the NAT ACL matches the host"
+   ],
+   "correctIndex": 3,
+   "explanation": "Without correct inside/outside roles and a matching ACL, no translation entries are created.",
+   "wrong": [
+    "OSPF is unrelated.",
+    "That affects Layer 2 trunking, not whether NAT creates entries.",
+    "Time sync does not create translations.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.2",
+   "question": "Which command configures a Cisco router as an NTP client of server 192.0.2.10?",
+   "options": [
+    "ntp server 192.0.2.10",
+    "ntp master 192.0.2.10",
+    "clock set 192.0.2.10",
+    "ntp client 192.0.2.10"
+   ],
+   "correctIndex": 0,
+   "explanation": "ntp server sets the time source the device synchronises to.",
+   "wrong": [
+    "",
+    "ntp master makes the device an authoritative clock, taking a stratum number.",
+    "clock set takes a time, not an address.",
+    "That is not valid IOS syntax."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.2",
+   "question": "Which statement about NTP stratum levels is correct?",
+   "options": [
+    "A higher stratum number means a more accurate clock because it has been synchronised more times",
+    "Stratum 16 is the most accurate",
+    "A lower stratum number means the clock is closer to the authoritative source",
+    "Stratum has no relation to accuracy"
+   ],
+   "correctIndex": 2,
+   "explanation": "Stratum 0 devices are reference clocks, stratum 1 servers sync directly to them, and so on.",
+   "wrong": [
+    "A higher stratum is further from the reference clock.",
+    "Stratum 16 means unsynchronised.",
+    "",
+    "Stratum indicates distance from the reference clock."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.2",
+   "question": "Why is consistent time across network devices important?",
+   "options": [
+    "It increases link bandwidth",
+    "It removes the need for DNS because devices can find each other by comparing their clock values to a shared reference",
+    "Accurate timestamps are needed to correlate logs and for certificates and authentication to work",
+    "It sets VLAN priorities"
+   ],
+   "correctIndex": 2,
+   "explanation": "Syslog correlation, Kerberos and certificate validity all depend on synchronised clocks.",
+   "wrong": [
+    "Time sync does not change bandwidth.",
+    "Time sync and name resolution are unrelated.",
+    "",
+    "VLANs do not use time."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.3",
+   "question": "What is the correct order of the DHCP process messages?",
+   "options": [
+    "Discover, Offer, Request, Acknowledge",
+    "Offer, Discover, Acknowledge, Request",
+    "Request, Offer, Discover, Acknowledge",
+    "Discover, Request, Offer, Acknowledge"
+   ],
+   "correctIndex": 0,
+   "explanation": "The DORA sequence: client discovers, server offers, client requests, server acknowledges.",
+   "wrong": [
+    "",
+    "The client always starts with Discover.",
+    "The client cannot request before discovering.",
+    "The server offers before the client requests."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.3",
+   "question": "Which DNS record type maps a hostname to an IPv4 address?",
+   "options": [
+    "AAAA",
+    "CNAME",
+    "MX",
+    "A"
+   ],
+   "correctIndex": 3,
+   "explanation": "An A record holds an IPv4 address; AAAA holds an IPv6 address.",
+   "wrong": [
+    "AAAA holds an IPv6 address.",
+    "CNAME aliases one name to another name.",
+    "MX identifies mail servers for a domain.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.3",
+   "question": "Which DNS record type creates an alias from one hostname to another?",
+   "options": [
+    "PTR",
+    "CNAME",
+    "NS",
+    "A"
+   ],
+   "correctIndex": 1,
+   "explanation": "A canonical-name record points an alias to the real hostname.",
+   "wrong": [
+    "PTR maps an address back to a name.",
+    "",
+    "NS lists the authoritative name servers.",
+    "A maps a name to an IPv4 address."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.3",
+   "question": "Which transport protocol and port does a standard DNS query use?",
+   "options": [
+    "TCP port 80",
+    "UDP port 53",
+    "UDP port 67",
+    "TCP port 443"
+   ],
+   "correctIndex": 1,
+   "explanation": "DNS queries normally use UDP/53; TCP/53 is used for large responses and zone transfers.",
+   "wrong": [
+    "That is HTTP.",
+    "",
+    "That is a DHCP server port.",
+    "That is HTTPS."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.4",
+   "question": "In SNMP, what is the role of the agent?",
+   "options": [
+    "Run on the central management station, polling every device and storing the collected values",
+    "Store the MIB definitions for all vendors",
+    "Encrypt SNMP traffic",
+    "Run on the managed device and respond with or send information to the manager"
+   ],
+   "correctIndex": 3,
+   "explanation": "The agent collects data from the device's MIB and answers manager requests or sends traps.",
+   "wrong": [
+    "That is the manager's role.",
+    "MIBs are definitions, not an agent function.",
+    "Encryption comes from SNMPv3 features.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.4",
+   "question": "Which SNMP version adds authentication and encryption of messages?",
+   "options": [
+    "SNMPv3",
+    "SNMPv1",
+    "SNMPv2c",
+    "SNMPv0"
+   ],
+   "correctIndex": 0,
+   "explanation": "SNMPv3 supports authentication (authNoPriv) and privacy (authPriv); v1 and v2c use plain-text community strings.",
+   "wrong": [
+    "",
+    "v1 uses clear-text community strings.",
+    "v2c also uses community strings.",
+    "There is no SNMPv0."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.4",
+   "question": "What is an SNMP trap?",
+   "options": [
+    "A request that the manager sends to a device on a schedule in order to read the value of an object",
+    "A command to change a device setting",
+    "An unsolicited message the agent sends to the manager when an event occurs",
+    "A log stored locally on a device"
+   ],
+   "correctIndex": 2,
+   "explanation": "Traps notify the manager immediately instead of waiting for the next poll.",
+   "wrong": [
+    "That is a get request; a trap is sent by the agent unsolicited.",
+    "That is a set request.",
+    "",
+    "That describes local logging."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.5",
+   "question": "Which syslog severity level is the most severe?",
+   "options": [
+    "Level 7, Debugging",
+    "Level 3, Error",
+    "Level 0, Emergency",
+    "Level 1, Alert"
+   ],
+   "correctIndex": 2,
+   "explanation": "Severity runs from 0 (Emergency) to 7 (Debugging); lower numbers are more severe.",
+   "wrong": [
+    "That is the least severe and most verbose.",
+    "That is lower severity than emergency, alert and critical.",
+    "",
+    "That is second most severe."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.5",
+   "question": "A device is configured with 'logging trap warnings'. Which messages are sent to the syslog server?",
+   "options": [
+    "Severity levels 0 through 4",
+    "Levels 4 through 7 only",
+    "Level 4 only",
+    "Levels 0 through 7"
+   ],
+   "correctIndex": 0,
+   "explanation": "Setting a level sends that severity and everything more severe, here Emergency through Warning (4).",
+   "wrong": [
+    "",
+    "Less severe messages are not sent.",
+    "All more severe levels are included.",
+    "That would be debugging level."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.5",
+   "question": "Which UDP port does syslog use by default?",
+   "options": [
+    "161",
+    "123",
+    "69",
+    "514"
+   ],
+   "correctIndex": 3,
+   "explanation": "Syslog servers listen on UDP 514.",
+   "wrong": [
+    "That is the SNMP port.",
+    "That is the NTP port.",
+    "That is the TFTP port.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.6",
+   "question": "A DHCP server is on a different subnet from the clients. Which command on the client-facing router interface forwards DHCP broadcasts to it?",
+   "options": [
+    "ip dhcp relay-enable",
+    "ip helper-address",
+    "ip forward-protocol dhcp",
+    "ip address dhcp"
+   ],
+   "correctIndex": 1,
+   "explanation": "The helper address relays DHCP discover broadcasts as unicast to the server.",
+   "wrong": [
+    "That is not valid IOS syntax.",
+    "",
+    "That is not the interface command.",
+    "That makes the interface itself a DHCP client."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.6",
+   "question": "Which command makes a router interface obtain its IP address from a DHCP server?",
+   "options": [
+    "ip dhcp client",
+    "ip address dhcp",
+    "ip helper-address dhcp",
+    "dhcp enable"
+   ],
+   "correctIndex": 1,
+   "explanation": "The interface becomes a DHCP client, as on an ISP-facing WAN port.",
+   "wrong": [
+    "That is not valid IOS syntax.",
+    "",
+    "That relays broadcasts and takes a server address.",
+    "That is not valid IOS syntax."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.7",
+   "question": "Which QoS tool drops or re-marks traffic that exceeds a configured rate?",
+   "options": [
+    "Shaping",
+    "Classification",
+    "Queuing",
+    "Policing"
+   ],
+   "correctIndex": 3,
+   "explanation": "Policing enforces a rate limit by dropping or marking excess traffic; shaping buffers it instead.",
+   "wrong": [
+    "Shaping delays excess traffic using a buffer.",
+    "That identifies traffic without enforcing a rate.",
+    "Queuing orders packets awaiting transmission.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.7",
+   "question": "What is the difference between traffic shaping and policing?",
+   "options": [
+    "Shaping buffers excess traffic to smooth the rate, while policing drops or re-marks it",
+    "Shaping drops excess traffic immediately, while policing buffers it and releases it later at a steady rate",
+    "They are identical features",
+    "Shaping works only on inbound traffic"
+   ],
+   "correctIndex": 0,
+   "explanation": "Shaping adds delay but avoids loss; policing is more abrupt.",
+   "wrong": [
+    "",
+    "That reverses the two behaviours.",
+    "They behave differently.",
+    "Shaping is applied outbound."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.7",
+   "question": "Which DSCP value is the standard marking for voice traffic (Expedited Forwarding)?",
+   "options": [
+    "AF11",
+    "CS0 (default)",
+    "EF (46)",
+    "CS6"
+   ],
+   "correctIndex": 2,
+   "explanation": "EF provides low loss, latency and jitter and is used for VoIP bearer traffic.",
+   "wrong": [
+    "That is assured forwarding for low-priority data.",
+    "That is best effort.",
+    "",
+    "That is typically used for network control."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.8",
+   "question": "Which command generates the keys needed to enable SSH on a Cisco device?",
+   "options": [
+    "ssh generate keys",
+    "enable ssh rsa",
+    "crypto key generate rsa",
+    "crypto pki enroll ssh"
+   ],
+   "correctIndex": 2,
+   "explanation": "SSH needs an RSA key pair, plus a hostname and domain name set first.",
+   "wrong": [
+    "That is not valid IOS syntax.",
+    "That is not valid IOS syntax.",
+    "",
+    "That is a PKI certificate command."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.8",
+   "question": "Which line configuration restricts VTY lines to SSH only?",
+   "options": [
+    "transport input ssh",
+    "login ssh only",
+    "access-class ssh",
+    "transport output ssh"
+   ],
+   "correctIndex": 0,
+   "explanation": "Under line vty, transport input ssh blocks Telnet.",
+   "wrong": [
+    "",
+    "That is not valid IOS syntax.",
+    "That is not valid IOS syntax.",
+    "That controls outbound connections from the device."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.9",
+   "question": "Which protocol is simple, uses UDP, has no authentication and is often used to back up IOS images and configs?",
+   "options": [
+    "FTP",
+    "SFTP",
+    "SCP",
+    "TFTP"
+   ],
+   "correctIndex": 3,
+   "explanation": "TFTP runs over UDP 69 with no login, so it should be used only in trusted segments.",
+   "wrong": [
+    "FTP uses TCP and requires a login.",
+    "SFTP runs over SSH and is authenticated.",
+    "SCP runs over SSH.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Services",
+   "objective": "4.9",
+   "question": "How does FTP differ from TFTP?",
+   "options": [
+    "FTP uses UDP and no login",
+    "FTP uses TCP with authentication and separate control and data connections",
+    "FTP uses only UDP 69",
+    "FTP encrypts the whole session using TLS by default, whereas TFTP sends everything in clear text"
+   ],
+   "correctIndex": 1,
+   "explanation": "FTP uses TCP 21 for control and a second connection for data, with username and password login.",
+   "wrong": [
+    "That describes TFTP.",
+    "",
+    "UDP 69 is TFTP.",
+    "Standard FTP is not encrypted by default."
+   ]
+  }
+ ]
+}

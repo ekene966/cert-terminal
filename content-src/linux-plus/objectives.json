@@ -1,0 +1,19 @@
+{
+ "cert": "Linux+",
+ "checked": "2026-10-25",
+ "note": "Domain names and weights come from CompTIA's Linux+ page (exam series XK0-006, launched 15 July 2025; retirement typically three years after launch). Third-party summaries disagree on domain names and weights, and the numbered XK0-006 objective list could not be read, so this file is domain-level only. Add the objective list from CompTIA's exam objectives PDF to enable objective-level coverage.",
+ "versions": {
+  "XK0-006": {
+   "label": "CompTIA Linux+ V8 (XK0-006)",
+   "status": "current exam (launched 2025-07-15)",
+   "source": "https://www.comptia.org/en-us/certifications/linux/",
+   "domains": [
+    {"id": "1.0", "short": "LX-Sys", "title": "System Management", "weight": 23, "objectives": []},
+    {"id": "2.0", "short": "LX-Svc", "title": "Services and User Management", "weight": 20, "objectives": []},
+    {"id": "3.0", "short": "LX-Sec", "title": "Security", "weight": 18, "objectives": []},
+    {"id": "4.0", "short": "LX-Script", "title": "Automation, Orchestration, and Scripting", "weight": 17, "objectives": []},
+    {"id": "5.0", "short": "LX-Trouble", "title": "Troubleshooting", "weight": 22, "objectives": []}
+   ]
+  }
+ }
+}

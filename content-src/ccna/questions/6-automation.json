@@ -1,0 +1,444 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.1",
+   "question": "Which benefit is a main reason to automate network configuration?",
+   "options": [
+    "It removes the need to plan changes",
+    "It guarantees zero outages",
+    "Consistent configuration with fewer manual errors",
+    "It makes devices run faster"
+   ],
+   "correctIndex": 2,
+   "explanation": "Automation applies the same tested change to many devices, reducing mistakes and drift.",
+   "wrong": [
+    "Changes still need planning.",
+    "Nothing guarantees that.",
+    "",
+    "Speed of forwarding is unrelated."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.1",
+   "question": "What is configuration drift?",
+   "options": [
+    "A sudden loss of power",
+    "Packets taking a longer path",
+    "Devices gradually differing from their intended standard configuration",
+    "Excessive CPU use on a switch caused by a long-running configuration change that keeps repeating"
+   ],
+   "correctIndex": 2,
+   "explanation": "Manual one-off changes cause devices to diverge from the baseline over time.",
+   "wrong": [
+    "That is an outage.",
+    "That is a routing issue.",
+    "",
+    "That is a performance issue."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.2",
+   "question": "Which statement describes a traditional network compared with controller-based networking?",
+   "options": [
+    "Each device is configured individually and holds its own control plane",
+    "A central controller pushes policy to all devices, which only forward traffic and hold no control plane",
+    "Devices have no control plane",
+    "Configuration is automatic"
+   ],
+   "correctIndex": 0,
+   "explanation": "Controller-based designs centralise policy and configuration while devices forward traffic.",
+   "wrong": [
+    "",
+    "That describes controller-based networking.",
+    "Traditional devices have their own control plane.",
+    "Traditional networks are configured manually or per device."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.2",
+   "question": "In software-defined networking, which plane makes decisions about where traffic should go?",
+   "options": [
+    "Data plane",
+    "Management plane",
+    "Physical plane",
+    "Control plane"
+   ],
+   "correctIndex": 3,
+   "explanation": "The control plane decides paths; the data plane forwards packets; the management plane configures devices.",
+   "wrong": [
+    "That forwards traffic according to decisions.",
+    "That handles device administration.",
+    "That is not an SDN plane.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.2",
+   "question": "Which API direction describes the controller communicating with network devices?",
+   "options": [
+    "Northbound",
+    "Southbound",
+    "Eastbound",
+    "Upward"
+   ],
+   "correctIndex": 1,
+   "explanation": "Southbound APIs (for example NETCONF or OpenFlow) link the controller to devices; northbound APIs link applications to the controller.",
+   "wrong": [
+    "That links applications to the controller.",
+    "",
+    "That links controllers to controllers.",
+    "That is not a standard API direction."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.2",
+   "question": "Which interface do management applications use to request services from an SDN controller?",
+   "options": [
+    "Southbound API",
+    "Northbound API",
+    "Console port",
+    "SPAN port"
+   ],
+   "correctIndex": 1,
+   "explanation": "Applications and orchestration tools use northbound APIs, typically REST.",
+   "wrong": [
+    "That connects the controller to devices.",
+    "",
+    "That is local device access.",
+    "That mirrors traffic for monitoring."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.3",
+   "question": "In a Cisco SD-Access fabric, what is the underlay?",
+   "options": [
+    "The virtual network built with VXLAN tunnels that carries the traffic of users and devices",
+    "The controller software",
+    "The wireless network only",
+    "The physical network that provides IP connectivity between fabric nodes"
+   ],
+   "correctIndex": 3,
+   "explanation": "The underlay is the routed transport; the overlay carries virtual networks over it.",
+   "wrong": [
+    "That is the overlay.",
+    "That is the control layer.",
+    "The underlay includes wired infrastructure.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.3",
+   "question": "What is the overlay in a software-defined access fabric?",
+   "options": [
+    "A virtual network built on top of the physical underlay using tunnels",
+    "The physical cabling plan",
+    "The management VLAN",
+    "The routing protocol that runs in the core and provides IP connectivity between the fabric nodes"
+   ],
+   "correctIndex": 0,
+   "explanation": "Overlays use encapsulation such as VXLAN so logical topologies are independent of the physical one.",
+   "wrong": [
+    "",
+    "That is part of the underlay.",
+    "That is a single VLAN.",
+    "That is part of the underlay."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.4",
+   "question": "Which feature of Cisco DNA Center helps administrators apply intent-based policy across many devices?",
+   "options": [
+    "Per-device CLI only",
+    "A replacement for spanning tree that blocks redundant links on every switch in the campus",
+    "Centralised policy and automation through a single dashboard",
+    "A physical switch stack"
+   ],
+   "correctIndex": 2,
+   "explanation": "DNA Center translates business intent into device configuration and monitors assurance.",
+   "wrong": [
+    "That is traditional management.",
+    "DNA Center is a management platform, not a loop-prevention protocol.",
+    "",
+    "DNA Center is software."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.4",
+   "question": "Compared with traditional campus management, what does DNA Center provide?",
+   "options": [
+    "Manual hop-by-hop CLI configuration",
+    "Independent management of each switch through its own command line, with no shared policy view",
+    "Network-wide automation, assurance and analytics from one controller",
+    "Only wireless site surveys"
+   ],
+   "correctIndex": 2,
+   "explanation": "It manages configuration, provisioning and health across the fabric.",
+   "wrong": [
+    "That is traditional management.",
+    "That is the traditional model.",
+    "",
+    "DNA Center covers wired and wireless."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.5",
+   "question": "Which HTTP method is used to retrieve data from a REST API without changing it?",
+   "options": [
+    "GET",
+    "POST",
+    "PUT",
+    "DELETE"
+   ],
+   "correctIndex": 0,
+   "explanation": "GET reads a resource; POST creates, PUT or PATCH update and DELETE removes.",
+   "wrong": [
+    "",
+    "POST creates a new resource.",
+    "PUT replaces or updates a resource.",
+    "DELETE removes a resource."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.5",
+   "question": "Which HTTP verb corresponds to the 'create' action in CRUD?",
+   "options": [
+    "GET",
+    "PUT",
+    "DELETE",
+    "POST"
+   ],
+   "correctIndex": 3,
+   "explanation": "POST submits data to create a new resource.",
+   "wrong": [
+    "GET reads.",
+    "PUT updates or replaces.",
+    "DELETE removes.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.5",
+   "question": "What does an HTTP status code of 404 indicate?",
+   "options": [
+    "The request succeeded",
+    "The requested resource was not found",
+    "The server had an internal error",
+    "Authentication is required"
+   ],
+   "correctIndex": 1,
+   "explanation": "4xx codes are client errors; 404 means the URI does not exist on the server.",
+   "wrong": [
+    "That would be 200.",
+    "",
+    "That would be 500.",
+    "That would be 401."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.5",
+   "question": "REST APIs are typically described as stateless. What does that mean?",
+   "options": [
+    "The server stores each client's session and last request so that later calls can omit repeated information",
+    "Each request carries all the information the server needs, with no session stored between calls",
+    "The API never changes data",
+    "Requests must be sent over UDP"
+   ],
+   "correctIndex": 1,
+   "explanation": "The server does not retain client context between requests.",
+   "wrong": [
+    "That describes a stateful design.",
+    "",
+    "Statelessness is unrelated to read/write.",
+    "REST commonly uses HTTP over TCP."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.5",
+   "question": "Which transport and protocol do REST APIs commonly use?",
+   "options": [
+    "SNMP",
+    "Telnet",
+    "OSPF",
+    "HTTP or HTTPS"
+   ],
+   "correctIndex": 3,
+   "explanation": "REST maps operations onto HTTP methods and URIs.",
+   "wrong": [
+    "That is a monitoring protocol.",
+    "That is a remote terminal protocol.",
+    "That is a routing protocol.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.6",
+   "question": "Which configuration management tool is agentless and uses SSH with YAML playbooks?",
+   "options": [
+    "Ansible",
+    "Puppet",
+    "Chef",
+    "SNMP"
+   ],
+   "correctIndex": 0,
+   "explanation": "Ansible pushes configuration over SSH without needing software on managed nodes.",
+   "wrong": [
+    "",
+    "Puppet typically uses an agent and a manifest language.",
+    "Chef uses an agent and Ruby-based recipes.",
+    "SNMP is a monitoring protocol."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.6",
+   "question": "Which tools typically require an agent installed on managed devices and use a pull model?",
+   "options": [
+    "Ansible and Terraform",
+    "Telnet and SSH",
+    "Puppet and Chef",
+    "Syslog and NTP"
+   ],
+   "correctIndex": 2,
+   "explanation": "Agents periodically contact the master or server to pull their configuration.",
+   "wrong": [
+    "Ansible is agentless.",
+    "These are access protocols.",
+    "",
+    "These are infrastructure services."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.6",
+   "question": "Puppet defines configuration in files called what?",
+   "options": [
+    "Playbooks",
+    "Recipes",
+    "Manifests",
+    "Cookbooks of YAML only"
+   ],
+   "correctIndex": 2,
+   "explanation": "Puppet manifests describe the desired state; Chef uses recipes and Ansible uses playbooks.",
+   "wrong": [
+    "That is Ansible's term.",
+    "That is Chef's term.",
+    "",
+    "Chef groups recipes into cookbooks."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.7",
+   "question": "Which characters enclose a JSON object?",
+   "options": [
+    "Curly braces",
+    "Square brackets",
+    "Angle brackets",
+    "Parentheses"
+   ],
+   "correctIndex": 0,
+   "explanation": "Objects use { } with key-value pairs; arrays use [ ].",
+   "wrong": [
+    "",
+    "Those enclose arrays.",
+    "Those are used in XML.",
+    "Those are not used for JSON objects."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.7",
+   "question": "In JSON, which data structure is written as [10, 20, 30]?",
+   "options": [
+    "Object",
+    "String",
+    "Boolean",
+    "Array"
+   ],
+   "correctIndex": 3,
+   "explanation": "An array is an ordered list of values in square brackets.",
+   "wrong": [
+    "Objects use braces and key-value pairs.",
+    "Strings use double quotes.",
+    "Booleans are true or false.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.7",
+   "question": "Which statement about JSON syntax is true?",
+   "options": [
+    "Keys may be unquoted",
+    "Keys must be strings in double quotes",
+    "Comments are allowed with //",
+    "Trailing commas are required"
+   ],
+   "correctIndex": 1,
+   "explanation": "JSON requires double-quoted keys; single quotes and unquoted keys are not valid JSON.",
+   "wrong": [
+    "That is valid in some languages, not JSON.",
+    "",
+    "JSON has no comment syntax.",
+    "Trailing commas are not allowed."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Automation",
+   "objective": "6.7",
+   "question": "What format is commonly used by Ansible playbooks, in contrast to JSON?",
+   "options": [
+    "CSV",
+    "YAML",
+    "Binary protobuf",
+    "HTML"
+   ],
+   "correctIndex": 1,
+   "explanation": "YAML is human-readable and uses indentation instead of braces.",
+   "wrong": [
+    "That is a tabular format.",
+    "",
+    "That is a binary serialisation.",
+    "That is a markup language for web pages."
+   ]
+  }
+ ]
+}

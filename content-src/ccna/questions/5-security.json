@@ -1,0 +1,724 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.1",
+   "question": "In security terminology, what is a vulnerability?",
+   "options": [
+    "A person or event that could cause harm",
+    "A weakness that could be exploited by a threat",
+    "A tool or technique used to take advantage of a flaw",
+    "A control that reduces risk"
+   ],
+   "correctIndex": 1,
+   "explanation": "A vulnerability is a flaw or gap; a threat is what might exploit it and an exploit is the technique used.",
+   "wrong": [
+    "That is a threat.",
+    "",
+    "That is an exploit.",
+    "That is a mitigation."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.1",
+   "question": "A tool or piece of code that takes advantage of a software flaw is called what?",
+   "options": [
+    "Threat",
+    "Asset",
+    "Countermeasure",
+    "Exploit"
+   ],
+   "correctIndex": 3,
+   "explanation": "An exploit is the means of taking advantage of a vulnerability.",
+   "wrong": [
+    "A threat is the potential for harm.",
+    "An asset is something of value to protect.",
+    "A countermeasure reduces risk.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.1",
+   "question": "Which attack floods a server with TCP connection requests without completing the handshake?",
+   "options": [
+    "SYN flood",
+    "MAC flooding",
+    "ARP spoofing",
+    "DNS poisoning"
+   ],
+   "correctIndex": 0,
+   "explanation": "Half-open connections exhaust the server's connection table.",
+   "wrong": [
+    "",
+    "That targets a switch's address table.",
+    "That poisons ARP caches.",
+    "That corrupts resolver data."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.1",
+   "question": "What is the goal of a man-in-the-middle attack?",
+   "options": [
+    "Exhaust a server's connection table and memory so that legitimate clients are denied service",
+    "Guess passwords by trial",
+    "Secretly intercept and possibly alter communication between two parties",
+    "Encrypt files for ransom"
+   ],
+   "correctIndex": 2,
+   "explanation": "The attacker positions themselves between sender and receiver, for example through ARP spoofing.",
+   "wrong": [
+    "That describes a denial-of-service attack.",
+    "That is brute force.",
+    "",
+    "That is ransomware."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.1",
+   "question": "Which type of malware spreads on its own across networks without user action?",
+   "options": [
+    "Trojan",
+    "Virus",
+    "Worm",
+    "Keylogger"
+   ],
+   "correctIndex": 2,
+   "explanation": "Worms self-replicate by exploiting vulnerabilities; viruses need a host file or user action.",
+   "wrong": [
+    "Trojans hide inside software that looks legitimate.",
+    "Viruses usually need a host program or user action.",
+    "",
+    "Keyloggers record keystrokes."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.2",
+   "question": "Which element of a security program reduces the risk of users falling for phishing?",
+   "options": [
+    "User awareness and training",
+    "Port security",
+    "A larger ARP cache",
+    "Spanning tree"
+   ],
+   "correctIndex": 0,
+   "explanation": "Regular training helps people recognise social engineering.",
+   "wrong": [
+    "",
+    "That limits MAC addresses on a switch.",
+    "That has no security benefit.",
+    "That prevents loops."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.2",
+   "question": "Which of these is a physical access control?",
+   "options": [
+    "Access control list on a router",
+    "Password complexity rules",
+    "Syslog server",
+    "Badge reader on the data-centre door"
+   ],
+   "correctIndex": 3,
+   "explanation": "Physical controls restrict who can reach equipment.",
+   "wrong": [
+    "That is a technical network control.",
+    "That is a technical or administrative control.",
+    "That is a logging tool.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.3",
+   "question": "Which command stores the privileged EXEC password in a hashed form?",
+   "options": [
+    "enable password",
+    "enable secret",
+    "password enable",
+    "secret enable"
+   ],
+   "correctIndex": 1,
+   "explanation": "enable secret uses a hash; enable password is stored in plain text unless service password-encryption is on.",
+   "wrong": [
+    "That stores the password in clear text by default.",
+    "",
+    "That is not valid IOS syntax.",
+    "That is not valid IOS syntax."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.3",
+   "question": "What does 'service password-encryption' do?",
+   "options": [
+    "Applies strong one-way hashing to every password in the configuration so none can be recovered",
+    "Applies weak reversible encryption to plain-text passwords in the configuration",
+    "Encrypts all traffic on the VTY lines",
+    "Locks accounts after failed logins"
+   ],
+   "correctIndex": 1,
+   "explanation": "It obscures passwords with a Type 7 cipher, which is easily reversed, so it only deters casual viewing.",
+   "wrong": [
+    "It applies a weak reversible Type 7 cipher; enable secret uses hashing.",
+    "",
+    "It affects stored passwords, not traffic.",
+    "That is a login block feature."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.3",
+   "question": "Which command sets a local username and secret for device login?",
+   "options": [
+    "user admin password-secret MyPass123",
+    "login admin MyPass123",
+    "aaa user admin MyPass123",
+    "username admin secret MyPass123"
+   ],
+   "correctIndex": 3,
+   "explanation": "The username command with the secret keyword stores the credential hashed.",
+   "wrong": [
+    "That is not valid IOS syntax.",
+    "login enables checking on a line.",
+    "That is not valid IOS syntax.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.3",
+   "question": "Which line command makes VTY lines check the local user database?",
+   "options": [
+    "login local",
+    "login authentication",
+    "password local",
+    "aaa local"
+   ],
+   "correctIndex": 0,
+   "explanation": "login local uses usernames defined on the device; plain login uses the line password.",
+   "wrong": [
+    "",
+    "That is not valid IOS syntax.",
+    "That is not valid IOS syntax.",
+    "That is not valid on a line."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.4",
+   "question": "Which password practice most improves resistance to brute-force guessing?",
+   "options": [
+    "Short passwords changed daily",
+    "Reusing one password everywhere",
+    "Longer passphrases with a mix of characters",
+    "Writing passwords on a sticky note"
+   ],
+   "correctIndex": 2,
+   "explanation": "Length contributes most to entropy; mixing character types and avoiding common words helps.",
+   "wrong": [
+    "Frequent changes of short passwords add little security.",
+    "Reuse spreads the damage of any breach.",
+    "",
+    "That exposes the password to anyone nearby."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.4",
+   "question": "Which authentication factor combination is multifactor?",
+   "options": [
+    "Password plus security question",
+    "Two different passwords",
+    "Password plus a one-time code from a phone app",
+    "Username plus password"
+   ],
+   "correctIndex": 2,
+   "explanation": "Something you know combined with something you have uses two different factor types.",
+   "wrong": [
+    "Both are things you know.",
+    "Both are things you know.",
+    "",
+    "A username is an identifier, not a second factor."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.4",
+   "question": "What do certificates and biometrics offer as password alternatives?",
+   "options": [
+    "They reduce reliance on memorised secrets",
+    "They remove the need for any authentication",
+    "They are always cheaper than passwords",
+    "They cannot be combined with other factors"
+   ],
+   "correctIndex": 0,
+   "explanation": "Certificates prove identity cryptographically and biometrics use physical traits.",
+   "wrong": [
+    "",
+    "They are still authentication methods.",
+    "Cost varies.",
+    "They are often combined in MFA."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.5",
+   "question": "Which type of VPN connects two entire networks over the internet, such as branch and headquarters?",
+   "options": [
+    "Remote-access VPN",
+    "MPLS L3 VPN over the internet",
+    "Clientless web proxy only",
+    "Site-to-site VPN"
+   ],
+   "correctIndex": 3,
+   "explanation": "Gateways at each site build a tunnel that all traffic between the networks uses.",
+   "wrong": [
+    "That connects a single user device to the network.",
+    "That is a provider service rather than an IPsec tunnel between sites.",
+    "That gives a user access to specific web resources.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.5",
+   "question": "Which IPsec protocol provides both encryption and authentication of the payload?",
+   "options": [
+    "AH",
+    "ESP",
+    "GRE",
+    "IKE"
+   ],
+   "correctIndex": 1,
+   "explanation": "Encapsulating Security Payload provides confidentiality, integrity and origin authentication; AH provides integrity without encryption.",
+   "wrong": [
+    "Authentication Header authenticates but does not encrypt.",
+    "",
+    "GRE tunnels traffic without security.",
+    "IKE negotiates keys and security associations."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.5",
+   "question": "What is the role of IKE in an IPsec VPN?",
+   "options": [
+    "Encrypt the data payload directly",
+    "Negotiate security associations and exchange keys",
+    "Assign IP addresses to clients",
+    "Filter packets by port"
+   ],
+   "correctIndex": 1,
+   "explanation": "IKE phases establish the tunnel parameters and keys used by IPsec.",
+   "wrong": [
+    "ESP encrypts the data.",
+    "",
+    "That is DHCP or the VPN's address pool.",
+    "That is an ACL or firewall function."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "Where should a standard ACL (which filters only on source address) typically be placed?",
+   "options": [
+    "As close to the source as possible",
+    "On the core switch only",
+    "On the console port",
+    "As close to the destination as possible"
+   ],
+   "correctIndex": 3,
+   "explanation": "Standard ACLs can't differentiate destinations, so placing them near the destination avoids blocking legitimate traffic elsewhere.",
+   "wrong": [
+    "That is the guideline for extended ACLs.",
+    "Placement depends on traffic, not device role.",
+    "That's not how ACLs filter traffic.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "Where should an extended ACL typically be placed?",
+   "options": [
+    "As close to the source as possible",
+    "As close to the destination as possible",
+    "Only on WAN links",
+    "On every interface"
+   ],
+   "correctIndex": 0,
+   "explanation": "Extended ACLs match source, destination and port so unwanted traffic can be stopped early.",
+   "wrong": [
+    "",
+    "That is the guideline for standard ACLs.",
+    "It can be placed wherever it fits.",
+    "That is unnecessary and complex."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "What is at the end of every ACL by default?",
+   "options": [
+    "An implicit permit any",
+    "An implicit log entry",
+    "An implicit deny any",
+    "Nothing; unmatched traffic is allowed"
+   ],
+   "correctIndex": 2,
+   "explanation": "Traffic not matched by any permit statement is dropped.",
+   "wrong": [
+    "ACLs deny by default.",
+    "There is no implicit logging.",
+    "",
+    "Unmatched traffic is denied."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "Which wildcard mask matches a /24 network such as 192.168.1.0?",
+   "options": [
+    "255.255.255.0",
+    "0.0.0.0",
+    "0.0.0.255",
+    "255.255.255.255"
+   ],
+   "correctIndex": 2,
+   "explanation": "A wildcard mask is the inverse of the subnet mask; 0 bits must match and 1 bits are ignored.",
+   "wrong": [
+    "That is the subnet mask, not the wildcard.",
+    "That matches a single host.",
+    "",
+    "That matches any address."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "Which ACL entry permits only the host 10.1.1.10?",
+   "options": [
+    "access-list 10 permit host 10.1.1.10",
+    "access-list 10 permit 10.1.1.10 0.0.0.255",
+    "access-list 10 permit any",
+    "access-list 10 deny host 10.1.1.10"
+   ],
+   "correctIndex": 0,
+   "explanation": "The host keyword is shorthand for a 0.0.0.0 wildcard mask.",
+   "wrong": [
+    "",
+    "That permits the whole /24.",
+    "That permits all sources.",
+    "That blocks the host."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "Which command applies ACL 101 to an interface for inbound traffic?",
+   "options": [
+    "access-class 101 in",
+    "ip access-list 101 in",
+    "apply acl 101 inbound",
+    "ip access-group 101 in"
+   ],
+   "correctIndex": 3,
+   "explanation": "ip access-group links an access list to an interface and direction.",
+   "wrong": [
+    "access-class is used on VTY lines.",
+    "That creates or edits a named ACL.",
+    "That is not valid IOS syntax.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "Which command applies a standard ACL to restrict which sources may reach the VTY lines?",
+   "options": [
+    "ip access-group",
+    "access-class",
+    "login access",
+    "transport acl"
+   ],
+   "correctIndex": 1,
+   "explanation": "Under line vty, access-class filters management connections by source address.",
+   "wrong": [
+    "That applies an ACL to an interface.",
+    "",
+    "That is not valid IOS syntax.",
+    "That is not valid IOS syntax."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.7",
+   "question": "What does DHCP snooping do?",
+   "options": [
+    "Encrypts DHCP leases",
+    "Blocks DHCP server responses on untrusted ports to stop rogue servers",
+    "Assigns static addresses to hosts by listening to DHCP exchanges and writing the results to a table",
+    "Blocks all DHCP traffic"
+   ],
+   "correctIndex": 1,
+   "explanation": "Only trusted ports may send DHCP offers and acks; the feature also builds a binding table.",
+   "wrong": [
+    "DHCP snooping does not encrypt.",
+    "",
+    "Snooping does not assign addresses; it blocks rogue servers.",
+    "Legitimate DHCP is allowed."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.7",
+   "question": "Dynamic ARP inspection (DAI) relies on which table to validate ARP packets?",
+   "options": [
+    "The routing table",
+    "The VLAN database",
+    "The CAM table only",
+    "The DHCP snooping binding table"
+   ],
+   "correctIndex": 3,
+   "explanation": "DAI checks that the IP-to-MAC pairs in ARP packets match trusted bindings.",
+   "wrong": [
+    "ARP validation uses address bindings.",
+    "That lists VLANs.",
+    "That maps MACs to ports.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.7",
+   "question": "What happens by default when port security detects a violation in shutdown mode?",
+   "options": [
+    "The port is placed in the err-disabled state",
+    "Offending frames are dropped but the port stays up",
+    "The switch reloads",
+    "The MAC address is added to the allowed list"
+   ],
+   "correctIndex": 0,
+   "explanation": "Shutdown mode, the default, disables the port until it is manually recovered.",
+   "wrong": [
+    "",
+    "That is restrict or protect mode.",
+    "A violation affects the port, not the switch.",
+    "Violating addresses are not allowed."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.7",
+   "question": "Which port-security setting remembers learned MAC addresses and adds them to the running configuration?",
+   "options": [
+    "Static",
+    "Dynamic",
+    "Sticky",
+    "Maximum"
+   ],
+   "correctIndex": 2,
+   "explanation": "switchport port-security mac-address sticky stores dynamically learned addresses as secure entries.",
+   "wrong": [
+    "Static addresses are typed manually.",
+    "Dynamic addresses are lost when the switch reloads.",
+    "",
+    "Maximum limits the number of addresses."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.7",
+   "question": "Which attack does port security primarily help to mitigate?",
+   "options": [
+    "SQL injection",
+    "Phishing",
+    "MAC address flooding",
+    "Cross-site scripting"
+   ],
+   "correctIndex": 2,
+   "explanation": "Limiting MAC addresses per port stops an attacker overflowing the CAM table.",
+   "wrong": [
+    "That is a web application attack.",
+    "That targets users.",
+    "",
+    "That targets web pages."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.8",
+   "question": "In AAA, which function records what a user did, for example commands entered?",
+   "options": [
+    "Accounting",
+    "Authentication",
+    "Authorization",
+    "Administration"
+   ],
+   "correctIndex": 0,
+   "explanation": "Accounting tracks session activity for auditing and billing.",
+   "wrong": [
+    "",
+    "That verifies identity.",
+    "That determines allowed actions.",
+    "That is not an AAA function."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.8",
+   "question": "Which protocol is an open standard for network access AAA that uses UDP?",
+   "options": [
+    "TACACS+",
+    "LDAP",
+    "SNMP",
+    "RADIUS"
+   ],
+   "correctIndex": 3,
+   "explanation": "RADIUS combines authentication and authorization and encrypts only the password in the packet.",
+   "wrong": [
+    "TACACS+ is Cisco-developed and uses TCP.",
+    "That is a directory protocol.",
+    "That monitors devices.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.8",
+   "question": "Which AAA protocol encrypts the entire packet body and separates authentication from authorization?",
+   "options": [
+    "RADIUS",
+    "TACACS+",
+    "Kerberos",
+    "NTP"
+   ],
+   "correctIndex": 1,
+   "explanation": "TACACS+ gives finer control, for example per-command authorization, and uses TCP port 49.",
+   "wrong": [
+    "RADIUS encrypts only the password field.",
+    "",
+    "Kerberos is a ticket-based authentication system.",
+    "That synchronises time."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.9",
+   "question": "Which wireless security protocol uses SAE (Simultaneous Authentication of Equals) in personal mode?",
+   "options": [
+    "WPA2",
+    "WPA3",
+    "WEP",
+    "WPA"
+   ],
+   "correctIndex": 1,
+   "explanation": "WPA3-Personal replaces the PSK exchange with SAE, resisting offline dictionary attacks.",
+   "wrong": [
+    "WPA2-Personal uses a pre-shared key handshake.",
+    "",
+    "WEP is obsolete and broken.",
+    "WPA uses TKIP and is obsolete."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.9",
+   "question": "Which encryption protocol does WPA2 use?",
+   "options": [
+    "TKIP",
+    "RC4 with a static key",
+    "DES",
+    "AES-CCMP"
+   ],
+   "correctIndex": 3,
+   "explanation": "WPA2 requires CCMP based on AES; TKIP was used by original WPA.",
+   "wrong": [
+    "That is the original WPA cipher.",
+    "That describes WEP.",
+    "DES is not used by Wi-Fi security.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.9",
+   "question": "Why is WEP considered insecure?",
+   "options": [
+    "It has weak RC4 key handling that can be cracked quickly",
+    "It uses AES with short keys",
+    "It requires a RADIUS server that cannot be secured, so the keys are exposed to anyone on the network",
+    "It only works on 5 GHz"
+   ],
+   "correctIndex": 0,
+   "explanation": "WEP's short initialisation vectors allow keys to be recovered with captured traffic.",
+   "wrong": [
+    "",
+    "WEP uses RC4.",
+    "WEP has no such requirement; its weakness is RC4 key handling.",
+    "WEP worked on 2.4 GHz."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Net-Security",
+   "objective": "5.10",
+   "question": "Which Layer 2 security option on a WLC provides WPA2 with a shared passphrase for a small office?",
+   "options": [
+    "WPA2 with 802.1X",
+    "Open authentication",
+    "WPA2 with PSK",
+    "WEP"
+   ],
+   "correctIndex": 2,
+   "explanation": "PSK mode uses one shared passphrase for all clients; Enterprise mode uses 802.1X.",
+   "wrong": [
+    "That authenticates users with a RADIUS server.",
+    "That has no security.",
+    "",
+    "That is obsolete."
+   ]
+  }
+ ]
+}

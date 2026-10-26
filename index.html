@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file: blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https: http://localhost:* http://127.0.0.1:* http://[::1]:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CERT//TERMINAL</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="crt"></div><canvas id="confetti"></canvas><div id="toast" class="toast h" role="status" aria-live="polite"></div>
+
+<div id="welcome" class="modal h"><div class="box">
+  <h2>System_Initialize</h2>
+  <p><span class="c">MISSION:</span> Daily micro-learning with spaced repetition. Tracks: Security+, CCNA, AWS Cloud Practitioner, Linux+, CISSP, Cloud, Software Engineering, Automation &amp; Scripting (CLI → PowerShell → Python), and English / French / Spanish for tech work.</p>
+  <p><span class="c">TRAIN:</span> Daily session · Review queue · 7 drills in the Arcade · Incident Response · Boss Battle every 7th session · Helpdesk Simulator and Interview Simulator with AI grading · Writing Lab · 🔊 pronunciation · 📚 Learn-more links on every question · Notebook · AI Tutor.</p>
+  <div class="box amber mt small"><b class="a">SETUP</b><ol style="margin:6px 0 0;padding-left:18px"><li>Open <b>SETTINGS</b> and pick an AI provider and paste its API key (optional, the app works offline with a built-in bank).</li><li>Hit <b>START TODAY'S SESSION</b> on the dashboard.</li></ol></div>
+  <div class="right mt"><button class="btn" data-click="app.dismissWelcome()">Acknowledge</button></div>
+</div></div>
+
+<div class="wrap">
+<header class="top">
+  <div><h1>CERT//TERMINAL<span class="cur"></span></h1><div class="tiny c">certs · cloud · automation · languages · v11</div></div>
+  <nav id="nav" aria-label="Primary navigation">
+    <button data-v="dash" data-click="app.showView('dash')">DASH</button>
+    <button data-v="cov" data-click="app.showView('cov')">COVERAGE</button>
+    <button data-v="library" data-click="app.showView('library')">LIBRARY</button>
+    <button data-v="tutor" data-click="app.showView('tutor')">AI TUTOR</button>
+    <button data-v="settings" data-click="app.showView('settings')">SETTINGS</button>
+  </nav>
+  <div class="chips"><span class="a" title="Streak">🔥 <b id="h-streak">0</b></span><span class="g"><b id="h-xp">0</b> XP</span><span class="c">[ <span id="h-rank">INIT</span> ]</span></div>
+</header>
+
+<main id="main-content" tabindex="-1">
+  <section id="v-dash"></section>
+
+  <section id="v-cov" class="h"></section>
+
+  <section id="v-library" class="h">
+    <div class="box mb">
+      <h2>Study_Library</h2>
+      <input id="lib-q" placeholder="Search ports, commands, attacks, acronyms…" data-input="app.libFilter()" aria-label="Search library">
+      <div class="row mt"><button class="btn cyan sm" data-click="app.genLesson()" id="lesson-btn">AI DEEP-DIVE: TODAY'S TOPIC</button><span class="tiny dim">Needs an AI provider key · cached after generation</span></div>
+      <div id="lesson" class="mt"></div>
+    </div>
+    <div id="lib-body"></div>
+  </section>
+
+  <section id="v-tutor" class="h">
+    <div class="box">
+      <h2>AI_Tutor</h2>
+      <div id="chat" class="chat"><div class="msg m small">Ask me anything about Security+ or CCNA. I keep answers short and exam-focused.</div></div>
+      <div class="row mt" id="chips"></div>
+      <div class="row mt"><textarea id="chat-in" rows="2" placeholder="e.g. Explain the difference between IDS and IPS with an example" data-keydown="event.preventDefault();app.tutorSend()" data-key="Enter" data-key-shift="no"></textarea><button class="btn" data-click="app.tutorSend()" id="chat-btn">Send</button></div>
+    </div>
+  </section>
+
+  <section id="v-settings" class="h box">
+    <h2>Configuration</h2>
+    <div class="grid g2">
+      <div>
+        <label for="cfg-prov">AI provider</label>
+        <select id="cfg-prov" data-change="app.provChange()"></select>
+        <div id="cfg-base-wrap" class="h"><label for="cfg-base" class="mt">Base URL</label><input id="cfg-base" placeholder="https://…" autocomplete="off" spellcheck="false"></div>
+        <label for="cfg-key" class="mt" id="cfg-key-label">API key</label>
+        <div class="row"><input type="password" id="cfg-key" placeholder="" autocomplete="off" class="grow"><button class="btn sm cyan" data-click="app.toggleKey()">SHOW</button></div>
+        <div class="mt"><label style="color:var(--text)"><input type="checkbox" id="cfg-remember-key"> Remember direct API key in this browser</label></div>
+        <p class="tiny dim" id="cfg-key-note"></p>
+        <label for="cfg-model" class="mt">Model</label>
+        <div class="row"><input id="cfg-model" class="grow" list="models" placeholder="model name" autocomplete="off" spellcheck="false"><datalist id="models"></datalist><button class="btn sm cyan" data-click="app.loadModels()">LOAD MODELS</button></div>
+        <p class="tiny dim" id="cfg-prov-note"></p>
+        <div class="row mt"><button class="btn" data-click="app.saveSettings()">Save</button><button class="btn cyan" data-click="app.testKey()">Test connection</button><button class="btn amber" data-click="app.clearKey()">Clear key</button></div>
+        <div id="cfg-test" class="tiny mt"></div>
+      </div>
+      <div>
+        <label for="cfg-diff">Difficulty</label>
+        <select id="cfg-diff"><option value="Normal">Normal</option><option value="Hard">Hard (tougher AI questions, −10 XP per wrong answer, hints cost double)</option></select>
+        <div class="mt"><label style="color:var(--text)"><input type="checkbox" id="cfg-adapt"> Adaptive: every 3rd session targets my weakest domain</label></div>
+        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-sound"> Sound effects</label></div>
+        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-verify"> Fact-check AI questions before a session (one extra API call; replaces questions the checker rejects)</label></div>
+        <label for="cfg-secver" class="mt">Security+ exam version</label><select id="cfg-secver" data-change="app.setSecVer(this.value)"><option value="V8">V8 (SY0-801, expected launch on or around 17 Nov 2026)</option><option value="V7">V7 (SY0-701, retires 11 Jun 2027)</option></select><p class="tiny dim">Sets the exam domain weights, the objective list used for Coverage, and the version named in AI prompts. Most curated questions apply to both versions and are mapped to each version's own objective numbers. AI questions already cached were written for whichever version was active at the time.</p>
+        <label for="cfg-exam" class="mt">Exam / target date (optional, shows a countdown)</label><input type="date" id="cfg-exam">
+        <label class="mt">Flagged content (questions you reported are hidden from future sessions)</label>
+        <div id="flag-list" class="box" style="padding:8px 12px"></div>
+        <div class="row mt"><button class="btn cyan sm" data-click="app.copyFlagReport()">Copy report for review</button></div>
+        <label class="mt">Question packs (your own or shared question files)</label>
+        <div id="pack-list" class="small"></div>
+        <div class="row mt"><button class="btn cyan sm" data-click="$('pack-imp').click()">Import pack (.json / .csv)</button><input type="file" id="pack-imp" class="h" accept=".json,.csv,text/csv,application/json" data-change="app.importPack(event)"><button class="btn sm" data-click="app.downloadExamplePack()">Example pack</button><button class="btn sm" data-click="app.exportCachePack()">Export my AI cache</button></div>
+        <p class="tiny dim">Packs add multiple-choice and performance questions to daily sessions, drills and exams, offline. Imported questions are only as good as their author: use ⚑ Report on anything wrong.</p>
+        <label class="mt">Progress data (API key is never exported)</label>
+        <div class="row"><button class="btn cyan sm" data-click="app.exportData()">Export JSON</button><button class="btn cyan sm" data-click="$('imp').click()">Import JSON</button><input type="file" id="imp" class="h" accept=".json" data-change="app.importData(event)"><button class="btn red sm" data-click="app.resetData()">Factory reset</button></div>
+      </div>
+    </div>
+    <div class="grid g2 mt">
+      <div>
+        <h2>Backup_&amp;_Sync</h2>
+        <label for="sync-pass">Passphrase (encrypts backups and cloud sync)</label>
+        <input type="password" id="sync-pass" autocomplete="new-password" placeholder="something long you will remember">
+        <div><label style="color:var(--text)"><input type="checkbox" id="sync-remember" data-change="app.rememberPass()"> Remember on this device (stored like the API key)</label></div>
+        <p class="tiny dim">Forget it and encrypted backups cannot be recovered. API keys are never included in a backup.</p>
+        <div class="row mt"><button class="btn cyan sm" data-click="app.backupNow()">Back up now (file)</button><button class="btn cyan sm" data-click="$('bk-imp').click()">Restore from file</button><input type="file" id="bk-imp" class="h" accept=".ctbak,.json" data-change="app.restoreFile(event)"></div>
+        <label class="mt">Automatic backup to a file you choose (Chrome / Edge)</label>
+        <div class="row"><button class="btn sm" data-click="app.linkBackupFile()">Choose backup file…</button><button class="btn sm h" id="bk-resume" data-click="app.resumeBackup()">Resume</button><button class="btn sm red h" id="bk-unlink" data-click="app.unlinkBackupFile()">Stop</button></div>
+        <p class="tiny dim" id="bk-file-status"></p>
+        <p class="tiny dim">Tip: choose a file inside Google Drive, OneDrive or Dropbox and your other devices get it too.</p>
+      </div>
+      <div>
+        <h2>Cloud_Sync</h2>
+        <p class="tiny dim">Uses your own proxy Worker (see proxy/README.md) and the "My own proxy" settings above. Your data is encrypted here before upload, so the server only stores ciphertext.</p>
+        <div class="row"><button class="btn cyan sm" data-click="app.syncNow()">Sync now</button></div>
+        <div><label style="color:var(--text)"><input type="checkbox" id="sync-auto" data-change="app.setAutoSync()"> Sync when the app opens and after each session</label></div>
+        <p class="tiny dim" id="bk-sync-status"></p>
+        <h2 class="mt">Offline_&amp;_Install</h2>
+        <div id="off-status"></div>
+        <div class="row mt"><button class="btn cyan sm h" id="btn-install" data-click="app.installApp()">Install app</button><button class="btn cyan sm" id="btn-py" data-click="app.downloadPython()">Download Python for offline use</button><button class="btn sm" data-click="app.persistStorage()">Keep my data</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-session" class="h">
+    <div class="sess-bar"><span id="sess-progress" class="c b">[ -- ]</span><span id="sess-label" class="dim hide-sm"></span><span class="grow"></span><span id="sess-xp" class="g">+0 XP</span><button class="btn sm red" data-click="app.pauseSession()">PAUSE</button></div>
+    <div id="sess-loading" class="center pad"><span class="cur big"></span><p id="sess-loading-text" class="c pulse">Generating curriculum payload…</p></div>
+    <div id="sess-body" class="h"><div id="step-area"></div></div>
+  </section>
+
+  <section id="v-results" class="h"></section>
+</main>
+<footer>CERT//TERMINAL v11 · <span id="sys-date"></span></footer>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/syllabus.js"></script>
+<script src="js/offline-content.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/content-v5.js"></script>
+<script src="js/python.js"></script>
+<script src="js/pbq.js"></script>
+<script src="js/packs.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/app.js"></script>
+<script src="js/events.js"></script>
+</body>
+</html>
+

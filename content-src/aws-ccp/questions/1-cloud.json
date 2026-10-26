@@ -1,0 +1,524 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.1",
+   "question": "A startup wants to avoid buying servers in advance and instead pay only for the compute it uses each month. Which cloud advantage does this describe?",
+   "options": [
+    "Increase the speed of hardware refresh",
+    "Stop spending money on data-centre locations",
+    "Go global in minutes",
+    "Trade fixed expense for variable expense"
+   ],
+   "correctIndex": 3,
+   "explanation": "Instead of large upfront capital purchases, the cloud lets you pay as you consume.",
+   "wrong": [
+    "The cloud removes hardware refresh rather than speeding it up.",
+    "That is a related benefit but not about how costs are paid.",
+    "That concerns deploying in many Regions quickly.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.1",
+   "question": "A company expects traffic spikes during a sale but does not know how many servers it will need. Which cloud benefit helps most?",
+   "options": [
+    "Fixed pricing for all services, so the cost of the peak week is known well in advance",
+    "Elasticity, scaling capacity up and down to match demand",
+    "Manual hardware provisioning",
+    "Guaranteed zero downtime"
+   ],
+   "correctIndex": 1,
+   "explanation": "Resources can be added or removed automatically so you do not have to guess capacity.",
+   "wrong": [
+    "Cloud pricing is usage-based, and fixed pricing does not provide elasticity.",
+    "",
+    "The cloud automates provisioning.",
+    "No provider can guarantee that."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.1",
+   "question": "Which statement describes the economies-of-scale advantage of the AWS Cloud?",
+   "options": [
+    "Each customer receives a dedicated data centre at no cost once its monthly usage passes a set threshold",
+    "AWS aggregates usage from many customers, which lowers the price per unit",
+    "Prices rise as more customers join",
+    "Customers must buy hardware in bulk"
+   ],
+   "correctIndex": 1,
+   "explanation": "Because many customers share the infrastructure, AWS can pass volume savings on as lower pay-as-you-go prices.",
+   "wrong": [
+    "Capacity is shared and not free.",
+    "",
+    "Scale tends to reduce prices.",
+    "The cloud avoids upfront hardware purchases."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.1",
+   "question": "A development team launches new test environments in minutes instead of waiting weeks for hardware. Which advantage does this show?",
+   "options": [
+    "Benefit from massive economies of scale",
+    "Stop guessing capacity",
+    "Trade variable expense for fixed expense",
+    "Increase speed and agility"
+   ],
+   "correctIndex": 3,
+   "explanation": "On-demand resources let teams experiment faster and shorten time to market.",
+   "wrong": [
+    "That is about price per unit.",
+    "That is about right-sizing for demand.",
+    "The cloud trades fixed for variable, not the reverse.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.1",
+   "question": "Which benefit of the AWS Cloud lets a company serve users in several countries with low latency?",
+   "options": [
+    "Go global in minutes by deploying in multiple Regions",
+    "Using a single central data centre for every user, so that all traffic travels over one network",
+    "Buying private submarine cables",
+    "Moving all users to one Region"
+   ],
+   "correctIndex": 0,
+   "explanation": "AWS Regions around the world let you place applications close to customers quickly.",
+   "wrong": [
+    "",
+    "That increases latency for distant users.",
+    "Customers do not need to build network infrastructure.",
+    "That does not reduce latency worldwide."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.1",
+   "question": "What does high availability mean in the context of the cloud?",
+   "options": [
+    "Using the cheapest possible instance type in a single location so that the running cost stays low",
+    "Backing up data once a year",
+    "Running workloads so they keep operating despite failures of individual components",
+    "Restricting access to one administrator"
+   ],
+   "correctIndex": 2,
+   "explanation": "Redundancy across Availability Zones keeps services running when a component or facility fails.",
+   "wrong": [
+    "Cost is separate from availability, and one location is a single point of failure.",
+    "Backups address recovery, not continuous operation.",
+    "",
+    "Access control is a security matter."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.1",
+   "question": "A company no longer wants to spend staff time racking servers and maintaining cooling and power. Which AWS Cloud benefit applies?",
+   "options": [
+    "Increase the speed of hardware refresh",
+    "Go global in minutes",
+    "Stop spending money running and maintaining data centres",
+    "Trade fixed expense for variable expense, so that capital costs become a monthly usage charge"
+   ],
+   "correctIndex": 2,
+   "explanation": "AWS operates the facilities, so customers focus on applications instead of infrastructure upkeep.",
+   "wrong": [
+    "Customers do not manage hardware refresh in the cloud.",
+    "That concerns geographic reach.",
+    "",
+    "That concerns how costs are paid, not removing data-centre labour."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.2",
+   "question": "Which AWS Well-Architected Framework pillar focuses on protecting data, systems and assets?",
+   "options": [
+    "Security",
+    "Reliability",
+    "Performance efficiency",
+    "Operational excellence"
+   ],
+   "correctIndex": 0,
+   "explanation": "The security pillar covers identity, data protection, detection and incident response.",
+   "wrong": [
+    "",
+    "Reliability concerns recovering from failures and meeting demand.",
+    "That concerns using resources efficiently.",
+    "That concerns running and monitoring systems."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.2",
+   "question": "Which Well-Architected pillar is about recovering from failures and meeting demand?",
+   "options": [
+    "Cost optimization",
+    "Sustainability",
+    "Security",
+    "Reliability"
+   ],
+   "correctIndex": 3,
+   "explanation": "Reliability covers fault tolerance, recovery planning and scaling to meet changes in demand.",
+   "wrong": [
+    "That concerns avoiding unnecessary spend.",
+    "That concerns minimising environmental impact.",
+    "That concerns protection of data and systems.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.2",
+   "question": "How many pillars does the AWS Well-Architected Framework have?",
+   "options": [
+    "Three",
+    "Six",
+    "Five",
+    "Eight"
+   ],
+   "correctIndex": 1,
+   "explanation": "The pillars are operational excellence, security, reliability, performance efficiency, cost optimization and sustainability.",
+   "wrong": [
+    "There are more than three.",
+    "",
+    "That was the count before sustainability was added.",
+    "The framework has six pillars."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.2",
+   "question": "A team designs a system so that no single component failure causes an outage. Which design principle is this?",
+   "options": [
+    "Tightly couple all components",
+    "Design for failure by removing single points of failure",
+    "Use one large, well-protected server for everything to keep the design simple and easy to manage",
+    "Disable monitoring to save cost"
+   ],
+   "correctIndex": 1,
+   "explanation": "Architectures should assume components will fail and keep running through redundancy.",
+   "wrong": [
+    "Tight coupling spreads failures.",
+    "",
+    "One server is a single point of failure.",
+    "Monitoring supports operations and reliability."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.2",
+   "question": "Which design principle encourages building loosely coupled components, for example with queues between services?",
+   "options": [
+    "Hard-code every dependency",
+    "Run all services on one large server so that they can communicate without any network delay",
+    "Avoid using APIs",
+    "Decouple components so they can scale and fail independently"
+   ],
+   "correctIndex": 3,
+   "explanation": "Loose coupling means a failure or spike in one part has limited impact on others.",
+   "wrong": [
+    "That creates tight coupling.",
+    "That couples them tightly and creates a single point of failure.",
+    "APIs are a common way to decouple.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.2",
+   "question": "The Well-Architected pillar 'Sustainability' is mainly concerned with what?",
+   "options": [
+    "Minimising the environmental impact of running workloads",
+    "Reducing the cost of data transfer",
+    "Protecting data and systems from unauthorised access and detecting security events quickly",
+    "Increasing the number of Regions used"
+   ],
+   "correctIndex": 0,
+   "explanation": "It encourages efficient resource use and reducing energy consumption.",
+   "wrong": [
+    "",
+    "That falls under cost optimization.",
+    "That is the security pillar.",
+    "More Regions do not define sustainability."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.2",
+   "question": "Which AWS tool helps review workloads against Well-Architected best practices?",
+   "options": [
+    "AWS Artifact",
+    "AWS Budgets",
+    "AWS Well-Architected Tool",
+    "AWS CloudTrail"
+   ],
+   "correctIndex": 2,
+   "explanation": "It guides you through questions on each pillar and recommends improvements.",
+   "wrong": [
+    "That provides compliance reports.",
+    "That tracks costs against thresholds.",
+    "",
+    "That records API activity."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.3",
+   "question": "Which migration strategy moves an application to the cloud with no changes, sometimes called lift and shift?",
+   "options": [
+    "Refactor",
+    "Retire",
+    "Rehost",
+    "Repurchase"
+   ],
+   "correctIndex": 2,
+   "explanation": "Rehosting moves workloads as they are, typically the fastest migration path.",
+   "wrong": [
+    "Refactoring re-architects the application to use cloud-native features.",
+    "Retiring decommissions applications that are no longer needed.",
+    "",
+    "Repurchasing replaces the application with a SaaS product."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.3",
+   "question": "A company decides to replace its on-premises CRM with a SaaS CRM product. Which of the six R's is this?",
+   "options": [
+    "Repurchase",
+    "Rehost",
+    "Replatform",
+    "Retain"
+   ],
+   "correctIndex": 0,
+   "explanation": "Repurchasing means moving to a different product, often SaaS.",
+   "wrong": [
+    "",
+    "That moves the same application unchanged.",
+    "That makes small optimisations when moving.",
+    "That keeps the application where it is."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.3",
+   "question": "Which migration strategy re-architects an application to take advantage of cloud-native features such as serverless?",
+   "options": [
+    "Rehost",
+    "Retire",
+    "Retain",
+    "Refactor"
+   ],
+   "correctIndex": 3,
+   "explanation": "Refactoring changes the architecture, usually for scalability or agility gains.",
+   "wrong": [
+    "That does not change the architecture.",
+    "That removes the application.",
+    "That keeps the application unchanged on premises.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.3",
+   "question": "Which AWS framework provides guidance organised into perspectives such as business, people, governance, platform, security and operations?",
+   "options": [
+    "AWS Well-Architected Framework",
+    "AWS Cloud Adoption Framework",
+    "AWS Shared Responsibility Model",
+    "AWS Marketplace"
+   ],
+   "correctIndex": 1,
+   "explanation": "The CAF helps organisations plan and manage cloud adoption across six perspectives.",
+   "wrong": [
+    "That is organised into pillars for workload design.",
+    "",
+    "That divides security duties.",
+    "That is a catalogue of third-party software."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.3",
+   "question": "Which AWS service helps transfer very large amounts of data to AWS when network transfer would take too long?",
+   "options": [
+    "Amazon CloudFront",
+    "AWS Snowball",
+    "AWS Direct Connect",
+    "Amazon Route 53"
+   ],
+   "correctIndex": 1,
+   "explanation": "Snow family devices are shipped physical appliances that move bulk data to and from AWS.",
+   "wrong": [
+    "That is a content delivery network.",
+    "",
+    "That provides a dedicated network link but takes time to provision.",
+    "That is a DNS service."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.3",
+   "question": "Which service helps migrate databases to AWS with minimal downtime?",
+   "options": [
+    "AWS Snowmobile",
+    "Amazon Athena",
+    "AWS Config",
+    "AWS Database Migration Service"
+   ],
+   "correctIndex": 3,
+   "explanation": "DMS replicates data while the source database stays operational.",
+   "wrong": [
+    "That is an exabyte-scale physical transfer service.",
+    "That queries data in S3 with SQL.",
+    "That tracks resource configuration.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.4",
+   "question": "Which term describes moving from large upfront purchases of hardware to paying monthly for usage?",
+   "options": [
+    "Shifting capital expenditure to operational expenditure",
+    "Shifting operational expenditure to capital expenditure",
+    "Increasing total cost of ownership",
+    "Fixed-price licensing"
+   ],
+   "correctIndex": 0,
+   "explanation": "CapEx is upfront investment in assets; OpEx is ongoing pay-as-you-go spending.",
+   "wrong": [
+    "",
+    "That is the reverse.",
+    "The aim is typically to lower it.",
+    "Cloud usage is metered."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.4",
+   "question": "What does total cost of ownership (TCO) include when comparing on-premises with AWS?",
+   "options": [
+    "Only the price of the servers",
+    "Only the AWS monthly bill",
+    "Hardware, facilities, power, staff, maintenance and licensing costs",
+    "Only the purchase price of the servers and the network cables that connect them"
+   ],
+   "correctIndex": 2,
+   "explanation": "TCO compares the full cost of running infrastructure, not just the purchase price.",
+   "wrong": [
+    "That ignores most ongoing costs.",
+    "On-premises costs must also be counted.",
+    "",
+    "TCO includes facilities, power, staff, maintenance and licensing as well."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.4",
+   "question": "Which AWS tool estimates the cost of running a planned architecture before it is deployed?",
+   "options": [
+    "AWS Cost Explorer",
+    "AWS Budgets",
+    "AWS Pricing Calculator",
+    "AWS Trusted Advisor"
+   ],
+   "correctIndex": 2,
+   "explanation": "You select services and usage, and the calculator estimates the monthly cost.",
+   "wrong": [
+    "That analyses past and current spending.",
+    "That alerts when spending crosses a threshold.",
+    "",
+    "That provides best-practice recommendations."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.4",
+   "question": "Right-sizing is a cloud cost practice that involves what?",
+   "options": [
+    "Matching instance types and sizes to actual workload requirements",
+    "Buying the largest instance available",
+    "Running instances at around 5 percent utilisation to leave plenty of headroom for rare peaks",
+    "Leaving unused resources running"
+   ],
+   "correctIndex": 0,
+   "explanation": "Choosing resources that fit the usage avoids paying for unused capacity.",
+   "wrong": [
+    "",
+    "That wastes money.",
+    "That wastes money; right-sizing matches capacity to actual use.",
+    "Unused resources add cost."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.4",
+   "question": "Which cloud economics concept refers to the cost savings gained by paying only for resources while they run?",
+   "options": [
+    "Prepaid hardware leasing",
+    "Perpetual licensing",
+    "Fixed annual contracts for everything",
+    "Pay-as-you-go pricing"
+   ],
+   "correctIndex": 3,
+   "explanation": "Metered usage means resources that are stopped do not accrue compute charges.",
+   "wrong": [
+    "That is not how the cloud is metered.",
+    "That is a one-time purchase model.",
+    "Many services are billed on usage.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Cloud",
+   "objective": "1.4",
+   "question": "A company wants to understand cost savings from automation and reduced operational effort in the cloud. What kind of benefit is this?",
+   "options": [
+    "Higher hardware depreciation",
+    "Operational cost savings from managed services and automation",
+    "An increased need for administrators to manage servers, patches and backups by hand",
+    "Longer procurement times"
+   ],
+   "correctIndex": 1,
+   "explanation": "Managed services reduce undifferentiated work like patching and backups.",
+   "wrong": [
+    "Hardware is not owned in the cloud.",
+    "",
+    "Managed services reduce administrative work.",
+    "The cloud shortens procurement."
+   ]
+  }
+ ]
+}

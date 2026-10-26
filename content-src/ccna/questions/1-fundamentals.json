@@ -1,0 +1,864 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.1",
+   "question": "Which device forwards traffic between different IP networks by examining destination IP addresses?",
+   "options": [
+    "Layer 2 switch",
+    "Hub",
+    "Router",
+    "Access point"
+   ],
+   "correctIndex": 2,
+   "explanation": "A router makes forwarding decisions at Layer 3 using its routing table to move packets between networks.",
+   "wrong": [
+    "A Layer 2 switch forwards frames within a network using MAC addresses.",
+    "A hub repeats electrical signals out every port with no intelligence.",
+    "",
+    "An access point bridges wireless clients to a wired network but does not route between IP networks."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.1",
+   "question": "A switch receives a frame whose destination MAC address is not in its MAC address table. What does the switch do?",
+   "options": [
+    "Floods the frame out all ports except the one it arrived on",
+    "Drops the frame",
+    "Sends it back out the ingress port",
+    "Sends an ARP request on behalf of the sender to learn which port the destination is connected to"
+   ],
+   "correctIndex": 0,
+   "explanation": "Unknown unicast frames are flooded to every other port in the VLAN until the destination replies and is learned.",
+   "wrong": [
+    "",
+    "Switches do not drop unknown unicast frames; they flood them.",
+    "A switch never sends a frame out the port it came in on.",
+    "Switches do not generate ARP on behalf of hosts."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.1",
+   "question": "Which device type combines traditional firewall filtering with deep packet inspection, application awareness and an intrusion prevention engine?",
+   "options": [
+    "Layer 3 switch",
+    "Wireless LAN controller",
+    "Packet-filtering router with an ACL",
+    "Next-generation firewall"
+   ],
+   "correctIndex": 3,
+   "explanation": "An NGFW adds application visibility, IPS and threat intelligence to stateful filtering.",
+   "wrong": [
+    "A Layer 3 switch routes between VLANs but is not a security inspection platform.",
+    "A WLC manages access points.",
+    "A basic ACL looks only at header fields and has no application awareness.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.1",
+   "question": "What is the main function of a wireless LAN controller (WLC) in a lightweight access point deployment?",
+   "options": [
+    "Provide DHCP leases to every AP only",
+    "Centrally manage and configure the access points",
+    "Replace the need for switches",
+    "Route traffic to the internet"
+   ],
+   "correctIndex": 1,
+   "explanation": "A WLC provides centralised configuration, RF management, roaming and policy for lightweight APs.",
+   "wrong": [
+    "DHCP is a separate service; central management is the WLC's role.",
+    "",
+    "APs still connect through the wired switch network.",
+    "Routing is performed by routers or Layer 3 switches."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.1",
+   "question": "Power over Ethernet (PoE) is most commonly used to do what?",
+   "options": [
+    "Increase the speed of a link",
+    "Deliver power to devices such as IP phones and access points over the Ethernet cable",
+    "Encrypt traffic on a link",
+    "Extend the maximum copper cable length to 500 m by powering a repeater inside each switch port"
+   ],
+   "correctIndex": 1,
+   "explanation": "PoE sends power on the same twisted-pair cable as data, removing the need for a separate power outlet.",
+   "wrong": [
+    "PoE does not change data rate.",
+    "",
+    "PoE is power delivery, not security.",
+    "PoE delivers power; copper Ethernet remains limited to about 100 m."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.2",
+   "question": "Which campus design uses access, distribution and core layers?",
+   "options": [
+    "Two-tier collapsed core",
+    "Spine-leaf",
+    "Point-to-point WAN",
+    "Three-tier architecture"
+   ],
+   "correctIndex": 3,
+   "explanation": "The three-tier hierarchy separates user access, policy and aggregation, and high-speed core transport.",
+   "wrong": [
+    "Collapsed core merges distribution and core into one layer.",
+    "Spine-leaf is a data-centre fabric where every leaf connects to every spine.",
+    "That is a link type, not a campus hierarchy.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.2",
+   "question": "In a spine-leaf topology, which statement is true?",
+   "options": [
+    "Every leaf switch connects to every spine switch",
+    "Spine switches connect directly to end hosts",
+    "Leaf switches connect directly to each other",
+    "Spine switches connect to a single leaf only"
+   ],
+   "correctIndex": 0,
+   "explanation": "Full leaf-to-spine connectivity gives predictable, equal-hop paths between any two leaf switches.",
+   "wrong": [
+    "",
+    "Hosts attach to leaf switches.",
+    "Leaves connect only to spines.",
+    "Each spine connects to all leaves."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.2",
+   "question": "A small office has a single device that provides routing, switching, wireless access and a firewall. Which network type is this?",
+   "options": [
+    "Spine-leaf",
+    "Three-tier campus",
+    "SOHO network",
+    "MPLS WAN"
+   ],
+   "correctIndex": 2,
+   "explanation": "Small office/home office networks often use one integrated device for all functions.",
+   "wrong": [
+    "That is a data-centre design.",
+    "That uses separate layered devices for a large site.",
+    "",
+    "That is a provider WAN service."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.2",
+   "question": "What is the main benefit of a two-tier (collapsed core) campus design for a medium-sized site?",
+   "options": [
+    "It removes the need for an access layer",
+    "It guarantees there is no single point of failure because the distribution and core roles are combined",
+    "Fewer devices and lower cost because distribution and core are combined",
+    "It increases the number of layers"
+   ],
+   "correctIndex": 2,
+   "explanation": "Collapsing the core into the distribution layer reduces hardware and complexity when scale does not justify three tiers.",
+   "wrong": [
+    "Access switches are still required for endpoints.",
+    "Redundancy still has to be designed in.",
+    "",
+    "It reduces layers from three to two."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.3",
+   "question": "Which fiber type is best suited to long distances, such as several kilometres between buildings?",
+   "options": [
+    "Single-mode fiber",
+    "Multimode fiber",
+    "Unshielded twisted pair",
+    "Coaxial cable"
+   ],
+   "correctIndex": 0,
+   "explanation": "Single-mode fiber has a very small core carrying one light path, giving low attenuation over long distances.",
+   "wrong": [
+    "",
+    "Multimode is used for shorter runs, typically inside a building or campus.",
+    "UTP copper is limited to about 100 m.",
+    "Coax is not used for modern Ethernet backbones."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.3",
+   "question": "What is the maximum recommended length of a copper Ethernet segment such as 1000BASE-T?",
+   "options": [
+    "10 metres",
+    "500 metres",
+    "1 kilometre",
+    "100 metres"
+   ],
+   "correctIndex": 3,
+   "explanation": "Twisted-pair Ethernet specifies a 100 m channel length from switch port to device.",
+   "wrong": [
+    "That is far shorter than the standard.",
+    "That exceeds the copper specification.",
+    "That distance requires fiber.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.3",
+   "question": "Which cable type is normally required to connect two switches together on older equipment without Auto-MDIX?",
+   "options": [
+    "Straight-through cable",
+    "Crossover cable",
+    "Rollover cable",
+    "Coaxial cable"
+   ],
+   "correctIndex": 1,
+   "explanation": "Like devices (switch to switch) needed transmit and receive pairs crossed; Auto-MDIX now handles this automatically.",
+   "wrong": [
+    "Straight-through is for unlike devices such as switch to PC.",
+    "",
+    "A rollover cable is for console access.",
+    "Coax is not used for Ethernet switch links."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.3",
+   "question": "A rollover (console) cable is used for what purpose?",
+   "options": [
+    "Connect two switches over a trunk",
+    "Connect a PC to a device's console port for management",
+    "Provide PoE to an access point",
+    "Link a router to the ISP over fiber"
+   ],
+   "correctIndex": 1,
+   "explanation": "The console port provides out-of-band management access and uses a rollover/console cable.",
+   "wrong": [
+    "Trunks use Ethernet cables.",
+    "",
+    "PoE uses Ethernet cabling with PoE-capable ports.",
+    "That uses a fiber connection."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.4",
+   "question": "A switch port shows a rising count of late collisions. What is the most likely cause?",
+   "options": [
+    "An incorrect default gateway configured on the host that is connected to the switch port",
+    "A wrong NTP server",
+    "An expired DHCP lease",
+    "Duplex mismatch between the port and the connected device"
+   ],
+   "correctIndex": 3,
+   "explanation": "Late collisions in a full-duplex-capable network commonly indicate one side is half duplex and the other full duplex.",
+   "wrong": [
+    "That affects routing, not collisions.",
+    "Time settings do not cause collisions.",
+    "Lease expiry affects addressing, not link-layer collisions.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.4",
+   "question": "Which interface counter most directly indicates bad frames caused by cabling or interference?",
+   "options": [
+    "CRC errors",
+    "Output queue drops",
+    "Giants only",
+    "Last input time"
+   ],
+   "correctIndex": 0,
+   "explanation": "A frame whose checksum fails the cyclic redundancy check was damaged in transit, often by a faulty cable or EMI.",
+   "wrong": [
+    "",
+    "Queue drops indicate congestion.",
+    "Giants are oversized frames, a different problem.",
+    "That is a timestamp, not an error counter."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.4",
+   "question": "An interface reports 'up, line protocol down'. What does this most likely mean?",
+   "options": [
+    "The interface has been administratively shut down by an engineer and the port is unplugged at the far end now",
+    "The cable is unplugged",
+    "The physical layer is up but Layer 2 is not working, for example a keepalive or encapsulation problem",
+    "The interface has no IP address"
+   ],
+   "correctIndex": 2,
+   "explanation": "The first 'up' is Layer 1 and the second is Layer 2; a mismatch there points to the data-link layer.",
+   "wrong": [
+    "An administratively shut interface shows 'administratively down', not 'up'.",
+    "An unplugged cable shows the interface down.",
+    "",
+    "A missing IP does not change the line protocol status."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.5",
+   "question": "Which feature does TCP provide that UDP does not?",
+   "options": [
+    "Lower header overhead",
+    "Support for broadcast delivery to every host, which UDP cannot do because it keeps no connection state",
+    "Reliable, ordered delivery using acknowledgements and retransmission",
+    "Connectionless operation"
+   ],
+   "correctIndex": 2,
+   "explanation": "TCP is connection-oriented with sequencing, acknowledgements and flow control; UDP is best-effort.",
+   "wrong": [
+    "UDP has the smaller header.",
+    "UDP can be sent to broadcast addresses; TCP cannot.",
+    "",
+    "That describes UDP."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.5",
+   "question": "Which application typically uses UDP because timeliness matters more than perfect delivery?",
+   "options": [
+    "Voice over IP media streams",
+    "Web page download over HTTPS",
+    "File transfer with FTP",
+    "Email delivery with SMTP"
+   ],
+   "correctIndex": 0,
+   "explanation": "Real-time audio tolerates small losses but not retransmission delay, so UDP (with RTP) is used.",
+   "wrong": [
+    "",
+    "HTTPS uses TCP.",
+    "FTP uses TCP for reliable delivery.",
+    "SMTP uses TCP."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.5",
+   "question": "What is the purpose of the three-way handshake in TCP?",
+   "options": [
+    "Encrypt the session",
+    "Resolve a hostname to an IP",
+    "Assign an IP address and default gateway to the client before the session begins",
+    "Establish a connection and synchronise sequence numbers"
+   ],
+   "correctIndex": 3,
+   "explanation": "SYN, SYN-ACK and ACK set up the session and agree initial sequence numbers.",
+   "wrong": [
+    "Encryption is provided by TLS, not the handshake.",
+    "That is DNS.",
+    "That is DHCP.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.6",
+   "question": "How many usable host addresses are available in a /26 IPv4 subnet?",
+   "options": [
+    "64",
+    "62",
+    "30",
+    "126"
+   ],
+   "correctIndex": 1,
+   "explanation": "A /26 leaves 6 host bits: 2^6 = 64 addresses, minus the network and broadcast addresses gives 62.",
+   "wrong": [
+    "64 is the total address count before subtracting the network and broadcast addresses.",
+    "",
+    "30 usable hosts is a /27.",
+    "126 usable hosts is a /25."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.6",
+   "question": "What is the network address of the host 192.168.10.77/26?",
+   "options": [
+    "192.168.10.0",
+    "192.168.10.64",
+    "192.168.10.76",
+    "192.168.10.128"
+   ],
+   "correctIndex": 1,
+   "explanation": "A /26 uses blocks of 64 in the last octet; 77 falls in the block starting at 64.",
+   "wrong": [
+    "That is the block starting at 0, which covers 0-63.",
+    "",
+    "76 is not a multiple of the 64-address block size.",
+    "That block starts at 128 and covers 128-191."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.6",
+   "question": "What is the broadcast address of the subnet 172.16.5.0/23?",
+   "options": [
+    "172.16.4.255",
+    "172.16.5.0",
+    "172.16.6.255",
+    "172.16.5.255"
+   ],
+   "correctIndex": 3,
+   "explanation": "A /23 spans two /24 blocks, 172.16.4.0-172.16.5.255, so the broadcast is 172.16.5.255.",
+   "wrong": [
+    "That is the last address of the first /24 within the /23.",
+    "That is inside the subnet, not its broadcast.",
+    "That would belong to the next /23.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.6",
+   "question": "Which subnet mask corresponds to /28?",
+   "options": [
+    "255.255.255.240",
+    "255.255.255.224",
+    "255.255.255.248",
+    "255.255.255.192"
+   ],
+   "correctIndex": 0,
+   "explanation": "A /28 has 28 network bits; the last octet has 4 bits set, 11110000 = 240.",
+   "wrong": [
+    "",
+    "That is /27.",
+    "That is /29.",
+    "That is /26."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.6",
+   "question": "A network needs at least 50 usable host addresses per subnet. What is the smallest subnet (longest prefix) that satisfies this?",
+   "options": [
+    "/27",
+    "/25",
+    "/26",
+    "/28"
+   ],
+   "correctIndex": 2,
+   "explanation": "A /26 provides 62 usable hosts; a /27 provides only 30.",
+   "wrong": [
+    "A /27 gives only 30 usable addresses.",
+    "A /25 works but is larger than necessary at 126 usable hosts.",
+    "",
+    "A /28 gives only 14 usable addresses."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.6",
+   "question": "How many subnets are created when 192.168.1.0/24 is divided into /27 subnets?",
+   "options": [
+    "4",
+    "16",
+    "8",
+    "32"
+   ],
+   "correctIndex": 2,
+   "explanation": "Borrowing 3 bits from the host portion gives 2^3 = 8 subnets, each with 30 usable hosts.",
+   "wrong": [
+    "4 subnets would need only 2 borrowed bits (/26).",
+    "16 subnets would need 4 borrowed bits (/28).",
+    "",
+    "32 subnets would need 5 borrowed bits (/29)."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.7",
+   "question": "Which of the following is a private IPv4 address range defined by RFC 1918?",
+   "options": [
+    "172.16.0.0 to 172.31.255.255",
+    "172.32.0.0 to 172.63.255.255",
+    "169.254.0.0 to 169.254.255.255",
+    "192.169.0.0 to 192.169.255.255"
+   ],
+   "correctIndex": 0,
+   "explanation": "RFC 1918 reserves 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 for private use.",
+   "wrong": [
+    "",
+    "172.32.0.0 and above is public address space.",
+    "That is the APIPA link-local range, not RFC 1918.",
+    "Only 192.168.0.0/16 is private; 192.169.x.x is public."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.7",
+   "question": "Why are private IPv4 addresses used inside enterprise networks?",
+   "options": [
+    "They are faster than public addresses because routers process them without a routing table lookup",
+    "They are encrypted automatically",
+    "They are required for IPv6 operation",
+    "They conserve public addresses and are not routable on the internet"
+   ],
+   "correctIndex": 3,
+   "explanation": "Private ranges can be reused by many organisations and are translated with NAT when reaching the internet.",
+   "wrong": [
+    "Address type does not change speed.",
+    "Addressing does not provide encryption.",
+    "IPv6 uses its own address space.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.8",
+   "question": "Which IPv6 address is the shortest valid form of 2001:0db8:0000:0000:0000:0000:0000:0001?",
+   "options": [
+    "2001:db8:0:0:1",
+    "2001:db8::1",
+    "2001::db8::1",
+    "2001:db8:1"
+   ],
+   "correctIndex": 1,
+   "explanation": "Leading zeros are dropped and one run of consecutive zero groups is replaced by '::'.",
+   "wrong": [
+    "That has too few groups; '::' is needed to show the omitted zeros.",
+    "",
+    "'::' may appear only once in an address.",
+    "That omits groups without '::' and is not valid."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.8",
+   "question": "How many bits are in an IPv6 address?",
+   "options": [
+    "32",
+    "128",
+    "64",
+    "256"
+   ],
+   "correctIndex": 1,
+   "explanation": "IPv6 addresses are 128 bits written as eight 16-bit hexadecimal groups.",
+   "wrong": [
+    "That is the size of an IPv4 address.",
+    "",
+    "A /64 prefix is typical, but the address is 128 bits.",
+    "IPv6 addresses are not 256 bits."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.8",
+   "question": "A typical IPv6 LAN subnet uses which prefix length?",
+   "options": [
+    "/48",
+    "/32",
+    "/128",
+    "/64"
+   ],
+   "correctIndex": 3,
+   "explanation": "A /64 leaves 64 bits for the interface identifier, which SLAAC requires.",
+   "wrong": [
+    "A /48 is a typical site allocation, split into many /64 subnets.",
+    "A /32 is a typical ISP allocation.",
+    "A /128 identifies a single host address.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.9",
+   "question": "Which IPv6 address type begins with FE80::/10 and is valid only on the local link?",
+   "options": [
+    "Link-local",
+    "Global unicast",
+    "Unique local",
+    "Multicast"
+   ],
+   "correctIndex": 0,
+   "explanation": "Link-local addresses are automatically assigned to interfaces and are not routed.",
+   "wrong": [
+    "",
+    "Global unicast addresses are routable and begin with 2000::/3.",
+    "Unique local addresses use FC00::/7.",
+    "Multicast addresses begin with FF00::/8."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.9",
+   "question": "Which IPv6 address range is used for global unicast addresses?",
+   "options": [
+    "FE80::/10",
+    "FF00::/8",
+    "2000::/3",
+    "::1/128"
+   ],
+   "correctIndex": 2,
+   "explanation": "Currently assigned global unicast addresses fall in 2000::/3, with most starting with 2 or 3.",
+   "wrong": [
+    "That is link-local.",
+    "That is multicast.",
+    "",
+    "That is the loopback address."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.9",
+   "question": "IPv6 does not use broadcast. What does it use instead for one-to-many communication such as neighbour discovery?",
+   "options": [
+    "Anycast only",
+    "Unicast flooding",
+    "Multicast",
+    "Directed broadcast"
+   ],
+   "correctIndex": 2,
+   "explanation": "IPv6 relies on multicast groups, for example solicited-node multicast, instead of broadcast.",
+   "wrong": [
+    "Anycast delivers to the nearest of several nodes, not to all.",
+    "Flooding is not an IPv6 mechanism.",
+    "",
+    "IPv6 has no broadcast."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.10",
+   "question": "Which Windows command shows a host's IP address, subnet mask and default gateway?",
+   "options": [
+    "ipconfig",
+    "ifconfig",
+    "netstat -rn",
+    "nslookup"
+   ],
+   "correctIndex": 0,
+   "explanation": "ipconfig displays the TCP/IP configuration of the interfaces; ipconfig /all adds DNS and DHCP details.",
+   "wrong": [
+    "",
+    "ifconfig is the legacy Linux/macOS equivalent.",
+    "That displays the routing table, not the interface configuration.",
+    "That queries DNS."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.10",
+   "question": "A host receives the address 169.254.12.45 and cannot reach other networks. What most likely happened?",
+   "options": [
+    "The DHCP server assigned a public address from the ISP, which is why internal hosts cannot be reached",
+    "The host has a static RFC 1918 address",
+    "The default gateway is set to 0.0.0.0",
+    "The host could not reach a DHCP server and assigned itself an APIPA address"
+   ],
+   "correctIndex": 3,
+   "explanation": "169.254.0.0/16 addresses are self-assigned link-local addresses when DHCP fails.",
+   "wrong": [
+    "169.254.0.0/16 is the self-assigned link-local range.",
+    "169.254.x.x is not an RFC 1918 range.",
+    "That is not what the address indicates.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.11",
+   "question": "Which three 2.4 GHz Wi-Fi channels are non-overlapping in North America?",
+   "options": [
+    "1, 2 and 3",
+    "1, 6 and 11",
+    "3, 7 and 10",
+    "2, 5 and 8"
+   ],
+   "correctIndex": 1,
+   "explanation": "Channels 1, 6 and 11 are spaced far enough apart to avoid overlapping frequencies.",
+   "wrong": [
+    "Adjacent channels overlap heavily.",
+    "",
+    "These overlap with each other.",
+    "These overlap with their neighbours."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.11",
+   "question": "What does the SSID identify?",
+   "options": [
+    "The MAC address of the AP",
+    "The name of a wireless network",
+    "The encryption key",
+    "The radio frequency band"
+   ],
+   "correctIndex": 1,
+   "explanation": "The Service Set Identifier is the human-readable network name broadcast by an access point.",
+   "wrong": [
+    "That is the BSSID.",
+    "",
+    "The key is separate from the SSID.",
+    "The band is a separate setting."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.11",
+   "question": "Which statement about the 5 GHz band compared with 2.4 GHz is correct?",
+   "options": [
+    "It travels farther through walls",
+    "It has fewer channels",
+    "It is shared with microwave ovens and cordless phones, which makes it noisier but able to reach farther",
+    "It offers more non-overlapping channels and typically less interference but shorter range"
+   ],
+   "correctIndex": 3,
+   "explanation": "Higher frequencies carry more data and have more channels but attenuate faster through obstacles.",
+   "wrong": [
+    "Lower frequencies, not 5 GHz, penetrate better.",
+    "5 GHz has more channels.",
+    "Microwave interference affects 2.4 GHz, and 5 GHz has shorter range.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.12",
+   "question": "How do containers differ from virtual machines?",
+   "options": [
+    "Containers share the host operating system kernel, while each VM runs its own guest OS",
+    "Containers each run a full separate OS",
+    "Containers each require their own hypervisor and a full guest operating system for every instance",
+    "Containers cannot be isolated"
+   ],
+   "correctIndex": 0,
+   "explanation": "Containers are lighter because they isolate processes on a shared kernel instead of emulating full hardware.",
+   "wrong": [
+    "",
+    "That describes virtual machines.",
+    "That describes virtual machines, not containers.",
+    "They are isolated using namespaces and cgroups."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.12",
+   "question": "What is a Type 1 hypervisor?",
+   "options": [
+    "Software running inside a guest VM",
+    "A hypervisor that runs as an application on Windows",
+    "Software that runs directly on the physical hardware",
+    "A physical switch feature"
+   ],
+   "correctIndex": 2,
+   "explanation": "Bare-metal hypervisors such as ESXi run without a host OS; Type 2 runs on top of a general-purpose OS.",
+   "wrong": [
+    "That is not a hypervisor.",
+    "That is Type 2.",
+    "",
+    "A hypervisor is not a switch feature."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.12",
+   "question": "What does a VRF (virtual routing and forwarding) allow on a single router?",
+   "options": [
+    "Multiple physical routers in one chassis only",
+    "Encryption of routing updates",
+    "Multiple independent routing tables",
+    "Automatic DHCP assignment"
+   ],
+   "correctIndex": 2,
+   "explanation": "VRFs separate routing domains so overlapping address space can coexist on one device.",
+   "wrong": [
+    "VRFs are logical, not physical.",
+    "VRFs do not encrypt.",
+    "",
+    "VRFs do not provide DHCP."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.13",
+   "question": "How does a switch build its MAC address table?",
+   "options": [
+    "By learning the source MAC address of frames arriving on each port",
+    "By reading the destination MAC address of each frame and recording the port it should be sent out of",
+    "By querying the DHCP server",
+    "By running a routing protocol"
+   ],
+   "correctIndex": 0,
+   "explanation": "The switch records source MAC and ingress port, then ages entries out after inactivity.",
+   "wrong": [
+    "",
+    "Learning uses the source address.",
+    "Switches learn dynamically.",
+    "That builds routing tables, not MAC tables."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Fundamentals",
+   "objective": "1.13",
+   "question": "What is the default MAC address table aging time on most Cisco switches?",
+   "options": [
+    "30 seconds",
+    "3600 seconds",
+    "They never age",
+    "300 seconds"
+   ],
+   "correctIndex": 3,
+   "explanation": "Dynamic MAC entries are removed after 300 seconds of inactivity by default.",
+   "wrong": [
+    "That is too short.",
+    "That is longer than the default.",
+    "Dynamic entries do age out.",
+    ""
+   ]
+  }
+ ]
+}

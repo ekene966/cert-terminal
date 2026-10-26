@@ -1,0 +1,628 @@
+{
+ "format": "cert-terminal-pack",
+ "version": 1,
+ "name": "Starter pack 1 (31 questions)",
+ "reviewed": false,
+ "questions": [
+  {
+   "type": "mcq",
+   "track": "Security+",
+   "domain": "Concepts",
+   "question": "Which principle says users should be given only the permissions they need to do their job?",
+   "options": [
+    "Least privilege",
+    "Separation of duties",
+    "Defense in depth",
+    "Implicit deny"
+   ],
+   "correctIndex": 0,
+   "explanation": "Least privilege limits access to the minimum required, which reduces the damage from mistakes and compromised accounts.",
+   "wrong": [
+    "",
+    "Separation of duties splits a critical task between people.",
+    "Defense in depth layers multiple controls.",
+    "Implicit deny blocks anything not explicitly allowed; it is a rule style, not a permission-scoping principle."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Security+",
+   "domain": "Concepts",
+   "question": "A company requires two different employees to approve every wire transfer over a set amount. Which concept does this describe?",
+   "options": [
+    "Least privilege",
+    "Separation of duties",
+    "Job rotation",
+    "Mandatory vacation"
+   ],
+   "correctIndex": 1,
+   "explanation": "No single person can complete the whole sensitive task, which reduces fraud risk.",
+   "wrong": [
+    "",
+    "",
+    "Job rotation moves people between roles to expose fraud over time.",
+    "Mandatory vacation forces absence so irregularities surface."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Security+",
+   "domain": "Threats",
+   "question": "An attacker tries one or two very common passwords against thousands of accounts to avoid lockouts. Which attack is this?",
+   "options": [
+    "Brute force against one account",
+    "Credential stuffing",
+    "Password spraying",
+    "Rainbow table attack"
+   ],
+   "correctIndex": 2,
+   "explanation": "Password spraying tries a few common passwords across many accounts, staying under lockout thresholds.",
+   "wrong": [
+    "Brute force hammers one account with many guesses and trips lockouts.",
+    "Credential stuffing replays username and password pairs leaked from other breaches.",
+    "",
+    "Rainbow tables reverse stolen password hashes offline."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Security+",
+   "domain": "Threats",
+   "question": "An attacker types SQL syntax into a web form field and reads data from the database. Which control best prevents this?",
+   "options": [
+    "Disabling ICMP",
+    "Longer user passwords",
+    "Adding a CAPTCHA",
+    "Parameterized queries"
+   ],
+   "correctIndex": 3,
+   "explanation": "Parameterized queries keep user input as data instead of executable SQL, which stops injection at the source.",
+   "wrong": [
+    "ICMP has nothing to do with SQL injection.",
+    "Password length does not stop injected input.",
+    "A CAPTCHA slows bots but does not sanitize input.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Security+",
+   "domain": "Architecture",
+   "question": "Which device sits inline and can drop malicious traffic as it is detected?",
+   "options": [
+    "IPS",
+    "IDS",
+    "Network tap",
+    "Honeypot"
+   ],
+   "correctIndex": 0,
+   "explanation": "An intrusion prevention system is placed inline and can block traffic; an IDS only alerts.",
+   "wrong": [
+    "",
+    "An IDS monitors and alerts but does not block.",
+    "A tap copies traffic for monitoring.",
+    "A honeypot is a decoy system."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Security+",
+   "domain": "Architecture",
+   "question": "Servers that must be reachable from the internet are best placed in which network zone?",
+   "options": [
+    "The internal user LAN",
+    "A DMZ (screened subnet)",
+    "An air-gapped segment",
+    "The management VLAN"
+   ],
+   "correctIndex": 1,
+   "explanation": "A DMZ isolates public-facing servers so a compromise does not give direct access to the internal network.",
+   "wrong": [
+    "Internal LAN placement exposes internal hosts if the server is breached.",
+    "",
+    "An air-gapped segment has no network path to the internet.",
+    "Management networks should not be internet-facing."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Security+",
+   "domain": "Operations",
+   "question": "In the incident response process, which phase comes immediately after containment?",
+   "options": [
+    "Preparation",
+    "Lessons learned",
+    "Eradication",
+    "Detection"
+   ],
+   "correctIndex": 2,
+   "explanation": "After the incident is contained, the cause (malware, accounts, vulnerabilities) is removed, then systems are recovered.",
+   "wrong": [
+    "Preparation happens before incidents.",
+    "Lessons learned comes last.",
+    "",
+    "Detection happens before containment."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Security+",
+   "domain": "Operations",
+   "question": "A critical vulnerability affects an internal server that cannot be patched for 30 days. What is the best interim action?",
+   "options": [
+    "Ignore it until the patch window",
+    "Turn off the vulnerability scanner",
+    "Accept the risk without documenting it",
+    "Apply compensating controls such as segmentation or virtual patching"
+   ],
+   "correctIndex": 3,
+   "explanation": "Compensating controls reduce exposure until the real fix, and the exception should be documented.",
+   "wrong": [
+    "Ignoring a critical finding leaves the exposure open.",
+    "Disabling the scanner hides the problem.",
+    "Risk acceptance needs documentation and approval.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Security+",
+   "domain": "Governance",
+   "question": "How is annualized loss expectancy (ALE) calculated?",
+   "options": [
+    "SLE × ARO",
+    "Asset value × ARO",
+    "Exposure factor × ARO",
+    "SLE + ARO"
+   ],
+   "correctIndex": 0,
+   "explanation": "ALE = single loss expectancy × annualized rate of occurrence. SLE itself is asset value × exposure factor.",
+   "wrong": [
+    "",
+    "Asset value × exposure factor gives SLE, not ALE.",
+    "Exposure factor alone is a percentage of loss.",
+    "The terms are multiplied, not added."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Security+",
+   "domain": "Governance",
+   "question": "Which metric describes the maximum amount of data loss, measured in time, that an organization can tolerate?",
+   "options": [
+    "RTO",
+    "RPO",
+    "MTTR",
+    "MTBF"
+   ],
+   "correctIndex": 1,
+   "explanation": "The recovery point objective sets how far back you can restore, for example 4 hours of data.",
+   "wrong": [
+    "RTO is the target time to restore service.",
+    "",
+    "MTTR is the mean time to repair.",
+    "MTBF is the mean time between failures."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "CCNA",
+   "domain": "Fundamentals",
+   "question": "Which OSI layer is responsible for routing packets between different networks?",
+   "options": [
+    "Data Link",
+    "Transport",
+    "Network",
+    "Session"
+   ],
+   "correctIndex": 2,
+   "explanation": "Layer 3 uses logical (IP) addresses to forward packets between networks.",
+   "wrong": [
+    "Layer 2 moves frames within a local network.",
+    "Layer 4 handles end-to-end delivery and ports.",
+    "",
+    "The session layer manages dialogs."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "CCNA",
+   "domain": "Fundamentals",
+   "question": "How many usable host addresses are available in a /27 network?",
+   "options": [
+    "32",
+    "31",
+    "62",
+    "30"
+   ],
+   "correctIndex": 3,
+   "explanation": "A /27 leaves 5 host bits: 2^5 = 32 addresses, minus the network and broadcast addresses = 30.",
+   "wrong": [
+    "32 includes the network and broadcast addresses.",
+    "31 forgets to subtract both reserved addresses.",
+    "62 is the usable count for a /26.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "CCNA",
+   "domain": "Access",
+   "question": "What does IEEE 802.1Q add to an Ethernet frame on a trunk link?",
+   "options": [
+    "A VLAN tag",
+    "A second destination MAC",
+    "A TTL field",
+    "An STP root ID"
+   ],
+   "correctIndex": 0,
+   "explanation": "802.1Q inserts a 4-byte tag that carries the VLAN ID so one link can carry many VLANs.",
+   "wrong": [
+    "",
+    "",
+    "TTL is a Layer 3 field.",
+    "The STP root ID travels in BPDUs, not in every frame."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "CCNA",
+   "domain": "Access",
+   "question": "Which EtherChannel negotiation protocol is an open standard rather than Cisco proprietary?",
+   "options": [
+    "PAgP",
+    "LACP",
+    "DTP",
+    "VTP"
+   ],
+   "correctIndex": 1,
+   "explanation": "LACP (802.3ad/802.1AX) is the standard; PAgP is Cisco proprietary.",
+   "wrong": [
+    "PAgP is Cisco proprietary.",
+    "",
+    "DTP negotiates trunking, not EtherChannel.",
+    "VTP distributes VLAN information."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "CCNA",
+   "domain": "Connectivity",
+   "question": "A router learns the same prefix from two different routing protocols. Which route is installed?",
+   "options": [
+    "The one with the lower metric regardless of protocol",
+    "The one with the higher administrative distance",
+    "The one with the lower administrative distance",
+    "The most recently learned route"
+   ],
+   "correctIndex": 2,
+   "explanation": "Administrative distance ranks the trustworthiness of the source first; metrics are only compared within the same protocol.",
+   "wrong": [
+    "Metrics from different protocols are not comparable.",
+    "Higher AD means less trusted.",
+    "",
+    "Age is not used to choose between sources."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "CCNA",
+   "domain": "Connectivity",
+   "question": "What is the default administrative distance of OSPF?",
+   "options": [
+    "90",
+    "120",
+    "1",
+    "110"
+   ],
+   "correctIndex": 3,
+   "explanation": "OSPF = 110. EIGRP internal = 90, RIP = 120, static route = 1.",
+   "wrong": [
+    "90 is EIGRP internal.",
+    "120 is RIP.",
+    "1 is a static route.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "CCNA",
+   "domain": "Services",
+   "question": "Which technology lets many private hosts share one public IP address by using different port numbers?",
+   "options": [
+    "PAT (NAT overload)",
+    "Static NAT",
+    "Dynamic NAT with a pool",
+    "DHCP"
+   ],
+   "correctIndex": 0,
+   "explanation": "PAT maps many inside addresses to one outside address using unique source ports.",
+   "wrong": [
+    "",
+    "Static NAT is one-to-one.",
+    "Dynamic NAT maps one inside host to one pool address at a time.",
+    "DHCP assigns addresses; it does not translate them."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "CCNA",
+   "domain": "Net-Security",
+   "question": "Which switch feature stops a rogue DHCP server from handing out addresses?",
+   "options": [
+    "Port security",
+    "DHCP snooping",
+    "Dynamic ARP Inspection",
+    "BPDU guard"
+   ],
+   "correctIndex": 1,
+   "explanation": "DHCP snooping only allows server replies from trusted ports.",
+   "wrong": [
+    "Port security limits MAC addresses per port.",
+    "",
+    "DAI validates ARP packets.",
+    "BPDU guard protects STP."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "CCNA",
+   "domain": "Net-Security",
+   "question": "Which wildcard mask matches every address in 192.168.1.0/24 in an access list?",
+   "options": [
+    "255.255.255.0",
+    "0.0.255.255",
+    "0.0.0.255",
+    "255.255.255.255"
+   ],
+   "correctIndex": 2,
+   "explanation": "Wildcard bits of 0 must match and 1 are ignored, so 0.0.0.255 matches the first three octets and ignores the last.",
+   "wrong": [
+    "That is the subnet mask, which is the inverse of a wildcard mask.",
+    "0.0.255.255 would match a /16.",
+    "",
+    "All ones would match any address."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "AWS CCP",
+   "domain": "CCP-Cloud",
+   "question": "Which Well-Architected Framework pillar focuses on running workloads effectively and continually improving operations?",
+   "options": [
+    "Reliability",
+    "Cost optimization",
+    "Performance efficiency",
+    "Operational excellence"
+   ],
+   "correctIndex": 3,
+   "explanation": "Operational excellence covers operations as code, small frequent changes, learning from failures and keeping runbooks current.",
+   "wrong": [
+    "Reliability is about recovering from failure and meeting demand.",
+    "Cost optimization avoids unnecessary spend.",
+    "Performance efficiency is about using resources efficiently.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "AWS CCP",
+   "domain": "CCP-Sec",
+   "question": "Which AWS service manages users, groups, roles and permissions?",
+   "options": [
+    "AWS IAM",
+    "Amazon Inspector",
+    "AWS Shield",
+    "Amazon Macie"
+   ],
+   "correctIndex": 0,
+   "explanation": "IAM is the identity and access management service for controlling who can do what in AWS.",
+   "wrong": [
+    "",
+    "Inspector scans for vulnerabilities.",
+    "Shield protects against DDoS attacks.",
+    "Macie discovers sensitive data in S3."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "AWS CCP",
+   "domain": "CCP-Sec",
+   "question": "Which service uses machine learning to detect threats by analysing CloudTrail events, VPC Flow Logs and DNS logs?",
+   "options": [
+    "Amazon Macie",
+    "Amazon GuardDuty",
+    "AWS Artifact",
+    "AWS Config"
+   ],
+   "correctIndex": 1,
+   "explanation": "GuardDuty is the managed threat detection service.",
+   "wrong": [
+    "Macie finds sensitive data.",
+    "",
+    "Artifact provides compliance reports.",
+    "Config tracks resource configuration changes."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "AWS CCP",
+   "domain": "CCP-Tech",
+   "question": "Which service lets you run code in response to events without provisioning or managing servers?",
+   "options": [
+    "Amazon EC2",
+    "Amazon Lightsail",
+    "AWS Lambda",
+    "AWS Elastic Beanstalk"
+   ],
+   "correctIndex": 2,
+   "explanation": "Lambda is serverless compute: you upload code and pay for the time it runs.",
+   "wrong": [
+    "EC2 requires you to manage the instances.",
+    "Lightsail offers simple virtual servers.",
+    "",
+    "Elastic Beanstalk deploys applications on managed infrastructure that still runs on servers you can configure."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "AWS CCP",
+   "domain": "CCP-Tech",
+   "question": "Which service provides highly durable object storage?",
+   "options": [
+    "Amazon EBS",
+    "Amazon EFS",
+    "Amazon RDS",
+    "Amazon S3"
+   ],
+   "correctIndex": 3,
+   "explanation": "S3 stores objects and is designed for 99.999999999% (11 nines) durability.",
+   "wrong": [
+    "EBS provides block storage for EC2.",
+    "EFS is a shared file system.",
+    "RDS is a managed relational database.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "AWS CCP",
+   "domain": "CCP-Bill",
+   "question": "Which tool lets you view, analyse and forecast your AWS spending over time?",
+   "options": [
+    "AWS Cost Explorer",
+    "AWS Trusted Advisor",
+    "AWS Artifact",
+    "AWS Config"
+   ],
+   "correctIndex": 0,
+   "explanation": "Cost Explorer visualizes past costs and forecasts future usage.",
+   "wrong": [
+    "",
+    "Trusted Advisor gives best-practice checks.",
+    "Artifact provides compliance documents.",
+    "Config records configuration history."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Linux+",
+   "domain": "LX-Sys",
+   "question": "Which command shows whether the sshd service is running under systemd?",
+   "options": [
+    "service --list sshd",
+    "systemctl status sshd",
+    "lsmod sshd",
+    "chkconfig --kernel sshd"
+   ],
+   "correctIndex": 1,
+   "explanation": "systemctl status prints the unit's state, recent log lines and process information.",
+   "wrong": [
+    "Not a valid use of service.",
+    "",
+    "lsmod lists loaded kernel modules.",
+    "chkconfig is a legacy SysV tool."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Linux+",
+   "domain": "LX-Sec",
+   "question": "What is the symbolic form of the octal permission 640 on a file?",
+   "options": [
+    "rwxr-x---",
+    "rw-rw-r--",
+    "rw-r-----",
+    "r--r-----"
+   ],
+   "correctIndex": 2,
+   "explanation": "6 = rw- for the owner, 4 = r-- for the group, 0 = --- for others.",
+   "wrong": [
+    "That is 750.",
+    "That is 664.",
+    "",
+    "That is 440."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Linux+",
+   "domain": "LX-Sec",
+   "question": "Which command changes the owner of report.txt to alice?",
+   "options": [
+    "chmod alice report.txt",
+    "chgrp alice report.txt",
+    "usermod alice report.txt",
+    "chown alice report.txt"
+   ],
+   "correctIndex": 3,
+   "explanation": "chown changes the owning user (and optionally group).",
+   "wrong": [
+    "chmod changes permission bits.",
+    "chgrp changes the group.",
+    "usermod modifies user accounts.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Linux+",
+   "domain": "LX-Script",
+   "question": "In a Bash script, what does $? contain immediately after a command runs?",
+   "options": [
+    "The exit status of the last command",
+    "The process ID of the script",
+    "The number of arguments",
+    "The name of the script"
+   ],
+   "correctIndex": 0,
+   "explanation": "By convention 0 means success and any other value means failure.",
+   "wrong": [
+    "",
+    "The script's PID is $$.",
+    "The argument count is $#.",
+    "The script name is $0."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Linux+",
+   "domain": "LX-Trouble",
+   "question": "Which command lists listening TCP sockets together with the owning process?",
+   "options": [
+    "ip route",
+    "ss -ltnp",
+    "ping -c 4",
+    "df -h"
+   ],
+   "correctIndex": 1,
+   "explanation": "ss -l shows listening sockets, -t TCP, -n numeric, -p the process.",
+   "wrong": [
+    "ip route shows the routing table.",
+    "",
+    "ping tests reachability.",
+    "df shows disk usage."
+   ]
+  },
+  {
+   "type": "mcq",
+   "track": "Linux+",
+   "domain": "LX-Trouble",
+   "question": "Which command shows the last 100 lines of a log file and keeps printing new lines as they arrive?",
+   "options": [
+    "head -n 100 logfile",
+    "cat -f logfile",
+    "tail -n 100 -f logfile",
+    "less -100 logfile"
+   ],
+   "correctIndex": 2,
+   "explanation": "tail prints the end of a file and -f follows it as it grows.",
+   "wrong": [
+    "head shows the beginning.",
+    "cat does not have a follow option.",
+    "",
+    "less pages through a file; it does not print a fixed number of trailing lines."
+   ]
+  }
+ ]
+}

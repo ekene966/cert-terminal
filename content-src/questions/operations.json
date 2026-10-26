@@ -1,0 +1,2002 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "Removing unneeded services, changing default passwords and disabling unused ports on a new server are all examples of what?",
+   "options": [
+    "Penetration testing",
+    "Data masking",
+    "System hardening",
+    "Business impact analysis"
+   ],
+   "correctIndex": 2,
+   "explanation": "Hardening reduces the attack surface by removing or locking down anything not required.",
+   "wrong": [
+    "That simulates attacks to find weaknesses.",
+    "That obscures data values.",
+    "",
+    "That evaluates the effects of disruption."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "A configuration baseline is useful because it does what?",
+   "options": [
+    "Defines the approved secure settings so deviations can be detected",
+    "Eliminates the need for patching because settings are locked down",
+    "Guarantees that a system has no remaining vulnerabilities",
+    "Encrypts all network traffic leaving the configured system"
+   ],
+   "correctIndex": 0,
+   "explanation": "A baseline gives a known-good reference to configure and later audit systems against.",
+   "wrong": [
+    "",
+    "Baselines do not replace patching.",
+    "No baseline guarantees that.",
+    "Baselines define settings; they do not encrypt."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "Which tool monitors endpoints for malicious behaviour, records activity, and lets analysts isolate a host remotely?",
+   "options": [
+    "Network tap",
+    "Reverse proxy",
+    "Hardware security module",
+    "Endpoint detection and response"
+   ],
+   "correctIndex": 3,
+   "explanation": "EDR collects telemetry from endpoints, detects suspicious behaviour and provides response actions such as isolation.",
+   "wrong": [
+    "Taps copy network traffic and do not manage endpoints.",
+    "That fronts servers.",
+    "HSMs protect keys.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.5"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "An allow list (whitelist) of approved applications on a workstation primarily prevents which risk?",
+   "options": [
+    "Theft of the workstation's hardware components",
+    "Execution of unapproved or malicious software",
+    "Network latency between the workstation and servers",
+    "Power failure affecting the workstation during use"
+   ],
+   "correctIndex": 1,
+   "explanation": "Only listed applications may run, so unknown executables are blocked by default.",
+   "wrong": [
+    "That is a physical risk.",
+    "",
+    "Allow lists do not tune performance.",
+    "That is an availability risk unrelated to application control."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Threats",
+     "objective": "2.5"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "A security team wants to prevent unauthorised devices from joining the corporate LAN by checking health and identity before granting access. Which solution fits?",
+   "options": [
+    "Load balancer",
+    "Network access control",
+    "Proxy cache",
+    "SIEM"
+   ],
+   "correctIndex": 1,
+   "explanation": "NAC authenticates and assesses devices at connection time, quarantining those that do not comply.",
+   "wrong": [
+    "That distributes traffic.",
+    "",
+    "That stores web content.",
+    "A SIEM correlates logs; it does not gate network entry."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.5"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "Which email security mechanism lets a domain owner publish which servers are allowed to send mail for the domain?",
+   "options": [
+    "DKIM",
+    "TLS only",
+    "MX record",
+    "SPF"
+   ],
+   "correctIndex": 3,
+   "explanation": "Sender Policy Framework lists authorised sending servers in DNS so receivers can detect spoofed mail.",
+   "wrong": [
+    "DKIM signs messages cryptographically rather than listing senders.",
+    "TLS encrypts the transport and does not authorise senders.",
+    "An MX record says where to deliver mail for the domain, not who may send it.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.5"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "Which email mechanism adds a digital signature to outgoing messages that receivers verify using a public key in DNS?",
+   "options": [
+    "DKIM",
+    "SPF",
+    "S/MIME encryption only",
+    "POP3"
+   ],
+   "correctIndex": 0,
+   "explanation": "DomainKeys Identified Mail proves a message was authorised by the domain and was not altered in transit.",
+   "wrong": [
+    "",
+    "SPF checks the sending server IP, not a message signature.",
+    "S/MIME is user-level signing and encryption, a different mechanism.",
+    "POP3 is a mailbox retrieval protocol."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.5"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "A domain owner publishes a policy telling receivers what to do with mail that fails SPF and DKIM checks and asks for reports. Which standard is this?",
+   "options": [
+    "SMTP",
+    "IMAP",
+    "DMARC",
+    "DNSSEC"
+   ],
+   "correctIndex": 2,
+   "explanation": "DMARC builds on SPF and DKIM, setting policy (none, quarantine, reject) and providing reporting.",
+   "wrong": [
+    "SMTP is the mail transfer protocol.",
+    "IMAP retrieves mail.",
+    "",
+    "DNSSEC signs DNS records; it does not set mail policies."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.5"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "A host-based firewall on each laptop provides which benefit that a perimeter firewall cannot?",
+   "options": [
+    "It replaces antivirus",
+    "It filters traffic between other devices on the corporate LAN",
+    "Protection even when the laptop is on an untrusted network",
+    "It encrypts disk contents"
+   ],
+   "correctIndex": 2,
+   "explanation": "A host firewall travels with the device and filters traffic wherever it connects.",
+   "wrong": [
+    "They address different threats.",
+    "A host firewall protects only its own device.",
+    "",
+    "That is disk encryption."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Threats",
+     "objective": "2.5"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "A user clicks a link and the secure web gateway blocks it because the destination is categorised as malicious. Which function worked?",
+   "options": [
+    "URL and content filtering",
+    "Port mirroring",
+    "Network address translation",
+    "Link aggregation"
+   ],
+   "correctIndex": 0,
+   "explanation": "Web filtering blocks categories or reputations of sites to reduce exposure to threats.",
+   "wrong": [
+    "",
+    "That copies traffic to a monitor.",
+    "NAT rewrites addresses.",
+    "That bundles interfaces for bandwidth."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.5"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "A SIEM alert is triggered because many servers connect to a newly registered domain. A quick containment step that blocks it across the network is to add the domain to what?",
+   "options": [
+    "The allow list",
+    "The change calendar",
+    "The backup schedule",
+    "A DNS sinkhole or blocklist"
+   ],
+   "correctIndex": 3,
+   "explanation": "Blocking resolution of the malicious domain stops compromised hosts from reaching it.",
+   "wrong": [
+    "That would permit the traffic.",
+    "That lists scheduled changes.",
+    "That governs backups.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.5"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "Which wireless hardening step reduces risk from rogue and misconfigured access points?",
+   "options": [
+    "Broadcast the administrator password in the SSID so that staff can reconfigure access points easily",
+    "Use a wireless intrusion prevention system and disable unused features",
+    "Enable WEP for compatibility",
+    "Use the default administrator password"
+   ],
+   "correctIndex": 1,
+   "explanation": "WIPS detects rogue APs and attacks, and disabling WPS and unused options shrinks the attack surface.",
+   "wrong": [
+    "That would expose credentials to everyone nearby.",
+    "",
+    "WEP is broken.",
+    "Defaults are widely known."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "Which mobile device management (MDM) capability helps if an employee's phone holding corporate data is lost?",
+   "options": [
+    "Geofencing off",
+    "Remote wipe",
+    "Sideloading apps",
+    "Rooting the device"
+   ],
+   "correctIndex": 1,
+   "explanation": "MDM can erase corporate data from a lost or stolen device to prevent disclosure.",
+   "wrong": [
+    "That removes a control.",
+    "",
+    "Sideloading increases risk.",
+    "Rooting weakens security."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.2",
+   "question": "Why does a security team maintain an up-to-date asset inventory?",
+   "options": [
+    "It replaces the need for a firewall",
+    "It speeds up the internet connection by removing unused devices from the network and freeing bandwidth",
+    "It encrypts devices automatically",
+    "You cannot protect, patch or monitor systems you do not know exist"
+   ],
+   "correctIndex": 3,
+   "explanation": "An accurate inventory is the foundation for vulnerability management, licensing and incident response.",
+   "wrong": [
+    "Inventory is not a technical control.",
+    "An inventory records assets; it does not tune performance.",
+    "It only records them.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.2",
+   "question": "When a company retires old servers, which step best protects against data leakage?",
+   "options": [
+    "Sanitise or destroy the storage media and record the disposal",
+    "Throw the old drives away with the general office waste",
+    "Sell the servers to a reseller without erasing the drives",
+    "Quick-format the drives once and donate the servers to a school"
+   ],
+   "correctIndex": 0,
+   "explanation": "Proper media sanitisation and a documented chain of disposal prevent recovery of sensitive data.",
+   "wrong": [
+    "",
+    "Data could be recovered.",
+    "That exposes the data to the buyer.",
+    "A quick format leaves data recoverable."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.2",
+   "question": "Which concept tracks a device from purchase through use, maintenance and disposal?",
+   "options": [
+    "Data masking",
+    "Network segmentation",
+    "Asset lifecycle management",
+    "Penetration testing"
+   ],
+   "correctIndex": 2,
+   "explanation": "Tracking assets across their lifecycle ensures ownership, patching and secure disposal.",
+   "wrong": [
+    "That hides data values.",
+    "That divides networks.",
+    "",
+    "That tests for weaknesses."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.2",
+   "question": "An organisation tags each laptop with an owner, a classification and a location in a central database. Which practice is this?",
+   "options": [
+    "Sandboxing unknown software for testing",
+    "Tokenization of sensitive device data",
+    "Asset tracking and ownership assignment",
+    "Salting stored credentials against rainbow tables"
+   ],
+   "correctIndex": 2,
+   "explanation": "Assigning ownership and tracking location make it clear who is responsible for each asset.",
+   "wrong": [
+    "Sandboxing isolates code to observe it; it is not about tracking assets.",
+    "Tokenization substitutes data values.",
+    "",
+    "Salting randomises password hashes."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.2",
+   "question": "Software that is no longer supported by its vendor and receives no updates is called what, from an asset management point of view?",
+   "options": [
+    "End-of-life software",
+    "Beta software",
+    "Open-source software",
+    "Licensed software"
+   ],
+   "correctIndex": 0,
+   "explanation": "EOL software should be replaced or isolated because new vulnerabilities will remain unpatched.",
+   "wrong": [
+    "",
+    "Beta is pre-release.",
+    "Open source may be actively maintained.",
+    "Licensing says nothing about support status."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.2",
+   "question": "Enumerating which hardware, software and data an organisation owns is the first step toward what security goal?",
+   "options": [
+    "Lowering electricity costs",
+    "Removing the need for audits",
+    "Increasing wireless range",
+    "Knowing the attack surface to be defended"
+   ],
+   "correctIndex": 3,
+   "explanation": "An inventory reveals what must be protected and where exposure exists.",
+   "wrong": [
+    "That is not the primary goal.",
+    "Audits still require evidence.",
+    "Inventory does not affect signal.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "An authenticated vulnerability scan generally provides what advantage over an unauthenticated scan?",
+   "options": [
+    "It is always faster than an unauthenticated scan but less thorough",
+    "More accurate results because it can inspect installed software and configuration",
+    "It cannot detect missing patches or local configuration problems",
+    "It automatically exploits every vulnerability it finds so that the business impact can be proven to management"
+   ],
+   "correctIndex": 1,
+   "explanation": "With credentials, the scanner sees local settings and patches, reducing false positives and false negatives.",
+   "wrong": [
+    "Credentialed scans are usually more thorough.",
+    "",
+    "Detecting missing patches is a main strength.",
+    "Scanning identifies; it does not exploit."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "A vulnerability scan reports a missing patch, but the organisation has already applied a compensating control and documented risk acceptance. What is the best way to handle the finding?",
+   "options": [
+    "Delete the scan report so the finding no longer appears",
+    "Record it as an accepted or mitigated exception with review dates",
+    "Ignore it indefinitely without recording any justification, since the compensating control is already in place",
+    "Disable the scanner on that host to stop repeat findings"
+   ],
+   "correctIndex": 1,
+   "explanation": "Documented exceptions with owner approval and review prevent the same finding from being repeatedly raised without context.",
+   "wrong": [
+    "Records should not be destroyed to hide findings.",
+    "",
+    "Undocumented acceptance leaves no audit trail.",
+    "That removes visibility."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "Which process involves checking a vulnerability report against what is actually running to confirm that a scanner finding is real?",
+   "options": [
+    "Penetration of the scanner",
+    "Data classification",
+    "Failover testing",
+    "Vulnerability validation (confirming true positives)"
+   ],
+   "correctIndex": 3,
+   "explanation": "Validation removes false positives so remediation effort goes to genuine issues.",
+   "wrong": [
+    "That is not a process.",
+    "That labels data sensitivity.",
+    "That checks redundancy.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "A vulnerability has a CVSS score of 9.1 but exists on a system that is isolated with no external access and holds no sensitive data. How should it be prioritised?",
+   "options": [
+    "By combining the score with asset criticality and exposure, so it may be lower than the score alone suggests",
+    "Always first, because any score above 9 must be fixed before anything else regardless of exposure or asset value",
+    "Never remediate it, because an isolated system cannot be attacked at all",
+    "Alphabetically by hostname so every system is treated equally"
+   ],
+   "correctIndex": 0,
+   "explanation": "Risk-based prioritisation considers business context, not just the base score.",
+   "wrong": [
+    "",
+    "Context such as exposure and asset value can change urgency.",
+    "It still needs a plan and may need fixing later.",
+    "Prioritisation should be risk-based."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "A tester examines source code without running it to find insecure patterns. What is this called?",
+   "options": [
+    "Dynamic application security testing",
+    "Fuzzing",
+    "Static application security testing",
+    "Package monitoring"
+   ],
+   "correctIndex": 2,
+   "explanation": "SAST analyses code at rest for flaws before the program runs.",
+   "wrong": [
+    "DAST tests the running application from the outside.",
+    "Fuzzing feeds malformed input to a running program.",
+    "",
+    "That watches dependencies for new issues."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "Feeding large amounts of malformed or random input to a program to find crashes and flaws is known as what?",
+   "options": [
+    "Fingerprinting",
+    "Hashing",
+    "Fuzzing",
+    "Failover"
+   ],
+   "correctIndex": 2,
+   "explanation": "Fuzzing discovers bugs by supplying unexpected input and watching for failures.",
+   "wrong": [
+    "That identifies software and versions.",
+    "That produces digests.",
+    "",
+    "That switches to a standby system."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "Which software supply chain artefact lists the components and libraries used in an application so teams can see if a newly disclosed flaw affects them?",
+   "options": [
+    "Software bill of materials",
+    "Bill of lading",
+    "Data flow diagram",
+    "Certificate revocation list"
+   ],
+   "correctIndex": 0,
+   "explanation": "An SBOM inventories dependencies so vulnerable components can be located quickly.",
+   "wrong": [
+    "",
+    "That is a shipping document.",
+    "That shows how data moves.",
+    "That lists revoked certificates."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "What is the best action after a vendor releases a patch for a critical flaw affecting a production server?",
+   "options": [
+    "Deploy it immediately to every production system without testing so exposure is as short as possible",
+    "Wait a year in case of problems",
+    "Ignore it because the server is working",
+    "Test the patch, deploy it through change management, then rescan to verify"
+   ],
+   "correctIndex": 3,
+   "explanation": "Patches should be tested and approved, deployed in a controlled way, and validated afterwards.",
+   "wrong": [
+    "Untested patches can cause outages; use change management and verify afterwards.",
+    "Delay prolongs exposure.",
+    "A working server can still be exploited.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "Which factor most directly increases the urgency to patch an internet-facing vulnerability?",
+   "options": [
+    "The vendor's patch notes are unusually long and detailed",
+    "Exploit code is publicly available and active exploitation is reported",
+    "The vendor has recently rebranded its products and support site and changed its logo and website",
+    "The server was built within the last twelve months"
+   ],
+   "correctIndex": 1,
+   "explanation": "Known active exploitation sharply raises likelihood, making fast remediation critical.",
+   "wrong": [
+    "Length is irrelevant to urgency.",
+    "",
+    "That is not a risk factor.",
+    "Age alone is not the driver."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "A security information and event management (SIEM) system primarily does what?",
+   "options": [
+    "Encrypts mail between servers and enforces delivery policies",
+    "Collects and correlates logs from many sources to detect and alert on suspicious activity",
+    "Assigns IP addresses and gateway settings to hosts on request and records which device holds each lease",
+    "Hosts virtual machines and allocates CPU and memory to them"
+   ],
+   "correctIndex": 1,
+   "explanation": "A SIEM aggregates, normalises and analyses events to surface incidents.",
+   "wrong": [
+    "That is the role of TLS and email gateways.",
+    "",
+    "That is a DHCP server's role.",
+    "That is a hypervisor's role."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "Too many low-value alerts cause analysts to miss real incidents. What is this problem called?",
+   "options": [
+    "Log rotation",
+    "Data exfiltration",
+    "Sinkholing",
+    "Alert fatigue"
+   ],
+   "correctIndex": 3,
+   "explanation": "Excess noise desensitises responders; tuning rules and prioritising alerts reduces it.",
+   "wrong": [
+    "That is archiving old logs.",
+    "That is data theft.",
+    "That redirects malicious traffic.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "NetFlow or IPFIX data primarily helps defenders by providing what?",
+   "options": [
+    "Summaries of who talked to whom, when and how much on the network",
+    "The full file contents and payloads of every transfer, which analysts can replay to rebuild any file",
+    "A list of installed software and patch levels on each host",
+    "User passwords and session tokens seen on the wire"
+   ],
+   "correctIndex": 0,
+   "explanation": "Flow records show conversations and volumes without full packet content, useful for baselining and spotting anomalies.",
+   "wrong": [
+    "",
+    "Flows carry metadata, not payloads.",
+    "That is asset inventory data.",
+    "Flow data does not include credentials."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "An alert fires on a legitimate backup server for copying a large amount of data. What term describes this incorrect alert?",
+   "options": [
+    "True positive",
+    "False negative",
+    "False positive",
+    "True negative"
+   ],
+   "correctIndex": 2,
+   "explanation": "The activity is benign but was flagged as malicious.",
+   "wrong": [
+    "A true positive is a correct detection of an actual threat.",
+    "That is a threat that failed to trigger an alert.",
+    "",
+    "That is correctly staying quiet on benign activity."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "Sending logs from every server to a central, protected collector helps incident response mainly because why?",
+   "options": [
+    "It makes servers run faster",
+    "It removes the need for time synchronisation because the collector stamps each event on arrival",
+    "Attackers who compromise a server cannot easily erase the evidence",
+    "It encrypts all the server's data"
+   ],
+   "correctIndex": 2,
+   "explanation": "Centralised logging preserves records off the compromised host and makes correlation easier.",
+   "wrong": [
+    "Logging does not improve speed.",
+    "Accurate source timestamps are still needed for correlation.",
+    "",
+    "That is not what it does."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "Why is synchronising clocks with NTP across all systems important for security monitoring?",
+   "options": [
+    "Accurate timestamps allow events from different systems to be correlated in order",
+    "It reduces the amount of disk space the logs consume",
+    "It encrypts the log files with a time-based key so that they cannot be altered afterwards by an attacker",
+    "It prevents malware from altering the system clock"
+   ],
+   "correctIndex": 0,
+   "explanation": "Consistent time is essential for timelines in investigations and for SIEM correlation.",
+   "wrong": [
+    "",
+    "NTP does not affect storage.",
+    "Time sync is not encryption.",
+    "NTP does not stop malware from changing settings."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "A baseline of normal network behaviour is created so that what can be done?",
+   "options": [
+    "All unusual traffic can be disabled in advance by policy",
+    "Patches can be skipped because attacks are detected anyway",
+    "Encryption keys can be rotated automatically each month",
+    "Deviations that may indicate an attack can be detected"
+   ],
+   "correctIndex": 3,
+   "explanation": "Anomaly detection depends on knowing what normal looks like.",
+   "wrong": [
+    "That is not the point.",
+    "A baseline does not replace patching.",
+    "That is a separate control.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "An agent installed on a server that reports performance and event data to a monitoring system is using which approach?",
+   "options": [
+    "Agentless scanning",
+    "Agent-based monitoring",
+    "Passive network tap",
+    "Out-of-band console"
+   ],
+   "correctIndex": 1,
+   "explanation": "Agents collect local data and forward it, giving detailed visibility; agentless methods query remotely instead.",
+   "wrong": [
+    "Agentless monitoring uses remote protocols without installing software.",
+    "",
+    "A tap observes traffic only.",
+    "That is a separate management path."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "A user must supply a password and a code from an authenticator app. Which authentication factors are combined?",
+   "options": [
+    "Something you are and somewhere you are",
+    "Something you know and something you have",
+    "Two passwords",
+    "Something you have and something you do"
+   ],
+   "correctIndex": 1,
+   "explanation": "A password is knowledge and a code generator on a device is possession, forming two factors.",
+   "wrong": [
+    "No biometric or location is used.",
+    "",
+    "Two passwords are the same factor type.",
+    "The password is not a possession or action."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "Using a fingerprint scanner to log in is an example of which factor type?",
+   "options": [
+    "Something you know",
+    "Something you have",
+    "Somewhere you are",
+    "Something you are"
+   ],
+   "correctIndex": 3,
+   "explanation": "Biometrics rely on inherent physical characteristics.",
+   "wrong": [
+    "That is a secret such as a password.",
+    "That is a token or phone.",
+    "That relies on location.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "A policy requires entering a PIN and answering a security question. Why is this not multifactor authentication?",
+   "options": [
+    "Both are knowledge factors, so it is one factor type used twice",
+    "A PIN counts as a biometric because it identifies one person",
+    "Security questions are physical tokens that the user must carry, so the policy uses possession and knowledge",
+    "It combines three different factor types: know, have and are"
+   ],
+   "correctIndex": 0,
+   "explanation": "MFA requires different categories of factor; two secrets are still the same category.",
+   "wrong": [
+    "",
+    "A PIN is a secret you know.",
+    "They are knowledge, not possession.",
+    "Only knowledge is involved."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "In which access control model are permissions assigned to job roles, and users receive permissions by being placed in a role?",
+   "options": [
+    "Mandatory access control",
+    "Discretionary access control",
+    "Role-based access control",
+    "Rule-based with time of day only"
+   ],
+   "correctIndex": 2,
+   "explanation": "RBAC simplifies administration by grouping permissions into roles that map to jobs.",
+   "wrong": [
+    "MAC uses labels and clearances set by a central authority.",
+    "DAC lets owners grant access.",
+    "",
+    "That is a narrower rule-based concept."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "In which access control model do labels such as Secret and Top Secret and user clearances determine access, with owners unable to override them?",
+   "options": [
+    "Discretionary access control",
+    "Role-based access control",
+    "Mandatory access control",
+    "Attribute-based access control"
+   ],
+   "correctIndex": 2,
+   "explanation": "MAC enforces central policy using classification labels and clearances.",
+   "wrong": [
+    "DAC allows owners to decide access.",
+    "RBAC uses job roles.",
+    "",
+    "ABAC evaluates attributes and policies, not fixed labels alone."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "A file owner decides to share a document with a colleague by changing its permissions. Which model allows this?",
+   "options": [
+    "Discretionary access control",
+    "Mandatory access control",
+    "Biometric access control",
+    "Time-of-day restriction"
+   ],
+   "correctIndex": 0,
+   "explanation": "DAC lets the resource owner grant access at their discretion.",
+   "wrong": [
+    "",
+    "MAC does not let owners decide.",
+    "That is an authentication method.",
+    "That is a condition, not a model."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "Access decisions based on a combination of attributes such as department, device compliance, location and time follow which model?",
+   "options": [
+    "Role-based access control",
+    "Discretionary access control",
+    "Mandatory access control",
+    "Attribute-based access control"
+   ],
+   "correctIndex": 3,
+   "explanation": "ABAC evaluates policies using attributes of the user, resource and environment.",
+   "wrong": [
+    "RBAC relies on assigned roles.",
+    "That depends on owner discretion.",
+    "That uses labels and clearances.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "A manager periodically verifies that each employee still needs the access they hold and removes what is unnecessary. What is this process?",
+   "options": [
+    "Provisioning of new accounts for incoming staff",
+    "Access recertification (access review)",
+    "Federation of identities between partner organisations",
+    "Tokenization of employee records in the HR system"
+   ],
+   "correctIndex": 1,
+   "explanation": "Regular reviews catch privilege creep and orphaned access.",
+   "wrong": [
+    "Provisioning creates access rather than reviewing it.",
+    "",
+    "Federation links identity systems.",
+    "Tokenization substitutes sensitive data values."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "When an employee leaves, their account is disabled the same day. Which identity lifecycle step is this?",
+   "options": [
+    "Onboarding",
+    "Deprovisioning",
+    "Federation",
+    "Single sign-on"
+   ],
+   "correctIndex": 1,
+   "explanation": "Prompt deprovisioning removes access when it is no longer needed, preventing misuse of dormant accounts.",
+   "wrong": [
+    "That grants access to new staff.",
+    "",
+    "That shares identity across organisations.",
+    "That reduces repeated logins."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "An administrator uses a privileged access management (PAM) solution that issues time-limited credentials and records the session. What risk does this reduce?",
+   "options": [
+    "Network congestion on administrator subnets",
+    "Printer queue failures in the admin office",
+    "Slow DNS resolution for internal applications",
+    "Misuse or theft of standing administrator credentials"
+   ],
+   "correctIndex": 3,
+   "explanation": "PAM limits and monitors privileged use, shrinking the window and impact of credential compromise.",
+   "wrong": [
+    "PAM does not tune networks.",
+    "That is unrelated to privileged access.",
+    "That is not a PAM purpose.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "Which protocol is commonly used for network device administrator authentication and separates authentication, authorisation and accounting, running over TCP?",
+   "options": [
+    "TACACS+",
+    "RADIUS",
+    "SNMP",
+    "NTP"
+   ],
+   "correctIndex": 0,
+   "explanation": "TACACS+ is a Cisco-originated AAA protocol over TCP that separates the three functions.",
+   "wrong": [
+    "",
+    "RADIUS combines authentication and authorisation, and traditionally uses UDP.",
+    "That monitors and manages devices.",
+    "That synchronises time."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "OAuth 2.0 is primarily used for what purpose?",
+   "options": [
+    "Encrypting whole disks and removable drives so that lost laptops cannot be read by finders",
+    "Scanning web applications for known vulnerabilities",
+    "Delegating limited access to resources without sharing the user's password",
+    "Hashing stored passwords so they cannot be reversed"
+   ],
+   "correctIndex": 2,
+   "explanation": "OAuth issues tokens so an application can access specific resources on a user's behalf.",
+   "wrong": [
+    "That is full disk encryption, not delegated access.",
+    "That is the job of a vulnerability scanner.",
+    "",
+    "That is credential storage, not delegated access."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "Which security practice limits the damage if a user's password is stolen by requiring a second proof at sign-in?",
+   "options": [
+    "Password length reduction",
+    "Disabling logging",
+    "Multifactor authentication",
+    "Sharing accounts"
+   ],
+   "correctIndex": 2,
+   "explanation": "A second factor means a stolen password alone is not enough to access the account.",
+   "wrong": [
+    "Shorter passwords weaken security.",
+    "That removes visibility.",
+    "",
+    "Shared accounts reduce accountability."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "A passwordless sign-in uses a hardware key that proves possession through public-key cryptography. Why is it resistant to phishing?",
+   "options": [
+    "The credential is bound to the real site and the private key never leaves the device",
+    "It sends the password to the site faster",
+    "It relies on a shared secret that the site emails to the user each time they sign in to a new device",
+    "It depends on the user spotting fake sites"
+   ],
+   "correctIndex": 0,
+   "explanation": "FIDO2/WebAuthn keys sign challenges for the legitimate origin, so a look-alike site cannot reuse them.",
+   "wrong": [
+    "",
+    "There is no password sent.",
+    "An emailed secret can be intercepted or phished; the hardware key's private key never leaves the device.",
+    "The protection does not rely on user vigilance."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.6"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.6",
+   "question": "Which benefit is a primary reason to automate routine security tasks such as account disablement?",
+   "options": [
+    "It eliminates the need for any security staff, since automated tools can handle every decision",
+    "It guarantees no incidents",
+    "It removes the need for testing",
+    "Faster, more consistent responses with fewer manual errors"
+   ],
+   "correctIndex": 3,
+   "explanation": "Automation applies tasks uniformly and quickly, freeing staff for complex work.",
+   "wrong": [
+    "Automation augments rather than replaces expertise.",
+    "No process guarantees that.",
+    "Automation must be tested.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.7"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.6",
+   "question": "What is a risk of poorly designed automation that has broad permissions?",
+   "options": [
+    "It will always be slower than a person doing the same task",
+    "A mistake or abuse can cause large-scale damage very quickly",
+    "It cannot be logged, so its actions are impossible to audit",
+    "It removes technical debt automatically as tasks are repeated"
+   ],
+   "correctIndex": 1,
+   "explanation": "Automated tools act at machine speed, so errors or compromise can spread quickly without oversight.",
+   "wrong": [
+    "It is usually faster.",
+    "",
+    "Actions can and should be logged.",
+    "Poor automation can add it."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.7"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.6",
+   "question": "A script uses an API to automatically open a ticket, block an IP on the firewall and notify the on-call analyst when a specific alert triggers. What is this type of workflow called?",
+   "options": [
+    "Penetration test run by an outside security firm",
+    "Security orchestration, automation and response",
+    "Tabletop exercise discussing an incident scenario",
+    "Change freeze during a critical business period"
+   ],
+   "correctIndex": 1,
+   "explanation": "SOAR connects tools and executes playbooks to respond to events consistently.",
+   "wrong": [
+    "That is an authorised attack simulation.",
+    "",
+    "That is a discussion-based drill.",
+    "That halts changes."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.7"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.6",
+   "question": "Provisioning new user accounts with the correct groups automatically when HR marks someone as hired reduces which risk?",
+   "options": [
+    "Hardware failure in the identity directory servers",
+    "Physical theft of employee badges and devices",
+    "Power loss affecting the HR system during onboarding",
+    "Human error and inconsistent access assignment"
+   ],
+   "correctIndex": 3,
+   "explanation": "Automated onboarding applies standard roles consistently and quickly.",
+   "wrong": [
+    "Onboarding automation does not address hardware faults.",
+    "That is a physical risk.",
+    "That is an availability risk unrelated to account assignment.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.7"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.6",
+   "question": "Embedding automated security checks into the code build pipeline so insecure changes are flagged before release is part of which practice?",
+   "options": [
+    "Continuous integration and delivery with security testing (DevSecOps)",
+    "A manual penetration test performed by an outside firm once a quarter before major releases",
+    "Shadow IT tooling adopted without IT approval",
+    "Dumpster diving to recover discarded build notes"
+   ],
+   "correctIndex": 0,
+   "explanation": "Automating tests in the pipeline catches issues early and consistently.",
+   "wrong": [
+    "",
+    "That is periodic and manual, not automated checks in the pipeline.",
+    "Shadow IT is unapproved technology use.",
+    "That is a physical reconnaissance technique."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.7"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.6",
+   "question": "Storing API keys inside source code that is pushed to a public repository is dangerous because why?",
+   "options": [
+    "The keys expire automatically as soon as the code is committed",
+    "Public repositories encrypt all content automatically, so the keys stay hidden from anyone browsing",
+    "Anyone can find and use the keys, and automated scanners search for them",
+    "It makes the application run more slowly at start-up"
+   ],
+   "correctIndex": 2,
+   "explanation": "Secrets in repositories are routinely harvested; they should be kept in a secrets manager.",
+   "wrong": [
+    "That is not true.",
+    "They do not.",
+    "",
+    "That is not the risk."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.7"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "Which is the correct order of the main incident response phases?",
+   "options": [
+    "Recovery, preparation, eradication, containment",
+    "Lessons learned, detection and analysis, eradication, containment, recovery, preparation",
+    "Preparation, detection and analysis, containment, eradication, recovery, lessons learned",
+    "Eradication, detection, recovery, containment"
+   ],
+   "correctIndex": 2,
+   "explanation": "This is the widely used lifecycle: prepare, identify the incident, contain it, remove the cause, restore service, then review.",
+   "wrong": [
+    "Recovery cannot precede containment and eradication.",
+    "Lessons learned come after the incident, and containment precedes eradication.",
+    "",
+    "Eradication must follow containment."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.8"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "During an incident, the team removes the attacker's malware, deletes malicious accounts and closes the exploited vulnerability. Which phase is this?",
+   "options": [
+    "Eradication",
+    "Containment",
+    "Recovery",
+    "Preparation"
+   ],
+   "correctIndex": 0,
+   "explanation": "Eradication eliminates the cause and artefacts of the incident.",
+   "wrong": [
+    "",
+    "Containment limits spread before cleanup.",
+    "Recovery restores normal operations afterwards.",
+    "That occurs before any incident."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.8"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "After eradication, the team rebuilds servers from clean images, restores data and monitors for reinfection. Which phase is this?",
+   "options": [
+    "Preparation",
+    "Detection and analysis",
+    "Containment",
+    "Recovery"
+   ],
+   "correctIndex": 3,
+   "explanation": "Recovery returns systems to normal operation and verifies they are clean.",
+   "wrong": [
+    "That is readiness before incidents.",
+    "That identifies and scopes the incident.",
+    "That limits spread.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.8"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "Why hold a lessons-learned meeting after an incident has been resolved?",
+   "options": [
+    "To assign blame to the individual who caused the incident",
+    "To identify what worked, what did not, and improve plans and controls",
+    "To delete the incident records once the issue is closed",
+    "To keep the details of the incident from senior management until a final report has been approved"
+   ],
+   "correctIndex": 1,
+   "explanation": "Post-incident review feeds improvements into policies, tooling and training.",
+   "wrong": [
+    "Reviews should focus on process, not punishment.",
+    "",
+    "Records should be retained.",
+    "Transparency is expected."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.8"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "Which document defines roles, communication paths and steps an organisation follows when a security incident occurs?",
+   "options": [
+    "Acceptable use policy",
+    "Incident response plan",
+    "Business impact analysis",
+    "Change management policy"
+   ],
+   "correctIndex": 1,
+   "explanation": "The IR plan prepares the team to act consistently and quickly.",
+   "wrong": [
+    "That governs user behaviour.",
+    "",
+    "That measures effects of disruption.",
+    "That governs changes."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.8"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "While responding to a breach, a responder must preserve evidence in a manner that can be shown to be unaltered and tracked by who handled it. What process does this describe?",
+   "options": [
+    "Data masking",
+    "Change control",
+    "Load balancing",
+    "Chain of custody"
+   ],
+   "correctIndex": 3,
+   "explanation": "Chain of custody documents who held evidence, when and why, supporting its admissibility.",
+   "wrong": [
+    "That hides values.",
+    "That governs system changes.",
+    "That distributes requests.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.8"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "Most forensic guidance orders the collection of evidence from most volatile to least volatile. Which is MOST volatile?",
+   "options": [
+    "CPU registers and memory (RAM)",
+    "Archived backup tapes",
+    "Hard disk files",
+    "Printed documents"
+   ],
+   "correctIndex": 0,
+   "explanation": "Memory contents disappear at power loss, so they are collected before disk or backups.",
+   "wrong": [
+    "",
+    "These are persistent and collected last.",
+    "Disks persist after power-off.",
+    "These are non-volatile."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.8"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "A responder disconnects a compromised server from the network but leaves it powered on. Which goal does this serve?",
+   "options": [
+    "Eradicate the malware",
+    "Recover to normal operations",
+    "Contain the spread while preserving volatile evidence",
+    "Delete the attacker's account"
+   ],
+   "correctIndex": 2,
+   "explanation": "Network isolation stops lateral movement and exfiltration; keeping power on retains memory contents for analysis.",
+   "wrong": [
+    "Isolation does not remove it.",
+    "The server is still compromised.",
+    "",
+    "That is a separate eradication step."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.8"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "An organisation tells customers, regulators and the board about a breach according to defined rules and timelines. Which part of incident response is this?",
+   "options": [
+    "Eradication of the attacker's footholds",
+    "Fuzzing of the affected applications",
+    "Communication and reporting",
+    "Hardening of the affected servers"
+   ],
+   "correctIndex": 2,
+   "explanation": "Notification obligations come from policy, contracts and law, and must be handled by designated roles.",
+   "wrong": [
+    "Eradication removes the cause.",
+    "Fuzzing tests software.",
+    "",
+    "Hardening reduces attack surface."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.8"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "A SOC analyst triages an alert and decides it affects multiple systems and needs an incident to be declared. Which activity is this?",
+   "options": [
+    "Detection and analysis",
+    "Preparation",
+    "Recovery",
+    "Eradication"
+   ],
+   "correctIndex": 0,
+   "explanation": "Triage and scoping decide whether an event is an incident and how severe it is.",
+   "wrong": [
+    "",
+    "That is readiness work.",
+    "That restores systems.",
+    "That removes the cause."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.8"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.8",
+   "question": "Which log source would best help determine which user account authenticated to a Windows server and when?",
+   "options": [
+    "Printer spool log",
+    "Backup job log",
+    "Patch inventory report",
+    "Security event log (authentication events)"
+   ],
+   "correctIndex": 3,
+   "explanation": "Authentication logs record logons, failures and account names with timestamps.",
+   "wrong": [
+    "That records print jobs.",
+    "That records backup activity.",
+    "That lists installed updates.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.9"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.8",
+   "question": "Capturing packets from a network segment gives investigators access to which type of data?",
+   "options": [
+    "Only the CPU load, memory use and disk activity of the host that performs the capture",
+    "The actual contents and metadata of network communications",
+    "Employee login schedules and shift patterns",
+    "The contents of offsite backup tapes"
+   ],
+   "correctIndex": 1,
+   "explanation": "Packet captures can reveal protocols, endpoints and, when unencrypted, payloads.",
+   "wrong": [
+    "Captures contain network traffic, not host performance.",
+    "",
+    "That is not network data.",
+    "Backups are separate stored copies."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.9"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.8",
+   "question": "Which tool category provides a dashboard to search, correlate and visualise log data from many systems during an investigation?",
+   "options": [
+    "Reverse proxy",
+    "SIEM",
+    "Load balancer",
+    "Bastion host"
+   ],
+   "correctIndex": 1,
+   "explanation": "A SIEM is the central tool for searching and correlating events.",
+   "wrong": [
+    "That forwards client requests.",
+    "",
+    "That spreads traffic.",
+    "That is an administrative entry point."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.9"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.8",
+   "question": "Metadata attached to a document, such as author, creation date and software used, is valuable in an investigation because why?",
+   "options": [
+    "It encrypts the file contents so only the author can open it",
+    "It always proves who is guilty of a policy violation",
+    "It replaces the need for system and application logs",
+    "It can reveal who created or altered the file and when"
+   ],
+   "correctIndex": 3,
+   "explanation": "Metadata offers context that helps build timelines and attribute actions.",
+   "wrong": [
+    "Metadata is not encryption.",
+    "It is evidence, not proof.",
+    "It complements logs.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.9"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.8",
+   "question": "Which data source records the HTTP requests made to a web server, including client IP addresses and requested URLs?",
+   "options": [
+    "Web server access logs",
+    "DHCP lease table",
+    "Firewall rule base",
+    "DNS zone file"
+   ],
+   "correctIndex": 0,
+   "explanation": "Access logs show who requested what and when, helpful for detecting scanning and exploitation.",
+   "wrong": [
+    "",
+    "That maps IPs to devices.",
+    "That is the configuration, not request history.",
+    "That holds records, not requests."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.9"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.8",
+   "question": "An analyst finds that a file's hash matches a known malware hash in a threat intelligence feed. What does this indicate?",
+   "options": [
+    "The file has been encrypted and its contents are unreadable",
+    "The file is probably safe, since hashes only show the file's size",
+    "The file is very likely the known malicious file",
+    "The file was created today and has not been seen before"
+   ],
+   "correctIndex": 2,
+   "explanation": "Identical cryptographic hashes mean identical contents, so the file is the known sample.",
+   "wrong": [
+    "A matching hash says nothing about encryption.",
+    "A match to a malicious hash is the opposite of safe.",
+    "",
+    "Hashes do not indicate creation date."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Operations",
+     "objective": "4.9"
+    }
+   }
+  }
+ ]
+}

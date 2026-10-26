@@ -1,0 +1,935 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which directory holds most system-wide configuration files on a Linux system?",
+   "options": [
+    "/var",
+    "/usr",
+    "/etc",
+    "/opt"
+   ],
+   "correctIndex": 2,
+   "explanation": "By the Filesystem Hierarchy Standard, /etc contains host-specific configuration.",
+   "wrong": [
+    "/var holds variable data such as logs and spool files.",
+    "/usr holds installed programs and shared read-only data.",
+    "",
+    "/opt holds optional add-on application packages."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which directory normally contains log files that grow over time, such as /var/log/syslog?",
+   "options": [
+    "/var",
+    "/etc",
+    "/proc",
+    "/tmp"
+   ],
+   "correctIndex": 0,
+   "explanation": "/var holds variable data: logs, caches, mail spools and databases.",
+   "wrong": [
+    "",
+    "/etc holds static configuration files.",
+    "/proc is a virtual filesystem exposing kernel and process information.",
+    "/tmp holds temporary files that may be cleared at reboot."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "What is an inode?",
+   "options": [
+    "The name of a file in a directory",
+    "A partition table entry on a disk that records where each filesystem begins and ends",
+    "A kernel module loaded at boot",
+    "A data structure storing a file's metadata and the location of its data blocks"
+   ],
+   "correctIndex": 3,
+   "explanation": "An inode holds ownership, permissions, size, timestamps and block pointers; the filename lives in the directory entry.",
+   "wrong": [
+    "Names are stored in directory entries.",
+    "Partitions are described in the partition table; inodes describe files.",
+    "Modules are separate from filesystem metadata.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "What is the difference between a hard link and a symbolic link?",
+   "options": [
+    "A hard link can span filesystems and survives deletion of its target, but a symlink cannot cross filesystems",
+    "A hard link points to the same inode, while a symbolic link points to a path name",
+    "A symlink shares the inode of its target",
+    "They are identical in every way"
+   ],
+   "correctIndex": 1,
+   "explanation": "Removing the original name leaves a hard link working; a symlink breaks if its target path disappears.",
+   "wrong": [
+    "It is reversed: hard links cannot cross filesystems, while symlinks can.",
+    "",
+    "That describes a hard link.",
+    "They behave differently when the original is removed."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command shows the amount of free and used space on mounted filesystems in human-readable form?",
+   "options": [
+    "du -h /",
+    "df -h",
+    "free -h",
+    "lsblk -h"
+   ],
+   "correctIndex": 1,
+   "explanation": "df reports filesystem usage; -h prints sizes in K, M and G.",
+   "wrong": [
+    "du estimates space used by files and directories, not mounted filesystem totals.",
+    "",
+    "free reports memory usage.",
+    "lsblk lists block devices and has no -h meaning human-readable usage here."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which file lists filesystems to be mounted automatically at boot?",
+   "options": [
+    "/etc/mtab",
+    "/etc/hosts",
+    "/etc/exports",
+    "/etc/fstab"
+   ],
+   "correctIndex": 3,
+   "explanation": "Each line of fstab defines a device, mount point, type, options, dump and fsck order.",
+   "wrong": [
+    "mtab (usually a link to /proc/mounts) lists currently mounted filesystems.",
+    "hosts maps hostnames to addresses.",
+    "exports defines NFS shares.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command creates an ext4 filesystem on the partition /dev/sdb1?",
+   "options": [
+    "mkfs.ext4 /dev/sdb1",
+    "fdisk /dev/sdb1",
+    "mount -t ext4 /dev/sdb1",
+    "fsck.ext4 /dev/sdb1"
+   ],
+   "correctIndex": 0,
+   "explanation": "mkfs.ext4 (or mkfs -t ext4) formats the partition with an ext4 filesystem.",
+   "wrong": [
+    "",
+    "fdisk edits partition tables rather than creating filesystems.",
+    "mount attaches an existing filesystem.",
+    "fsck checks and repairs an existing filesystem."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which tool is used to manage logical volumes that can be resized without repartitioning?",
+   "options": [
+    "RAID 0",
+    "fdisk",
+    "LVM",
+    "ext4"
+   ],
+   "correctIndex": 2,
+   "explanation": "Logical Volume Manager lets administrators create, extend and snapshot volumes from physical volumes and volume groups.",
+   "wrong": [
+    "RAID 0 stripes disks for speed with no redundancy.",
+    "fdisk edits partition tables.",
+    "",
+    "ext4 is a filesystem type."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "In LVM, which command extends a logical volume by 5 GB?",
+   "options": [
+    "lvcreate -L +5G /dev/vg0/data",
+    "vgextend -L +5G /dev/vg0/data",
+    "lvextend -L +5G /dev/vg0/data",
+    "pvresize -L +5G /dev/vg0/data"
+   ],
+   "correctIndex": 2,
+   "explanation": "lvextend increases the volume size; the filesystem must then be grown with a tool such as resize2fs.",
+   "wrong": [
+    "lvcreate makes a new logical volume.",
+    "vgextend adds physical volumes to a volume group.",
+    "",
+    "pvresize adjusts a physical volume's size."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command lists block devices such as disks and partitions in a tree format?",
+   "options": [
+    "lsblk",
+    "lsusb",
+    "lspci",
+    "lsmod"
+   ],
+   "correctIndex": 0,
+   "explanation": "lsblk shows devices, sizes, types and mount points.",
+   "wrong": [
+    "",
+    "lsusb lists USB devices.",
+    "lspci lists PCI devices.",
+    "lsmod lists loaded kernel modules."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which boot loader is most commonly used on Linux distributions?",
+   "options": [
+    "LILO",
+    "NTLDR",
+    "systemd-networkd",
+    "GRUB2"
+   ],
+   "correctIndex": 3,
+   "explanation": "GRUB loads the kernel and initial RAM filesystem, reading its configuration from /boot/grub or /boot/grub2.",
+   "wrong": [
+    "LILO is an older boot loader rarely used today.",
+    "NTLDR is a legacy Windows boot loader.",
+    "systemd-networkd manages network configuration, not booting.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command regenerates the GRUB configuration file on a Debian-based system?",
+   "options": [
+    "grub-install /etc",
+    "update-grub",
+    "dpkg-reconfigure kernel",
+    "mkinitramfs -o grub.cfg"
+   ],
+   "correctIndex": 1,
+   "explanation": "update-grub runs grub-mkconfig and writes /boot/grub/grub.cfg; on RHEL-like systems grub2-mkconfig is used.",
+   "wrong": [
+    "grub-install writes the boot loader to a device.",
+    "",
+    "That is not the standard GRUB regeneration command.",
+    "mkinitramfs builds the initial RAM filesystem."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "On a Debian-based system, which command installs the package nginx and its dependencies?",
+   "options": [
+    "dpkg -r nginx",
+    "apt install nginx",
+    "rpm -i nginx",
+    "yum remove nginx"
+   ],
+   "correctIndex": 1,
+   "explanation": "apt resolves dependencies and installs from configured repositories.",
+   "wrong": [
+    "dpkg -r removes a package.",
+    "",
+    "rpm is used on RPM-based systems.",
+    "yum remove uninstalls a package on RPM-based systems."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command installs a downloaded .rpm file while querying dependencies, on RHEL-based systems?",
+   "options": [
+    "apt install ./package.rpm",
+    "dpkg -i package.rpm",
+    "tar xzf package.rpm",
+    "dnf install ./package.rpm"
+   ],
+   "correctIndex": 3,
+   "explanation": "dnf can install local RPM files and resolve their dependencies from repositories.",
+   "wrong": [
+    "apt works with .deb packages.",
+    "dpkg handles .deb packages.",
+    "An RPM is not a tarball to extract and install this way.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command lists the files installed by an RPM package named httpd?",
+   "options": [
+    "rpm -ql httpd",
+    "rpm -qi httpd",
+    "rpm -e httpd",
+    "rpm -U httpd"
+   ],
+   "correctIndex": 0,
+   "explanation": "rpm -q queries installed packages; -l lists files.",
+   "wrong": [
+    "",
+    "-i shows package information.",
+    "-e erases the package.",
+    "-U upgrades a package."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command shows the current runlevel-equivalent target on a systemd system?",
+   "options": [
+    "runlevel set",
+    "init show",
+    "systemctl get-default",
+    "systemd --default"
+   ],
+   "correctIndex": 2,
+   "explanation": "get-default prints the default target such as multi-user.target or graphical.target.",
+   "wrong": [
+    "That is not a valid usage.",
+    "That is not a valid command.",
+    "",
+    "That is not the correct way to query the target."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which systemd unit type groups other units to represent a system state such as multi-user.target?",
+   "options": [
+    "Service",
+    "Socket",
+    "Target",
+    "Timer"
+   ],
+   "correctIndex": 2,
+   "explanation": "Targets are synchronisation points that group units and define system states.",
+   "wrong": [
+    "Services describe daemons and processes.",
+    "Sockets describe activation endpoints.",
+    "",
+    "Timers schedule activation of units."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command lists the kernel modules currently loaded?",
+   "options": [
+    "lsmod",
+    "modprobe -l",
+    "insmod",
+    "depmod"
+   ],
+   "correctIndex": 0,
+   "explanation": "lsmod reads /proc/modules and lists loaded modules with usage counts.",
+   "wrong": [
+    "",
+    "modprobe loads or removes modules.",
+    "insmod loads a module from a file.",
+    "depmod builds module dependency information."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command loads a kernel module and its dependencies?",
+   "options": [
+    "insmod",
+    "rmmod",
+    "lsmod",
+    "modprobe"
+   ],
+   "correctIndex": 3,
+   "explanation": "modprobe resolves dependencies using modules.dep, unlike insmod.",
+   "wrong": [
+    "insmod loads a single module without dependency resolution.",
+    "rmmod removes a module.",
+    "lsmod lists loaded modules.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command displays the kernel version and architecture?",
+   "options": [
+    "hostname -k",
+    "uname -r and uname -m",
+    "lscpu -k",
+    "dmesg -v"
+   ],
+   "correctIndex": 1,
+   "explanation": "uname -r prints the kernel release and uname -m the machine hardware name.",
+   "wrong": [
+    "hostname prints or sets the system name.",
+    "",
+    "lscpu shows CPU architecture details but -k is not the kernel version.",
+    "dmesg shows kernel ring buffer messages."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which hypervisor technology is built into the Linux kernel to provide hardware-assisted virtualisation?",
+   "options": [
+    "LXC",
+    "KVM",
+    "chroot",
+    "systemd-nspawn"
+   ],
+   "correctIndex": 1,
+   "explanation": "Kernel-based Virtual Machine turns Linux into a type 1 hypervisor using CPU virtualisation extensions.",
+   "wrong": [
+    "LXC provides OS-level containers, not hardware virtualisation.",
+    "",
+    "chroot changes the apparent root directory for a process.",
+    "systemd-nspawn runs lightweight containers."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which tool is typically used to manage KVM virtual machines from the command line?",
+   "options": [
+    "virtualenv",
+    "vagrant-run",
+    "kubectl",
+    "virsh"
+   ],
+   "correctIndex": 3,
+   "explanation": "virsh is the libvirt command-line interface for defining, starting and managing guests.",
+   "wrong": [
+    "virtualenv creates isolated Python environments.",
+    "That is not a standard KVM tool.",
+    "kubectl manages Kubernetes clusters.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command displays the amount of used and free RAM and swap?",
+   "options": [
+    "free -h",
+    "df -h",
+    "top -m",
+    "vmstat -d"
+   ],
+   "correctIndex": 0,
+   "explanation": "free reports physical and swap memory totals and usage.",
+   "wrong": [
+    "",
+    "df reports filesystem usage.",
+    "top shows processes; -m is not the memory summary.",
+    "vmstat -d reports disk statistics."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command sets the system timezone on a systemd system?",
+   "options": [
+    "hwclock --tz America/New_York",
+    "date --zone New_York",
+    "timedatectl set-timezone America/New_York",
+    "tzset America/New_York"
+   ],
+   "correctIndex": 2,
+   "explanation": "timedatectl manages the system clock and timezone settings.",
+   "wrong": [
+    "hwclock reads or sets the hardware clock.",
+    "date prints or sets the time but does not change the system timezone this way.",
+    "",
+    "That is not a standard administrative command."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which command syncs the hardware clock from the system clock?",
+   "options": [
+    "hwclock --hctosys",
+    "date --set hw",
+    "hwclock --systohc",
+    "ntpdate --rtc"
+   ],
+   "correctIndex": 2,
+   "explanation": "--systohc writes the system time to the hardware (RTC) clock.",
+   "wrong": [
+    "--hctosys sets the system clock from the hardware clock.",
+    "That is not a valid usage.",
+    "",
+    "ntpdate queries NTP servers."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Sys",
+   "question": "Which file defines the persistent system hostname on most modern distributions?",
+   "options": [
+    "/etc/hostname",
+    "/etc/hosts",
+    "/etc/resolv.conf",
+    "/etc/network/hostname"
+   ],
+   "correctIndex": 0,
+   "explanation": "The hostname can also be set with hostnamectl set-hostname.",
+   "wrong": [
+    "",
+    "hosts maps names to addresses.",
+    "resolv.conf lists DNS servers.",
+    "That is not a standard file."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command creates a new user named alice with a home directory and a default login shell of /bin/bash?",
+   "options": [
+    "adduser -r alice",
+    "usermod -m alice",
+    "passwd -m alice",
+    "useradd -m -s /bin/bash alice"
+   ],
+   "correctIndex": 3,
+   "explanation": "-m creates the home directory and -s sets the login shell.",
+   "wrong": [
+    "-r creates a system account on many distributions.",
+    "usermod modifies existing accounts.",
+    "passwd changes passwords.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which file stores user account information such as UID, home directory and shell?",
+   "options": [
+    "/etc/shadow",
+    "/etc/passwd",
+    "/etc/group",
+    "/etc/sudoers"
+   ],
+   "correctIndex": 1,
+   "explanation": "Each line holds username, x placeholder, UID, GID, comment, home and shell.",
+   "wrong": [
+    "shadow stores password hashes and ageing data.",
+    "",
+    "group lists groups and their members.",
+    "sudoers defines which users may run privileged commands."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command adds the existing user bob to the supplementary group docker without removing other groups?",
+   "options": [
+    "usermod -G docker bob",
+    "usermod -aG docker bob",
+    "groupadd docker bob",
+    "chgrp docker bob"
+   ],
+   "correctIndex": 1,
+   "explanation": "-a appends and -G lists the supplementary groups; omitting -a would replace the existing ones.",
+   "wrong": [
+    "Without -a this replaces bob's other supplementary groups.",
+    "",
+    "groupadd creates a group.",
+    "chgrp changes the group ownership of files."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command safely edits the sudoers file with syntax checking?",
+   "options": [
+    "vi /etc/sudoers",
+    "sudoedit /etc/passwd",
+    "nano /etc/sudo",
+    "visudo"
+   ],
+   "correctIndex": 3,
+   "explanation": "visudo locks the file and validates syntax before saving, preventing lockouts.",
+   "wrong": [
+    "Editing directly skips the syntax check.",
+    "That edits a different file.",
+    "That is not the sudoers file.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command locks a user account so password login is disabled?",
+   "options": [
+    "usermod -L alice",
+    "userdel -r alice",
+    "passwd -d alice",
+    "chage -E 0 alice"
+   ],
+   "correctIndex": 0,
+   "explanation": "-L places a ! in front of the password hash so the password no longer matches.",
+   "wrong": [
+    "",
+    "That deletes the account and its home directory.",
+    "That deletes the password, which can allow a passwordless login.",
+    "That expires the account, which is a different mechanism."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "What does the chage command manage?",
+   "options": [
+    "Group membership",
+    "File ownership",
+    "Password ageing and expiry information",
+    "Network interfaces and their addresses, including the settings applied when the system boots"
+   ],
+   "correctIndex": 2,
+   "explanation": "chage sets minimum and maximum password age, warning days and account expiry.",
+   "wrong": [
+    "usermod and gpasswd manage groups.",
+    "chown and chgrp manage ownership.",
+    "",
+    "That is done with ip and nmcli, not chage."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which centralised authentication service is commonly used on Linux with LDAP directories and Kerberos in enterprise environments?",
+   "options": [
+    "Cron",
+    "rsyslog",
+    "SSSD",
+    "auditd"
+   ],
+   "correctIndex": 2,
+   "explanation": "The System Security Services Daemon caches credentials and connects Linux hosts to LDAP, Active Directory and Kerberos.",
+   "wrong": [
+    "Cron schedules jobs.",
+    "rsyslog handles logging.",
+    "",
+    "auditd records security-relevant events."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command shows running processes for all users in full format?",
+   "options": [
+    "ps -ef",
+    "ps -u",
+    "top -c",
+    "jobs -a"
+   ],
+   "correctIndex": 0,
+   "explanation": "ps -ef lists every process with UID, PID, parent PID and command.",
+   "wrong": [
+    "",
+    "-u selects processes for a specific user.",
+    "top is interactive and -c shows full command lines.",
+    "jobs lists the shell's own background jobs."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command sends SIGTERM to the process with PID 2310 so it can shut down cleanly?",
+   "options": [
+    "kill -9 2310",
+    "kill -l 2310",
+    "pkill -x 2310",
+    "kill 2310"
+   ],
+   "correctIndex": 3,
+   "explanation": "kill without a signal name sends SIGTERM (15), allowing the process to clean up.",
+   "wrong": [
+    "SIGKILL ends the process immediately without cleanup.",
+    "-l lists signal names.",
+    "pkill matches by name, not PID.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which signal cannot be caught or ignored by a process?",
+   "options": [
+    "SIGTERM",
+    "SIGKILL",
+    "SIGHUP",
+    "SIGINT"
+   ],
+   "correctIndex": 1,
+   "explanation": "SIGKILL (9) and SIGSTOP are handled by the kernel directly.",
+   "wrong": [
+    "SIGTERM can be caught to allow cleanup.",
+    "",
+    "SIGHUP can be caught, often to reload configuration.",
+    "SIGINT is what Ctrl+C sends and can be caught."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command runs a command in the background and keeps it running after the terminal closes?",
+   "options": [
+    "bg command",
+    "nohup command &",
+    "fg command",
+    "jobs command"
+   ],
+   "correctIndex": 1,
+   "explanation": "nohup ignores the hangup signal; the ampersand starts it in the background.",
+   "wrong": [
+    "bg resumes a stopped job in the background.",
+    "",
+    "fg brings a job to the foreground.",
+    "jobs lists jobs."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which value of nice gives a process the highest scheduling priority?",
+   "options": [
+    "19",
+    "0",
+    "100",
+    "-20"
+   ],
+   "correctIndex": 3,
+   "explanation": "Nice values range from -20 (highest priority) to 19 (lowest).",
+   "wrong": [
+    "19 is the lowest priority.",
+    "0 is the default.",
+    "That is outside the valid range.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command lists all active listening TCP and UDP sockets with the owning process?",
+   "options": [
+    "ss -tulnp",
+    "ss -a",
+    "netstat -r",
+    "ip addr show"
+   ],
+   "correctIndex": 0,
+   "explanation": "-t TCP, -u UDP, -l listening, -n numeric, -p process.",
+   "wrong": [
+    "",
+    "That shows all sockets but not only listening, numeric and process details.",
+    "-r shows the routing table.",
+    "That shows interface addresses."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which file lists the DNS servers a Linux resolver uses on a traditional system?",
+   "options": [
+    "/etc/hosts",
+    "/etc/nsswitch.conf",
+    "/etc/resolv.conf",
+    "/etc/hostname"
+   ],
+   "correctIndex": 2,
+   "explanation": "It contains nameserver and search entries, often managed by systemd-resolved or NetworkManager.",
+   "wrong": [
+    "hosts holds static name-to-address mappings.",
+    "That sets the lookup order for name services.",
+    "",
+    "That holds the system name."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command shows IP addresses assigned to interfaces on a modern Linux system?",
+   "options": [
+    "ifconfig -r",
+    "netstat -i",
+    "ip addr show",
+    "route -n"
+   ],
+   "correctIndex": 2,
+   "explanation": "The ip utility from iproute2 replaces the deprecated ifconfig.",
+   "wrong": [
+    "-r is not the standard way to show addresses.",
+    "That shows interface statistics.",
+    "",
+    "That shows the routing table."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which tool is the command-line client for NetworkManager?",
+   "options": [
+    "nmcli",
+    "netplan-cli",
+    "ifup",
+    "iwconfig"
+   ],
+   "correctIndex": 0,
+   "explanation": "nmcli views and edits connections, devices and settings managed by NetworkManager.",
+   "wrong": [
+    "",
+    "That is not the tool name.",
+    "ifup brings up interfaces defined in static configuration files.",
+    "iwconfig configures older wireless extensions."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command finds all files named config.yml under /srv?",
+   "options": [
+    "locate /srv config.yml",
+    "grep config.yml /srv",
+    "ls -R /srv -f config.yml",
+    "find /srv -name config.yml"
+   ],
+   "correctIndex": 3,
+   "explanation": "find walks the directory tree and matches the -name pattern.",
+   "wrong": [
+    "locate takes a pattern and uses a database, with different syntax.",
+    "grep searches file contents.",
+    "ls lists directory contents and has no such filter.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which permission mode gives the owner read, write and execute and others only read, using octal notation?",
+   "options": [
+    "477",
+    "744",
+    "647",
+    "700"
+   ],
+   "correctIndex": 1,
+   "explanation": "Owner 7 (rwx), group 4 (r--), others 4 (r--).",
+   "wrong": [
+    "That gives the owner read-only and others full access.",
+    "",
+    "That gives group read-write and others full access.",
+    "Others would get no access."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command changes the owner of /srv/app to user deploy and group www-data?",
+   "options": [
+    "chmod deploy:www-data /srv/app",
+    "chown deploy:www-data /srv/app",
+    "chgrp deploy /srv/app",
+    "setfacl deploy:www-data /srv/app"
+   ],
+   "correctIndex": 1,
+   "explanation": "chown accepts user:group; chgrp changes only the group.",
+   "wrong": [
+    "chmod changes permissions, not ownership.",
+    "",
+    "chgrp changes only the group.",
+    "setfacl edits access control lists."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which Linux feature uses namespaces and control groups to isolate processes?",
+   "options": [
+    "Virtual memory",
+    "Swap space",
+    "RAID",
+    "Containers"
+   ],
+   "correctIndex": 3,
+   "explanation": "Namespaces isolate resources such as PIDs and networks, while cgroups limit CPU and memory.",
+   "wrong": [
+    "That abstracts physical memory.",
+    "That extends memory using disk.",
+    "That combines disks for redundancy or speed.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which command runs a detached nginx container named web and publishes host port 8080 to container port 80?",
+   "options": [
+    "docker run -d --name web -p 8080:80 nginx",
+    "docker run -d --name web -p 80:8080 nginx",
+    "docker start -d web 8080 nginx",
+    "docker build -t web -p 8080:80 nginx"
+   ],
+   "correctIndex": 0,
+   "explanation": "-d detaches, --name sets the name and -p maps host:container ports.",
+   "wrong": [
+    "",
+    "That maps host port 80 to container port 8080.",
+    "docker start resumes a stopped container.",
+    "docker build creates images from a Dockerfile."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "Which container command lists running containers?",
+   "options": [
+    "docker images",
+    "docker inspect",
+    "docker ps",
+    "docker run"
+   ],
+   "correctIndex": 2,
+   "explanation": "docker ps shows running containers; docker ps -a includes stopped ones.",
+   "wrong": [
+    "That lists local images.",
+    "That shows detailed data for an object.",
+    "",
+    "That creates and starts a container."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "LX-Svc",
+   "question": "What is the main difference between an image and a container?",
+   "options": [
+    "A container is a read-only template stored in a registry, and an image is the running instance created from it",
+    "They are the same object",
+    "An image is a read-only template; a container is a running instance of it",
+    "An image runs only on Windows"
+   ],
+   "correctIndex": 2,
+   "explanation": "Many containers can run from one image.",
+   "wrong": [
+    "That is reversed: the image is the template and the container is the running instance.",
+    "They are distinct.",
+    "",
+    "Images are not limited to Windows."
+   ]
+  }
+ ]
+}

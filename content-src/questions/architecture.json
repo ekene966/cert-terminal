@@ -1,0 +1,1252 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "A company runs its application on a cloud platform where the provider manages the operating system, runtime and servers, and the company only supplies code and data. Which service model is this?",
+   "options": [
+    "Infrastructure as a Service",
+    "Platform as a Service",
+    "Software as a Service",
+    "On-premises hosting"
+   ],
+   "correctIndex": 1,
+   "explanation": "In PaaS the provider manages infrastructure, OS and runtime; the customer manages applications and data.",
+   "wrong": [
+    "In IaaS the customer manages the operating system and above.",
+    "",
+    "In SaaS the customer simply uses a finished application.",
+    "On-premises means the company runs everything itself."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "Under the shared responsibility model, who is always responsible for the data a customer stores in a SaaS application?",
+   "options": [
+    "The SaaS provider alone",
+    "The internet service provider",
+    "The regulator",
+    "The customer"
+   ],
+   "correctIndex": 3,
+   "explanation": "Providers secure the platform, but customers remain responsible for their data and how access to it is configured.",
+   "wrong": [
+    "Providers cannot take responsibility for how customers classify or share their data.",
+    "ISPs carry traffic; they do not own customer data responsibility.",
+    "Regulators set rules but are not responsible for data handling.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "Defining servers, networks and firewall rules in version-controlled template files that are applied automatically is known as what?",
+   "options": [
+    "Infrastructure as code",
+    "Platform as a service",
+    "Shadow IT",
+    "Manual configuration drift"
+   ],
+   "correctIndex": 0,
+   "explanation": "IaC makes infrastructure repeatable, reviewable and consistent by describing it in code.",
+   "wrong": [
+    "",
+    "PaaS is a service model, not a provisioning method.",
+    "Shadow IT is unauthorised technology use.",
+    "Drift is the opposite: inconsistent hand-made changes."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "A function runs only when triggered, with no server for the customer to patch or manage, and is billed per execution. Which architecture is this?",
+   "options": [
+    "Air-gapped",
+    "Bare-metal dedicated hosting",
+    "Serverless",
+    "Mainframe batch"
+   ],
+   "correctIndex": 2,
+   "explanation": "Serverless platforms run code on demand and the provider handles the underlying servers.",
+   "wrong": [
+    "Air-gapped systems are physically isolated from networks.",
+    "Dedicated hosting gives the customer the whole server to manage.",
+    "",
+    "That describes a legacy computing style, not on-demand functions."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "A control system for a power plant is physically disconnected from all other networks, including the internet. What is this isolation called?",
+   "options": [
+    "DMZ",
+    "VLAN",
+    "Air gap",
+    "Reverse proxy"
+   ],
+   "correctIndex": 2,
+   "explanation": "An air gap physically separates a network so there is no direct connection to untrusted networks.",
+   "wrong": [
+    "A DMZ sits between networks but is still connected.",
+    "A VLAN is logical separation on shared hardware.",
+    "",
+    "A reverse proxy forwards client traffic to servers; it is not isolation."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "An application is split into small independent services that communicate over APIs. What is a security benefit of this microservices design?",
+   "options": [
+    "A compromise of one service can be contained if services are isolated and limited",
+    "It removes the need to authenticate calls between the services",
+    "It makes central monitoring unnecessary because each small service can be trusted to report only its own faults",
+    "It guarantees that no individual service contains a vulnerability"
+   ],
+   "correctIndex": 0,
+   "explanation": "Smaller, well-segmented services allow tighter permissions and limit the blast radius of a flaw.",
+   "wrong": [
+    "",
+    "Each service-to-service call still needs authentication and authorisation.",
+    "More services require more monitoring.",
+    "Any code can have flaws."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "Why do industrial control systems (ICS) and SCADA environments often need special security consideration?",
+   "options": [
+    "They are always newer than IT systems and patch themselves",
+    "They never connect to any network, so they are immune to remote attack and do not need monitoring",
+    "They have no safety impact, so downtime carries little risk",
+    "They run legacy, availability-critical equipment that is hard to patch or take offline"
+   ],
+   "correctIndex": 3,
+   "explanation": "Operational technology prioritises safety and uptime, and old devices may not support modern security tools.",
+   "wrong": [
+    "OT equipment is often decades old.",
+    "Many are increasingly networked and need monitoring.",
+    "Failures can cause physical harm.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "A real-time operating system (RTOS) on an embedded device is chosen mainly to provide which property?",
+   "options": [
+    "Large graphical interface",
+    "Predictable, time-bound responses",
+    "Unlimited multitasking",
+    "Automatic cloud backup"
+   ],
+   "correctIndex": 1,
+   "explanation": "RTOS designs guarantee tasks complete within defined deadlines, important for control and safety systems.",
+   "wrong": [
+    "RTOS focus is timing, not graphics.",
+    "",
+    "Capacity is limited, but timing is predictable.",
+    "Backup is not an RTOS feature."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "A company must keep citizens' data within a particular country because of local law. Which concept does this describe?",
+   "options": [
+    "Data masking",
+    "Data sovereignty",
+    "Data tokenization",
+    "Data lineage"
+   ],
+   "correctIndex": 1,
+   "explanation": "Data sovereignty means data is subject to the laws of the country where it is stored or collected.",
+   "wrong": [
+    "Masking obscures values.",
+    "",
+    "Tokenization replaces values with tokens.",
+    "Lineage tracks where data came from and how it changed."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "Which architecture describes a hybrid cloud?",
+   "options": [
+    "Workloads that run entirely within one public cloud provider's regions and are replicated between its zones",
+    "A fully air-gapped data centre with no connection to any cloud service",
+    "Several isolated desktop PCs that share files over a USB drive",
+    "A mix of on-premises infrastructure and public cloud services that work together"
+   ],
+   "correctIndex": 3,
+   "explanation": "Hybrid cloud combines private and public environments with connectivity and shared management.",
+   "wrong": [
+    "That is a single public cloud, not hybrid.",
+    "That has no cloud connection.",
+    "That is not cloud architecture.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "A single point of failure in a design is best described as what?",
+   "options": [
+    "A component whose failure stops the whole system",
+    "A component with automatic failover",
+    "A redundant pair of firewalls",
+    "A load-balanced cluster"
+   ],
+   "correctIndex": 0,
+   "explanation": "A single point of failure has no redundancy, so its loss takes down the service.",
+   "wrong": [
+    "",
+    "Failover removes the single point of failure.",
+    "Redundancy addresses the problem.",
+    "Clusters spread the risk."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "Why is network segmentation valuable in an architecture?",
+   "options": [
+    "It removes the need for firewalls",
+    "It makes all traffic faster",
+    "It limits lateral movement and contains incidents",
+    "It encrypts all data automatically"
+   ],
+   "correctIndex": 2,
+   "explanation": "Dividing a network into segments with controlled paths reduces how far an attacker can move after a breach.",
+   "wrong": [
+    "Segmentation relies on controls such as firewalls and ACLs.",
+    "Performance is not the goal.",
+    "",
+    "Segmentation does not itself encrypt."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Public-facing web servers are placed in a network zone separated by firewalls from both the internet and the internal LAN. What is this zone called?",
+   "options": [
+    "Intranet",
+    "Honeynet",
+    "DMZ (screened subnet)",
+    "VPN concentrator"
+   ],
+   "correctIndex": 2,
+   "explanation": "A screened subnet hosts public services so that a compromise there does not directly expose the internal network.",
+   "wrong": [
+    "An intranet is the internal network.",
+    "A honeynet is a decoy network to study attackers.",
+    "",
+    "A concentrator terminates VPN tunnels; it is not a zone."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Which device sits in front of internal web servers, receives client requests and forwards them, hiding the servers' addresses?",
+   "options": [
+    "Reverse proxy",
+    "Forward proxy",
+    "Hub",
+    "Repeater"
+   ],
+   "correctIndex": 0,
+   "explanation": "A reverse proxy represents the servers to clients and can add filtering, caching and TLS termination.",
+   "wrong": [
+    "",
+    "A forward proxy represents internal clients to external servers.",
+    "A hub simply repeats traffic to all ports.",
+    "A repeater regenerates signals."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "A forward proxy that filters which websites employees can visit also records the requests. Which two functions does it provide?",
+   "options": [
+    "Hosting the company website and DNS",
+    "Encrypting disks and backing up laptops",
+    "Assigning IP addresses and gateways",
+    "Content filtering and logging of web use"
+   ],
+   "correctIndex": 3,
+   "explanation": "Forward proxies enforce acceptable-use policies and create an audit trail of outbound web access.",
+   "wrong": [
+    "Those are server roles, not proxy duties.",
+    "Those are endpoint protections.",
+    "That is DHCP.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "A remote worker connects to the corporate network from home across the internet using an encrypted tunnel. What technology is this?",
+   "options": [
+    "Screened subnet",
+    "Virtual private network",
+    "Network tap",
+    "Load balancer"
+   ],
+   "correctIndex": 1,
+   "explanation": "A VPN encrypts traffic between the remote user and the corporate network across untrusted networks.",
+   "wrong": [
+    "A screened subnet is a network zone.",
+    "",
+    "A tap copies traffic for monitoring.",
+    "A load balancer spreads requests across servers."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "With a split-tunnel VPN, which traffic travels through the encrypted tunnel?",
+   "options": [
+    "All traffic from the device",
+    "Only traffic destined for the corporate network",
+    "No traffic at all",
+    "Only DNS queries"
+   ],
+   "correctIndex": 1,
+   "explanation": "Split tunnelling sends corporate traffic through the VPN and other internet traffic directly out.",
+   "wrong": [
+    "That is a full-tunnel VPN.",
+    "",
+    "A tunnel with no traffic would be pointless.",
+    "Split tunnel is defined by destination, not protocol alone."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Which IPsec mode encrypts the entire original IP packet and adds a new header, commonly used for site-to-site VPNs?",
+   "options": [
+    "Transport mode",
+    "Promiscuous mode",
+    "Safe mode",
+    "Tunnel mode"
+   ],
+   "correctIndex": 3,
+   "explanation": "Tunnel mode wraps the whole original packet in a new one, hiding internal addresses.",
+   "wrong": [
+    "Transport mode protects the payload and keeps the original header, typically host to host.",
+    "That is a network-card capture mode.",
+    "That is an operating-system start-up mode.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Which security device sits inline and can drop malicious packets, whereas an out-of-band sensor can only alert?",
+   "options": [
+    "Intrusion prevention system",
+    "Network tap",
+    "Intrusion detection system on a SPAN port",
+    "Packet sniffer"
+   ],
+   "correctIndex": 0,
+   "explanation": "An inline IPS can block traffic in real time; an IDS monitoring a copy of traffic can only detect and alert.",
+   "wrong": [
+    "",
+    "A tap only copies traffic.",
+    "A passive IDS sees a copy and cannot block.",
+    "A sniffer captures traffic for analysis."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Which device inspects traffic at the application layer, understands HTTP and can block attacks such as SQL injection against a web app?",
+   "options": [
+    "Packet-filtering firewall",
+    "Layer 2 switch",
+    "Web application firewall",
+    "Hub"
+   ],
+   "correctIndex": 2,
+   "explanation": "A WAF filters HTTP requests and responses using rules for common web attacks.",
+   "wrong": [
+    "Packet filters look at IP and port headers only.",
+    "Switches forward frames by MAC address.",
+    "",
+    "Hubs have no inspection capability."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "A stateful firewall differs from a basic packet filter because it does what?",
+   "options": [
+    "Inspects only packet size and discards the largest packets",
+    "Encrypts every packet that passes through its interfaces",
+    "Tracks the state of connections and allows return traffic for established sessions",
+    "Replaces the need for administrators to write rules by learning acceptable traffic patterns automatically"
+   ],
+   "correctIndex": 2,
+   "explanation": "Stateful inspection remembers connection state, so replies to permitted outbound requests are allowed automatically.",
+   "wrong": [
+    "That is far too limited.",
+    "Encryption is not what makes a firewall stateful.",
+    "",
+    "Rules are still required."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Port security on a switch is configured to allow only specific MAC addresses on a port. Which attack does this help prevent?",
+   "options": [
+    "Unauthorised devices connecting or MAC flooding",
+    "SQL injection against a web application",
+    "Cross-site scripting against browser users",
+    "Offline password cracking of stolen hashes"
+   ],
+   "correctIndex": 0,
+   "explanation": "Limiting learned MAC addresses stops rogue devices plugging in and protects the CAM table from overflow.",
+   "wrong": [
+    "",
+    "That is a web application flaw.",
+    "That affects web pages.",
+    "Port security does not affect password hashes."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Which protocol provides port-based network access control, requiring a device or user to authenticate before the switch port forwards traffic?",
+   "options": [
+    "802.11a",
+    "STP",
+    "SNMP",
+    "802.1X"
+   ],
+   "correctIndex": 3,
+   "explanation": "802.1X authenticates devices at the port using EAP with a RADIUS server before granting network access.",
+   "wrong": [
+    "That is a Wi-Fi standard.",
+    "Spanning Tree prevents loops, not authentication.",
+    "SNMP manages and monitors devices.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Which Wi-Fi security mode uses individual authentication with a RADIUS server and is intended for organisations rather than a shared password?",
+   "options": [
+    "WPA3-Personal",
+    "WPA3-Enterprise",
+    "Open authentication",
+    "WEP"
+   ],
+   "correctIndex": 1,
+   "explanation": "Enterprise modes authenticate each user or device with 802.1X, avoiding a single shared passphrase.",
+   "wrong": [
+    "Personal mode uses a shared passphrase.",
+    "",
+    "Open networks have no protection.",
+    "WEP is obsolete and insecure."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "A jump server (bastion host) is used by administrators to reach production systems. What is the main security purpose?",
+   "options": [
+    "Increase the network bandwidth available between administrators' workstations and production hosts",
+    "Provide a single, hardened and monitored entry point for administration",
+    "Store encrypted backups in a remote location",
+    "Replace user authentication by trusting the admin network"
+   ],
+   "correctIndex": 1,
+   "explanation": "Funnelling admin access through one controlled host simplifies auditing and reduces exposure.",
+   "wrong": [
+    "That is not the purpose of a bastion host.",
+    "",
+    "Backup storage is separate.",
+    "Users still authenticate."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Using a single sign-on standard where an identity provider issues signed assertions to applications in XML is describing which technology?",
+   "options": [
+    "Kerberos",
+    "RADIUS",
+    "LDAP",
+    "SAML"
+   ],
+   "correctIndex": 3,
+   "explanation": "SAML passes authentication and authorisation assertions between an identity provider and service providers, typically in XML.",
+   "wrong": [
+    "Kerberos uses tickets within a realm.",
+    "RADIUS is for network access AAA.",
+    "LDAP is a directory access protocol.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "Data stored on a laptop's hard drive that is not currently being used is in which state?",
+   "options": [
+    "Data at rest",
+    "Data in transit",
+    "Data in use",
+    "Data in flight only on Wi-Fi"
+   ],
+   "correctIndex": 0,
+   "explanation": "Stored data on disk or in databases is data at rest, usually protected by disk or database encryption.",
+   "wrong": [
+    "",
+    "Data in transit is moving across a network.",
+    "Data in use is being processed in memory.",
+    "Data on disk is not in flight."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "Which control best protects data as it travels between a browser and a web server?",
+   "options": [
+    "Full disk encryption",
+    "Data masking",
+    "TLS",
+    "Tokenization"
+   ],
+   "correctIndex": 2,
+   "explanation": "TLS encrypts data in transit and authenticates the server.",
+   "wrong": [
+    "That protects data at rest.",
+    "Masking hides values in displays and test sets.",
+    "",
+    "Tokenization replaces values and does not protect the transport channel."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "A company replaces real credit card numbers in its database with random placeholder values, keeping the real numbers in a separate secure vault. What is this?",
+   "options": [
+    "Hashing",
+    "Steganography",
+    "Tokenization",
+    "Compression"
+   ],
+   "correctIndex": 2,
+   "explanation": "Tokenization swaps sensitive values for non-sensitive tokens, with a mapping stored securely elsewhere.",
+   "wrong": [
+    "Hashing is a one-way digest with no vault lookup.",
+    "That hides data in other files.",
+    "",
+    "Compression reduces size, not sensitivity."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "A developer needs realistic customer data for testing but must not expose real names. Which technique replaces values with realistic but fictitious ones?",
+   "options": [
+    "Data masking",
+    "Data exfiltration",
+    "Data sovereignty",
+    "Data retention"
+   ],
+   "correctIndex": 0,
+   "explanation": "Masking obscures sensitive fields so the data keeps its format but not its real values.",
+   "wrong": [
+    "",
+    "That is theft of data.",
+    "That concerns legal jurisdiction.",
+    "That is how long data is kept."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "Labelling documents as Public, Internal, Confidential or Restricted is an example of what?",
+   "options": [
+    "Data minimisation",
+    "Data sanitisation",
+    "Data sharding",
+    "Data classification"
+   ],
+   "correctIndex": 3,
+   "explanation": "Classification assigns sensitivity levels so appropriate handling and protection rules can be applied.",
+   "wrong": [
+    "Minimisation means collecting only what is needed.",
+    "Sanitisation removes data from media.",
+    "Sharding splits databases for scale.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "Under a data governance model, who is accountable for deciding how a dataset is classified and who may access it?",
+   "options": [
+    "Data processor",
+    "Data owner",
+    "Data custodian",
+    "Data subject"
+   ],
+   "correctIndex": 1,
+   "explanation": "The data owner is accountable for the data and decides on classification and access policy.",
+   "wrong": [
+    "A processor handles data on behalf of the controller.",
+    "",
+    "The custodian implements and maintains the controls the owner sets.",
+    "The subject is the person the data is about."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "A data custodian is best described as who?",
+   "options": [
+    "The individual whose personal information the data describes",
+    "The person or team that implements technical controls to protect data",
+    "The executive who decides how the data is classified, who may use it and how long it is kept",
+    "A regulator auditing how the firm handles its data"
+   ],
+   "correctIndex": 1,
+   "explanation": "Custodians manage storage, backups and access mechanisms according to the owner's decisions.",
+   "wrong": [
+    "That is the data subject.",
+    "",
+    "That is the data owner.",
+    "A regulator is an external authority."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "A data loss prevention (DLP) tool scans outgoing email and blocks messages containing unencrypted social security numbers. What does DLP primarily address?",
+   "options": [
+    "Detecting hardware failures",
+    "Cleaning malware from attachments",
+    "Speeding up mail delivery",
+    "Preventing sensitive data from leaving the organisation"
+   ],
+   "correctIndex": 3,
+   "explanation": "DLP inspects data in motion, at rest and in use to enforce policy against unauthorised disclosure.",
+   "wrong": [
+    "That is monitoring, not DLP.",
+    "That is anti-malware.",
+    "DLP may add inspection time.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "Which technique removes sensitive data from storage media so it cannot be recovered when the device is retired?",
+   "options": [
+    "Sanitisation",
+    "Deleting the files normally",
+    "Formatting quickly",
+    "Renaming the drive"
+   ],
+   "correctIndex": 0,
+   "explanation": "Sanitisation, such as cryptographic erase, overwrite or physical destruction, ensures data cannot be reconstructed.",
+   "wrong": [
+    "",
+    "Normal deletion leaves recoverable data.",
+    "Quick formats leave data recoverable.",
+    "Renaming does nothing to the data."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "A company is required to keep financial records for seven years and then delete them. Which data lifecycle concept applies?",
+   "options": [
+    "Obfuscation",
+    "Geofencing",
+    "Retention",
+    "Salting"
+   ],
+   "correctIndex": 2,
+   "explanation": "Retention policies define how long data must be kept and when it must be disposed of.",
+   "wrong": [
+    "That hides meaning in data.",
+    "That limits actions by location.",
+    "",
+    "That randomises hashes."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "Restricting access to data based on the geographic location of the user or device is called what?",
+   "options": [
+    "Role-based access control by job title",
+    "Time-of-day login restrictions by schedule",
+    "Geolocation-based restriction (geofencing)",
+    "Network segmentation between office subnets"
+   ],
+   "correctIndex": 2,
+   "explanation": "Geographic restrictions limit access or functions when a request comes from outside approved regions.",
+   "wrong": [
+    "RBAC grants access by job function, not by where the user is.",
+    "That limits when someone can sign in, not where they are.",
+    "",
+    "Segmentation separates networks; it does not use the user's physical location."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "Which approach to encryption protects specific fields in a database such as a credit card column, rather than the whole drive?",
+   "options": [
+    "Field (column) level encryption",
+    "Full disk encryption",
+    "Transport encryption",
+    "File compression"
+   ],
+   "correctIndex": 0,
+   "explanation": "Encrypting individual fields protects sensitive values even if database administrators or backups are accessed.",
+   "wrong": [
+    "",
+    "That protects the entire volume only while powered off.",
+    "That protects data in transit.",
+    "That does not protect data."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "A Trusted Platform Module (TPM) is used for BitLocker-style disk encryption mainly to do what?",
+   "options": [
+    "Provide additional hardware-encrypted memory that the operating system can use for running applications",
+    "Inspect inbound packets and block unauthorised connections",
+    "Scan attachments for malware before the user opens them",
+    "Securely store keys and verify the system boot state before releasing them"
+   ],
+   "correctIndex": 3,
+   "explanation": "A TPM holds keys in hardware and releases them only if the platform measurements are as expected.",
+   "wrong": [
+    "A TPM is not memory; it protects keys and measures boot state.",
+    "That is a firewall role.",
+    "That is an email security function.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "A business wants a recovery site with power, space and network connectivity but no installed equipment, which would take days to become operational. What is this?",
+   "options": [
+    "Hot site",
+    "Cold site",
+    "Warm site",
+    "Mobile site"
+   ],
+   "correctIndex": 1,
+   "explanation": "A cold site provides the shell of a facility; equipment and data must be brought in and set up.",
+   "wrong": [
+    "A hot site is fully equipped and ready quickly.",
+    "",
+    "A warm site has hardware but needs data restored.",
+    "A mobile site is a transportable unit."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "A recovery site has hardware and connectivity installed but needs the latest data restored before use. What is this site type?",
+   "options": [
+    "Cold site",
+    "Warm site",
+    "Hot site",
+    "Cloud-only sandbox"
+   ],
+   "correctIndex": 1,
+   "explanation": "Warm sites sit between cold and hot: some equipment is ready, but data must be loaded.",
+   "wrong": [
+    "Cold sites lack equipment.",
+    "",
+    "Hot sites already hold current data and are ready almost immediately.",
+    "That is not a recovery site classification."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "What does the recovery time objective (RTO) define?",
+   "options": [
+    "The maximum acceptable amount of data loss",
+    "The average time between failures",
+    "The average time it takes to repair a failed component and return it to normal operation",
+    "The maximum acceptable time to restore a service after an outage"
+   ],
+   "correctIndex": 3,
+   "explanation": "RTO sets how long a system can be down before the business suffers unacceptable impact.",
+   "wrong": [
+    "That is the recovery point objective.",
+    "That is MTBF.",
+    "That is MTTR.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "A system is backed up nightly at midnight and fails at 11 p.m. the next day. What is the approximate data loss, and which metric does it relate to?",
+   "options": [
+    "About 23 hours of data, related to RPO",
+    "No data, related to RTO",
+    "About 23 hours of data, related to MTBF",
+    "One hour of data, related to MTTR"
+   ],
+   "correctIndex": 0,
+   "explanation": "Data created since the last backup is lost, which is measured against the recovery point objective.",
+   "wrong": [
+    "",
+    "Data created since the last backup is lost.",
+    "MTBF measures time between failures, not data loss.",
+    "MTTR is repair time; the loss window is the time since the backup."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Which metric measures the average time a system operates before it fails?",
+   "options": [
+    "MTTR",
+    "RTO",
+    "MTBF",
+    "RPO"
+   ],
+   "correctIndex": 2,
+   "explanation": "Mean time between failures indicates reliability of a component or system.",
+   "wrong": [
+    "That is the average time to repair.",
+    "That is the target restore time.",
+    "",
+    "That is the target data-loss window."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Which backup type copies only files that changed since the last backup of any type?",
+   "options": [
+    "Full backup",
+    "Differential backup",
+    "Incremental backup",
+    "Snapshot only"
+   ],
+   "correctIndex": 2,
+   "explanation": "Incrementals are small and fast to take but need the last full plus every incremental to restore.",
+   "wrong": [
+    "A full backup copies everything.",
+    "A differential copies changes since the last full backup.",
+    "",
+    "A snapshot is a point-in-time image and is not defined this way."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "To restore data, an administrator needs the last full backup plus only the most recent differential. Why is a differential backup attractive?",
+   "options": [
+    "Restores need fewer backup sets than with incrementals",
+    "It uses less storage than incrementals every time",
+    "It never needs a full backup",
+    "It encrypts the data automatically"
+   ],
+   "correctIndex": 0,
+   "explanation": "Differentials capture everything changed since the last full backup, so only two sets are needed to restore.",
+   "wrong": [
+    "",
+    "Differentials grow larger each day.",
+    "A full backup is the baseline.",
+    "Encryption is a separate setting."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "The 3-2-1 backup rule recommends what?",
+   "options": [
+    "Three backups kept on one disk in the same server room",
+    "One full copy kept onsite on a single storage array",
+    "Two copies on different disks in the same rack and room, plus a third copy kept in the same building",
+    "Three copies of data, on two different media types, with one copy offsite"
+   ],
+   "correctIndex": 3,
+   "explanation": "Multiple copies on different media with one offsite protect against device failure, site loss and ransomware.",
+   "wrong": [
+    "That has no media or location diversity.",
+    "That fails if the site is lost.",
+    "That keeps every copy in one location, so a site loss destroys them all.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Which feature helps defend backups against ransomware by making copies unalterable for a set period?",
+   "options": [
+    "Deduplication",
+    "Immutable storage",
+    "Compression",
+    "Replication without versioning"
+   ],
+   "correctIndex": 1,
+   "explanation": "Immutable backups cannot be changed or deleted during their retention period, even by an attacker with credentials.",
+   "wrong": [
+    "That reduces storage use.",
+    "",
+    "That reduces size only.",
+    "Replication may copy encrypted or deleted data."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Using two power feeds, redundant disks and multiple network paths is an example of what?",
+   "options": [
+    "Data masking",
+    "Redundancy for high availability",
+    "Least privilege",
+    "Obfuscation"
+   ],
+   "correctIndex": 1,
+   "explanation": "Duplicating components removes single points of failure so a service keeps running when one fails.",
+   "wrong": [
+    "That hides values.",
+    "",
+    "That limits permissions.",
+    "That hides meaning."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "A load balancer distributes requests across several web servers. Which two goals does it primarily serve?",
+   "options": [
+    "Confidentiality and non-repudiation",
+    "Authentication and accounting",
+    "Data masking and tokenization",
+    "Availability and scalability"
+   ],
+   "correctIndex": 3,
+   "explanation": "Spreading traffic avoids overloading one server and keeps the service up if a server fails.",
+   "wrong": [
+    "Load balancing is not primarily about those.",
+    "Those are AAA functions.",
+    "Those are data protection techniques.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Disaster recovery plan testing in which participants walk through a scenario around a table without touching systems is called what?",
+   "options": [
+    "Tabletop exercise",
+    "Full failover test",
+    "Penetration test",
+    "Parallel processing test"
+   ],
+   "correctIndex": 0,
+   "explanation": "A tabletop exercise discusses roles and decisions in a simulated incident without operational impact.",
+   "wrong": [
+    "",
+    "That actually switches systems to the recovery site.",
+    "That attacks systems to find weaknesses.",
+    "That runs the recovery systems alongside production."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "An organisation uses an uninterruptible power supply and a generator for its data centre. What do these primarily protect?",
+   "options": [
+    "Data confidentiality",
+    "Non-repudiation",
+    "Availability during power loss",
+    "Authentication strength"
+   ],
+   "correctIndex": 2,
+   "explanation": "UPS units bridge short outages and generators provide longer-term power.",
+   "wrong": [
+    "Power systems do not govern confidentiality.",
+    "That is about proof of action.",
+    "",
+    "Power does not affect authentication."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  }
+ ]
+}

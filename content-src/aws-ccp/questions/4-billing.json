@@ -1,0 +1,444 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.1",
+   "question": "A workload runs steadily 24/7 for the next three years. Which EC2 pricing option offers a significant discount for this commitment?",
+   "options": [
+    "On-Demand Instances",
+    "Spot Instances",
+    "Reserved Instances or Savings Plans",
+    "Dedicated Hosts only"
+   ],
+   "correctIndex": 2,
+   "explanation": "Committing to a consistent amount of usage for one or three years lowers the hourly rate versus On-Demand.",
+   "wrong": [
+    "On-Demand has no commitment and the highest hourly price.",
+    "Spot can be interrupted and suits flexible workloads.",
+    "",
+    "Dedicated Hosts address licensing and compliance needs, not steady-state discounts."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.1",
+   "question": "A batch processing job can tolerate interruptions and wants the lowest possible cost. Which option fits?",
+   "options": [
+    "Spot Instances",
+    "On-Demand Instances",
+    "Reserved Instances",
+    "Dedicated Hosts"
+   ],
+   "correctIndex": 0,
+   "explanation": "Spot uses spare capacity at deep discounts but AWS can reclaim it with short notice.",
+   "wrong": [
+    "",
+    "These cost more.",
+    "These require a commitment and suit steady use.",
+    "These are physical servers for compliance needs."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.1",
+   "question": "A new application has unpredictable usage and the team does not want to commit to a term. Which pricing option fits?",
+   "options": [
+    "Reserved Instances",
+    "Savings Plans",
+    "Spot Instances",
+    "On-Demand Instances"
+   ],
+   "correctIndex": 3,
+   "explanation": "On-Demand charges by the second or hour with no long-term commitment.",
+   "wrong": [
+    "These require a one- or three-year commitment.",
+    "These require a spend commitment over a term.",
+    "These can be interrupted at any time.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.1",
+   "question": "A company must use existing server-bound software licences on dedicated physical servers. Which EC2 option supports this?",
+   "options": [
+    "Spot Instances",
+    "Dedicated Hosts",
+    "On-Demand Instances",
+    "Lambda functions"
+   ],
+   "correctIndex": 1,
+   "explanation": "Dedicated Hosts give visibility of sockets and cores for licence compliance.",
+   "wrong": [
+    "These use shared spare capacity.",
+    "",
+    "These run on shared hardware.",
+    "These do not use dedicated servers."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.1",
+   "question": "Which statement about AWS data transfer pricing is generally true?",
+   "options": [
+    "Data in is charged and data out is free",
+    "Data transferred into AWS is free, while data transferred out to the internet is charged",
+    "All data transfer is free",
+    "Only data transfers between Regions are free, while all other inbound and outbound transfers are charged"
+   ],
+   "correctIndex": 1,
+   "explanation": "Inbound data transfer is typically free; outbound charges apply.",
+   "wrong": [
+    "That is reversed.",
+    "",
+    "Outbound transfer incurs charges.",
+    "Inbound data is generally free, and inter-Region transfers are charged."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.1",
+   "question": "Which pricing benefit applies to Amazon S3, as storage usage grows?",
+   "options": [
+    "Prices rise with every extra GB",
+    "A fixed monthly price regardless of how much data is stored or how often it is retrieved",
+    "Free storage up to unlimited size",
+    "Tiered pricing lowers the per-GB price as usage increases"
+   ],
+   "correctIndex": 3,
+   "explanation": "Volume tiers reduce the cost per unit at higher usage levels.",
+   "wrong": [
+    "Tiers lower the price.",
+    "S3 is billed on usage, with tiered rates.",
+    "Storage is not unlimited free.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.1",
+   "question": "Which type of AWS Free Tier offer expires 12 months after a new account is created?",
+   "options": [
+    "12 months free",
+    "Always free",
+    "Short-term trials",
+    "Promotional credits only"
+   ],
+   "correctIndex": 0,
+   "explanation": "Some services offer limited free usage for the first 12 months; others are always free or short trials.",
+   "wrong": [
+    "",
+    "These offers do not expire.",
+    "These expire after a shorter period or usage amount.",
+    "Credits are different from the 12-month offer."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.2",
+   "question": "Which tool allows you to visualise, understand and manage your AWS costs and usage over time?",
+   "options": [
+    "AWS Pricing Calculator",
+    "AWS Artifact",
+    "AWS Cost Explorer",
+    "AWS Config"
+   ],
+   "correctIndex": 2,
+   "explanation": "Cost Explorer provides graphs and filters for historical and forecast spend.",
+   "wrong": [
+    "That estimates costs for planned architectures.",
+    "That provides compliance documents.",
+    "",
+    "That tracks resource configuration."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.2",
+   "question": "Which service sends an alert when actual or forecast costs exceed a threshold you set?",
+   "options": [
+    "AWS Cost Explorer",
+    "AWS CloudTrail",
+    "AWS Budgets",
+    "AWS Trusted Advisor"
+   ],
+   "correctIndex": 2,
+   "explanation": "Budgets monitor spending or usage and notify you when thresholds are crossed.",
+   "wrong": [
+    "That analyses cost data but is not a threshold alerting tool.",
+    "That logs API activity.",
+    "",
+    "That provides recommendations."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.2",
+   "question": "What does consolidated billing in AWS Organizations provide?",
+   "options": [
+    "A single bill for multiple accounts and combined usage for volume discounts",
+    "A separate bill for every service",
+    "Free usage for all accounts",
+    "Automatic encryption of billing data and a separate invoice for each service in every member account"
+   ],
+   "correctIndex": 0,
+   "explanation": "Usage from all member accounts aggregates, which can reach lower pricing tiers.",
+   "wrong": [
+    "",
+    "It combines rather than splits.",
+    "Charges still apply.",
+    "It combines accounts into a single bill."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.2",
+   "question": "How can a company track costs by project or department across resources?",
+   "options": [
+    "Rename the AWS account regularly",
+    "Use a different Region per project",
+    "Disable detailed billing reports",
+    "Apply cost allocation tags"
+   ],
+   "correctIndex": 3,
+   "explanation": "Tags activated for cost allocation appear in billing reports for grouping spend.",
+   "wrong": [
+    "That does not break down costs.",
+    "That is unrelated to cost breakdowns.",
+    "That removes visibility.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.2",
+   "question": "Which tool provides the most detailed set of cost and usage data, delivered to an S3 bucket?",
+   "options": [
+    "AWS Budgets",
+    "AWS Cost and Usage Report",
+    "AWS Pricing Calculator",
+    "AWS Support Center"
+   ],
+   "correctIndex": 1,
+   "explanation": "The report contains line-item usage and cost details for analysis.",
+   "wrong": [
+    "That sets alerts.",
+    "",
+    "That estimates future costs.",
+    "That is for support cases."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.2",
+   "question": "What is the purpose of the AWS Billing console's 'Bills' page?",
+   "options": [
+    "Create IAM users",
+    "Review charges for the current and past months by service",
+    "Launch EC2 instances",
+    "Download compliance reports and audit certifications for the services used in the account"
+   ],
+   "correctIndex": 1,
+   "explanation": "The page shows the itemised charges for the billing period.",
+   "wrong": [
+    "That is done in IAM.",
+    "",
+    "That is done in the EC2 console.",
+    "That is AWS Artifact."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.3",
+   "question": "Which AWS Support plan is included for all customers at no additional charge?",
+   "options": [
+    "Developer Support",
+    "Business Support",
+    "Enterprise Support",
+    "Basic Support"
+   ],
+   "correctIndex": 3,
+   "explanation": "Basic includes customer service, documentation, whitepapers and limited Trusted Advisor checks.",
+   "wrong": [
+    "That is a paid plan.",
+    "That is a paid plan.",
+    "That is a paid plan.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.3",
+   "question": "Which AWS Support plan provides a designated Technical Account Manager (TAM)?",
+   "options": [
+    "Enterprise Support",
+    "Basic Support",
+    "Developer Support",
+    "Business Support"
+   ],
+   "correctIndex": 0,
+   "explanation": "Enterprise-level plans include TAM services for proactive guidance.",
+   "wrong": [
+    "",
+    "Basic has no TAM.",
+    "Developer has no TAM.",
+    "Business has no designated TAM."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.3",
+   "question": "Which of the following is available to every AWS customer, whatever support plan they choose?",
+   "options": [
+    "A designated Technical Account Manager",
+    "Around-the-clock phone support from a Cloud Support Engineer",
+    "Public documentation, whitepapers and the AWS re:Post community",
+    "The full set of Trusted Advisor checks"
+   ],
+   "correctIndex": 2,
+   "explanation": "Self-service resources and account and billing assistance are open to all customers, including those on Basic Support.",
+   "wrong": [
+    "A TAM is part of the highest-tier plans only.",
+    "Technical support cases require a paid plan.",
+    "",
+    "The complete check set needs a higher-tier paid plan."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.3",
+   "question": "How does the choice of AWS Support plan affect AWS Trusted Advisor?",
+   "options": [
+    "Trusted Advisor is available only on Basic Support",
+    "Trusted Advisor gives the same checks on every plan",
+    "Higher-tier paid plans unlock the full set of checks, while Basic gets only the core checks",
+    "Trusted Advisor is a billing tool that is included only in the Free Tier and unavailable on any paid support plan"
+   ],
+   "correctIndex": 2,
+   "explanation": "Every account sees a core set of checks, and moving to a suitable paid plan adds the rest.",
+   "wrong": [
+    "It is available on every plan, with fewer checks on Basic.",
+    "The check set grows with the plan.",
+    "",
+    "It is a best-practice advisor available on every plan, with more checks on higher tiers."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.3",
+   "question": "Which resource lets customers find answers from the AWS community and AWS experts in a question-and-answer format?",
+   "options": [
+    "AWS re:Post",
+    "AWS Artifact",
+    "AWS Marketplace",
+    "AWS Budgets"
+   ],
+   "correctIndex": 0,
+   "explanation": "re:Post is a community Q&A service for AWS technical questions.",
+   "wrong": [
+    "",
+    "That provides compliance reports.",
+    "That sells software.",
+    "That tracks spend."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.3",
+   "question": "Which service shows the status of AWS services and events affecting your own resources?",
+   "options": [
+    "AWS Cost Explorer",
+    "AWS CloudTrail",
+    "Amazon Inspector",
+    "AWS Health Dashboard"
+   ],
+   "correctIndex": 3,
+   "explanation": "It provides personalised information about service health and scheduled changes.",
+   "wrong": [
+    "That analyses costs.",
+    "That logs API activity.",
+    "That scans for vulnerabilities.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.3",
+   "question": "Which resource lets a customer buy third-party software and services that run on AWS and have the charges appear on the AWS bill?",
+   "options": [
+    "AWS Artifact",
+    "AWS Marketplace",
+    "AWS Budgets",
+    "AWS Snowball"
+   ],
+   "correctIndex": 1,
+   "explanation": "Marketplace is a digital catalogue of software with consolidated billing.",
+   "wrong": [
+    "That provides compliance documents.",
+    "",
+    "That sets cost alerts.",
+    "That moves data physically."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.3",
+   "question": "Which AWS resource can help a company find a consulting or technology partner to assist with its cloud migration?",
+   "options": [
+    "AWS Config",
+    "AWS Partner Network",
+    "Amazon CloudFront",
+    "AWS Shield"
+   ],
+   "correctIndex": 1,
+   "explanation": "APN partners provide services and solutions on AWS.",
+   "wrong": [
+    "That tracks resource configuration.",
+    "",
+    "That delivers content.",
+    "That mitigates DDoS."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Bill",
+   "objective": "4.3",
+   "question": "Which AWS offering provides a team of experts to help a customer achieve specific outcomes, delivered by AWS Professional Services?",
+   "options": [
+    "AWS Basic Support",
+    "AWS Artifact",
+    "AWS Free Tier",
+    "AWS Professional Services"
+   ],
+   "correctIndex": 3,
+   "explanation": "It is a global team that works with customers on cloud adoption projects.",
+   "wrong": [
+    "That does not include project engagements.",
+    "That is a documents portal.",
+    "That is a usage allowance.",
+    ""
+   ]
+  }
+ ]
+}

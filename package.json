@@ -1,0 +1,12 @@
+{
+  "name": "cert-terminal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:proxy": "node proxy/test-proxy.mjs",
+    "test:content": "node tests/test-content-build.mjs",
+    "test:app": "node tests/check-syntax.mjs",
+    "test:logic": "node --test tests/test-app-logic.mjs",
+    "test": "npm run test:app && npm run test:logic && npm run test:proxy && npm run test:content"
+  }
+}

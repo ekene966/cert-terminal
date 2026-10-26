@@ -1,0 +1,704 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.1",
+   "question": "Under the AWS shared responsibility model, what is AWS responsible for?",
+   "options": [
+    "Security in the cloud, including customer data, operating-system patches and identity and access settings",
+    "Security of the cloud, including the physical data centres and host infrastructure",
+    "Patching the guest operating system on EC2",
+    "Configuring customer IAM policies"
+   ],
+   "correctIndex": 1,
+   "explanation": "AWS secures the facilities, hardware, networking and virtualisation layer; customers secure what they put in the cloud.",
+   "wrong": [
+    "Those are the customer's responsibilities.",
+    "",
+    "Guest OS patching is the customer's job.",
+    "Customers manage their own IAM policies."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.1",
+   "question": "Who is responsible for patching the operating system of an Amazon EC2 instance?",
+   "options": [
+    "AWS",
+    "Both equally in every case",
+    "The AWS Support team on request only",
+    "The customer"
+   ],
+   "correctIndex": 3,
+   "explanation": "EC2 is infrastructure as a service, so the guest OS and above is managed by the customer.",
+   "wrong": [
+    "AWS patches the host and hypervisor, not the guest OS.",
+    "Responsibility for the guest OS is the customer's.",
+    "Support can advise but patching is the customer's task.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.1",
+   "question": "Who is responsible for patching the underlying host operating system for Amazon RDS?",
+   "options": [
+    "AWS",
+    "The customer",
+    "The database user",
+    "A third-party auditor"
+   ],
+   "correctIndex": 0,
+   "explanation": "RDS is a managed service, so AWS patches the underlying infrastructure while customers manage data and access.",
+   "wrong": [
+    "",
+    "Customers do not have access to the host OS in RDS.",
+    "Individual users do not patch host systems.",
+    "Auditors assess controls but do not patch."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.1",
+   "question": "Which task is the customer's responsibility regardless of the AWS service used?",
+   "options": [
+    "Maintaining the physical power supply and cooling of the data centres that host the account's workloads",
+    "Replacing failed disks in AWS hosts",
+    "Classifying and protecting their data and managing access to it",
+    "Controlling physical access to AWS data centres"
+   ],
+   "correctIndex": 2,
+   "explanation": "Data and identity management always remain with the customer.",
+   "wrong": [
+    "AWS manages facilities.",
+    "AWS manages hardware.",
+    "",
+    "AWS controls its own facilities."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.1",
+   "question": "What are 'inherited controls' in the shared responsibility model?",
+   "options": [
+    "Controls customers must configure themselves",
+    "Controls that AWS and the customer both operate together, such as patch management and configuration management",
+    "Controls the customer fully inherits from AWS, such as physical and environmental controls",
+    "Controls that apply only to on-premises systems"
+   ],
+   "correctIndex": 2,
+   "explanation": "Customers inherit protections for the infrastructure layer without implementing them.",
+   "wrong": [
+    "Those are customer-specific controls.",
+    "Those are shared controls, not inherited ones.",
+    "",
+    "Inherited controls come from AWS."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "Where can a customer download AWS compliance reports such as SOC and ISO certifications?",
+   "options": [
+    "AWS Artifact",
+    "AWS Config",
+    "Amazon Inspector",
+    "AWS Trusted Advisor"
+   ],
+   "correctIndex": 0,
+   "explanation": "Artifact is the self-service portal for AWS audit and compliance documents.",
+   "wrong": [
+    "",
+    "That records resource configuration history.",
+    "That scans workloads for vulnerabilities.",
+    "That gives best-practice recommendations."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "Which service records API calls made in an AWS account, including who made them and when?",
+   "options": [
+    "Amazon CloudWatch",
+    "AWS Config",
+    "Amazon Macie",
+    "AWS CloudTrail"
+   ],
+   "correctIndex": 3,
+   "explanation": "CloudTrail logs account activity across the console, CLI and SDKs for auditing.",
+   "wrong": [
+    "That collects metrics and logs for monitoring.",
+    "That records configuration changes and compliance state of resources.",
+    "That discovers sensitive data in S3.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "Which service continuously evaluates AWS resource configurations against desired settings and tracks configuration changes?",
+   "options": [
+    "AWS CloudTrail",
+    "AWS Config",
+    "Amazon GuardDuty",
+    "AWS Shield"
+   ],
+   "correctIndex": 1,
+   "explanation": "Config records resource configuration history and checks it against rules.",
+   "wrong": [
+    "That records API calls.",
+    "",
+    "That detects threats from logs and network activity.",
+    "That protects against DDoS attacks."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "Which service uses machine learning to detect threats such as unusual API calls and compromised instances?",
+   "options": [
+    "Amazon Inspector",
+    "Amazon GuardDuty",
+    "AWS WAF",
+    "AWS KMS"
+   ],
+   "correctIndex": 1,
+   "explanation": "GuardDuty analyses CloudTrail, VPC Flow Logs and DNS logs to find suspicious activity.",
+   "wrong": [
+    "That scans for software vulnerabilities.",
+    "",
+    "That filters web requests.",
+    "That manages encryption keys."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "Which service automatically scans EC2 instances and container images for software vulnerabilities?",
+   "options": [
+    "Amazon GuardDuty",
+    "AWS Artifact",
+    "AWS Secrets Manager",
+    "Amazon Inspector"
+   ],
+   "correctIndex": 3,
+   "explanation": "Inspector discovers workloads and reports known vulnerabilities and unintended network exposure.",
+   "wrong": [
+    "That detects active threats.",
+    "That provides compliance reports.",
+    "That stores credentials.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "Which AWS service helps discover and protect sensitive data such as PII stored in Amazon S3?",
+   "options": [
+    "Amazon Macie",
+    "Amazon Inspector",
+    "AWS Shield",
+    "AWS Directory Service"
+   ],
+   "correctIndex": 0,
+   "explanation": "Macie uses machine learning to identify and classify sensitive data in S3.",
+   "wrong": [
+    "",
+    "That looks for software vulnerabilities.",
+    "That mitigates DDoS attacks.",
+    "That provides managed directories."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "Which AWS service provides managed protection against DDoS attacks, with a standard tier at no extra charge?",
+   "options": [
+    "AWS WAF",
+    "Amazon GuardDuty",
+    "AWS Shield",
+    "AWS CloudHSM"
+   ],
+   "correctIndex": 2,
+   "explanation": "Shield Standard is automatically included; Shield Advanced adds extra protection and support.",
+   "wrong": [
+    "That filters HTTP requests by rules.",
+    "That detects threats rather than mitigating DDoS.",
+    "",
+    "That provides hardware key storage."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "A company wants to block SQL injection and cross-site scripting requests to its web application. Which service helps?",
+   "options": [
+    "AWS Shield",
+    "Amazon Inspector",
+    "AWS WAF",
+    "Amazon Route 53"
+   ],
+   "correctIndex": 2,
+   "explanation": "The web application firewall inspects HTTP(S) requests and applies rules to block common attacks.",
+   "wrong": [
+    "That protects against DDoS.",
+    "That scans workloads for vulnerabilities.",
+    "",
+    "That is a DNS service."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "Which AWS service provides a central view of security findings and compliance checks across accounts?",
+   "options": [
+    "AWS Security Hub",
+    "AWS Budgets",
+    "Amazon SQS",
+    "AWS Snowball"
+   ],
+   "correctIndex": 0,
+   "explanation": "Security Hub aggregates findings from services like GuardDuty and Inspector and checks against standards.",
+   "wrong": [
+    "",
+    "That tracks spending.",
+    "That is a message queue service.",
+    "That moves data physically."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.2",
+   "question": "Which tool gives best-practice recommendations in categories such as cost optimization, performance, security and fault tolerance?",
+   "options": [
+    "AWS Artifact",
+    "AWS CloudFormation",
+    "Amazon Cognito",
+    "AWS Trusted Advisor"
+   ],
+   "correctIndex": 3,
+   "explanation": "Trusted Advisor inspects the account and suggests improvements across several categories.",
+   "wrong": [
+    "That provides compliance reports.",
+    "That provisions infrastructure from templates.",
+    "That handles user sign-up and sign-in.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "What should be done to protect the AWS account root user?",
+   "options": [
+    "Share its credentials with the whole team",
+    "Enable MFA and avoid using it for everyday tasks",
+    "Create access keys for the root user for convenience",
+    "Use it for all administrative tasks"
+   ],
+   "correctIndex": 1,
+   "explanation": "The root user has unrestricted access, so lock it down and use IAM identities for daily work.",
+   "wrong": [
+    "Sharing root credentials is dangerous.",
+    "",
+    "Root access keys should be avoided.",
+    "Least-privilege IAM identities should be used instead."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "Which IAM principle says to grant only the permissions required to perform a task?",
+   "options": [
+    "Separation of regions",
+    "Least privilege",
+    "Maximum access",
+    "Shared accounts"
+   ],
+   "correctIndex": 1,
+   "explanation": "Limiting permissions reduces the damage from mistakes or compromised credentials.",
+   "wrong": [
+    "That is not an IAM principle.",
+    "",
+    "That is the opposite.",
+    "Shared accounts reduce accountability."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "What is an IAM role used for?",
+   "options": [
+    "Storing long-term passwords and access keys for human users so that they can sign in to the console",
+    "Encrypting data at rest",
+    "Billing a specific team",
+    "Granting temporary permissions to AWS services or users without long-term credentials"
+   ],
+   "correctIndex": 3,
+   "explanation": "Roles are assumed by trusted entities and provide temporary security credentials.",
+   "wrong": [
+    "Roles provide temporary credentials; IAM users hold long-term credentials.",
+    "That is a KMS function.",
+    "Billing uses tags and accounts, not roles.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "An application running on an EC2 instance needs to read from an S3 bucket. What is the recommended way to give it access?",
+   "options": [
+    "Attach an IAM role to the instance",
+    "Hard-code access keys in the application",
+    "Use the root account credentials",
+    "Make the bucket public"
+   ],
+   "correctIndex": 0,
+   "explanation": "Roles supply temporary credentials automatically, avoiding access keys stored on the instance.",
+   "wrong": [
+    "",
+    "Embedded keys can leak.",
+    "Root credentials should never be used by applications.",
+    "That exposes data to everyone."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "What is an IAM policy?",
+   "options": [
+    "A physical security badge",
+    "A list of AWS Regions",
+    "A JSON document that defines permissions",
+    "A billing report"
+   ],
+   "correctIndex": 2,
+   "explanation": "Policies specify allowed or denied actions on resources.",
+   "wrong": [
+    "IAM is a software service.",
+    "That is not a policy.",
+    "",
+    "Reports come from billing tools."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "Which feature lets users sign in once and access multiple AWS accounts and applications?",
+   "options": [
+    "AWS Shield",
+    "Amazon Macie",
+    "AWS IAM Identity Center",
+    "AWS Snowcone"
+   ],
+   "correctIndex": 2,
+   "explanation": "IAM Identity Center provides centralised single sign-on across accounts and applications.",
+   "wrong": [
+    "That mitigates DDoS.",
+    "That classifies sensitive data.",
+    "",
+    "That is a small edge computing device."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "What is multi-factor authentication (MFA) in IAM?",
+   "options": [
+    "Requiring an additional proof, such as a code from a device, alongside the password",
+    "Using two identical passwords",
+    "Sharing one login across a team",
+    "Encrypting the password database so that credentials stay unreadable if the storage is ever stolen"
+   ],
+   "correctIndex": 0,
+   "explanation": "MFA reduces the risk of account takeover by requiring something the user has.",
+   "wrong": [
+    "",
+    "That is not a second factor.",
+    "That is poor practice.",
+    "That is a storage control, not a second factor at sign-in."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "Which IAM entity represents a person or application that interacts with AWS using long-term credentials?",
+   "options": [
+    "IAM role",
+    "IAM group",
+    "IAM policy",
+    "IAM user"
+   ],
+   "correctIndex": 3,
+   "explanation": "IAM users have their own credentials and permissions; roles are for temporary access.",
+   "wrong": [
+    "Roles provide temporary credentials.",
+    "Groups only collect users to share permissions.",
+    "Policies define permissions.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "What is the purpose of an IAM group?",
+   "options": [
+    "Provide temporary credentials",
+    "Collect users so permissions can be applied to them together",
+    "Encrypt user passwords",
+    "Define which AWS Regions the account uses and which services may be launched in them"
+   ],
+   "correctIndex": 1,
+   "explanation": "Attaching a policy to a group applies it to all members.",
+   "wrong": [
+    "That is a role's job.",
+    "",
+    "Groups do not encrypt.",
+    "Groups only collect users to share permissions."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.3",
+   "question": "Which service provides sign-up, sign-in and access control for the users of a mobile or web application?",
+   "options": [
+    "AWS IAM Identity Center",
+    "Amazon Cognito",
+    "AWS Directory Service",
+    "AWS Organizations"
+   ],
+   "correctIndex": 1,
+   "explanation": "Cognito manages end-user identity for applications.",
+   "wrong": [
+    "That is for workforce access to AWS accounts and apps.",
+    "",
+    "That provides managed directories.",
+    "That manages multiple AWS accounts."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "Which service creates and manages encryption keys used to protect data across many AWS services?",
+   "options": [
+    "AWS Secrets Manager",
+    "AWS WAF",
+    "Amazon Inspector",
+    "AWS Key Management Service"
+   ],
+   "correctIndex": 3,
+   "explanation": "KMS creates, stores and controls the use of cryptographic keys.",
+   "wrong": [
+    "That stores and rotates secrets like database passwords.",
+    "That filters web requests.",
+    "That scans for vulnerabilities.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "Which service helps store, rotate and retrieve database credentials and API keys?",
+   "options": [
+    "AWS Secrets Manager",
+    "AWS KMS",
+    "AWS Artifact",
+    "Amazon Route 53"
+   ],
+   "correctIndex": 0,
+   "explanation": "Secrets Manager keeps secrets encrypted and can rotate them automatically.",
+   "wrong": [
+    "",
+    "That manages encryption keys.",
+    "That provides compliance documents.",
+    "That provides DNS."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "How does a security group differ from a network ACL?",
+   "options": [
+    "A security group is stateless and applies at the subnet level, while a network ACL is stateful and applies at the instance level",
+    "Both are stateless and operate at the subnet level",
+    "A security group is stateful and applies at the instance level, while a network ACL is stateless and applies at the subnet level",
+    "They are identical features"
+   ],
+   "correctIndex": 2,
+   "explanation": "Security groups track connections and only allow rules; network ACLs evaluate each packet in both directions.",
+   "wrong": [
+    "That reverses both properties: security groups are stateful and instance-level, network ACLs are stateless and subnet-level.",
+    "Security groups are stateful and attach to instances.",
+    "",
+    "They differ in scope and behaviour."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "Security group rules can do which of the following?",
+   "options": [
+    "Explicitly deny specific IP addresses and ranges, evaluated in numbered order before any allow rule",
+    "Apply to a whole subnet only",
+    "Allow traffic only; there are no explicit deny rules",
+    "Be evaluated in numbered order"
+   ],
+   "correctIndex": 2,
+   "explanation": "Security groups deny by default and permit what the rules allow.",
+   "wrong": [
+    "Only network ACLs support explicit deny rules in numbered order.",
+    "They attach to network interfaces/instances.",
+    "",
+    "That is how network ACL rules are evaluated."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "Which service provides dedicated hardware modules for customers who need their own single-tenant key storage?",
+   "options": [
+    "AWS CloudHSM",
+    "AWS KMS",
+    "AWS Shield",
+    "AWS Config"
+   ],
+   "correctIndex": 0,
+   "explanation": "CloudHSM gives customers control of keys in dedicated hardware security modules.",
+   "wrong": [
+    "",
+    "KMS is a managed multi-tenant key service.",
+    "That mitigates DDoS.",
+    "That tracks resource configuration."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "What does encryption at rest protect?",
+   "options": [
+    "Data moving across a network",
+    "Data only while it is being processed in a CPU register or memory on the host",
+    "Only data in temporary memory",
+    "Data stored on disks, in databases or in object storage"
+   ],
+   "correctIndex": 3,
+   "explanation": "At-rest encryption secures stored data, while in-transit encryption (such as TLS) secures data on the move.",
+   "wrong": [
+    "That is encryption in transit.",
+    "At rest refers to data stored on disks, databases or object storage.",
+    "At rest refers to persisted data.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "Which AWS service issues and manages TLS certificates for use with services like Elastic Load Balancing and CloudFront?",
+   "options": [
+    "AWS KMS",
+    "AWS Certificate Manager",
+    "AWS Artifact",
+    "Amazon Cognito"
+   ],
+   "correctIndex": 1,
+   "explanation": "ACM provisions public certificates and handles renewals for integrated services.",
+   "wrong": [
+    "That manages encryption keys.",
+    "",
+    "That provides compliance reports.",
+    "That handles user identity."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "AWS provides a feature to log network traffic information flowing in and out of VPC network interfaces. What is it?",
+   "options": [
+    "AWS CloudTrail",
+    "VPC Flow Logs",
+    "Amazon Macie",
+    "AWS Snowball"
+   ],
+   "correctIndex": 1,
+   "explanation": "Flow Logs capture IP traffic metadata for troubleshooting and security analysis.",
+   "wrong": [
+    "That records API calls.",
+    "",
+    "That classifies S3 data.",
+    "That is a data transfer appliance."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "Which service centrally manages AWS WAF rules, Shield Advanced protections and security groups across multiple accounts?",
+   "options": [
+    "AWS Organizations",
+    "AWS Config",
+    "Amazon Detective",
+    "AWS Firewall Manager"
+   ],
+   "correctIndex": 3,
+   "explanation": "Firewall Manager applies and enforces firewall policies across an organisation.",
+   "wrong": [
+    "That manages accounts but not firewall rules by itself.",
+    "That records configuration changes.",
+    "That investigates security findings.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "CCP-Sec",
+   "objective": "2.4",
+   "question": "What is the main purpose of Amazon Detective?",
+   "options": [
+    "Analyse and visualise data to investigate the root cause of security findings",
+    "Block DDoS traffic",
+    "Store encryption keys",
+    "Scan application code and container images for software vulnerabilities before they are deployed"
+   ],
+   "correctIndex": 0,
+   "explanation": "Detective builds linked views from logs to help investigate suspicious activity.",
+   "wrong": [
+    "",
+    "That is AWS Shield.",
+    "That is KMS or CloudHSM.",
+    "That is Amazon Inspector or CodeGuru."
+   ]
+  }
+ ]
+}

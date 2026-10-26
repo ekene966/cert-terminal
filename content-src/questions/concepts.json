@@ -1,0 +1,1258 @@
+{
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "A hospital lets nurses read patient charts but not edit billing records, while billing staff can edit billing but not read clinical notes. Which principle is being applied?",
+   "options": [
+    "Defense in depth",
+    "Non-repudiation",
+    "Least privilege",
+    "Obfuscation"
+   ],
+   "correctIndex": 2,
+   "explanation": "Each role gets only the access needed for its duties, which limits the damage from mistakes or misuse of an account.",
+   "wrong": [
+    "Defense in depth stacks multiple layers of controls; it does not describe scoping permissions to roles.",
+    "Non-repudiation prevents someone denying an action; it does not limit what a role can access.",
+    "",
+    "Obfuscation hides how something works; it is not a permission-scoping principle."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.2"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "A security policy states that the CIA triad must be protected. A DDoS attack takes the company's online store offline for six hours. Which property of the triad was primarily violated?",
+   "options": [
+    "Availability",
+    "Confidentiality",
+    "Integrity",
+    "Authenticity"
+   ],
+   "correctIndex": 0,
+   "explanation": "A DDoS attack makes a service unreachable for legitimate users, which is an availability failure.",
+   "wrong": [
+    "",
+    "No data was disclosed to unauthorised parties in this scenario.",
+    "No data was altered; the service was simply unreachable.",
+    "Authenticity is not one of the three CIA properties and nothing here involved forged identity."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.2"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "A digitally signed purchase order later cannot be denied by the person who sent it. Which security concept does the signature provide?",
+   "options": [
+    "Availability",
+    "Confidentiality",
+    "Accounting only",
+    "Non-repudiation"
+   ],
+   "correctIndex": 3,
+   "explanation": "A digital signature made with a private key only the signer holds ties the action to that person, so they cannot credibly deny sending it.",
+   "wrong": [
+    "Availability concerns systems being reachable, not proof of who sent a message.",
+    "A signature does not hide the content; it proves origin and integrity.",
+    "Accounting records activity, but a signature adds cryptographic proof that resists denial.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.2"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "Which control category includes security awareness training, background checks and acceptable-use policies?",
+   "options": [
+    "Technical",
+    "Managerial",
+    "Physical",
+    "Operational"
+   ],
+   "correctIndex": 1,
+   "explanation": "Managerial (administrative) controls are policies, procedures and oversight that govern how security is run, such as training and background screening.",
+   "wrong": [
+    "Technical controls are implemented in systems, such as firewalls or encryption.",
+    "",
+    "Physical controls protect facilities and equipment, such as locks and fences.",
+    "Operational controls are carried out day to day by people, such as guards or backup routines; the described items are governance-oriented."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "A company installs security cameras and an alarm system at its warehouse. Which control TYPE do these primarily represent?",
+   "options": [
+    "Preventive",
+    "Detective",
+    "Corrective",
+    "Directive"
+   ],
+   "correctIndex": 1,
+   "explanation": "Cameras and alarms identify and signal that an event is occurring or has occurred; they do not by themselves stop it.",
+   "wrong": [
+    "Preventive controls stop an event before it happens, such as a locked door.",
+    "",
+    "Corrective controls repair damage or restore a system after an incident.",
+    "Directive controls instruct behaviour through policy; cameras and alarms do not."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "After a ransomware infection, the team restores affected servers from a clean backup. Which control type is the restore step?",
+   "options": [
+    "Preventive",
+    "Deterrent",
+    "Detective",
+    "Corrective"
+   ],
+   "correctIndex": 3,
+   "explanation": "Restoring from backup repairs the damage after the event, which is the purpose of a corrective control.",
+   "wrong": [
+    "Preventive controls act before the incident to stop it.",
+    "Deterrent controls discourage attackers from trying; restoring data does not.",
+    "Detective controls reveal that an incident occurred; restoring is a recovery action.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "A legacy system cannot run the required endpoint agent, so the team places it on an isolated VLAN with strict firewall rules instead. What kind of control is the isolation?",
+   "options": [
+    "Compensating",
+    "Directive",
+    "Deterrent",
+    "Responsive"
+   ],
+   "correctIndex": 0,
+   "explanation": "A compensating control provides equivalent protection when the primary control cannot be implemented.",
+   "wrong": [
+    "",
+    "Directive controls are policies or orders, not network isolation.",
+    "Deterrent controls discourage; isolation actively limits exposure.",
+    "Responsive describes incident reaction, not a substitute for an unavailable control."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "In the AAA framework, which step verifies that the person logging in really is who they claim to be?",
+   "options": [
+    "Authorization",
+    "Accounting",
+    "Authentication",
+    "Attestation"
+   ],
+   "correctIndex": 2,
+   "explanation": "Authentication validates identity, for example with a password, token or biometric.",
+   "wrong": [
+    "Authorization decides what an authenticated identity may do.",
+    "Accounting records what the identity did.",
+    "",
+    "Attestation is a statement of fact about a system or process and is not an AAA step."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.2"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "A RADIUS or TACACS+ server records which commands an administrator ran on a router and for how long they were connected. Which AAA function is this?",
+   "options": [
+    "Authentication",
+    "Authorization",
+    "Accounting",
+    "Federation"
+   ],
+   "correctIndex": 2,
+   "explanation": "Accounting tracks usage and actions so activity can be audited and billed or investigated.",
+   "wrong": [
+    "Authentication proves identity at login, not what happens afterwards.",
+    "Authorization determines permitted actions rather than recording them.",
+    "",
+    "Federation links identity systems across organisations and is not an AAA function."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.2"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "Layering a perimeter firewall, host-based firewalls, endpoint protection and application-level controls so that no single failure exposes the asset is an example of what strategy?",
+   "options": [
+    "Defense in depth",
+    "Security through obscurity",
+    "Separation of duties",
+    "Implicit trust"
+   ],
+   "correctIndex": 0,
+   "explanation": "Defense in depth deploys multiple, independent layers of controls so an attacker must defeat several of them.",
+   "wrong": [
+    "",
+    "Obscurity relies on secrecy of design, not on layered controls.",
+    "Separation of duties splits a task among people, not technical layers.",
+    "Implicit trust assumes internal traffic is safe, the opposite of layered verification."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.2"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "A team enforces that every request is authenticated and authorised, treats the internal network as hostile, and continuously evaluates device health. Which model is this?",
+   "options": [
+    "Castle-and-moat",
+    "Air gap",
+    "Bastion host",
+    "Zero Trust"
+   ],
+   "correctIndex": 3,
+   "explanation": "Zero Trust assumes no implicit trust based on location and verifies every request explicitly and continuously.",
+   "wrong": [
+    "The castle-and-moat model trusts anything inside the perimeter, which Zero Trust rejects.",
+    "An air gap physically isolates a network; it is not a continuous-verification model.",
+    "A bastion host is a hardened server exposed as a gateway, not an overall trust model.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.2"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "In a Zero Trust architecture, which component evaluates each access request against policy and decides whether to allow it?",
+   "options": [
+    "Policy enforcement point",
+    "Policy decision point",
+    "Subject",
+    "Data plane"
+   ],
+   "correctIndex": 1,
+   "explanation": "The policy decision point (made up of the policy engine and administrator) decides on access, and the policy enforcement point carries the decision out.",
+   "wrong": [
+    "The enforcement point applies the decision (allows or blocks); it does not make it.",
+    "",
+    "The subject is the user or device requesting access.",
+    "The data plane carries traffic; decisions are made in the control plane."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.2"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "Two employees must both turn keys at the same time to open the vault holding the root signing key. Which principle does this illustrate?",
+   "options": [
+    "Job rotation",
+    "Two-person integrity",
+    "Mandatory vacation",
+    "Least privilege"
+   ],
+   "correctIndex": 1,
+   "explanation": "Two-person integrity requires two authorised people to act together, so one person alone cannot perform a sensitive action.",
+   "wrong": [
+    "Job rotation moves staff between roles over time rather than requiring simultaneous action.",
+    "",
+    "Mandatory vacation forces absence so irregularities surface.",
+    "Least privilege limits what a single account can do; it does not require two actors."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.2"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "A finance department makes one employee create vendors and a different employee approve payments to them. What is the primary goal?",
+   "options": [
+    "Reduce licence costs",
+    "Improve network throughput",
+    "Encrypt data at rest",
+    "Prevent fraud by separating critical duties"
+   ],
+   "correctIndex": 3,
+   "explanation": "Separation of duties ensures no single person controls an entire sensitive process, making fraud require collusion.",
+   "wrong": [
+    "Splitting duties adds, not removes, staffing needs.",
+    "The control concerns process authority, not performance.",
+    "Encryption protects stored data; this control governs who can do what.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.2"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "A bank inspects an alert and finds that an attacker already exfiltrated data. Which control type would have been designed to STOP the attack before it succeeded?",
+   "options": [
+    "Preventive",
+    "Detective",
+    "Corrective",
+    "Compensating"
+   ],
+   "correctIndex": 0,
+   "explanation": "Preventive controls such as access control, segmentation and patching aim to stop an attack from succeeding in the first place.",
+   "wrong": [
+    "",
+    "Detective controls identify the attack as or after it happens.",
+    "Corrective controls limit damage and restore operations afterwards.",
+    "Compensating controls substitute for a missing primary control; they are not defined by timing."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "Which control TYPE best describes a warning banner that says unauthorised access is prosecuted?",
+   "options": [
+    "Corrective",
+    "Preventive",
+    "Deterrent",
+    "Detective"
+   ],
+   "correctIndex": 2,
+   "explanation": "A banner discourages people from attempting misuse by stating consequences; it does not physically block or detect them.",
+   "wrong": [
+    "Corrective controls repair damage after the fact.",
+    "A banner does not technically stop access.",
+    "",
+    "A banner does not identify events, though logging could."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "Gap analysis compares an organisation's current security posture against a desired state. What is its main output?",
+   "options": [
+    "A signed audit opinion",
+    "A new network diagram",
+    "A list of differences that need remediation",
+    "A list of stolen credentials"
+   ],
+   "correctIndex": 2,
+   "explanation": "A gap analysis identifies where current controls fall short of a target or standard so improvements can be planned.",
+   "wrong": [
+    "An audit opinion is the formal result of an audit, not of a gap analysis.",
+    "A diagram may be an input but is not the purpose.",
+    "",
+    "Credential discovery is a different activity."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.2"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "Before deploying a firewall rule change to production, a team must get review and approval from a group that weighs risk and scheduling. Which body provides this?",
+   "options": [
+    "Change advisory board",
+    "Security operations centre",
+    "Incident response team",
+    "Red team"
+   ],
+   "correctIndex": 0,
+   "explanation": "A change advisory board reviews proposed changes, assesses impact and risk, and approves or rejects them.",
+   "wrong": [
+    "",
+    "The SOC monitors and responds to events; it does not formally approve changes.",
+    "The IR team handles incidents, not routine change approval.",
+    "The red team simulates attackers to test defences."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.3"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "A change plan includes the steps to return a system to its previous working state if the update fails. What is this part of the plan called?",
+   "options": [
+    "Impact analysis",
+    "Maintenance window",
+    "Standard operating procedure",
+    "Backout plan"
+   ],
+   "correctIndex": 3,
+   "explanation": "A backout (rollback) plan documents how to undo a change safely if it causes problems.",
+   "wrong": [
+    "Impact analysis predicts effects of the change before it is made.",
+    "A maintenance window is the scheduled time the change is allowed.",
+    "An SOP describes routine steps, not specifically how to reverse a change.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.3"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "Why do organisations schedule disruptive changes inside a defined maintenance window?",
+   "options": [
+    "To avoid documenting the change because the window covers it",
+    "To limit business impact and give stakeholders notice",
+    "To bypass the approval process for urgent work",
+    "To disable logging while the change is in progress"
+   ],
+   "correctIndex": 1,
+   "explanation": "A maintenance window picks a low-impact time and tells users in advance, reducing disruption if something goes wrong.",
+   "wrong": [
+    "Changes must still be documented.",
+    "",
+    "Approval is still required inside a window.",
+    "Logging should stay on to record what changed."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.3"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "A developer wants to know who changed a configuration file last week, what changed, and be able to restore the earlier version. Which practice supports this?",
+   "options": [
+    "Data masking",
+    "Version control",
+    "Tokenization",
+    "Load balancing"
+   ],
+   "correctIndex": 1,
+   "explanation": "Version control records every change with author and timestamp and lets teams compare or roll back to earlier versions.",
+   "wrong": [
+    "Masking hides sensitive values; it does not track change history.",
+    "",
+    "Tokenization replaces sensitive data with tokens.",
+    "Load balancing distributes traffic and keeps no change history."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.3"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "Before approving a change to a core database server, an analyst documents which applications, users and other systems depend on it. Which activity is this?",
+   "options": [
+    "Penetration testing",
+    "Post-incident review",
+    "Asset disposal",
+    "Impact analysis"
+   ],
+   "correctIndex": 3,
+   "explanation": "Impact analysis determines what a change could affect, including dependencies, so risk can be judged before approval.",
+   "wrong": [
+    "Penetration testing probes for exploitable weaknesses.",
+    "A post-incident review follows an incident.",
+    "Disposal covers retiring equipment, not assessing a change.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.3"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "A patch is installed in a staging environment that mirrors production and checked before being rolled out. What change-management step is this?",
+   "options": [
+    "Testing",
+    "Backout",
+    "Allow listing",
+    "Change freeze"
+   ],
+   "correctIndex": 0,
+   "explanation": "Testing in a representative environment finds problems before they reach production users.",
+   "wrong": [
+    "",
+    "Backout is the plan to undo a failed change.",
+    "Allow listing permits only approved software to run.",
+    "A freeze temporarily blocks changes rather than validating them."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.3"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "Which statement best describes why a documented standard operating procedure (SOP) helps change management?",
+   "options": [
+    "It guarantees that every change will succeed as long as the written steps are followed exactly",
+    "It replaces the need for approval",
+    "It makes the steps repeatable and consistent across staff",
+    "It encrypts configuration files"
+   ],
+   "correctIndex": 2,
+   "explanation": "An SOP records the approved way of performing a task, reducing errors and variation between operators.",
+   "wrong": [
+    "Procedures reduce but do not eliminate failures.",
+    "Approval and documentation work together.",
+    "",
+    "SOPs are documents; encryption is a separate control."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.3"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "An emergency fix is applied directly to production at 2 a.m. without the normal review. What should happen afterwards?",
+   "options": [
+    "Nothing, because emergencies are exempt",
+    "The change should be deleted from logs",
+    "The change should be documented and reviewed retroactively",
+    "The change should be repeated in every environment immediately"
+   ],
+   "correctIndex": 2,
+   "explanation": "Emergency changes may skip prior approval, but they must be recorded and reviewed afterwards so risk and records are not lost.",
+   "wrong": [
+    "Emergency changes still require documentation and review.",
+    "Removing records hides what happened and is poor practice.",
+    "",
+    "Replication should follow validation, not be automatic."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.3"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "A system's dependencies include a legacy library that is no longer maintained. Why is tracking dependencies important during change management?",
+   "options": [
+    "Changes to one component can break or expose others that rely on it",
+    "It removes the need for testing",
+    "It makes all of the organisation's software free of vulnerabilities once the library is documented",
+    "It increases network bandwidth"
+   ],
+   "correctIndex": 0,
+   "explanation": "Knowing dependencies lets teams anticipate side effects and avoid breaking or weakening connected systems.",
+   "wrong": [
+    "",
+    "Tracking dependencies informs testing; it does not replace it.",
+    "Tracking does not fix vulnerabilities.",
+    "Dependencies are unrelated to bandwidth."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.3"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "Which of these is a technical implication of poorly managed change?",
+   "options": [
+    "Lower attack surface in every case",
+    "Guaranteed regulatory compliance",
+    "Automatic encryption of backups",
+    "Unplanned downtime or new vulnerabilities"
+   ],
+   "correctIndex": 3,
+   "explanation": "Uncontrolled changes can cause outages, break security settings or introduce vulnerabilities that go unnoticed.",
+   "wrong": [
+    "Poor change control tends to increase, not reduce, exposure.",
+    "Poor change control often undermines compliance.",
+    "Encryption is not a result of poor change management.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.3"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "Which type of encryption uses the same key to encrypt and decrypt data?",
+   "options": [
+    "Asymmetric",
+    "Symmetric",
+    "Hashing",
+    "Steganography"
+   ],
+   "correctIndex": 1,
+   "explanation": "Symmetric algorithms such as AES use one shared secret key for both operations and are fast for bulk data.",
+   "wrong": [
+    "Asymmetric encryption uses a public and private key pair.",
+    "",
+    "Hashing is one-way and uses no key to recover the original.",
+    "Steganography hides data inside other data; it is not a keyed cipher type."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "A web server proves its identity to a browser by presenting a certificate signed by a trusted authority. Which infrastructure issues and manages these certificates?",
+   "options": [
+    "Secure enclave",
+    "Public key infrastructure",
+    "Hardware security module",
+    "Key stretching"
+   ],
+   "correctIndex": 1,
+   "explanation": "PKI covers certificate authorities, registration, issuance, revocation and trust so identities can be bound to public keys.",
+   "wrong": [
+    "A secure enclave protects keys and operations inside hardware.",
+    "",
+    "An HSM stores and protects keys but is one component, not the whole trust system.",
+    "Key stretching strengthens weak passwords; it does not issue certificates."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "Which algorithm is a widely used symmetric block cipher approved for protecting data at rest?",
+   "options": [
+    "RSA",
+    "SHA-256",
+    "Diffie-Hellman",
+    "AES"
+   ],
+   "correctIndex": 3,
+   "explanation": "AES is the standard symmetric block cipher, used with 128, 192 or 256-bit keys.",
+   "wrong": [
+    "RSA is an asymmetric algorithm.",
+    "SHA-256 is a hash function, not a cipher.",
+    "Diffie-Hellman is a key-exchange method, not a bulk encryption cipher.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "Two parties who have never met need to agree on a shared session key over an untrusted network without sending the key itself. Which mechanism does this?",
+   "options": [
+    "Key exchange such as Diffie-Hellman",
+    "Password salting with a random value",
+    "Hashing the key with SHA-256 first",
+    "Tokenization of the key material"
+   ],
+   "correctIndex": 0,
+   "explanation": "Diffie-Hellman lets two parties derive the same shared secret across an open channel without transmitting it.",
+   "wrong": [
+    "",
+    "Salting randomises stored hashes; it does not agree keys.",
+    "Hashing produces a digest and does not let two parties derive a shared secret.",
+    "Tokenization substitutes values and does not negotiate keys."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "A password database stores each password hashed with a unique random value added before hashing. What is that random value called, and what does it defeat?",
+   "options": [
+    "A nonce, which encrypts the hash",
+    "A pepper, which is stored beside each hash",
+    "A salt, which defeats precomputed rainbow-table attacks",
+    "An initialization vector, which lengthens the password"
+   ],
+   "correctIndex": 2,
+   "explanation": "A unique salt makes identical passwords hash differently and forces attackers to attack each hash separately.",
+   "wrong": [
+    "A nonce is used once in protocols; salts are stored with the hash and are not for encrypting it.",
+    "A pepper is a secret kept separately from the database; a salt is stored with the hash.",
+    "",
+    "IVs randomise encryption; they do not lengthen passwords."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "Which property of a cryptographic hash function means two different inputs should not produce the same digest?",
+   "options": [
+    "Reversibility",
+    "Key exchange",
+    "Collision resistance",
+    "Forward secrecy"
+   ],
+   "correctIndex": 2,
+   "explanation": "Collision resistance makes it computationally infeasible to find two inputs with the same hash.",
+   "wrong": [
+    "Good hashes are one-way and not reversible.",
+    "Key exchange is not a hash property.",
+    "",
+    "Forward secrecy concerns session keys, not hash digests."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "A browser needs to check, in real time, whether a single certificate has been revoked without downloading a full list. Which protocol is designed for this?",
+   "options": [
+    "OCSP",
+    "CRL",
+    "CSR",
+    "SCEP"
+   ],
+   "correctIndex": 0,
+   "explanation": "The Online Certificate Status Protocol answers a query about one certificate's status instead of requiring the whole CRL.",
+   "wrong": [
+    "",
+    "A certificate revocation list is a downloaded list of all revoked serial numbers.",
+    "A certificate signing request is sent to a CA to obtain a certificate.",
+    "SCEP automates certificate enrolment, not revocation checks."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "An administrator generates a file containing the public key and organisation details to send to a certificate authority. What is this file called?",
+   "options": [
+    "Certificate revocation list",
+    "Private key file",
+    "Root certificate",
+    "Certificate signing request"
+   ],
+   "correctIndex": 3,
+   "explanation": "A CSR contains the public key and identity details; the CA signs it to issue the certificate.",
+   "wrong": [
+    "A CRL lists revoked certificates.",
+    "The private key never leaves the requester.",
+    "A root certificate is the trust anchor of a CA.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "A wildcard certificate for *.example.com protects which of the following?",
+   "options": [
+    "example.net",
+    "mail.example.com and shop.example.com",
+    "a.b.example.com",
+    "Every domain the company owns"
+   ],
+   "correctIndex": 1,
+   "explanation": "A wildcard covers one level of subdomain under the specified domain, such as mail.example.com.",
+   "wrong": [
+    "That is a different domain and is not covered.",
+    "",
+    "A single wildcard covers only one subdomain level.",
+    "A wildcard applies to the named domain only."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "What is the primary purpose of a hardware security module (HSM)?",
+   "options": [
+    "To filter and inspect web traffic before it reaches servers",
+    "To generate, store and use cryptographic keys inside tamper-resistant hardware",
+    "To back up user files and encryption keys to offsite storage so that they survive a data-centre loss",
+    "To scan hosts and applications for known vulnerabilities"
+   ],
+   "correctIndex": 1,
+   "explanation": "HSMs keep private keys protected so they can be used for operations without being exposed in software memory.",
+   "wrong": [
+    "That is a firewall or WAF function.",
+    "",
+    "Backup is a data-protection task, not an HSM role.",
+    "Scanning is done by vulnerability scanners."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "Which technique hides a secret message inside an ordinary image file so that its presence is not obvious?",
+   "options": [
+    "Tokenization",
+    "Salting",
+    "Key stretching",
+    "Steganography"
+   ],
+   "correctIndex": 3,
+   "explanation": "Steganography conceals data within another medium, such as image pixels, so observers do not notice it exists.",
+   "wrong": [
+    "Tokenization substitutes sensitive values with tokens.",
+    "Salting randomises hashes.",
+    "Key stretching slows brute-force attempts on passwords.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "Which method strengthens a weak human-chosen password by running it through many iterations of a function so each guess is slow?",
+   "options": [
+    "Key stretching",
+    "Obfuscation",
+    "Digital signature",
+    "Perfect forward secrecy"
+   ],
+   "correctIndex": 0,
+   "explanation": "Key stretching (for example PBKDF2, bcrypt or Argon2) makes each password guess computationally expensive.",
+   "wrong": [
+    "",
+    "Obfuscation hides meaning but does not slow guessing.",
+    "Signatures prove origin and integrity.",
+    "PFS protects past sessions if long-term keys are later exposed."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "Why does perfect forward secrecy protect past sessions even if the server's long-term private key is later stolen?",
+   "options": [
+    "All traffic is sent in plaintext so there is nothing to decrypt later",
+    "The server's private key is shared with every client so that past sessions can be re-created whenever needed",
+    "Each session uses a unique ephemeral key that is not derived from the long-term key",
+    "Certificates never expire, so the long-term key is never replaced"
+   ],
+   "correctIndex": 2,
+   "explanation": "With ephemeral key exchange, recorded traffic cannot be decrypted later because the session keys were discarded.",
+   "wrong": [
+    "That would offer no protection.",
+    "Sharing the private key would weaken security and defeat forward secrecy.",
+    "",
+    "Certificate lifetime is unrelated to forward secrecy."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "A sender wants to prove a message came from them and was not altered, without hiding its content. What should they create?",
+   "options": [
+    "A symmetric ciphertext",
+    "A salted password",
+    "A digital signature",
+    "A certificate revocation list"
+   ],
+   "correctIndex": 2,
+   "explanation": "A signature computed from a hash of the message with the sender's private key provides authenticity and integrity.",
+   "wrong": [
+    "Encrypting hides the content, which the sender did not want.",
+    "That is for storing credentials.",
+    "",
+    "A CRL lists invalid certificates."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "Which pairing correctly describes how asymmetric encryption protects a message sent to Alice?",
+   "options": [
+    "Encrypt with Alice's public key; Alice decrypts with her private key",
+    "Encrypt with Alice's private key; anyone decrypts with her public key",
+    "Encrypt and decrypt with the same public key",
+    "Encrypt with the sender's public key"
+   ],
+   "correctIndex": 0,
+   "explanation": "Anyone can encrypt with the public key, but only the holder of the private key can decrypt.",
+   "wrong": [
+    "",
+    "That reverses the roles and gives no confidentiality; it is how signing works.",
+    "Public keys cannot decrypt what they encrypted.",
+    "That would let only the sender decrypt."
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "In which situation is a self-signed certificate most appropriate?",
+   "options": [
+    "A public e-commerce website",
+    "A bank's customer login portal",
+    "Any public site that needs extended validation and must be trusted by every visitor's browser",
+    "An internal test system where a public CA is unnecessary"
+   ],
+   "correctIndex": 3,
+   "explanation": "Self-signed certificates are fine for isolated testing but are not trusted by browsers for public sites.",
+   "wrong": [
+    "Customers' browsers would warn that the certificate is untrusted.",
+    "Public portals need a certificate from a trusted CA.",
+    "Extended validation requires verification by a trusted CA.",
+    ""
+   ],
+   "exams": [
+    "SY0-801",
+    "SY0-701"
+   ],
+   "map": {
+    "SY0-701": {
+     "domain": "Concepts",
+     "objective": "1.4"
+    }
+   }
+  }
+ ]
+}

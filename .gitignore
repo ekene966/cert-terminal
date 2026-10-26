@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+# local test bundles and scratch output
+bundle/
