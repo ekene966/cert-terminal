@@ -1,0 +1,616 @@
+{
+ "format": "cert-terminal-pack",
+ "version": 1,
+ "name": "Security+ V8 sample (30)",
+ "reviewed": false,
+ "track": "Security+",
+ "exam": "SY0-801",
+ "objectivesChecked": "2026-10-25",
+ "label": "AI-written, fact-checked by AI, not expert-reviewed",
+ "questions": [
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "A company requires a manager's approval before any employee can access payroll data, and logs every access. Which pair of AAA functions do these two measures primarily provide?",
+   "options": [
+    "Authorization and accounting",
+    "Authentication and accounting",
+    "Authorization and availability",
+    "Authentication and non-repudiation"
+   ],
+   "correctIndex": 0,
+   "explanation": "Manager approval before access grants permission (authorization); logging each access records who did what (accounting).",
+   "wrong": [
+    "",
+    "Authentication proves identity; approval is about permission, not identity.",
+    "Availability is part of the CIA triad, not AAA.",
+    "Non-repudiation is a goal; the measures described are permission and logging."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "A guard dog at a data-centre perimeter is best classified as which control type?",
+   "options": [
+    "Detective",
+    "Deterrent",
+    "Corrective",
+    "Compensating"
+   ],
+   "correctIndex": 1,
+   "explanation": "A guard dog discourages intruders from attempting entry, which is a deterrent control (it also acts physically, but its main purpose is discouragement).",
+   "wrong": [
+    "Detective controls identify events that already happened or are happening, such as cameras or alarms.",
+    "",
+    "Corrective controls fix damage after an event.",
+    "Compensating controls stand in when the primary control cannot be used."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "Which Zero Trust principle is demonstrated when a user inside the corporate LAN must still re-authenticate and pass a device-health check to open a finance application?",
+   "options": [
+    "Implicit trust based on network location",
+    "Defense in depth only",
+    "Never trust, always verify",
+    "Security through obscurity"
+   ],
+   "correctIndex": 2,
+   "explanation": "Zero Trust removes trust based on location. Every request is verified for identity and device posture, even from inside the network.",
+   "wrong": [
+    "Zero Trust rejects implicit trust from network location.",
+    "Defense in depth is layering; the scenario shows per-request verification.",
+    "",
+    "Obscurity means hiding details, not verifying requests."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "A company wants to confirm that a downloaded installer was not altered in transit, without needing to keep it secret. Which technique is the most direct fit?",
+   "options": [
+    "Symmetric encryption",
+    "Key escrow",
+    "Data masking",
+    "Hashing and comparing the digest to a trusted value"
+   ],
+   "correctIndex": 3,
+   "explanation": "A cryptographic hash produces a digest; if the digest of the downloaded file matches the trusted published value, the file was not modified. Integrity is the goal, not secrecy.",
+   "wrong": [
+    "Encryption hides content; it does not by itself prove integrity against a trusted value.",
+    "Key escrow stores copies of keys for recovery.",
+    "Masking obscures sensitive values for display, not file integrity.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "Which statement about a certificate revocation check is correct?",
+   "options": [
+    "OCSP returns the status of a single certificate on request",
+    "A CRL contains the private key of each revoked certificate",
+    "A CSR is sent to relying parties to show a certificate is revoked",
+    "A wildcard certificate cannot be revoked"
+   ],
+   "correctIndex": 0,
+   "explanation": "OCSP lets a client ask a responder for the status (good, revoked, unknown) of one certificate. A CRL is a signed list of revoked serial numbers.",
+   "wrong": [
+    "",
+    "A CRL lists serial numbers, never private keys.",
+    "A CSR is how a requester asks a CA to issue a certificate.",
+    "Any certificate, including wildcard, can be revoked."
+   ],
+   "ref": "https://www.rfc-editor.org/rfc/rfc6960"
+  },
+  {
+   "type": "mcq",
+   "domain": "Threats",
+   "objective": "2.2",
+   "question": "An employee copies customer records to a personal drive hoping to sell them to a competitor. Which threat actor type and motivation best describe this?",
+   "options": [
+    "Hacktivist driven by ideology",
+    "Insider driven by financial gain",
+    "Nation-state driven by espionage only",
+    "Unskilled attacker driven by curiosity"
+   ],
+   "correctIndex": 1,
+   "explanation": "The person already has legitimate access (insider) and acts for personal profit.",
+   "wrong": [
+    "Hacktivists act for political or social causes.",
+    "",
+    "Nation-state actors are state-sponsored; nothing here suggests that.",
+    "Selling data to a competitor is deliberate, not curiosity."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "Users report being redirected to a look-alike login page after typing the correct company URL. DNS records on the resolver were altered. Which attack is this?",
+   "options": [
+    "SQL injection",
+    "Replay attack",
+    "DNS poisoning",
+    "Tailgating"
+   ],
+   "correctIndex": 2,
+   "explanation": "Altering DNS resolver data so a legitimate name maps to an attacker's address is DNS poisoning (cache poisoning), enabling pharming to fake sites.",
+   "wrong": [
+    "SQL injection targets database queries in web apps.",
+    "A replay re-sends captured valid messages.",
+    "",
+    "Tailgating is physical entry behind an authorised person."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "An attacker tries one common password against thousands of different accounts to avoid account lockouts. What is this technique called?",
+   "options": [
+    "Brute force against one account",
+    "Rainbow table attack",
+    "Pass-the-hash",
+    "Password spraying"
+   ],
+   "correctIndex": 3,
+   "explanation": "Spraying uses a few common passwords across many accounts, staying under per-account lockout thresholds.",
+   "wrong": [
+    "Brute force tries many passwords on a single account.",
+    "Rainbow tables are precomputed hash lookups against stolen hashes.",
+    "Pass-the-hash reuses a captured hash without cracking it.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "Which indicator most strongly suggests ransomware activity on a file server?",
+   "options": [
+    "A sudden spike in file renames with a new extension and a ransom note in folders",
+    "A single failed login from a new IP",
+    "An expired TLS certificate",
+    "A scheduled backup job starting"
+   ],
+   "correctIndex": 0,
+   "explanation": "Mass file modification/renaming and ransom notes are classic ransomware indicators.",
+   "wrong": [
+    "",
+    "One failed login is routine and not an indicator of ransomware.",
+    "An expired certificate is a configuration issue.",
+    "Scheduled backups are normal operations."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Threats",
+   "objective": "2.4",
+   "question": "A critical vulnerability is exploited before the vendor has released any patch. What is this called?",
+   "options": [
+    "Legacy exploit",
+    "Zero-day",
+    "Known-good baseline",
+    "Race condition"
+   ],
+   "correctIndex": 1,
+   "explanation": "A zero-day is exploited before the vendor knows of it or has a fix available.",
+   "wrong": [
+    "A legacy system is simply old; it may already have patches.",
+    "",
+    "A baseline is a reference configuration.",
+    "A race condition is a timing flaw, not a patch-status term."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Threats",
+   "objective": "2.6",
+   "question": "A chatbot with access to internal documents follows hidden text in a web page the user pasted, ignoring its original instructions and revealing confidential data. Which AI-related attack is this?",
+   "options": [
+    "Data poisoning during training",
+    "Model inversion by overfitting",
+    "Prompt injection",
+    "Denial of wallet"
+   ],
+   "correctIndex": 2,
+   "explanation": "Instructions embedded in input that override the model's intended instructions are prompt injection. Here it is indirect, via pasted content.",
+   "wrong": [
+    "Poisoning corrupts training data before the model is built.",
+    "Model inversion reconstructs training data from outputs; this scenario is about overriding instructions.",
+    "",
+    "Denial of wallet is about driving up usage cost."
+   ],
+   "ref": "https://genai.owasp.org/llm-top-10/"
+  },
+  {
+   "type": "mcq",
+   "domain": "Threats",
+   "objective": "2.1",
+   "question": "Which tool is most commonly used to rate the severity of a vulnerability on a 0 to 10 scale?",
+   "options": [
+    "CVE",
+    "SIEM",
+    "SCAP benchmark only",
+    "CVSS"
+   ],
+   "correctIndex": 3,
+   "explanation": "The Common Vulnerability Scoring System assigns severity scores from 0 to 10.",
+   "wrong": [
+    "CVE is an identifier for a vulnerability, not a score.",
+    "A SIEM collects and correlates logs.",
+    "SCAP is a set of standards for automation; scoring is CVSS.",
+    ""
+   ],
+   "ref": "https://www.first.org/cvss/"
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "Which cloud responsibility statement is correct for Infrastructure as a Service (IaaS)?",
+   "options": [
+    "The customer patches the guest operating system",
+    "The provider patches the guest operating system",
+    "The customer manages the physical data centre",
+    "The provider manages the customer's application data"
+   ],
+   "correctIndex": 0,
+   "explanation": "In IaaS the provider manages hardware and virtualisation; the customer manages the guest OS, applications and data.",
+   "wrong": [
+    "",
+    "That is true for SaaS and mostly PaaS, not IaaS.",
+    "The provider manages physical facilities.",
+    "Customers remain responsible for their data."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Which placement of a network IPS gives it the ability to actively block malicious traffic?",
+   "options": [
+    "Out-of-band on a SPAN port",
+    "Inline in the traffic path",
+    "On an isolated management VLAN with no traffic",
+    "As a passive tap copy"
+   ],
+   "correctIndex": 1,
+   "explanation": "An inline sensor sits in the path and can drop packets. Passive or mirrored placement can only alert.",
+   "wrong": [
+    "Mirrored copies cannot be blocked from there.",
+    "",
+    "Without traffic nothing can be inspected.",
+    "A tap gives visibility only."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Administrators reach servers through a dedicated management network completely separate from production traffic. What is this called?",
+   "options": [
+    "Split tunneling",
+    "Data masking",
+    "Out-of-band management",
+    "Hot site"
+   ],
+   "correctIndex": 2,
+   "explanation": "Out-of-band management uses a separate path so administration still works if production networks fail or are compromised.",
+   "wrong": [
+    "Split tunneling sends only some traffic through a VPN.",
+    "Masking hides data values.",
+    "",
+    "A hot site is a recovery facility."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "A support tool shows only the last four digits of a card number to agents. Which data-protection method is this?",
+   "options": [
+    "Tokenization",
+    "Hashing",
+    "Transposition",
+    "Masking"
+   ],
+   "correctIndex": 3,
+   "explanation": "Masking hides part of a value in display while the full data remains stored elsewhere.",
+   "wrong": [
+    "Tokenization replaces the value with a surrogate token mapped in a vault.",
+    "Hashing is a one-way transformation, not partial display.",
+    "Transposition rearranges data positions.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "A business can tolerate losing at most 15 minutes of data after an outage. Which metric states that requirement?",
+   "options": [
+    "RPO of 15 minutes",
+    "RTO of 15 minutes",
+    "MTBF of 15 minutes",
+    "MTTR of 15 minutes"
+   ],
+   "correctIndex": 0,
+   "explanation": "Recovery point objective is the maximum acceptable data loss measured in time.",
+   "wrong": [
+    "",
+    "RTO is how long restoration may take.",
+    "MTBF is average time between failures.",
+    "MTTR is average time to repair."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Which recovery site has hardware and data ready and can take over almost immediately?",
+   "options": [
+    "Cold site",
+    "Hot site",
+    "Warm site",
+    "Air-gapped site"
+   ],
+   "correctIndex": 1,
+   "explanation": "A hot site is fully equipped and kept in sync, enabling near-immediate failover at highest cost.",
+   "wrong": [
+    "A cold site has space and power only.",
+    "",
+    "A warm site has some equipment but needs time and data restoration.",
+    "Air-gapped describes network isolation, not a recovery tier."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "Which control best limits the blast radius if a single workstation is compromised, by stopping lateral movement between user devices?",
+   "options": [
+    "Larger password length only",
+    "Daily screensavers",
+    "Network segmentation with host isolation",
+    "Disabling logging"
+   ],
+   "correctIndex": 2,
+   "explanation": "Segmenting and isolating hosts blocks peer-to-peer traffic so malware cannot easily move laterally.",
+   "wrong": [
+    "Password length does not stop an already compromised host from reaching peers.",
+    "Screensavers do nothing against lateral movement.",
+    "",
+    "Disabling logging removes visibility."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "A security team wants to detect attackers by luring them to fake servers that no legitimate user should touch. Which technology is this?",
+   "options": [
+    "Sandbox",
+    "Proxy",
+    "NAC",
+    "Honeypot"
+   ],
+   "correctIndex": 3,
+   "explanation": "A honeypot is a decoy system; any interaction with it is suspicious and informs defenders.",
+   "wrong": [
+    "A sandbox runs untrusted code in isolation for analysis.",
+    "A proxy brokers client requests.",
+    "NAC controls which devices may join the network.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "After applying a patch for a critical vulnerability, what should the team do next in the vulnerability management process?",
+   "options": [
+    "Rescan or otherwise verify the vulnerability is remediated",
+    "Close the ticket without checking",
+    "Delete the scan history",
+    "Disable the scanner"
+   ],
+   "correctIndex": 0,
+   "explanation": "Validation confirms the fix worked and no regression or missed hosts remain.",
+   "wrong": [
+    "",
+    "Unverified closure risks leaving systems exposed.",
+    "History supports reporting and trend analysis.",
+    "Disabling scanning removes visibility."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "Employees sign in once to a corporate portal and then open several partner applications without re-entering credentials. Which concept makes this possible?",
+   "options": [
+    "Password vaulting only",
+    "Single sign-on with federation",
+    "Privilege creep",
+    "Key stretching"
+   ],
+   "correctIndex": 1,
+   "explanation": "SSO lets one authentication serve multiple apps; federation extends trust to partner domains using standards like SAML or OIDC.",
+   "wrong": [
+    "A vault stores credentials but is not the described trust relationship.",
+    "",
+    "Privilege creep is accumulation of excess permissions.",
+    "Key stretching strengthens password hashing."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "A user moves from the finance team to marketing but keeps finance permissions. Which problem does this illustrate?",
+   "options": [
+    "Federation",
+    "Attestation",
+    "Privilege creep",
+    "Tokenization"
+   ],
+   "correctIndex": 2,
+   "explanation": "Accumulated permissions that are no longer needed are privilege creep. Regular access reviews catch it.",
+   "wrong": [
+    "Federation shares identity across domains.",
+    "Attestation proves a system state.",
+    "",
+    "Tokenization substitutes data values."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "Which phase of incident response includes isolating an infected host from the network to stop the spread?",
+   "options": [
+    "Preparation",
+    "Lessons learned only",
+    "Reporting only",
+    "Containment"
+   ],
+   "correctIndex": 3,
+   "explanation": "Containment limits damage and spread, for example by isolating hosts, before eradication and recovery.",
+   "wrong": [
+    "Preparation happens before incidents.",
+    "Lessons learned occurs after recovery.",
+    "Reporting is a communication step, not the technical stopping action.",
+    ""
+   ],
+   "ref": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.8",
+   "question": "Why should investigators create a forensic image and verify its hash before analysing a disk?",
+   "options": [
+    "To preserve evidence integrity and work on a copy",
+    "To speed up the original disk",
+    "To encrypt the original disk",
+    "To delete unnecessary files"
+   ],
+   "correctIndex": 0,
+   "explanation": "Working on a hash-verified copy preserves the original and demonstrates the evidence was not altered.",
+   "wrong": [
+    "",
+    "Imaging does not speed up the original.",
+    "Encryption is not the goal.",
+    "Deleting files would alter evidence."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Operations",
+   "objective": "4.6",
+   "question": "Which situation is the best candidate for security automation with a SOAR playbook?",
+   "options": [
+    "Rare, unique, high-judgement legal decisions",
+    "Repetitive tasks such as enriching and blocking known-bad IPs from alerts",
+    "One-time hardware purchase approvals",
+    "Writing the company's mission statement"
+   ],
+   "correctIndex": 1,
+   "explanation": "Automation shines on repetitive, well-defined, high-volume tasks. Judgement-heavy work still needs humans.",
+   "wrong": [
+    "Those need human judgement.",
+    "",
+    "Approvals are business processes better handled by people.",
+    "Not a technical workflow."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "A server is worth $50,000. A flood would destroy 40% of its value and is expected once every 5 years. What is the annualised loss expectancy (ALE)?",
+   "options": [
+    "$10,000",
+    "$20,000",
+    "$4,000",
+    "$2,000"
+   ],
+   "correctIndex": 2,
+   "explanation": "SLE = 50,000 x 0.40 = 20,000. ARO = 1/5 = 0.2. ALE = SLE x ARO = 4,000.",
+   "wrong": [
+    "$10,000 would be SLE with ARO 0.5, not given.",
+    "$20,000 is only the SLE.",
+    "",
+    "$2,000 uses the wrong exposure."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "A company decides to buy cyber insurance to cover potential breach costs. Which risk treatment is this?",
+   "options": [
+    "Avoid",
+    "Accept",
+    "Mitigate",
+    "Transfer"
+   ],
+   "correctIndex": 3,
+   "explanation": "Insurance shifts the financial impact to a third party, which is risk transfer.",
+   "wrong": [
+    "Avoidance means stopping the risky activity.",
+    "Acceptance means taking the risk as is.",
+    "Mitigation reduces likelihood or impact through controls.",
+    ""
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "Which document is the high-level, management-approved statement of what must be done, as opposed to the detailed steps for doing it?",
+   "options": [
+    "Policy",
+    "Procedure",
+    "Playbook",
+    "Work instruction"
+   ],
+   "correctIndex": 0,
+   "explanation": "Policies state management intent and requirements; standards, procedures and guidelines support them.",
+   "wrong": [
+    "",
+    "Procedures give step-by-step instructions.",
+    "Playbooks are task-specific response steps.",
+    "Work instructions are detailed steps."
+   ]
+  },
+  {
+   "type": "mcq",
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "Before engaging a new SaaS vendor that will process customer data, which activity best supports third-party risk management?",
+   "options": [
+    "Sign a contract with no review",
+    "Perform vendor due diligence and include security requirements in the agreement",
+    "Ask the vendor to avoid mentioning incidents",
+    "Skip monitoring after onboarding"
+   ],
+   "correctIndex": 1,
+   "explanation": "Assess the vendor's controls before engagement, then enforce obligations through contract terms such as an SLA or data-processing agreement, with ongoing monitoring.",
+   "wrong": [
+    "Skipping review exposes the company to vendor risk.",
+    "",
+    "Incident notification obligations should be required, not avoided.",
+    "Ongoing monitoring is part of the process."
+   ]
+  }
+ ]
+}

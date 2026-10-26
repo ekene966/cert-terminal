@@ -1,0 +1,31 @@
+const fs=require('fs');const {JSDOM}=require('jsdom');
+const B=''+process.env.CT_SINGLE+'/';const html=fs.readFileSync(B+'index.html','utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>true;w.HTMLCanvasElement.prototype.getContext=()=>null;
+ w.fetch=async(u)=>{const path=B+String(u).replace(/^\.?\//,'');if(!fs.existsSync(path))return{ok:false,status:404,json:async()=>({})};return{ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(path,'utf8'))}}}});
+let f=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)f++};
+setTimeout(()=>{const w=dom.window,d=w.document,a=w.eval('app'),s=a.state;
+ ok(!d.getElementById('welcome').classList.contains('h'),'first run shows setup');
+ ok(d.querySelectorAll('.su-cert').length===5&&d.getElementById('su-date').value==='2026-12-31','setup lists 5 certs, date prefilled');
+ a.finishSetup();ok(!d.getElementById('welcome').classList.contains('h'),'setup requires a cert');
+ d.querySelector('.su-cert[value="CISSP"]').checked=true;d.querySelector('.su-cert[value="Linux+"]').checked=true;d.getElementById('su-date').value='2026-12-15';
+ a.finishSetup();
+ ok(d.getElementById('welcome').classList.contains('h')&&s.seenWelcome&&s.myCerts.join()==='Linux+,CISSP'&&s.track==='Linux+'&&s.examDates.CISSP==='2026-12-15','setup saved: '+s.myCerts+' track '+s.track);
+ const dash=d.getElementById('v-dash');
+ ok(dash.querySelectorAll('details').length===2,'two collapsed sections');
+ const first=dash.innerHTML.search(/Today's_Objective/),more=dash.innerHTML.search(/More practice/),hub=dash.innerHTML.search(/Training_Hub/);
+ ok(first>=0&&first<more&&more<hub,'order: Today first, extras inside More practice');
+ ok(/5-minute session/.test(dash.textContent)&&/Targeted practice/.test(dash.textContent),'quick session + targeted practice shown');
+ const opts=[...dash.querySelectorAll('select option')].map(o=>o.textContent);ok(opts[0]&&/Linux/.test(opts[0])&&/CISSP/.test(opts[1]),'track list leads with my certs');
+ a.startQuick();ok(a.session.active&&a.session.steps.length===5&&/5-minute/.test(a.session.label),'5-minute session runs 5 questions');
+ ok(d.getElementById('sess-pbar').style.width==='0%','progress bar starts at 0');
+ a.answerMCQ(a.cur().correctIndex);ok(!!d.querySelector('.sticky-next'),'sticky Next present');
+ a.advance();ok(d.getElementById('sess-pbar').style.width==='20%','progress bar advances (20%)');
+ // swipe left continues
+ a.answerMCQ(a.cur().correctIndex);
+ const ts=new w.Event('touchstart',{bubbles:true});ts.touches=[{clientX:300,clientY:100}];d.getElementById('step-area').dispatchEvent(ts);
+ const te=new w.Event('touchend',{bubbles:true});te.changedTouches=[{clientX:150,clientY:110}];d.getElementById('step-area').dispatchEvent(te);
+ ok(a.session.step===2,'swipe left advances (step '+a.session.step+')');
+ // existing user (seenWelcome true, no myCerts) still sees all tracks
+ s.myCerts=[];a.showView('dash');ok([...d.querySelectorAll('#v-dash select option')].length>=10&&/set up my certs/.test(d.getElementById('v-dash').textContent),'no myCerts: all tracks + setup link');
+ ok(/optional/.test(d.querySelector('label[for="cfg-prov"]').textContent),'AI provider labelled optional');
+ console.log(f?'FAILS '+f:'ALL PASS');process.exit(0)},900);

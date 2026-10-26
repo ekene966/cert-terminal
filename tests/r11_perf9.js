@@ -1,0 +1,15 @@
+const {JSDOM}=require('jsdom');
+const html=require('fs').readFileSync(''+process.env.CT_SINGLE+'/index.html','utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>true;w.HTMLCanvasElement.prototype.getContext=()=>null;w.fetch=async()=>{throw new Error('x')}}});
+const w=dom.window,T=()=>performance.now();
+setTimeout(async()=>{const app=w.eval('app'),d=w.document,s=app.state;
+ let t=T();for(let i=0;i<50;i++)app.save();console.log('save() normal state: %s ms each',((T()-t)/50).toFixed(2));
+ s.qbank['Security+']=Array.from({length:250},(_,i)=>({question:'q'+i+' '.padEnd(200,'x'),options:['a'.repeat(80),'b'.repeat(80),'c'.repeat(80),'d'.repeat(80)],correctIndex:0,correctExplanation:'e'.repeat(300),wrongExplanations:['w'.repeat(150),'w'.repeat(150),'w'.repeat(150),'w'.repeat(150)],domain:'Threats'}));
+ s.packQ.mcq=Array.from({length:3000},(_,i)=>({d:'Threats',q:'pq'+i+' '.padEnd(150,'x'),o:['a'.repeat(60),'b'.repeat(60),'c'.repeat(60),'d'.repeat(60)],a:0,why:'e'.repeat(250),w:['','w'.repeat(100),'w'.repeat(100),'w'.repeat(100)],pack:'p1'}));
+ console.log('state size: %s KB',(JSON.stringify(s).length/1024).toFixed(0));
+ t=T();for(let i=0;i<20;i++)app.save();console.log('save() with big bank + packs: %s ms each (runs on every step of a daily session)',((T()-t)/20).toFixed(1));
+ s.apiKey='';s.track='Security+';app.examSetup();d.getElementById('ex-n').value='90';
+ t=T();await app.startExam();console.log('offline exam build+render: %s ms (%d questions)',(T()-t).toFixed(0),app.session.steps.length);
+ t=T();for(let i=0;i<50;i++)app.examGo(i%app.session.steps.length);console.log('exam question switch re-render: %s ms each',((T()-t)/50).toFixed(2));
+ t=T();w.eval("MCQ_BANK").length;t=T();for(let i=0;i<20;i++)w.eval("MCQ_BANK.filter(m=>!hiddenSet().has(bankId(m.q)))");console.log('bank filter x20 (hash every question): %s ms each',((T()-t)/20).toFixed(2));
+ process.exit(0)},500);

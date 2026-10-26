@@ -1,0 +1,23 @@
+{
+  "_note": "status: passing = verification steps were run and succeeded; untested = built but not verified on real device/host; todo = not started. Never mark passing without running the verify steps.",
+  "version": "13.0.0",
+  "features": [
+    {"id":"offline-bank","name":"Offline question bank (1,164 Qs, 5 certs)","status":"passing","verify":"npm test (content11.js); load app with network off"},
+    {"id":"srs-levels","name":"Spaced review + adaptive levels","status":"passing","verify":"npm test (r11_*, v12*)"},
+    {"id":"csp-events","name":"Strict CSP + event delegation","status":"passing","verify":"npm test (e2e-csp.cjs)"},
+    {"id":"sw-shell","name":"Service worker SHELL complete","status":"passing","verify":"node tools/check_globals.js"},
+    {"id":"comfort","name":"Display settings, undo answer, backup reminder","status":"passing","verify":"npm test (v12*, v13a)"},
+    {"id":"ios-sim","name":"Cisco IOS simulator + 12 labs","status":"passing","verify":"npm test (ios-sim.js, e2e-ios.cjs)","caveat":"Written from knowledge, not compared with real IOS; subset only"},
+    {"id":"ccna-exhibits","name":"38 CCNA show-output exhibit questions","status":"passing","verify":"npm test (content11.js)","caveat":"Not expert-reviewed"},
+    {"id":"secplus-pbq","name":"32 Security+ PBQs","status":"passing","verify":"npm test (pbq-secplus.js)","caveat":"Not expert-reviewed"},
+    {"id":"backup-restore","name":"Encrypted backup/restore","status":"passing","verify":"npm test (r11_r101_bk10.js)"},
+    {"id":"pack-import","name":"Question pack import (.json/.csv)","status":"passing","verify":"npm test (r11_r101_r10_prov8.js)"},
+    {"id":"cloud-sync","name":"Cloud sync via proxy Worker","status":"untested","verify":"Deploy Worker, sync two browsers","caveat":"Live Cloudflare never tested"},
+    {"id":"pyodide-csp","name":"Python tickets (Pyodide) under CSP","status":"untested","verify":"Open on hosted site, run a ticket, check console"},
+    {"id":"pwa-install","name":"PWA install + offline on real phone","status":"untested","verify":"Roadmap step 2"},
+    {"id":"maskable-icon","name":"Maskable icon","status":"todo","verify":"Roadmap step 3"},
+    {"id":"build-web","name":"build:web -> www/ + Capacitor Android","status":"todo","verify":"Roadmap step 4"},
+    {"id":"native","name":"Keychain, push, biometric, haptics, share","status":"todo","verify":"Roadmap step 5"},
+    {"id":"store","name":"Privacy policy, disclosures, screenshots, reviewer path","status":"todo","verify":"Roadmap step 7"}
+  ]
+}

@@ -1,0 +1,275 @@
+{
+ "cert": "CCNA",
+ "checked": "2026-10-25",
+ "rev": "2026-10-25.1",
+ "review": "AI-written, fact-checked by AI, not expert-reviewed. The domain weights and objective list match Cisco's CCNA v1.1 topics document.",
+ "versions": {
+  "200-301": {
+   "label": "Cisco CCNA 200-301 (v1.1)",
+   "status": "verified against the official Cisco CCNA Exam v1.1 (200-301) topics PDF (120-minute exam; 2024 Cisco Systems) supplied by the user on 2026-10-25: domains, weights and objective numbers.",
+   "source": "https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics",
+   "domains": [
+    {
+     "id": "1",
+     "short": "Fundamentals",
+     "title": "Network Fundamentals",
+     "weight": 20,
+     "objectives": [
+      {
+       "id": "1.1",
+       "title": "Explain the role and function of network components"
+      },
+      {
+       "id": "1.2",
+       "title": "Describe characteristics of network topology architectures"
+      },
+      {
+       "id": "1.3",
+       "title": "Compare physical interface and cabling types"
+      },
+      {
+       "id": "1.4",
+       "title": "Identify interface and cable issues"
+      },
+      {
+       "id": "1.5",
+       "title": "Compare TCP to UDP"
+      },
+      {
+       "id": "1.6",
+       "title": "Configure and verify IPv4 addressing and subnetting"
+      },
+      {
+       "id": "1.7",
+       "title": "Describe private IPv4 addressing"
+      },
+      {
+       "id": "1.8",
+       "title": "Configure and verify IPv6 addressing and prefix"
+      },
+      {
+       "id": "1.9",
+       "title": "Describe IPv6 address types"
+      },
+      {
+       "id": "1.10",
+       "title": "Verify IP parameters for Client OS (Windows, Mac OS, Linux)"
+      },
+      {
+       "id": "1.11",
+       "title": "Describe wireless principles"
+      },
+      {
+       "id": "1.12",
+       "title": "Explain virtualization fundamentals (server virtualization, containers, and VRFs)"
+      },
+      {
+       "id": "1.13",
+       "title": "Describe switching concepts"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "short": "Access",
+     "title": "Network Access",
+     "weight": 20,
+     "objectives": [
+      {
+       "id": "2.1",
+       "title": "Configure and verify VLANs (normal range) spanning multiple switches"
+      },
+      {
+       "id": "2.2",
+       "title": "Configure and verify interswitch connectivity"
+      },
+      {
+       "id": "2.3",
+       "title": "Configure and verify Layer 2 discovery protocols (Cisco Discovery Protocol and LLDP)"
+      },
+      {
+       "id": "2.4",
+       "title": "Configure and verify (Layer 2/Layer 3) EtherChannel (LACP)"
+      },
+      {
+       "id": "2.5",
+       "title": "Interpret basic operations of Rapid PVST+ Spanning Tree Protocol"
+      },
+      {
+       "id": "2.6",
+       "title": "Describe Cisco Wireless Architectures and AP modes"
+      },
+      {
+       "id": "2.7",
+       "title": "Describe physical infrastructure connections of WLAN components (AP, WLC, access/trunk ports, and LAG)"
+      },
+      {
+       "id": "2.8",
+       "title": "Describe network device management access (Telnet, SSH, HTTP, HTTPS, console, TACACS+/RADIUS, and cloud managed)"
+      },
+      {
+       "id": "2.9",
+       "title": "Interpret the wireless LAN GUI configuration for client connectivity, such as WLAN creation, security settings, QoS profiles, and advanced settings"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "short": "Connectivity",
+     "title": "IP Connectivity",
+     "weight": 25,
+     "objectives": [
+      {
+       "id": "3.1",
+       "title": "Interpret the components of routing table"
+      },
+      {
+       "id": "3.2",
+       "title": "Determine how a router makes a forwarding decision by default"
+      },
+      {
+       "id": "3.3",
+       "title": "Configure and verify IPv4 and IPv6 static routing"
+      },
+      {
+       "id": "3.4",
+       "title": "Configure and verify single area OSPFv2"
+      },
+      {
+       "id": "3.5",
+       "title": "Describe the purpose, functions, and concepts of first hop redundancy protocols"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "short": "Services",
+     "title": "IP Services",
+     "weight": 10,
+     "objectives": [
+      {
+       "id": "4.1",
+       "title": "Configure and verify inside source NAT using static and pools"
+      },
+      {
+       "id": "4.2",
+       "title": "Configure and verify NTP operating in a client and server mode"
+      },
+      {
+       "id": "4.3",
+       "title": "Explain the role of DHCP and DNS within the network"
+      },
+      {
+       "id": "4.4",
+       "title": "Explain the function of SNMP in network operations"
+      },
+      {
+       "id": "4.5",
+       "title": "Describe the use of syslog features, including facilities and severity levels"
+      },
+      {
+       "id": "4.6",
+       "title": "Configure and verify DHCP client and relay"
+      },
+      {
+       "id": "4.7",
+       "title": "Explain the forwarding per-hop behavior (PHB) for QoS such as classification, marking, queuing, congestion, policing, and shaping"
+      },
+      {
+       "id": "4.8",
+       "title": "Configure network devices for remote access using SSH"
+      },
+      {
+       "id": "4.9",
+       "title": "Describe the capabilities and functions of TFTP/FTP in the network"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "short": "Net-Security",
+     "title": "Security Fundamentals",
+     "weight": 15,
+     "objectives": [
+      {
+       "id": "5.1",
+       "title": "Define key security concepts (threats, vulnerabilities, exploits, and mitigation techniques)"
+      },
+      {
+       "id": "5.2",
+       "title": "Describe security program elements (user awareness, training, and physical access control)"
+      },
+      {
+       "id": "5.3",
+       "title": "Configure and verify device access control using local passwords"
+      },
+      {
+       "id": "5.4",
+       "title": "Describe security password policy elements, such as management, complexity, and password alternatives (multifactor authentication, certificates, and biometrics)"
+      },
+      {
+       "id": "5.5",
+       "title": "Describe IPsec remote access and site-to-site VPNs"
+      },
+      {
+       "id": "5.6",
+       "title": "Configure and verify access control lists"
+      },
+      {
+       "id": "5.7",
+       "title": "Configure and verify Layer 2 security features (DHCP snooping, dynamic ARP inspection, and port security)"
+      },
+      {
+       "id": "5.8",
+       "title": "Compare authentication, authorization, and accounting concepts"
+      },
+      {
+       "id": "5.9",
+       "title": "Describe wireless security protocols (WPA, WPA2, and WPA3)"
+      },
+      {
+       "id": "5.10",
+       "title": "Configure and verify WLAN within the GUI using WPA2 PSK"
+      }
+     ]
+    },
+    {
+     "id": "6",
+     "short": "Automation",
+     "title": "Automation and Programmability",
+     "weight": 10,
+     "objectives": [
+      {
+       "id": "6.1",
+       "title": "Explain how automation impacts network management"
+      },
+      {
+       "id": "6.2",
+       "title": "Compare traditional networks with controller-based networking"
+      },
+      {
+       "id": "6.3",
+       "title": "Describe controller-based, software defined architecture (overlay, underlay, and fabric)"
+      },
+      {
+       "id": "6.4",
+       "title": "Explain AI (generative and predictive) and machine learning in network operations"
+      },
+      {
+       "id": "6.5",
+       "title": "Describe characteristics of REST-based APIs (authentication types, CRUD, HTTP verbs, and data encoding)"
+      },
+      {
+       "id": "6.6",
+       "title": "Recognize the capabilities of configuration management mechanisms such as Ansible and Terraform"
+      },
+      {
+       "id": "6.7",
+       "title": "Recognize components of JSON-encoded data"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

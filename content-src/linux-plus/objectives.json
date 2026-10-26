@@ -1,0 +1,15 @@
+{"cert":"Linux+","checked":"2026-10-25","rev":"2026-10-25.1",
+ "review":"AI-written, fact-checked by AI, not expert-reviewed. Objective numbers are assigned in the order CompTIA lists them on its Linux+ page; command details can differ between distributions.",
+ "versions":{"XK0-006":{"label":"CompTIA Linux+ V8 (XK0-006)","status":"current; launched 2025-07-15, CompTIA's usual three-year life","source":"https://www.comptia.org/en-us/certifications/linux/",
+  "domains":[
+   {"id":"1.0","short":"LX-Sys","title":"System Management","weight":23,"objectives":[
+     {"id":"1.1","title":"Linux basics"},{"id":"1.2","title":"Device management"},{"id":"1.3","title":"Storage management"},{"id":"1.4","title":"Network configuration"},{"id":"1.5","title":"Shell operations"},{"id":"1.6","title":"Backups and restores"},{"id":"1.7","title":"Virtualization"}]},
+   {"id":"2.0","short":"LX-Svc","title":"Services and User Management","weight":20,"objectives":[
+     {"id":"2.1","title":"Files and directories"},{"id":"2.2","title":"Account management"},{"id":"2.3","title":"Process control"},{"id":"2.4","title":"Software management"},{"id":"2.5","title":"Systems management"},{"id":"2.6","title":"Containers"}]},
+   {"id":"3.0","short":"LX-Sec","title":"Security","weight":18,"objectives":[
+     {"id":"3.1","title":"Authentication and accounting"},{"id":"3.2","title":"Firewalls"},{"id":"3.3","title":"OS hardening"},{"id":"3.4","title":"Account security"},{"id":"3.5","title":"Cryptography"},{"id":"3.6","title":"Compliance"}]},
+   {"id":"4.0","short":"LX-Script","title":"Automation, Orchestration, and Scripting","weight":17,"objectives":[
+     {"id":"4.1","title":"Automation"},{"id":"4.2","title":"Shell scripting"},{"id":"4.3","title":"Python basics"},{"id":"4.4","title":"Version control"},{"id":"4.5","title":"AI best practices"}]},
+   {"id":"5.0","short":"LX-Trouble","title":"Troubleshooting","weight":22,"objectives":[
+     {"id":"5.1","title":"System monitoring"},{"id":"5.2","title":"Hardware and storage"},{"id":"5.3","title":"Networking"},{"id":"5.4","title":"Security"},{"id":"5.5","title":"Performance"}]}
+  ]}}}

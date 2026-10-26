@@ -1,0 +1,14 @@
+{
+  "name": "cert-terminal",
+  "version": "13.0.0",
+  "private": true,
+  "description": "Gamified study app for IT certifications. Static site, no build step.",
+  "scripts": {
+    "test": "node tests/run-all.cjs",
+    "build:content": "python3 content-src/build.py content-bundle-check"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0",
+    "playwright": "^1.47.0"
+  }
+}

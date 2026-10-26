@@ -1,0 +1,216 @@
+{
+ "cert": "Security+",
+ "checked": "2026-10-25",
+ "note": "Objective titles for V8 were read from CompTIA's official Exam Objectives Document Version 2.0 (SY0-801) and are summarised, not verbatim. V8 launches on or around 2026-11-17 per comptia.org. V7 (SY0-701) retires 2027-06-11 (English). V7 weights are from comptia.org; V7 objective list not yet re-verified.",
+ "versions": {
+  "SY0-801": {
+   "label": "Security+ V8 (SY0-801)",
+   "status": "expected launch on or around 2026-11-17",
+   "source": "https://www.comptia.org/en-us/certifications/security/v8/",
+   "domains": [
+    {
+     "id": "1.0",
+     "short": "Concepts",
+     "title": "General Security Concepts",
+     "weight": 16,
+     "objectives": [
+      {
+       "id": "1.1",
+       "title": "Security concepts and controls (defense in depth, CIA, AAA, non-repudiation, Zero Trust, least privilege; control categories and types)"
+      },
+      {
+       "id": "1.2",
+       "title": "Impact of change management on security (CAB, impact analysis, testing, backout, maintenance windows, SOPs, version control)"
+      },
+      {
+       "id": "1.3",
+       "title": "Cryptographic solutions (PKI, certificates, CRL/OCSP, symmetric/asymmetric, key exchange, hashing, signatures, salting, obfuscation)"
+      }
+     ]
+    },
+    {
+     "id": "2.0",
+     "short": "Threats",
+     "title": "Threats, Vulnerabilities, and Attacks",
+     "weight": 24,
+     "objectives": [
+      {
+       "id": "2.1",
+       "title": "Threat and vulnerability characteristics (threat feeds, likelihood, impact, CVSS, CVE)"
+      },
+      {
+       "id": "2.2",
+       "title": "Threat actors and motivations"
+      },
+      {
+       "id": "2.3",
+       "title": "Threat vectors and sources (message, image, network, supply chain, IoT, OT, physical, human-based)"
+      },
+      {
+       "id": "2.4",
+       "title": "Vulnerability types and attack surfaces (unpatched/unsupported systems, race conditions, zero-days, shadow IT, misconfiguration, LLMs)"
+      },
+      {
+       "id": "2.5",
+       "title": "Indicators of malicious activity (malware, network/physical/social-engineering attacks, application and credential attacks, IoCs)"
+      },
+      {
+       "id": "2.6",
+       "title": "AI-related threats and vulnerabilities (poisoning, prompt injection, jailbreaking, hallucinations, bias, data loss)"
+      }
+     ]
+    },
+    {
+     "id": "3.0",
+     "short": "Architecture",
+     "title": "Security Architecture",
+     "weight": 19,
+     "objectives": [
+      {
+       "id": "3.1",
+       "title": "Architecture model implications (cloud, serverless, IaC, OT, air-gapped, microservices, segmentation, sovereignty)"
+      },
+      {
+       "id": "3.2",
+       "title": "Managing security architecture (device placement, zones, Zero Trust, VPN/tunneling, out-of-band management, identity management)"
+      },
+      {
+       "id": "3.3",
+       "title": "Data protection (states, classification, masking, tokenization, encryption, data roles, lifecycle)"
+      },
+      {
+       "id": "3.4",
+       "title": "Resilience and recovery (site types, redundancy, backups, DR, BC, RTO/RPO/MTTR/MTBF)"
+      }
+     ]
+    },
+    {
+     "id": "4.0",
+     "short": "Operations",
+     "title": "Security Operations",
+     "weight": 27,
+     "objectives": [
+      {
+       "id": "4.1",
+       "title": "Mitigating controls and solutions (hardening, IDS/IPS, firewalls, EDR, NAC, email security)"
+      },
+      {
+       "id": "4.2",
+       "title": "Hardware, software, and data asset management"
+      },
+      {
+       "id": "4.3",
+       "title": "Vulnerability management"
+      },
+      {
+       "id": "4.4",
+       "title": "Alerting and monitoring"
+      },
+      {
+       "id": "4.5",
+       "title": "Identity and access management (provisioning, federation, SSO, MFA, access control models, reviews)"
+      },
+      {
+       "id": "4.6",
+       "title": "Automation and orchestration"
+      },
+      {
+       "id": "4.7",
+       "title": "Incident response"
+      },
+      {
+       "id": "4.8",
+       "title": "Investigation data and artifacts"
+      }
+     ]
+    },
+    {
+     "id": "5.0",
+     "short": "Governance",
+     "title": "Security Program Management and Oversight",
+     "weight": 14,
+     "objectives": [
+      {
+       "id": "5.1",
+       "title": "GRC artifacts (policies, standards, procedures, guidelines, plans)"
+      },
+      {
+       "id": "5.2",
+       "title": "Risk management impact (register, treatment, BIA, SLE/ALE/ARO)"
+      },
+      {
+       "id": "5.3",
+       "title": "Third-party risk"
+      },
+      {
+       "id": "5.4",
+       "title": "Security compliance"
+      },
+      {
+       "id": "5.5",
+       "title": "Audit and assessment (penetration testing, frameworks)"
+      },
+      {
+       "id": "5.6",
+       "title": "Security awareness"
+      }
+     ]
+    }
+   ]
+  },
+  "SY0-701": {
+   "label": "Security+ V7 (SY0-701)",
+   "status": "current; retires 2027-06-11 (English)",
+   "source": "https://www.comptia.org/en-us/certifications/security/v7/",
+   "domains": [
+    {
+     "id": "1.0",
+     "short": "Concepts",
+     "title": "General Security Concepts",
+     "weight": 12,
+     "objectives": []
+    },
+    {
+     "id": "2.0",
+     "short": "Threats",
+     "title": "Threats, Vulnerabilities, and Mitigations",
+     "weight": 22,
+     "objectives": []
+    },
+    {
+     "id": "3.0",
+     "short": "Architecture",
+     "title": "Security Architecture",
+     "weight": 18,
+     "objectives": []
+    },
+    {
+     "id": "4.0",
+     "short": "Operations",
+     "title": "Security Operations",
+     "weight": 28,
+     "objectives": []
+    },
+    {
+     "id": "5.0",
+     "short": "Governance",
+     "title": "Security Program Management and Oversight",
+     "weight": 20,
+     "objectives": []
+    }
+   ]
+  }
+ },
+ "rev": "2026-10-25.2",
+ "review": "AI-written, fact-checked by AI, not expert-reviewed. Report anything wrong with the flag button.",
+ "exam_rules": [
+  {
+   "objectives": [
+    "2.6"
+   ],
+   "exams": [
+    "SY0-801"
+   ]
+  }
+ ]
+}

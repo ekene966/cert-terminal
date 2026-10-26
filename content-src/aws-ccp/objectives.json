@@ -1,0 +1,28 @@
+{"cert":"AWS CCP","checked":"2026-10-25","rev":"2026-10-25.1",
+ "review":"AI-written, fact-checked by AI, not expert-reviewed. AWS services change often: check AWS docs for anything that looks outdated.",
+ "versions":{"CLF-C02":{"label":"AWS Certified Cloud Practitioner (CLF-C02)","status":"current exam guide per AWS; no replacement announced on the certification page","source":"https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
+  "domains":[
+   {"id":"1","short":"CCP-Cloud","title":"Cloud Concepts","weight":24,"objectives":[
+     {"id":"1.1","title":"Define the benefits of the AWS Cloud"},
+     {"id":"1.2","title":"Identify design principles of the AWS Cloud"},
+     {"id":"1.3","title":"Understand the benefits of and strategies for migration to the AWS Cloud"},
+     {"id":"1.4","title":"Understand concepts of cloud economics"}]},
+   {"id":"2","short":"CCP-Sec","title":"Security and Compliance","weight":30,"objectives":[
+     {"id":"2.1","title":"Understand the AWS shared responsibility model"},
+     {"id":"2.2","title":"Understand AWS Cloud security, governance, and compliance concepts"},
+     {"id":"2.3","title":"Identify AWS access management capabilities"},
+     {"id":"2.4","title":"Identify components and resources for security"}]},
+   {"id":"3","short":"CCP-Tech","title":"Cloud Technology and Services","weight":34,"objectives":[
+     {"id":"3.1","title":"Define methods of deploying and operating in the AWS Cloud"},
+     {"id":"3.2","title":"Define the AWS global infrastructure"},
+     {"id":"3.3","title":"Identify AWS compute services"},
+     {"id":"3.4","title":"Identify AWS database services"},
+     {"id":"3.5","title":"Identify AWS network services"},
+     {"id":"3.6","title":"Identify AWS storage services"},
+     {"id":"3.7","title":"Identify AWS AI/ML services and analytics services"},
+     {"id":"3.8","title":"Identify services from other in-scope AWS service categories"}]},
+   {"id":"4","short":"CCP-Bill","title":"Billing, Pricing, and Support","weight":12,"objectives":[
+     {"id":"4.1","title":"Compare AWS pricing models"},
+     {"id":"4.2","title":"Understand resources for billing, budget, and cost management"},
+     {"id":"4.3","title":"Identify AWS technical resources and AWS Support options"}]}
+  ]}}}

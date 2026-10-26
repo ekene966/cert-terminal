@@ -1,0 +1,14 @@
+const fs=require('fs');const {JSDOM}=require('jsdom');
+const B=''+process.env.CT_SINGLE+'/';const html=fs.readFileSync(B+'index.html','utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>true;w.HTMLCanvasElement.prototype.getContext=()=>null;w.URL.createObjectURL=()=>'blob:x';w.URL.revokeObjectURL=()=>{};
+ w.fetch=async(u)=>{const path=B+String(u).replace(/^\.?\//,'');if(!fs.existsSync(path))return{ok:false,status:404,json:async()=>({})};return{ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(path,'utf8'))}}}});
+let f=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)f++};
+setTimeout(()=>{const w=dom.window,a=w.eval('app'),s=a.state;s.track='CCNA';a.showView('dash');
+ let t=w.document.getElementById('v-dash').textContent;ok(/Targeted practice/.test(t)&&/Retry misses \(0\)/.test(t),'dashboard shows targeted practice');
+ a.showView('cov');ok(/Mistakes_Notebook/.test(w.document.getElementById('v-cov').textContent),'empty notebook');
+ a.startWeak('ccna');for(let i=0;i<10;i++){a.answerMCQ((a.cur().correctIndex+1)%4);if(i<9)a.advance()}a.advance();
+ a.showView('cov');t=w.document.getElementById('v-cov').textContent;ok(/Mistakes_Notebook \(10\)/.test(t),'notebook lists 10 misses');
+ let dl=null;const oc=w.HTMLAnchorElement.prototype.click;w.HTMLAnchorElement.prototype.click=function(){dl=this.download};
+ a.exportAnki();ok(/\.tsv$/.test(dl||''),'export triggers a .tsv download ('+dl+')');
+ a.showView('dash');ok(/Retry misses \(10\)/.test(w.document.getElementById('v-dash').textContent),'dashboard shows 10 misses');
+ console.log(f?'FAILS':'ALL PASS');process.exit(0)},900);
