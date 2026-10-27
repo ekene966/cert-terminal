@@ -1,0 +1,167 @@
+{
+ "cert": "A+ Core 1",
+ "checked": "2026-10-27",
+ "rev": "2026-10-27.1",
+ "review": "AI-written, AI-audited, not expert-reviewed. Domains and weights match CompTIA's published exam page; objective numbering follows the public objective structure and is not checked against the PDF.",
+ "versions": {
+  "220-1201": {
+   "label": "CompTIA A+ Core 1 (220-1201)",
+   "status": "current (version 15 exams, 90 questions, 90 minutes)",
+   "source": "https://www.comptia.org/en-us/certifications/a/core-1-v15/",
+   "domains": [
+    {
+     "id": "1",
+     "short": "A1-Mobile",
+     "title": "Mobile Devices",
+     "weight": 13,
+     "objectives": [
+      {
+       "id": "1.1",
+       "title": "Install and configure laptop hardware and components"
+      },
+      {
+       "id": "1.2",
+       "title": "Compare and contrast the display components of mobile devices"
+      },
+      {
+       "id": "1.3",
+       "title": "Set up and configure accessories and ports of mobile devices"
+      },
+      {
+       "id": "1.4",
+       "title": "Configure basic mobile-device network connectivity and application support"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "short": "A1-Net",
+     "title": "Networking",
+     "weight": 23,
+     "objectives": [
+      {
+       "id": "2.1",
+       "title": "Compare TCP and UDP ports, protocols and their purposes"
+      },
+      {
+       "id": "2.2",
+       "title": "Compare common networking hardware"
+      },
+      {
+       "id": "2.3",
+       "title": "Compare protocols for wireless networking"
+      },
+      {
+       "id": "2.4",
+       "title": "Summarize services provided by networked hosts"
+      },
+      {
+       "id": "2.5",
+       "title": "Install and configure basic wired and wireless SOHO networks"
+      },
+      {
+       "id": "2.6",
+       "title": "Compare common network configuration concepts"
+      },
+      {
+       "id": "2.7",
+       "title": "Compare Internet connection types, network types and their features"
+      },
+      {
+       "id": "2.8",
+       "title": "Use networking tools"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "short": "A1-HW",
+     "title": "Hardware",
+     "weight": 25,
+     "objectives": [
+      {
+       "id": "3.1",
+       "title": "Explain basic cable types, connectors, features and purposes"
+      },
+      {
+       "id": "3.2",
+       "title": "Install the appropriate RAM"
+      },
+      {
+       "id": "3.3",
+       "title": "Select and install storage devices"
+      },
+      {
+       "id": "3.4",
+       "title": "Install and configure motherboards, CPUs and add-on cards"
+      },
+      {
+       "id": "3.5",
+       "title": "Install or replace the appropriate power supply"
+      },
+      {
+       "id": "3.6",
+       "title": "Deploy and configure multifunction devices and printers"
+      },
+      {
+       "id": "3.7",
+       "title": "Install and replace printer consumables"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "short": "A1-Cloud",
+     "title": "Virtualization and Cloud Computing",
+     "weight": 11,
+     "objectives": [
+      {
+       "id": "4.1",
+       "title": "Summarize cloud-computing concepts"
+      },
+      {
+       "id": "4.2",
+       "title": "Summarize aspects of client-side virtualization"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "short": "A1-Trouble",
+     "title": "Hardware and Network Troubleshooting",
+     "weight": 28,
+     "objectives": [
+      {
+       "id": "5.1",
+       "title": "Apply the best-practice troubleshooting methodology"
+      },
+      {
+       "id": "5.2",
+       "title": "Troubleshoot motherboard, RAM, CPU and power problems"
+      },
+      {
+       "id": "5.3",
+       "title": "Troubleshoot storage drives and RAID arrays"
+      },
+      {
+       "id": "5.4",
+       "title": "Troubleshoot video, projector and display issues"
+      },
+      {
+       "id": "5.5",
+       "title": "Troubleshoot common mobile-device issues"
+      },
+      {
+       "id": "5.6",
+       "title": "Troubleshoot printer issues"
+      },
+      {
+       "id": "5.7",
+       "title": "Troubleshoot wired and wireless network problems"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

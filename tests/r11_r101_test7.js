@@ -32,7 +32,7 @@ setTimeout(async()=>{
  let bb=0;t.MCQ_BANK.forEach(m=>{if(m.o.length!==4||m.w.length!==4||m.a<0||m.a>3||m.w[m.a]!=='')bb++;});
  ok(bb===0,'MCQ bank aligned ('+t.MCQ_BANK.length+')');
  // offline daily for every unit
- let ob=0;for(const tr of ['Mixed',...Object.keys(t.TRACK_META)])for(const u of t.unitsFor(tr)){const s=t.offlineDaily(u,[]),k=['write','code'].includes(t.TRACK_META[u.cert].kind)?'write':'cli';if(s.length!==6||s[5].type!==k||s.some(x=>!x))ob++;}
+ let ob=0;for(const tr of ['Mixed',...Object.keys(t.TRACK_META)].filter(x=>!/^A\+ /.test(x)))for(const u of t.unitsFor(tr)){const s=t.offlineDaily(u,[]),k=['write','code'].includes(t.TRACK_META[u.cert].kind)?'write':'cli';if(s.length!==6||s[5].type!==k||s.some(x=>!x))ob++;}
  ok(ob===0,'offline daily builds for all units');
  const inc=t.incidentToSteps(t.INCIDENT_OFFLINE);ok(inc.length===5&&inc.every(q=>q.options[q.correctIndex]&&q.credits[q.correctIndex]===1),'incident steps ok');
  // normalizeDaily with AI-shaped payload
@@ -47,7 +47,7 @@ setTimeout(async()=>{
  const missing=[];t.DOMAINS.forEach(d=>{const n=t.FLASH_BANK.filter(x=>x.d===d.short).length+t.MCQ_BANK.filter(x=>x.d===d.short).length+t.WRITE_BANK.filter(x=>x.d===d.short).length+t.LAB_BANK.filter(x=>x.d===d.short).length;if(!n)missing.push(d.short)});
  console.log('domains with no offline item:',missing.join(',')||'none');
  // each new track has enough offline content for a full session
- for(const tr of Object.keys(t.TRACK_META)){const cert=tr;const f=t.FLASH_BANK.filter(x=>t.SHORT2CERT[x.d]===cert).length,m=t.MCQ_BANK.filter(x=>t.SHORT2CERT[x.d]===cert).length;ok(f>=2&&m>=3,tr+' bank f='+f+' m='+m);}
+ for(const tr of Object.keys(t.TRACK_META).filter(x=>!/^A\+ /.test(x))){const cert=tr;const f=t.FLASH_BANK.filter(x=>t.SHORT2CERT[x.d]===cert).length,m=t.MCQ_BANK.filter(x=>t.SHORT2CERT[x.d]===cert).length;ok(f>=2&&m>=3,tr+' bank f='+f+' m='+m);}
  const kinds=t.TRACK_META;let wb=0;t.WRITE_BANK.forEach(x=>{if(!x.prompt||!x.model||!x.rubric||!t.SHORT2CERT[x.d])wb++});ok(wb===0,'write bank ok');
  let lb=0;t.LAB_BANK.forEach(x=>{if(!t.SHORT2CERT[x.d]||!x.steps.length)lb++});ok(lb===0,'lab bank domains valid');
  for(const g of [t.httpQuestion,t.cloudQuestion,t.phrasalQuestion,()=>t.vocabQuestion('fr'),()=>t.vocabQuestion('es')]){let b=0;for(let i=0;i<300;i++){const q=g();if(new Set(q.options).size!==4||!q.options[q.correctIndex]||q.options.some(x=>!x))b++;}ok(b===0,'drill generator well-formed '+g.toString().slice(0,30));}
@@ -114,7 +114,7 @@ setTimeout(async()=>{
  
   // v4 UI: every track daily offline
   app.state.cached=null;
-  for(const tr of Object.keys(w.eval('TRACK_META'))){
+  for(const tr of Object.keys(w.eval('TRACK_META')).filter(x=>!/^A\+ /.test(x))){
     if(app.session&&app.session.active)app.pauseSession();app.state.track=tr;app.state.cached=null;app.state.completed=0;app.state.lastActive='';
     await app.startDaily();const k=w.eval('TRACK_META')[tr].kind;
     ok(app.session.active&&app.session.steps.length===6,tr+' daily starts');

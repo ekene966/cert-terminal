@@ -213,10 +213,11 @@ function offlineDaily(unit,seen){
   const lv=d=>(DOMAINS.find(z=>z.short===d)||{}).lvl||0,maxLv=lv(unit.domain),okLv=x=>!meta.ordered||lv(x.d)<=maxLv;
   const notSeen=(arr,key)=>{const a=arr.filter(x=>!seen.includes(hash(key(x))));return a.length?a:arr};
   const hid=hiddenSet(),take=(pool,key,n)=>{pool=pool.filter(ofCert).filter(okLv);const vis=pool.filter(x=>!hid.has(bankId(key(x))));if(vis.length>=n)pool=vis;const m=notSeen(pool.filter(x=>x.d===unit.domain),key),rest=notSeen(pool.filter(x=>x.d!==unit.domain),key);return[...shuffle(m),...shuffle(rest)].slice(0,n)};
-  const fl=take(FLASH_BANK,x=>x.f,2).map(f=>({type:'flash',front:f.f,back:f.b,say:f.s||'',domain:f.d}));
+  let fl=take(FLASH_BANK,x=>x.f,2).map(f=>({type:'flash',front:f.f,back:f.b,say:f.s||'',domain:f.d}));
+  if(fl.length<2)fl=fl.concat(take(MCQ_BANK,x=>x.q,2-fl.length).map(m=>({type:'flash',front:m.q,back:`${m.o[m.a]}. ${m.why||''}`.trim(),say:'',domain:m.d})));
   const mq=take(MCQ_BANK,x=>x.q,3).map(m=>shuffleMCQ({type:'mcq',question:m.q,options:m.o,correctIndex:m.a,correctExplanation:m.why,wrongExplanations:m.w,domain:m.d}));
   let last;
-  if(meta.kind==='write'||meta.kind==='code'){const w=take(WRITE_BANK,x=>x.prompt,1)[0];last={type:'write',prompt:w.prompt,instr:w.instr,model:w.model,rubric:w.rubric,domain:w.d};if(w.code){last.code=true;last.cl=w.cl;last.ticket=w.ticket;if(w.tests){last.entry=w.entry;last.tests=w.tests;last.setup=w.setup}}}
+  if(meta.kind==='write'||meta.kind==='code'){const w=take(WRITE_BANK,x=>x.prompt,1)[0]||{prompt:'In your own words, explain the most important idea you studied today and give one example.',instr:'3-5 sentences.',model:'A strong answer states the concept precisely, explains why it matters, and gives a concrete example from a real system.',rubric:'Accurate concept; clear reasoning; one concrete example.',d:unit.domain};last={type:'write',prompt:w.prompt,instr:w.instr,model:w.model,rubric:w.rubric,domain:w.d};if(w.code){last.code=true;last.cl=w.cl;last.ticket=w.ticket;if(w.tests){last.entry=w.entry;last.tests=w.tests;last.setup=w.setup}}}
   else{const lb=take(LAB_BANK,x=>x.scenario,1)[0];last={type:'cli',lab:{scenario:lb.scenario,env:lb.env,host:lb.host,start:lb.start,steps:lb.steps,why:lb.why,domain:lb.d}}}
   const steps=[...fl,...mq,last];
   if(meta.lang)steps.forEach(x=>{x.lang=meta.lang});

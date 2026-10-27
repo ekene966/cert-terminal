@@ -16,7 +16,7 @@
     {"id":"pyodide-csp","name":"Python tickets (Pyodide) under CSP","status":"untested","verify":"Open on hosted site, run a ticket, check console"},
     {"id":"build-web","name":"build:web script + Pages workflow","status":"passing","verify":"npm run build:web; serve www/ under a subpath; SW installs and offline reload works","caveat":"Workflow itself not yet run on GitHub"},
     {"id":"per-cert-loading","name":"Per-cert optional content loading (manifest v2)","status":"passing","verify":"npm test (content11.js); build:web, load, choose CISSP, offline reload"},
-    {"id":"multi-cert","name":"Multi-cert expansion (16 new certs, ~900 Qs each)","status":"todo","verify":"Per cert: build.py passes, audit pass, tests; none started"},
+    {"id":"multi-cert","name":"Multi-cert expansion (16 new certs, ~900 Qs each)","status":"in-progress","verify":"A+ Core 1 and 2 done (npm test green). Remaining certs per PROGRESS.md; per cert: build.py passes, audit pass, tests"},
     {"id":"pwa-install","name":"PWA install + offline on real phone","status":"untested","verify":"Roadmap step 2"},
     {"id":"maskable-icon","name":"Maskable icon","status":"todo","verify":"Roadmap step 3"},
     {"id":"capacitor-android","name":"Capacitor Android","status":"todo","verify":"Roadmap step 4"},

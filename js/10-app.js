@@ -26,7 +26,7 @@ const app={
     const dt=this.examDateFor(sel[0]||'Security+')||'2026-12-31';
     $('welcome-box').innerHTML=`<h2>Set_Up</h2>
       <p>Pick the certification(s) you are studying and your exam date. That is all you need. Everything else is optional.</p>
-      <div class="mt">${all.map(k=>`<label style="display:block;color:var(--text);padding:4px 0"><input type="checkbox" class="su-cert" value="${esc(k)}" ${sel.includes(k)?'checked':''}> ${esc(TRACK_META[k].full)}</label>`).join('')}</div>
+      <div class="mt">${[...new Set(all.map(k=>TRACK_META[k].vendor||'Other'))].map(v=>`<div class="small dim" style="margin-top:8px">${esc(v)}</div>`+all.filter(k=>(TRACK_META[k].vendor||'Other')===v).map(k=>`<label style="display:block;color:var(--text);padding:4px 0"><input type="checkbox" class="su-cert" value="${esc(k)}" ${sel.includes(k)?'checked':''}> ${esc(TRACK_META[k].full)}</label>`).join('')).join('')}</div>
       <label for="su-date" class="mt">Exam date (you can change it per cert later)</label><input type="date" id="su-date" value="${esc(dt)}">
       <div class="right mt"><button class="btn" data-click="app.dismissWelcome()">Skip</button> <button class="btn lg" data-click="app.finishSetup()">Start</button></div>
       <details class="mt small dim"><summary>What else is in here</summary>
@@ -270,6 +270,7 @@ const app={
   guardNew(){if(this.state.cached&&!confirm('Starting a new session discards your saved one. Continue?'))return false;this.state.cached=null;return true},
   async startDaily(){
     if(!this.guardNew())return;
+    try{await this.ensureContent()}catch(e){}
     const s=this.state,unit=this.nextUnit(),bonus=s.lastActive===localDate(),tok=++this.genToken;
     this.showLoading(s.apiKey?'Generating dynamic curriculum payload…':'Loading offline curriculum…');
     let steps=null,source='offline',checked=null;

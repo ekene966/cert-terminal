@@ -5,6 +5,14 @@
 - Content: 1,164 questions (Sec+ 298, CCNA 246, CISSP 228, Linux+ 200, AWS CCP 192), 12 IOS labs, 32 Sec+ PBQs.
 - SW VER: cert-terminal-v13-0.
 
+## IN PROGRESS: multi-cert expansion (user said: act as agent, finish everything, keep going)
+- Template per cert: content-src/<slug>/objectives.json (+ c*.py question files using qlib.Q) ; register in js/25-certs-extra.js via addCert(); `python3 content-src/build.py . <slug>` (run a full build at the end); fix 'giveaway length' errors by making distractors as long as the correct answer.
+- Decision: A+ is two exams -> two certs ('A+ Core 1' slug a-plus-core1, 'A+ Core 2' slug a-plus-core2), 900 Qs each target.
+- DONE: A+ Core 1 (933 Qs) and A+ Core 2 (975 Qs), v14-1. Set Up list grouped by vendor; offline daily falls back to MCQ-derived flashcards and a generic written prompt; startDaily awaits ensureContent; 9 written prompts for A+ domains in js/25-certs-extra.js (addWrites). Tests adapted (7 certs listed), new tests/v16a.js. npm test green.
+- Questions are AI-written, not expert-reviewed; A+ objective numbering unverified against the CompTIA PDF; a distractor plausibility pass is still pending.
+- Remaining certs: Network+, CySA+, CyberOps Associate, CCNP ENCOR, DevNet Associate, CCST Networking, AWS SAA/Developer/CloudOps/AI Practitioner, AZ-900, AZ-104, SC-900, SC-300, MS-900. Also top up the 5 existing certs toward 900.
+- Per cert: update content11 avail count and v12e/v16a checkbox counts, bump sw.js VER, commit.
+
 ## Done: v14.0 per-cert loading (step 1 of the multi-cert expansion)
 - Manifest v2, `ensureContent()`, loads only needed certs; Exam Simulator loads the chosen cert on demand; retry replaces old errors. VER = cert-terminal-v14-0. npm test green; real-browser check: choose CISSP, go offline, reload, 228 CISSP questions present.
 - Tests adapted to the new behaviour (tracks now load on demand); no assertion removed.

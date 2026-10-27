@@ -1,0 +1,179 @@
+{
+ "cert": "A+ Core 2",
+ "checked": "2026-10-27",
+ "rev": "2026-10-27.1",
+ "review": "AI-written, AI-audited, not expert-reviewed. Domains and weights match CompTIA's published exam page; objective numbering follows the public objective structure and is not checked against the PDF.",
+ "versions": {
+  "220-1202": {
+   "label": "CompTIA A+ Core 2 (220-1202)",
+   "status": "current (version 15 exams, 90 questions, 90 minutes)",
+   "source": "https://www.comptia.org/en-us/certifications/a/core-2-v15/",
+   "domains": [
+    {
+     "id": "1",
+     "short": "A2-OS",
+     "title": "Operating Systems",
+     "weight": 28,
+     "objectives": [
+      {
+       "id": "1.1",
+       "title": "Identify basic features of Microsoft Windows editions"
+      },
+      {
+       "id": "1.2",
+       "title": "Use the appropriate Microsoft command-line tool"
+      },
+      {
+       "id": "1.3",
+       "title": "Use features and tools of the Microsoft Windows OS"
+      },
+      {
+       "id": "1.4",
+       "title": "Use the appropriate Windows Control Panel and Settings utility"
+      },
+      {
+       "id": "1.5",
+       "title": "Configure Microsoft Windows networking features on a client"
+      },
+      {
+       "id": "1.6",
+       "title": "Apply application installation and configuration concepts"
+      },
+      {
+       "id": "1.7",
+       "title": "Explain common OS types and their purposes"
+      },
+      {
+       "id": "1.8",
+       "title": "Perform OS installations and upgrades in a diverse OS environment"
+      },
+      {
+       "id": "1.9",
+       "title": "Identify common features and tools of macOS and Linux client operating systems"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "short": "A2-Sec",
+     "title": "Security",
+     "weight": 28,
+     "objectives": [
+      {
+       "id": "2.1",
+       "title": "Summarize physical security measures"
+      },
+      {
+       "id": "2.2",
+       "title": "Explain logical security concepts"
+      },
+      {
+       "id": "2.3",
+       "title": "Compare wireless security protocols and authentication methods"
+      },
+      {
+       "id": "2.4",
+       "title": "Detect, remove and prevent malware"
+      },
+      {
+       "id": "2.5",
+       "title": "Compare social-engineering attacks, threats and vulnerabilities"
+      },
+      {
+       "id": "2.6",
+       "title": "Manage Microsoft Windows OS security settings"
+      },
+      {
+       "id": "2.7",
+       "title": "Implement security best practices to secure a workstation"
+      },
+      {
+       "id": "2.8",
+       "title": "Securely dispose of mobile and embedded device data"
+      },
+      {
+       "id": "2.9",
+       "title": "Configure appropriate security settings on SOHO networks"
+      },
+      {
+       "id": "2.10",
+       "title": "Configure browser and security settings"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "short": "A2-SW",
+     "title": "Software Troubleshooting",
+     "weight": 23,
+     "objectives": [
+      {
+       "id": "3.1",
+       "title": "Troubleshoot common Windows OS problems"
+      },
+      {
+       "id": "3.2",
+       "title": "Troubleshoot common personal-computer security issues"
+      },
+      {
+       "id": "3.3",
+       "title": "Apply the best-practice procedure for malware removal"
+      },
+      {
+       "id": "3.4",
+       "title": "Troubleshoot mobile OS and application issues"
+      },
+      {
+       "id": "3.5",
+       "title": "Troubleshoot mobile OS and application security issues"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "short": "A2-Ops",
+     "title": "Operational Procedures",
+     "weight": 21,
+     "objectives": [
+      {
+       "id": "4.1",
+       "title": "Implement best practices for documentation and support systems"
+      },
+      {
+       "id": "4.2",
+       "title": "Explain basic change-management best practices"
+      },
+      {
+       "id": "4.3",
+       "title": "Implement workstation backup and recovery methods"
+      },
+      {
+       "id": "4.4",
+       "title": "Use common safety procedures"
+      },
+      {
+       "id": "4.5",
+       "title": "Summarize environmental impacts and local environmental controls"
+      },
+      {
+       "id": "4.6",
+       "title": "Explain prohibited content, privacy, licensing and policy concepts"
+      },
+      {
+       "id": "4.7",
+       "title": "Use proper communication techniques and professionalism"
+      },
+      {
+       "id": "4.8",
+       "title": "Identify the basics of scripting"
+      },
+      {
+       "id": "4.9",
+       "title": "Use remote access technologies"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

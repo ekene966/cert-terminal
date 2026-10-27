@@ -5,7 +5,7 @@ const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'h
 let f=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)f++};
 setTimeout(async()=>{const w=dom.window,d=w.document,a=w.eval('app'),s=a.state;
  ok(!d.getElementById('welcome').classList.contains('h'),'first run shows setup');
- ok(d.querySelectorAll('.su-cert').length===5&&d.getElementById('su-date').value==='2026-12-31','setup lists 5 certs, date prefilled');
+ ok(d.querySelectorAll('.su-cert').length===7&&d.getElementById('su-date').value==='2026-12-31','setup lists 7 certs, date prefilled');
  a.finishSetup();ok(!d.getElementById('welcome').classList.contains('h'),'setup requires a cert');
  d.querySelector('.su-cert[value="CISSP"]').checked=true;d.querySelector('.su-cert[value="Linux+"]').checked=true;d.getElementById('su-date').value='2026-12-15';
  a.finishSetup();await a.ensureContent();

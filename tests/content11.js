@@ -14,7 +14,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
  // 1 normal load (V8 default)
  let w=await mk('http:'),app=w.eval('app'),s=app.state;
  const sec=()=>w.eval("MCQ_BANK.filter(m=>m.cp==='security-plus')");
- ok(app.content.loaded&&app.content.avail.length===5&&app.content.files.length===2&&app.content.files.map(f=>f.cert).sort().join()==='CCNA,Security+','manifest lists 5 certs; the default track (Mixed = Security+ & CCNA) downloads only those two');
+ ok(app.content.loaded&&app.content.avail.length===7&&app.content.files.length===2&&app.content.files.map(f=>f.cert).sort().join()==='CCNA,Security+','manifest lists 7 certs; the default track (Mixed = Security+ & CCNA) downloads only those two');
  await app.setTrack('CISSP');await new Promise(r=>setTimeout(r,200));
  ok(app.content.files.length===3&&app.content.files.some(f=>f.cert==='CISSP'),'switching track downloads that cert');
  s.myCerts=['Security+','CCNA','AWS CCP','Linux+','CISSP'];await app.ensureContent();
