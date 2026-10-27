@@ -9,7 +9,7 @@ function mk(proto,over){return new Promise(res=>{
    const path=B+p.replace(/^\.?\//,'');if(!fs.existsSync(path))return{ok:false,status:404,json:async()=>({})};
    return{ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(path,'utf8'))}}}});
  setTimeout(()=>res(dom.window),600)})}
-const NCERT=JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files.length;let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
+const NCERT=JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files.length;let fails=0;const MAN=JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files;const SECN=MAN.find(f=>f.cert==='Security+').q;const SECV8=JSON.parse(fs.readFileSync(B+'content/security-plus.json','utf8')).questions.filter(q=>q.exams&&q.exams.length).length;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
 (async()=>{
  // 1 normal load (V8 default)
  let w=await mk('http:'),app=w.eval('app'),s=app.state;
@@ -19,7 +19,7 @@ const NCERT=JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files.
  ok(app.content.files.length===3&&app.content.files.some(f=>f.cert==='CISSP'),'switching track downloads that cert');
  s.myCerts=['Security+','CCNA','AWS CCP','Linux+','CISSP'];await app.ensureContent();
  ok(app.content.files.length===5,'selecting all certs loads all five files');
- ok(s.secVer==='V8'&&sec().length===298,'V8 default: 298 content questions in the bank ('+sec().length+')');
+ ok(s.secVer==='V8'&&sec().length===SECN,'V8 default: '+SECN+' content questions in the bank ('+sec().length+')');
  ok(w.eval("DOMAINS.find(d=>d.id==='S4').w")===27&&w.eval("DOMAINS.find(d=>d.id==='S5').w")===14,'V8 domain weights applied (27/14)');
  ok(/SY0-801/.test(w.eval("CERT_FULL['Security+']")),'cert name is SY0-801');
  ok(sec().every(m=>m.ob&&/^\d\.\d$/.test(m.ob)),'every content question kept its objective id');
@@ -28,7 +28,7 @@ const NCERT=JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files.
  ok(w.eval('secCode()')==='SY0-801','secCode() is SY0-801');
  // 2 switch to V7
  app.setSecVer('V7');
- ok(sec().length===290,'V7: V8-only AI questions excluded ('+sec().length+')');
+ ok(sec().length===SECN-SECV8,'V7: V8-only AI questions excluded ('+sec().length+')');
  ok(w.eval("DOMAINS.find(d=>d.id==='S5').w")===20&&/SY0-701/.test(w.eval("CERT_FULL['Security+']"))&&w.eval('secCode()')==='SY0-701','V7 weights and name applied');
  app.renderCov();let t=w.document.getElementById('v-cov').textContent;
  ok(/SY0-701/.test(t)||/V7/.test(t),'coverage shows V7 label');
@@ -41,13 +41,13 @@ const NCERT=JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files.
  const trim=JSON.parse(fs.readFileSync(B+'content/security-plus.json','utf8'));trim.questions=trim.questions.filter(q=>q.objective!=='2.6'&&q.objective!=='5.6');
  const w3=await mk('http:',{'content/security-plus.json':JSON.stringify(trim)});w3.eval('app').renderCov();const t3=w3.document.getElementById('v-cov').textContent;
  ok(/no questions yet/.test(t3)&&!/no questions yet/.test(t),'gaps are visible only when objectives lack questions');
- ok(/298 questions · 0 seen/.test(t),'starts at 298 questions, 0 seen');
+ ok(new RegExp(SECN+' questions · 0 seen').test(t),'starts at '+SECN+' questions, 0 seen');
  // 4 stats
  const q0=sec()[0],q1=sec()[1];
  app.recQ(q0.q,1);app.recQ(q0.q,0);app.recQ(q1.q,1);app.recQ('some AI generated question not in the bank',1);
  ok(Object.keys(s.qs).length===2&&s.qs[w.eval('bankId')(q0.q)].n===2,'answers recorded per bank question only (AI one ignored)');
  app.renderCov();t=w.document.getElementById('v-cov').textContent;
- ok(/298 questions · 2 seen · accuracy 67%/.test(t),'coverage shows seen and accuracy (2 of 3 credit): '+(t.match(/298 questions[^A-Z]*/)||[''])[0].slice(0,60));
+ ok(new RegExp(SECN+' questions · 2 seen · accuracy 67%').test(t),'coverage shows seen and accuracy (2 of 3 credit): '+(t.match(new RegExp(SECN+' questions[^A-Z]*'))||[''])[0].slice(0,60));
  // 5 real exam flow records stats
  s.track='Security+';s.apiKey='';s.hidden=w.eval('PBQ_BANK.map(p=>bankId(p.title))');
  app.examSetup();w.document.getElementById('ex-n').value='20';await app.startExam();
@@ -68,7 +68,7 @@ const NCERT=JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files.
  w2=await mk('http:',{'content/manifest.json':'404'});ok(/not loaded/.test(w2.eval('app').content.msg)&&w2.eval("MCQ_BANK.length")>0,'missing manifest: message, built-in bank intact');
  w2=await mk('http:',{'content/security-plus.json':'{"format":"nope"}'});w2.eval("app.state.myCerts=['Security+','CCNA','AWS CCP','Linux+','CISSP']");await w2.eval('app.ensureContent()');ok(w2.eval('app').content.files.length===4&&w2.eval('app').content.errs.length===1,'bad content file rejected');
  const good=JSON.parse(fs.readFileSync(B+'content/security-plus.json','utf8'));good.questions=good.questions.concat(good.questions[0]);good.questions.push({type:'mcq',domain:'Nope',question:'Bad domain question here?',options:['a','b','c','d'],correctIndex:0,explanation:'x'});
- w2=await mk('http:',{'content/security-plus.json':JSON.stringify(good)});ok(w2.eval("MCQ_BANK.filter(m=>m.cp==='security-plus')").length===298&&w2.eval('app').content.errs.length===2,'duplicates and invalid rows rejected, others kept');
+ w2=await mk('http:',{'content/security-plus.json':JSON.stringify(good)});ok(w2.eval("MCQ_BANK.filter(m=>m.cp==='security-plus')").length===SECN&&w2.eval('app').content.errs.length===2,'duplicates and invalid rows rejected, others kept');
  w2=await mk('http:',{'content/manifest.json':JSON.stringify({files:['../../etc/passwd','x/y.json','ok.json']})});ok(w2.eval('app').content.files.length===0,'manifest path traversal names ignored');
  // 10 nav
  ok(!!w.document.querySelector('#nav button[data-v="cov"]'),'COVERAGE tab exists');

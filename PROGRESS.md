@@ -75,3 +75,10 @@
 - AZ-500 (retired 2026-08-31), AZ-204 (retired 2026-07-31), AI-900 (retired 2026-06-30) and MS-900 (retired 2026-03-31) were skipped because Microsoft Learn lists them as retired.
 - Microsoft set is now AZ-900, AZ-104, SC-900, SC-300, AZ-305.
 - Remaining: top-up of the five original certs (Security+, CCNA, AWS CCP, Linux+, CISSP), then final checks and delivery.
+
+## Security+ top-up (VER v14-15)
+- Security+ grew from 298 to 1,648 questions via Facts tables for every objective in c7..c10 (existing questions untouched; progress ids unchanged).
+- 48 questions are V8-only (SY0-801 AI objective 2.6); the V7 filter test now derives counts from the content file.
+- tests/content11.js now reads Security+ counts from the manifest instead of hard-coded 298/290.
+- Same caveats: AI-written, not expert-reviewed; many items are definition recall.
+- Remaining original certs to top up: CCNA, AWS CCP, Linux+, CISSP.
