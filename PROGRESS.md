@@ -10,6 +10,7 @@
 - Decision: A+ is two exams -> two certs ('A+ Core 1' slug a-plus-core1, 'A+ Core 2' slug a-plus-core2), 900 Qs each target.
 - DONE: A+ Core 1 (933 Qs) and A+ Core 2 (975 Qs), v14-1. Set Up list grouped by vendor; offline daily falls back to MCQ-derived flashcards and a generic written prompt; startDaily awaits ensureContent; 9 written prompts for A+ domains in js/25-certs-extra.js (addWrites). Tests adapted (7 certs listed), new tests/v16a.js. npm test green.
 - DONE: Network+ N10-009 (1,448 Qs, domain weights verified on the web), v14-2. Tests now read counts from the manifest.
+- DONE: AZ-900 (604 Qs; skill areas verified on Microsoft Learn, weights = midpoints of published ranges), v14-3.
 - Questions are AI-written, not expert-reviewed; A+ objective numbering unverified against the CompTIA PDF; a distractor plausibility pass is still pending.
 - Remaining certs: CySA+, CyberOps Associate, CCNP ENCOR, DevNet Associate, CCST Networking, AWS SAA/Developer/CloudOps/AI Practitioner, AZ-900, AZ-104, SC-900, SC-300, MS-900. Also top up the 5 existing certs toward 900.
 - Per cert: update content11 avail count and v12e/v16a checkbox counts, bump sw.js VER, commit.

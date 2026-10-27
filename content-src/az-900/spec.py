@@ -1,0 +1,6 @@
+CERT="AZ-900";CODE="AZ-900";LABEL="Microsoft Azure Fundamentals (AZ-900)";STATUS="current (study guide updated 2026-06-22; passing score 700/1000)";SOURCE="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900"
+DOMAINS=[
+("1","AZ9-Cloud","Describe cloud concepts",28,[("1.1","Describe cloud computing"),("1.2","Describe the benefits of using cloud services"),("1.3","Describe cloud service types")]),
+("2","AZ9-Arch","Describe Azure architecture and services",37,[("2.1","Describe the core architectural components of Azure"),("2.2","Describe Azure compute and networking services"),("2.3","Describe Azure storage services"),("2.4","Describe Azure identity, access and security")]),
+("3","AZ9-Gov","Describe Azure management and governance",35,[("3.1","Describe cost management in Azure"),("3.2","Describe features and tools in Azure for governance and compliance"),("3.3","Describe features and tools for managing and deploying Azure resources"),("3.4","Describe monitoring tools in Azure")])]
+REVIEW="AI-written, AI-audited, not expert-reviewed. Skill areas match Microsoft's study guide (weights are the midpoints of the published ranges). Azure features change often; check Microsoft Learn."
