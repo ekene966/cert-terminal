@@ -1,0 +1,259 @@
+{
+ "cert": "CCNA Auto",
+ "checked": "2026-10-27",
+ "rev": "2026-10-27.1",
+ "review": "AI-written, AI-audited, not expert-reviewed. Renamed from DevNet Associate in Feb 2026; domain weights come from a single secondary source (pynetlabs) and the objective list is from memory of the public blueprint.",
+ "versions": {
+  "200-901": {
+   "label": "Cisco CCNA Automation (200-901 CCNAAUTO v1.1, formerly DevNet Associate)",
+   "status": "current v1.1 (100-110 questions, 120 minutes)",
+   "source": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/devasc.html",
+   "domains": [
+    {
+     "id": "1",
+     "short": "CA-Dev",
+     "title": "Software Development and Design",
+     "weight": 15,
+     "objectives": [
+      {
+       "id": "1.1",
+       "title": "Compare data formats (XML, JSON, YAML)"
+      },
+      {
+       "id": "1.2",
+       "title": "Describe parsing of common data formats to Python data structures"
+      },
+      {
+       "id": "1.3",
+       "title": "Describe the concepts of test-driven development"
+      },
+      {
+       "id": "1.4",
+       "title": "Compare software development methods (Agile, Lean, Waterfall)"
+      },
+      {
+       "id": "1.5",
+       "title": "Explain the benefits of organizing code into methods, functions, classes and modules"
+      },
+      {
+       "id": "1.6",
+       "title": "Identify the advantages of common design patterns (MVC and Observer)"
+      },
+      {
+       "id": "1.7",
+       "title": "Explain the advantages of version control"
+      },
+      {
+       "id": "1.8",
+       "title": "Utilize common version control operations with Git"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "short": "CA-API",
+     "title": "Understanding and Using APIs",
+     "weight": 20,
+     "objectives": [
+      {
+       "id": "2.1",
+       "title": "Construct a REST API request to accomplish a task given API documentation"
+      },
+      {
+       "id": "2.2",
+       "title": "Describe common usage patterns related to webhooks"
+      },
+      {
+       "id": "2.3",
+       "title": "Identify the constraints when consuming APIs"
+      },
+      {
+       "id": "2.4",
+       "title": "Explain common HTTP response codes associated with REST APIs"
+      },
+      {
+       "id": "2.5",
+       "title": "Troubleshoot a problem given the HTTP response code, request and API documentation"
+      },
+      {
+       "id": "2.6",
+       "title": "Identify the parts of an HTTP response (response code, headers, body)"
+      },
+      {
+       "id": "2.7",
+       "title": "Utilize common API authentication mechanisms: basic, token, and OAuth"
+      },
+      {
+       "id": "2.8",
+       "title": "Compare common API styles (REST, RPC, synchronous, and asynchronous)"
+      },
+      {
+       "id": "2.9",
+       "title": "Construct a Python script that calls a REST API using the requests library"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "short": "CA-Plat",
+     "title": "Cisco Platforms and Development",
+     "weight": 15,
+     "objectives": [
+      {
+       "id": "3.1",
+       "title": "Construct API requests to accomplish a task given API documentation (Meraki, Catalyst Center, Webex, Firepower, UCS Manager and similar)"
+      },
+      {
+       "id": "3.2",
+       "title": "Describe the capabilities of Cisco network management platforms and APIs"
+      },
+      {
+       "id": "3.3",
+       "title": "Describe the capabilities of Cisco compute management platforms and APIs"
+      },
+      {
+       "id": "3.4",
+       "title": "Describe the capabilities of Cisco collaboration platforms and APIs"
+      },
+      {
+       "id": "3.5",
+       "title": "Describe the capabilities of Cisco security platforms and APIs"
+      },
+      {
+       "id": "3.6",
+       "title": "Describe the Cisco DevNet developer resources"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "short": "CA-Deploy",
+     "title": "Application Deployment and Security",
+     "weight": 15,
+     "objectives": [
+      {
+       "id": "4.1",
+       "title": "Describe benefits of edge computing"
+      },
+      {
+       "id": "4.2",
+       "title": "Identify attributes of different application deployment models (private cloud, public cloud, hybrid cloud, edge)"
+      },
+      {
+       "id": "4.3",
+       "title": "Identify the attributes of these application deployment types (virtual machines, bare metal, containers)"
+      },
+      {
+       "id": "4.4",
+       "title": "Describe components for a CI/CD pipeline in application deployments"
+      },
+      {
+       "id": "4.5",
+       "title": "Construct a Python unit test to validate string output"
+      },
+      {
+       "id": "4.6",
+       "title": "Describe the concepts of a microservices architecture"
+      },
+      {
+       "id": "4.7",
+       "title": "Describe the challenges in a multicloud environment"
+      },
+      {
+       "id": "4.8",
+       "title": "Explain the benefits of Docker"
+      },
+      {
+       "id": "4.9",
+       "title": "Identify application security issues related to secret protection, encryption (storage and transport), and data handling"
+      },
+      {
+       "id": "4.10",
+       "title": "Explain how firewall, DNS, load balancers and reverse proxy in application deployment"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "short": "CA-Infra",
+     "title": "Infrastructure and Automation",
+     "weight": 20,
+     "objectives": [
+      {
+       "id": "5.1",
+       "title": "Explain the concepts of model-driven programmability, data models and structures"
+      },
+      {
+       "id": "5.2",
+       "title": "Describe the concepts and purpose of infrastructure as code"
+      },
+      {
+       "id": "5.3",
+       "title": "Describe the capabilities of automation tools such as Ansible, Puppet, Chef and Terraform"
+      },
+      {
+       "id": "5.4",
+       "title": "Identify the workflow being automated by a Python script that uses Cisco APIs"
+      },
+      {
+       "id": "5.5",
+       "title": "Identify the workload being automated by an Ansible playbook"
+      },
+      {
+       "id": "5.6",
+       "title": "Describe the Cisco model-driven telemetry"
+      },
+      {
+       "id": "5.7",
+       "title": "Utilize NETCONF, RESTCONF and YANG"
+      },
+      {
+       "id": "5.8",
+       "title": "Describe the components and benefits of CI/CD for network automation"
+      }
+     ]
+    },
+    {
+     "id": "6",
+     "short": "CA-Net",
+     "title": "Network Fundamentals",
+     "weight": 15,
+     "objectives": [
+      {
+       "id": "6.1",
+       "title": "Describe the purpose and usage of MAC addresses and VLANs"
+      },
+      {
+       "id": "6.2",
+       "title": "Describe the purpose and usage of IP addresses, routes and subnet mask or prefix"
+      },
+      {
+       "id": "6.3",
+       "title": "Describe the function of common networking components (switches, routers, firewalls, load balancers)"
+      },
+      {
+       "id": "6.4",
+       "title": "Interpret a basic network topology diagram"
+      },
+      {
+       "id": "6.5",
+       "title": "Describe the function of management, data and control planes in a network device"
+      },
+      {
+       "id": "6.6",
+       "title": "Describe the functionality of these IP services: DHCP, DNS, NAT, SNMP, NTP"
+      },
+      {
+       "id": "6.7",
+       "title": "Recognize common protocol port numbers"
+      },
+      {
+       "id": "6.8",
+       "title": "Identify cause of network problems using ping, traceroute, and nslookup"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

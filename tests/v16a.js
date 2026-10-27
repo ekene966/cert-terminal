@@ -8,7 +8,7 @@ const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'h
 const w=dom.window;
 setTimeout(async()=>{try{
  const app=w.eval('app');
- for(const tr of ['A+ Core 1','A+ Core 2','Network+','AZ-900','AWS SAA','CySA+','CCNA Cyber','CCNP ENCOR']){
+ for(const tr of ['A+ Core 1','A+ Core 2','Network+','AZ-900','AWS SAA','CySA+','CCNA Cyber','CCNP ENCOR','CCNA Auto']){
   app.state.track=tr;app.state.cached=null;app.state.completed=0;app.state.lastActive='';
   await app.ensureContent();
   const n=w.eval(`MCQ_BANK.filter(m=>SHORT2CERT[m.d]===${JSON.stringify(tr)}).length`);

@@ -15,6 +15,7 @@
 - DONE: CySA+ CS0-004 (701 Qs; domain weights from published summaries, objective titles paraphrased), v14-5.
 - DONE: CCNA Cybersecurity 200-201 (renamed from CyberOps Associate Feb 2026; 514 Qs; weights from a secondary source), v14-6.
 - DONE: CCNP ENCOR 350-401 v1.2 (775 Qs; weights from a secondary source), v14-7. Loader fix: questions no longer silently rejected on 32-bit hash collisions.
+- DONE: CCNA Automation 200-901 (renamed from DevNet Associate Feb 2026; 522 Qs; weights from one secondary source), v14-8.
 - Questions are AI-written, not expert-reviewed; A+ objective numbering unverified against the CompTIA PDF; a distractor plausibility pass is still pending.
 - Remaining certs: CySA+, CyberOps Associate, CCNP ENCOR, DevNet Associate, CCST Networking, AWS SAA/Developer/CloudOps/AI Practitioner, AZ-900, AZ-104, SC-900, SC-300, MS-900. Also top up the 5 existing certs toward 900.
 - Per cert: update content11 avail count and v12e/v16a checkbox counts, bump sw.js VER, commit.
