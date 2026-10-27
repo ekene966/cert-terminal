@@ -12,6 +12,7 @@
 - DONE: Network+ N10-009 (1,448 Qs, domain weights verified on the web), v14-2. Tests now read counts from the manifest.
 - DONE: AZ-900 (604 Qs; skill areas verified on Microsoft Learn, weights = midpoints of published ranges), v14-3.
 - DONE: AWS SAA-C03 (709 Qs; domain weights verified), v14-4.
+- DONE: CySA+ CS0-004 (701 Qs; domain weights from published summaries, objective titles paraphrased), v14-5.
 - Questions are AI-written, not expert-reviewed; A+ objective numbering unverified against the CompTIA PDF; a distractor plausibility pass is still pending.
 - Remaining certs: CySA+, CyberOps Associate, CCNP ENCOR, DevNet Associate, CCST Networking, AWS SAA/Developer/CloudOps/AI Practitioner, AZ-900, AZ-104, SC-900, SC-300, MS-900. Also top up the 5 existing certs toward 900.
 - Per cert: update content11 avail count and v12e/v16a checkbox counts, bump sw.js VER, commit.
