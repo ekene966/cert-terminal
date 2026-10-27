@@ -39,7 +39,7 @@ function packMcq(r,track0,seen){
   return out;
 }
 // text -> {name, reviewed, mcq:[], pbq:[], errors:[{row,msg}]}
-function packParse(text,fname,existingQ){
+function packParse(text,fname,existingQ,maxQ){
   const out={name:String(fname||'Pack').replace(/\.[a-z0-9]+$/i,'').slice(0,60),reviewed:false,mcq:[],pbq:[],errors:[]};
   const seen=new Set([...MCQ_BANK.map(m=>bankId(m.q)+'|'+bankId((m.o||[]).join('\u0001'))),...(existingQ||[])]);
   const seenP=new Set(PBQ_BANK.map(p=>p.title));
@@ -61,7 +61,7 @@ function packParse(text,fname,existingQ){
     if(miss.length)throw new Error('CSV is missing column(s): '+miss.join(', ')+'. Expected: track,domain,question,a,b,c,d,correct,explanation');
     items=rows.slice(1).map(r=>({type:'mcq',track:ix.track>=0?r[ix.track]:'',domain:r[ix.domain],question:r[ix.question],options:[r[ix.a],r[ix.b],r[ix.c],r[ix.d]],correct:r[ix.correct],explanation:r[ix.expl]}));
   }
-  if(items.length>2000)throw new Error('too many questions in one pack (max 2000)');
+  const LIM=maxQ||2000;if(items.length>LIM)throw new Error('too many questions in one pack (max '+LIM+')');
   items.forEach((it,n)=>{
     const row=n+1;
     try{

@@ -82,3 +82,9 @@
 - tests/content11.js now reads Security+ counts from the manifest instead of hard-coded 298/290.
 - Same caveats: AI-written, not expert-reviewed; many items are definition recall.
 - Remaining original certs to top up: CCNA, AWS CCP, Linux+, CISSP.
+
+## Core top-up: CCNA, AWS CCP, Linux+, CISSP (VER v14-16)
+- CCNA 1,996, AWS CCP 1,040, Linux+ 1,710, CISSP 2,962 questions (Facts tables across every objective; existing questions and ids untouched).
+- Bug found by the suite: CISSP exceeded the 2,000-question limit in packParse (js/09-packs-sync.js), so the loader rejected the whole file. packParse now takes an optional maxQ; only the built-content loader (js/13-app-content-plan.js) passes 6000. Imported user packs keep the 2,000 cap.
+- Tests that hard-coded CISSP's old 228 questions now derive counts from the manifest.
+- Caveats unchanged: AI-written, not expert-reviewed; most new items are definition recall from fact tables.

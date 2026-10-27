@@ -60,7 +60,7 @@ Object.assign(app,{
     C.errs=C.errs.filter(x=>!x.startsWith('~'));
     for(const f of C.files){
       const code=this.examFor(f),qs=f.questions.filter(q=>q&&typeof q==='object'&&(!Array.isArray(q.exams)||q.exams.includes(code)));
-      let p;try{p=packParse(JSON.stringify({name:f.id,track:f.cert,questions:qs}),f.id,[])}catch(e){C.errs.push('~'+f.id+': '+e.message);f.nq=0;continue}
+      let p;try{p=packParse(JSON.stringify({name:f.id,track:f.cert,questions:qs}),f.id,[],6000)}catch(e){C.errs.push('~'+f.id+': '+e.message);f.nq=0;continue}
       p.mcq.forEach(m=>MCQ_BANK.push({...m,cp:f.id}));
       f.nq=p.mcq.length;f.rej=p.errors.length;p.errors.slice(0,5).forEach(x=>C.errs.push('~'+f.id+' #'+x.row+': '+x.msg));
     }
