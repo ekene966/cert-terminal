@@ -69,3 +69,9 @@
 ## Microsoft SC-300 (VER v14-13)
 - Key 'SC-300', 656 questions; domains from the Microsoft Learn guide updated 2026-08-16, weights 23/27/25/25 (normalized midpoints). Tests: all passed.
 - Remaining: AZ-500 (fifth Microsoft cert), top-up of the five original certs.
+
+## Microsoft AZ-305 (VER v14-14)
+- Key 'AZ-305', 627 questions; domains from the Microsoft Learn guide (skills as of 2026-04-17), weights 28/22/17/33 (normalized midpoints). Tests: all passed.
+- AZ-500 (retired 2026-08-31), AZ-204 (retired 2026-07-31), AI-900 (retired 2026-06-30) and MS-900 (retired 2026-03-31) were skipped because Microsoft Learn lists them as retired.
+- Microsoft set is now AZ-900, AZ-104, SC-900, SC-300, AZ-305.
+- Remaining: top-up of the five original certs (Security+, CCNA, AWS CCP, Linux+, CISSP), then final checks and delivery.
