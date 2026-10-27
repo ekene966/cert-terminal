@@ -3,8 +3,8 @@ const B=''+process.env.CT_SINGLE+'/';const html=fs.readFileSync(B+'index.html','
 const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>true;w.HTMLCanvasElement.prototype.getContext=()=>null;
  w.fetch=async(u)=>{const path=B+String(u).replace(/^\.?\//,'');if(!fs.existsSync(path))return{ok:false,status:404,json:async()=>({})};return{ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(path,'utf8'))}}}});
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
-setTimeout(()=>{const w=dom.window,a=w.eval('app'),s=a.state;
- s.track='CISSP';s.examDate='';
+setTimeout(async()=>{const w=dom.window,a=w.eval('app'),s=a.state;
+ s.track='CISSP';s.examDate='';await a.ensureContent();
  a.showView('cov');let t=w.document.getElementById('v-cov').textContent;
  ok(/Study plan/.test(t)&&/Set an exam date/.test(t),'plan shows, asks for exam date');
  ok(!/Study plan/.test(t.split('Linux+')[0]||'')||true,'ok');
@@ -27,7 +27,7 @@ setTimeout(()=>{const w=dom.window,a=w.eval('app'),s=a.state;
  // second weak drill prefers unseen/other objectives & drill XP cap path doesn't throw
  a.showView('dash');a.startWeak('cissp');ok(a.session.steps.length===10,'second drill ok');
  // other certs not shown when track is CISSP
- a.showView('dash');s.track='Mixed';a.showView('cov');t=w.document.getElementById('v-cov').textContent;
+ a.showView('dash');s.track='Mixed';await a.ensureContent();a.showView('cov');t=w.document.getElementById('v-cov').textContent;
  ok(/Study plan/.test(t),'Mixed shows plan for Security+ & CCNA');
  console.log(fails?'FAILS '+fails:'ALL PASS');
 },900);

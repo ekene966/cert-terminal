@@ -39,7 +39,7 @@ const app={
     if(!picked.length){toast('Pick at least one certification, or press Skip.','amber');return}
     s.myCerts=picked;if(!s.examDates)s.examDates={};if(/^\d{4}-\d{2}-\d{2}$/.test(d)){picked.forEach(c=>{s.examDates[c]=d});s.examDate=d}
     s.track=picked.length>1&&picked.every(c=>c==='Security+'||c==='CCNA')?'Mixed':picked[0];
-    this.dismissWelcome();this.renderDash();toast('Set up. Press Start on your Today card.','g');
+    this.dismissWelcome();this.renderDash();this.ensureContent();toast('Set up. Press Start on your Today card.','g');
   },
   loadState(){
     try{
@@ -156,7 +156,7 @@ const app={
     </div>
     <details><summary class="b">Achievements</summary><div class="mt"><div class="box"><h2>Achievements</h2><div class="grid g4" style="gap:10px">${ach}</div></div></div></details>`;
   },
-  setTrack(v){this.state.track=v;this.save();this.renderDash()},
+  setTrack(v){this.state.track=v;this.save();this.renderDash();this.ensureContent()},
   discard(){if(confirm('Discard the saved session?')){this.state.cached=null;this.save();this.renderDash()}},
 
   /* ---------- settings ---------- */

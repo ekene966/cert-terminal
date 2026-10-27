@@ -3,7 +3,7 @@ const B=''+process.env.CT_SINGLE+'/';const html=fs.readFileSync(B+'index.html','
 const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>true;w.HTMLCanvasElement.prototype.getContext=()=>null;w.URL.createObjectURL=()=>'blob:x';
  w.fetch=async(u)=>{const path=B+String(u).replace(/^\.?\//,'');if(!fs.existsSync(path))return{ok:false,status:404,json:async()=>({})};return{ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(path,'utf8'))}}}});
 let f=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)f++};
-setTimeout(()=>{const w=dom.window,a=w.eval('app'),s=a.state;s.track='Linux+';
+setTimeout(async()=>{const w=dom.window,a=w.eval('app'),s=a.state;s.track='Linux+';await a.ensureContent();
  a.showView('cov');ok(/appears after two days/.test(w.document.getElementById('v-cov').textContent),'chart placeholder with no history');
  // answer 22 questions today (>=20 for readiness)
  a.startWeak('linux-plus');for(let i=0;i<10;i++){a.answerMCQ(a.cur().correctIndex);if(i<9)a.advance()}a.advance();

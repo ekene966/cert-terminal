@@ -78,3 +78,6 @@ The design comes from a sibling branch of the app. I removed its `http://[::1]:*
 - **Security+ PBQs:** 25 added (`js/24-pbq-secplus.js`), so Security+ has 32. CCNA, AWS, Linux+ and CISSP have fewer, from `js/08-pbq.js`.
 - Totals: 1,164 questions (Security+ 298, CCNA 246, AWS 192, Linux+ 200, CISSP 228).
 - Not covered: Packet Tracer style topologies, multi-device labs, IPv6, EIGRP, STP configuration, wireless. The simulator is practice for commands and output reading, not a substitute for real gear.
+
+## v14: per-cert content loading
+`content/manifest.json` is now v2: `{"v":2,"files":[{"file","cert","title","q","core"}]}`. The app downloads only the cert files it needs (your selected certs, the active track, or a cert you open in the Exam Simulator); everything downloaded is cached for offline use. Old v1 manifests (a plain list of file names) still load everything. `build.py` merges the manifest on partial builds. To add a cert: add `content-src/<slug>/`, a `TRACK_META` entry, then run `python3 content-src/build.py .`. Bump `VER` in `sw.js`.

@@ -5,7 +5,7 @@ const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'h
 let f=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)f++};
 setTimeout(async()=>{const w=dom.window,a=w.eval('app'),s=a.state;
  ok(s.examDate==='2026-12-31','default exam date 2026-12-31');
- s.track='Security+';a.showView('cov');let t=w.document.getElementById('v-cov').textContent;
+ s.track='Security+';await a.ensureContent();a.showView('cov');let t=w.document.getElementById('v-cov').textContent;
  console.log(t.match(/Readiness[^.]*\.[^.]*\.[^.]*\.[^.]*\./)[0].slice(0,420));
  ok(/days to go/.test(t)&&/T-21/.test(t),'plan: days left and mock dates');
  a.setExamDate('Security+','2026-11-20');t=w.document.getElementById('v-cov').textContent;ok(/26 days to go/.test(t)||/\d+ days to go/.test(t),'per-cert date changes plan');

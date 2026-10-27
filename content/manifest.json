@@ -1,1 +1,1 @@
-{"v": 1, "files": ["aws-ccp.json", "ccna.json", "cissp.json", "linux-plus.json", "security-plus.json"]}
+{"v":2,"files":[{"file":"aws-ccp.json","cert":"AWS CCP","title":"AWS CCP","q":192,"core":true},{"file":"ccna.json","cert":"CCNA","title":"CCNA","q":246,"core":true},{"file":"cissp.json","cert":"CISSP","title":"CISSP","q":228,"core":true},{"file":"linux-plus.json","cert":"Linux+","title":"Linux+","q":200,"core":true},{"file":"security-plus.json","cert":"Security+","title":"Security+","q":298,"core":true}]}

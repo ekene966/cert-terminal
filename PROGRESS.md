@@ -5,7 +5,12 @@
 - Content: 1,164 questions (Sec+ 298, CCNA 246, CISSP 228, Linux+ 200, AWS CCP 192), 12 IOS labs, 32 Sec+ PBQs.
 - SW VER: cert-terminal-v13-0.
 
-## Done this session
+## Done: v14.0 per-cert loading (step 1 of the multi-cert expansion)
+- Manifest v2, `ensureContent()`, loads only needed certs; Exam Simulator loads the chosen cert on demand; retry replaces old errors. VER = cert-terminal-v14-0. npm test green; real-browser check: choose CISSP, go offline, reload, 228 CISSP questions present.
+- Tests adapted to the new behaviour (tracks now load on demand); no assertion removed.
+- NEXT: cert expansion, one cert per session, order: A+ (220-1201/1202), Network+, AZ-900, AWS SAA, CySA+. A new cert needs: TRACK_META entry, DOMAINS entries (js/02-syllabus.js), EXAM_SPEC (exam length), content-src/<slug>/ (objectives.json + c*.py), ~900 original questions, an audit pass, tests.
+
+## Done earlier
 - Added tools/build-web.js (+ `npm run build:web`) and .github/workflows/pages.yml (publishes only deploy files). Verified locally: www/ served under /REPO/, SW installs (36 cached entries), offline reload works. NOT yet verified on GitHub or a phone.
 
 ## Next (roadmap)

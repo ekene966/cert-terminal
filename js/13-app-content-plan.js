@@ -10,22 +10,45 @@ Object.assign(app,{
     const s=this.state;if(!s.qs)s.qs={};
     const r=s.qs[id]||(s.qs[id]={n:0,c:0});r.n++;r.c+=credit;r.t=localDate();r.l=credit>=1?1:0;r.s=credit>=1?(r.s||0)+1:0;try{this.snap(id,credit);this.afterAnswer(id)}catch(e){}
   },
+  /* v14: content files load per cert. Manifest v1 = ["file.json"] (all load); v2 = [{file,cert,core,title,q}].
+     Needed = myCerts + active track (Mixed = Security+ and CCNA); with nothing chosen, the "core" files load. */
+  neededCerts(){
+    const s=this.state,set=new Set([...(s.myCerts||[]),...(this.extraCerts||[])]);
+    if(s.track==='Mixed'){set.add('Security+');set.add('CCNA')}else if(s.track)set.add(s.track);
+    return set;
+  },
+  parseManifest(m){
+    const ok=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9._-]*\.json$/i.test(x);
+    return(Array.isArray(m&&m.files)?m.files:[]).slice(0,60).map(e=>typeof e==='string'?{file:e}:e&&typeof e==='object'?{file:e.file,cert:typeof e.cert==='string'?e.cert.slice(0,30):'',core:!!e.core,title:String(e.title||'').slice(0,80),q:+e.q||0}:null).filter(e=>e&&ok(e.file));
+  },
+  wantFile(e){
+    if(!e.cert)return true;                                   /* v1 entry: unknown cert, always load */
+    const need=this.neededCerts(),own=[...need].some(c=>TRACK_META[c]&&TRACK_META[c].exam);
+    return need.has(e.cert)||(!own&&e.core);
+  },
   async loadContent(){
-    const C=this.content={files:[],msg:'',errs:[],loaded:false};
+    const C=this.content={files:[],avail:[],msg:'',errs:[],loaded:false};
     if(!/^https?:$/.test(location.protocol)){C.msg='Opened as a file, so the hosted question files could not be loaded. Host the app (see DEPLOY.md) or import packs in Settings.';this.afterContent();return}
     try{
       const mr=await fetch('content/manifest.json',{cache:'no-cache'});if(!mr.ok)throw new Error('manifest '+mr.status);
-      const m=await mr.json(),names=(Array.isArray(m.files)?m.files:[]).filter(x=>typeof x==='string'&&/^[a-z0-9][a-z0-9._-]*\.json$/i.test(x)).slice(0,20);
-      for(const n of names){
-        try{
-          const r=await fetch('content/'+n,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
-          const j=await r.json();
-          if(!j||j.format!=='cert-terminal-content'||!TRACK_META[j.cert]||!Array.isArray(j.questions)||!j.exams||typeof j.exams!=='object')throw new Error('not a content file');
-          C.files.push({id:String(j.id||n).replace(/[^\w-]/g,'').slice(0,30)||n,cert:j.cert,rev:String(j.rev||'').slice(0,30),review:String(j.review||'').slice(0,160),checked:String(j.checked||'').slice(0,10),exams:j.exams,questions:j.questions});
-        }catch(e){C.errs.push(n+': '+e.message)}
-      }
-      C.loaded=true;
+      C.avail=this.parseManifest(await mr.json());C.loaded=true;
     }catch(e){C.msg='Question files not loaded ('+e.message+'). Built-in questions and your imported packs still work.'}
+    await this.ensureContent();
+  },
+  async ensureContent(extra){
+    if(extra&&extra.length){this.extraCerts=[...new Set([...(this.extraCerts||[]),...extra])]}
+    const C=this.content;if(!C||!C.loaded){return}
+    const have=new Set(C.files.map(f=>f.file));let added=0;
+    for(const e of C.avail){
+      if(have.has(e.file)||!this.wantFile(e))continue;
+      C.errs=C.errs.filter(x=>!x.startsWith(e.file+':'));   /* a retry replaces the old error instead of stacking */
+      try{
+        const r=await fetch('content/'+e.file,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
+        const j=await r.json();
+        if(!j||j.format!=='cert-terminal-content'||!TRACK_META[j.cert]||!Array.isArray(j.questions)||!j.exams||typeof j.exams!=='object')throw new Error('not a content file');
+        C.files.push({file:e.file,id:String(j.id||e.file).replace(/[^\w-]/g,'').slice(0,30)||e.file,cert:j.cert,rev:String(j.rev||'').slice(0,30),review:String(j.review||'').slice(0,160),checked:String(j.checked||'').slice(0,10),exams:j.exams,questions:j.questions});added++;
+      }catch(err){C.errs.push(e.file+': '+err.message+(navigator.onLine===false?' (you are offline; it downloads when you are back online)':''))}
+    }
     this.rebuildContent();this.afterContent();
   },
   afterContent(){

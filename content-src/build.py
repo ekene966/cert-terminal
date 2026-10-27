@@ -42,10 +42,16 @@ def build_one(slug,out):
     content={"format":"cert-terminal-content","id":slug,"cert":ob['cert'],"rev":ob['rev'],"checked":ob['checked'],"review":ob['review'],"exams":exams,"questions":allq}
     json.dump(content,open(os.path.join(out,'content',slug+'.json'),'w'),ensure_ascii=False,separators=(',',':'))
     from collections import Counter
-    print(slug,len(allq),'questions',dict(Counter(q['domain'] for q in allq)));return slug+'.json'
+    print(slug,len(allq),'questions',dict(Counter(q['domain'] for q in allq)));return {"file":slug+'.json',"cert":ob['cert'],"title":ob.get('title',ob['cert']),"q":len(allq),"core":slug in CORE}
+CORE={'security-plus','ccna','aws-ccp','linux-plus','cissp'}
 if __name__=='__main__':
     out=sys.argv[1];os.makedirs(out+'/content',exist_ok=True)
     slugs=sys.argv[2:] or sorted(x for x in os.listdir(here) if os.path.isdir(os.path.join(here,x)) and os.path.exists(os.path.join(here,x,'objectives.json')))
     files=[f for f in (build_one(s,out) for s in slugs) if f]
-    json.dump({"v":1,"files":files},open(out+'/content/manifest.json','w'))
+    mp=out+'/content/manifest.json';old={}
+    if os.path.exists(mp):  # partial builds merge instead of overwriting
+        try:old={e['file']:e for e in json.load(open(mp))['files'] if isinstance(e,dict)}
+        except Exception:old={}
+    for e in files:old[e['file']]=e
+    json.dump({"v":2,"files":[old[k] for k in sorted(old)]},open(mp,'w'),separators=(',',':'))
     sys.exit(0 if len(files)==len(slugs) else 1)
