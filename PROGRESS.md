@@ -58,3 +58,10 @@
 - Key 'AWS AIF', 726 questions, weights 20/24/28/14/14 (confirmed via Tutorials Dojo). 65 questions; 90-minute duration is from memory.
 - Same AI-written, not expert-reviewed caveats. Tests: all passed.
 - Remaining: Microsoft AZ-104, SC-900, SC-300, MS-900; top-up of the five original certs.
+
+## Microsoft AZ-104 and SC-900 (VER v14-12)
+- AZ-104 (key 'AZ-104'): 702 questions; domains from the Microsoft Learn guide updated 2026-03-19, weights are normalized midpoints (24/19/24/19/14).
+- SC-900 (key 'SC-900'): 563 questions; domains from the guide updated 2026-09-21, weights 13/27/38/22. SC-900 is a fundamentals exam, so the bank is smaller than the 900 target.
+- MS-900 was skipped: Microsoft retired it on 2026-03-31.
+- Tests: all passed. Same AI-written, not expert-reviewed caveats. Exam question counts and durations (AZ-104 50/100, SC-900 45/45) are approximations.
+- Remaining: SC-300, optional AZ-500 or other Microsoft exam; top-up of the five original certs.

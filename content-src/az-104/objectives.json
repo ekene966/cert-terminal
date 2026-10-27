@@ -1,0 +1,115 @@
+{
+ "cert": "AZ-104",
+ "checked": "2026-10-27",
+ "rev": "2026-10-27.1",
+ "review": "AI-written, AI-audited, not expert-reviewed. Domain names and subtopics follow the Microsoft Learn study guide updated 2026-03-19; weights are midpoints of the published ranges, normalized to 100.",
+ "versions": {
+  "AZ-104": {
+   "label": "Microsoft Azure Administrator (AZ-104)",
+   "status": "current (study guide updated 2026-03-19)",
+   "source": "https://learn.microsoft.com/credentials/certifications/azure-administrator/",
+   "domains": [
+    {
+     "id": "1",
+     "short": "AZ1-Ident",
+     "title": "Manage Azure identities and governance",
+     "weight": 24,
+     "objectives": [
+      {
+       "id": "1.1",
+       "title": "Manage Microsoft Entra users and groups"
+      },
+      {
+       "id": "1.2",
+       "title": "Manage access to Azure resources"
+      },
+      {
+       "id": "1.3",
+       "title": "Manage Azure subscriptions and governance"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "short": "AZ1-Store",
+     "title": "Implement and manage storage",
+     "weight": 19,
+     "objectives": [
+      {
+       "id": "2.1",
+       "title": "Configure access to storage"
+      },
+      {
+       "id": "2.2",
+       "title": "Configure and manage storage accounts"
+      },
+      {
+       "id": "2.3",
+       "title": "Configure Azure Files and Azure Blob Storage"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "short": "AZ1-Comp",
+     "title": "Deploy and manage Azure compute resources",
+     "weight": 24,
+     "objectives": [
+      {
+       "id": "3.1",
+       "title": "Automate deployment of resources by using ARM templates or Bicep files"
+      },
+      {
+       "id": "3.2",
+       "title": "Create and configure virtual machines"
+      },
+      {
+       "id": "3.3",
+       "title": "Provision and manage containers in the Azure portal"
+      },
+      {
+       "id": "3.4",
+       "title": "Create and configure Azure App Service"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "short": "AZ1-Net",
+     "title": "Implement and manage virtual networking",
+     "weight": 19,
+     "objectives": [
+      {
+       "id": "4.1",
+       "title": "Configure and manage virtual networks in Azure"
+      },
+      {
+       "id": "4.2",
+       "title": "Configure secure access to virtual networks"
+      },
+      {
+       "id": "4.3",
+       "title": "Configure name resolution and load balancing"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "short": "AZ1-Mon",
+     "title": "Monitor and maintain Azure resources",
+     "weight": 14,
+     "objectives": [
+      {
+       "id": "5.1",
+       "title": "Monitor resources in Azure"
+      },
+      {
+       "id": "5.2",
+       "title": "Implement backup and recovery"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
