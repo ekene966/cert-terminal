@@ -12,7 +12,7 @@ setTimeout(async()=>{try{
   app.state.track=tr;app.state.cached=null;app.state.completed=0;app.state.lastActive='';
   await app.ensureContent();
   const n=w.eval(`MCQ_BANK.filter(m=>SHORT2CERT[m.d]===${JSON.stringify(tr)}).length`);
-  ok(n>=500,tr+' content loaded on demand: '+n);
+  const mq=JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files.find(f=>f.cert===tr).q;ok(n===mq&&n>=500,tr+' every built question loads (no hash-collision rejects): '+n+'/'+mq);
   const units=w.eval(`unitsFor(${JSON.stringify(tr)})`);ok(units.length>=4,tr+' units '+units.length);
   let bad=0;for(const u of units){const st=w.eval(`offlineDaily(${JSON.stringify(u)},[])`);if(st.length!==6||st[5].type!=='write'||st.some(x=>!x))bad++}
   ok(bad===0,tr+' offline daily builds for every unit');

@@ -31,7 +31,7 @@ function packMcq(r,track0,seen){
   if(a===undefined&&r.correct!==undefined){const c=String(r.correct).trim().toUpperCase();a='ABCD'.includes(c)&&c.length===1?'ABCD'.indexOf(c):(/^[1-4]$/.test(c)?+c-1:-1)}
   if(!Number.isInteger(a)||a<0||a>3)throw new Error('correct answer must be A, B, C or D');
   const why=String(r.explanation||'').trim();if(!why)throw new Error('explanation is required');if(why.length>800)throw new Error('explanation is over 800 characters');
-  const id=bankId(q);if(seen.has(id))throw new Error('duplicate of an existing question');seen.add(id);
+  const id=bankId(q)+'|'+bankId(o.join('\u0001'));if(seen.has(id))throw new Error('duplicate of an existing question');seen.add(id);
   const wr=Array.isArray(r.wrong)?r.wrong:[];
   const ob=/^\d{1,2}\.\d{1,2}$/.test(String(r.objective||'').trim())?String(r.objective).trim():'',rf=/^https:\/\/[^\s"'<>]{4,200}$/.test(String(r.ref||'').trim())?String(r.ref).trim():'';
   const out={d:d.short,q,o,a,why,w:o.map((_,i)=>i===a?'':String(wr[i]||'').slice(0,400))};
@@ -41,7 +41,7 @@ function packMcq(r,track0,seen){
 // text -> {name, reviewed, mcq:[], pbq:[], errors:[{row,msg}]}
 function packParse(text,fname,existingQ){
   const out={name:String(fname||'Pack').replace(/\.[a-z0-9]+$/i,'').slice(0,60),reviewed:false,mcq:[],pbq:[],errors:[]};
-  const seen=new Set([...MCQ_BANK.map(m=>bankId(m.q)),...(existingQ||[])]);
+  const seen=new Set([...MCQ_BANK.map(m=>bankId(m.q)+'|'+bankId((m.o||[]).join('\u0001'))),...(existingQ||[])]);
   const seenP=new Set(PBQ_BANK.map(p=>p.title));
   const t=String(text||'').trim();
   if(!t)throw new Error('the file is empty');
