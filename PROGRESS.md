@@ -65,3 +65,7 @@
 - MS-900 was skipped: Microsoft retired it on 2026-03-31.
 - Tests: all passed. Same AI-written, not expert-reviewed caveats. Exam question counts and durations (AZ-104 50/100, SC-900 45/45) are approximations.
 - Remaining: SC-300, optional AZ-500 or other Microsoft exam; top-up of the five original certs.
+
+## Microsoft SC-300 (VER v14-13)
+- Key 'SC-300', 656 questions; domains from the Microsoft Learn guide updated 2026-08-16, weights 23/27/25/25 (normalized midpoints). Tests: all passed.
+- Remaining: AZ-500 (fifth Microsoft cert), top-up of the five original certs.
