@@ -1,0 +1,7 @@
+CERT="AWS SAA";CODE="SAA-C03";LABEL="AWS Certified Solutions Architect - Associate (SAA-C03)";STATUS="current (65 questions, 130 minutes, scaled score 100-1000, pass 720)";SOURCE="https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+DOMAINS=[
+("1","SAA-Sec","Design Secure Architectures",30,[("1.1","Design secure access to AWS resources"),("1.2","Design secure workloads and applications"),("1.3","Determine appropriate data security controls")]),
+("2","SAA-Res","Design Resilient Architectures",26,[("2.1","Design scalable and loosely coupled architectures"),("2.2","Design highly available and/or fault-tolerant architectures")]),
+("3","SAA-Perf","Design High-Performing Architectures",24,[("3.1","Determine high-performing and/or scalable storage solutions"),("3.2","Design high-performing and elastic compute solutions"),("3.3","Determine high-performing database solutions"),("3.4","Determine high-performing and/or scalable network architectures"),("3.5","Determine high-performing data ingestion and transformation solutions")]),
+("4","SAA-Cost","Design Cost-Optimized Architectures",20,[("4.1","Design cost-optimized storage solutions"),("4.2","Design cost-optimized compute solutions"),("4.3","Design cost-optimized database solutions"),("4.4","Design cost-optimized network architectures")])]
+REVIEW="AI-written, AI-audited, not expert-reviewed. Domain weights confirmed from published exam-guide summaries; task-statement numbering follows the public structure and was not checked against the PDF."
