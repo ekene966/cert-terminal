@@ -1,0 +1,107 @@
+{
+ "cert": "AWS CloudOps",
+ "checked": "2026-10-27",
+ "rev": "2026-10-27.1",
+ "review": "AI-written, AI-audited, not expert-reviewed. Replaces SysOps Administrator (SOA-C02); domain weights confirmed from a secondary guide; task statements summarized.",
+ "versions": {
+  "SOA-C03": {
+   "label": "AWS Certified CloudOps Engineer - Associate (SOA-C03)",
+   "status": "current (65 questions, 130 minutes, pass 720/1000)",
+   "source": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
+   "domains": [
+    {
+     "id": "1",
+     "short": "SOA-Mon",
+     "title": "Monitoring, Logging, Analysis, Remediation, and Performance Optimization",
+     "weight": 22,
+     "objectives": [
+      {
+       "id": "1.1",
+       "title": "Implement metrics, alarms and filters by using AWS monitoring and logging services"
+      },
+      {
+       "id": "1.2",
+       "title": "Remediate issues based on monitoring and availability metrics"
+      },
+      {
+       "id": "1.3",
+       "title": "Implement performance optimization strategies for compute, storage and databases"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "short": "SOA-Rel",
+     "title": "Reliability and Business Continuity",
+     "weight": 22,
+     "objectives": [
+      {
+       "id": "2.1",
+       "title": "Implement scalability and elasticity"
+      },
+      {
+       "id": "2.2",
+       "title": "Implement high availability and resilient environments"
+      },
+      {
+       "id": "2.3",
+       "title": "Implement backup and restore strategies"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "short": "SOA-Dep",
+     "title": "Deployment, Provisioning, and Automation",
+     "weight": 22,
+     "objectives": [
+      {
+       "id": "3.1",
+       "title": "Provision and maintain cloud resources"
+      },
+      {
+       "id": "3.2",
+       "title": "Automate manual or repetitive processes"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "short": "SOA-Sec",
+     "title": "Security and Compliance",
+     "weight": 16,
+     "objectives": [
+      {
+       "id": "4.1",
+       "title": "Implement and manage security and compliance policies"
+      },
+      {
+       "id": "4.2",
+       "title": "Implement strategies to protect data and infrastructure"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "short": "SOA-Net",
+     "title": "Networking and Content Delivery",
+     "weight": 18,
+     "objectives": [
+      {
+       "id": "5.1",
+       "title": "Implement networking features and connectivity"
+      },
+      {
+       "id": "5.2",
+       "title": "Configure domains, DNS services and content delivery"
+      },
+      {
+       "id": "5.3",
+       "title": "Troubleshoot network connectivity issues"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

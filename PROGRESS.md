@@ -48,3 +48,8 @@
 - v12.4: strict CSP, event delegation, CI, npm test.
 - v12.3: passphrase, SW and duplicate-name fixes.
 - Setup: PROGRESS.md, features.json, git init.
+
+## Multi-cert: AWS DVA-C02 and CloudOps SOA-C03 (VER v14-10)
+- AWS DVA (key 'AWS DVA'): 864 questions, weights 32/26/24/18. AWS CloudOps (key 'AWS CloudOps', replaces SysOps SOA-C02): 742 questions, weights 22/22/22/16/18.
+- Caveats: AI-written, not expert-reviewed; weights from a secondary guide; task titles from memory. Tests: all passed.
+- Remaining: AWS AI Practitioner, Microsoft AZ-104/SC-900/SC-300/MS-900, top-up of the five original certs.
