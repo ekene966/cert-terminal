@@ -8,7 +8,7 @@ const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'h
 const w=dom.window;
 setTimeout(async()=>{try{
  const app=w.eval('app');
- for(const tr of ['A+ Core 1','A+ Core 2']){
+ for(const tr of ['A+ Core 1','A+ Core 2','Network+']){
   app.state.track=tr;app.state.cached=null;app.state.completed=0;app.state.lastActive='';
   await app.ensureContent();
   const n=w.eval(`MCQ_BANK.filter(m=>SHORT2CERT[m.d]===${JSON.stringify(tr)}).length`);
@@ -22,5 +22,5 @@ setTimeout(async()=>{try{
  app.openSetup();const d=w.document;
  const vendors=[...d.querySelectorAll('#welcome-box .small.dim')].map(x=>x.textContent).filter(x=>/^(CompTIA|Cisco|AWS|ISC2)$/.test(x));
  ok(vendors.join()==='CompTIA,Cisco,AWS,ISC2','setup groups certs by vendor: '+vendors.join());
- ok(d.querySelectorAll('.su-cert').length===7,'7 certs listed');
+ ok(d.querySelectorAll('.su-cert').length===JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files.length,'every cert listed');
 }catch(e){ok(false,'exception '+e.stack)}process.exit(process.exitCode||0)},800);

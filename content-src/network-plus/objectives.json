@@ -1,0 +1,155 @@
+{
+ "cert": "Network+",
+ "checked": "2026-10-27",
+ "rev": "2026-10-27.1",
+ "review": "AI-written, AI-audited, not expert-reviewed. Domains and weights match the vendor's published exam page; objective numbering follows the public objective structure and is not checked against the PDF.",
+ "versions": {
+  "N10-009": {
+   "label": "CompTIA Network+ (N10-009)",
+   "status": "current (up to 90 questions, 90 minutes, passing 720/900)",
+   "source": "https://www.comptia.org/en-us/certifications/network/",
+   "domains": [
+    {
+     "id": "1",
+     "short": "N-Concepts",
+     "title": "Networking Concepts",
+     "weight": 23,
+     "objectives": [
+      {
+       "id": "1.1",
+       "title": "Explain concepts related to the OSI model layers"
+      },
+      {
+       "id": "1.2",
+       "title": "Compare and contrast networking appliances, applications and functions"
+      },
+      {
+       "id": "1.3",
+       "title": "Summarize cloud concepts and connectivity options"
+      },
+      {
+       "id": "1.4",
+       "title": "Explain common networking ports, protocols, services and traffic types"
+      },
+      {
+       "id": "1.5",
+       "title": "Compare and contrast transmission media and transceivers"
+      },
+      {
+       "id": "1.6",
+       "title": "Compare and contrast network topologies, architectures and types"
+      },
+      {
+       "id": "1.7",
+       "title": "Given a scenario, use appropriate IPv4 network addressing"
+      },
+      {
+       "id": "1.8",
+       "title": "Summarize evolving use cases for modern network environments"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "short": "N-Impl",
+     "title": "Network Implementation",
+     "weight": 20,
+     "objectives": [
+      {
+       "id": "2.1",
+       "title": "Explain characteristics of routing technologies"
+      },
+      {
+       "id": "2.2",
+       "title": "Given a scenario, configure switching technologies and features"
+      },
+      {
+       "id": "2.3",
+       "title": "Given a scenario, select and configure wireless devices and technologies"
+      },
+      {
+       "id": "2.4",
+       "title": "Explain important factors of physical installations"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "short": "N-Ops",
+     "title": "Network Operations",
+     "weight": 19,
+     "objectives": [
+      {
+       "id": "3.1",
+       "title": "Explain the purpose of organizational processes and procedures"
+      },
+      {
+       "id": "3.2",
+       "title": "Given a scenario, use network monitoring technologies"
+      },
+      {
+       "id": "3.3",
+       "title": "Explain disaster recovery concepts"
+      },
+      {
+       "id": "3.4",
+       "title": "Given a scenario, implement IPv4 and IPv6 network services"
+      },
+      {
+       "id": "3.5",
+       "title": "Compare and contrast network access and management methods"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "short": "N-Sec",
+     "title": "Network Security",
+     "weight": 14,
+     "objectives": [
+      {
+       "id": "4.1",
+       "title": "Explain the importance of basic network security concepts"
+      },
+      {
+       "id": "4.2",
+       "title": "Summarize types of attacks and their impact to the network"
+      },
+      {
+       "id": "4.3",
+       "title": "Given a scenario, apply network security features, defense techniques and solutions"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "short": "N-Trouble",
+     "title": "Network Troubleshooting",
+     "weight": 24,
+     "objectives": [
+      {
+       "id": "5.1",
+       "title": "Explain the troubleshooting methodology"
+      },
+      {
+       "id": "5.2",
+       "title": "Given a scenario, troubleshoot common cabling and physical interface issues"
+      },
+      {
+       "id": "5.3",
+       "title": "Given a scenario, troubleshoot common issues with network services"
+      },
+      {
+       "id": "5.4",
+       "title": "Given a scenario, troubleshoot common performance issues"
+      },
+      {
+       "id": "5.5",
+       "title": "Given a scenario, use the appropriate tool or protocol to solve networking issues"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

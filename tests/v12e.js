@@ -1,11 +1,11 @@
 const fs=require('fs');const {JSDOM}=require('jsdom');
-const B=''+process.env.CT_SINGLE+'/';const html=fs.readFileSync(B+'index.html','utf8');
+const B=''+process.env.CT_SINGLE+'/';const NCERT=JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files.length;const html=fs.readFileSync(B+'index.html','utf8');
 const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>true;w.HTMLCanvasElement.prototype.getContext=()=>null;
  w.fetch=async(u)=>{const path=B+String(u).replace(/^\.?\//,'');if(!fs.existsSync(path))return{ok:false,status:404,json:async()=>({})};return{ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(path,'utf8'))}}}});
 let f=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)f++};
 setTimeout(async()=>{const w=dom.window,d=w.document,a=w.eval('app'),s=a.state;
  ok(!d.getElementById('welcome').classList.contains('h'),'first run shows setup');
- ok(d.querySelectorAll('.su-cert').length===7&&d.getElementById('su-date').value==='2026-12-31','setup lists 7 certs, date prefilled');
+ ok(d.querySelectorAll('.su-cert').length===NCERT&&d.getElementById('su-date').value==='2026-12-31','setup lists every manifest cert, date prefilled');
  a.finishSetup();ok(!d.getElementById('welcome').classList.contains('h'),'setup requires a cert');
  d.querySelector('.su-cert[value="CISSP"]').checked=true;d.querySelector('.su-cert[value="Linux+"]').checked=true;d.getElementById('su-date').value='2026-12-15';
  a.finishSetup();await a.ensureContent();
