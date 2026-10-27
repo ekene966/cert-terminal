@@ -1,0 +1,247 @@
+{
+ "cert": "CCNA Cyber",
+ "checked": "2026-10-27",
+ "rev": "2026-10-27.1",
+ "review": "AI-written, AI-audited, not expert-reviewed. Name change and domain weights confirmed from secondary sources (certcrush, Feb 2026); objective titles follow the public blueprint from memory and are not checked against Cisco's PDF.",
+ "versions": {
+  "200-201": {
+   "label": "Cisco CCNA Cybersecurity (200-201 CCNACBR, formerly CyberOps Associate)",
+   "status": "current v1.2 (about 95-105 questions, 120 minutes)",
+   "source": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/ccna-cybersecurity/index.html",
+   "domains": [
+    {
+     "id": "1",
+     "short": "CB-Concepts",
+     "title": "Security Concepts",
+     "weight": 20,
+     "objectives": [
+      {
+       "id": "1.1",
+       "title": "Describe the CIA triad"
+      },
+      {
+       "id": "1.2",
+       "title": "Compare security deployments"
+      },
+      {
+       "id": "1.3",
+       "title": "Describe security terms"
+      },
+      {
+       "id": "1.4",
+       "title": "Compare security concepts"
+      },
+      {
+       "id": "1.5",
+       "title": "Describe the principles of the defense-in-depth strategy"
+      },
+      {
+       "id": "1.6",
+       "title": "Compare access control models"
+      },
+      {
+       "id": "1.7",
+       "title": "Describe terms as defined in CVSS"
+      },
+      {
+       "id": "1.8",
+       "title": "Identify the challenges of data visibility in detection"
+      },
+      {
+       "id": "1.9",
+       "title": "Identify potential data loss from provided traffic profiles"
+      },
+      {
+       "id": "1.10",
+       "title": "Interpret the 5-tuple approach to isolate a compromised host"
+      },
+      {
+       "id": "1.11",
+       "title": "Compare rule-based detection vs behavioral and statistical detection"
+      }
+     ]
+    },
+    {
+     "id": "2",
+     "short": "CB-Mon",
+     "title": "Security Monitoring",
+     "weight": 25,
+     "objectives": [
+      {
+       "id": "2.1",
+       "title": "Compare attack surface and vulnerability"
+      },
+      {
+       "id": "2.2",
+       "title": "Identify the types of data provided by these technologies"
+      },
+      {
+       "id": "2.3",
+       "title": "Describe the impact of these technologies on data visibility"
+      },
+      {
+       "id": "2.4",
+       "title": "Describe the uses and importance of a security artifact"
+      },
+      {
+       "id": "2.5",
+       "title": "Describe network attacks"
+      },
+      {
+       "id": "2.6",
+       "title": "Describe web application attacks"
+      },
+      {
+       "id": "2.7",
+       "title": "Describe social engineering attacks"
+      },
+      {
+       "id": "2.8",
+       "title": "Describe endpoint-based attacks"
+      },
+      {
+       "id": "2.9",
+       "title": "Describe evasion and obfuscation techniques"
+      },
+      {
+       "id": "2.10",
+       "title": "Describe certificate components"
+      }
+     ]
+    },
+    {
+     "id": "3",
+     "short": "CB-Host",
+     "title": "Host-Based Analysis",
+     "weight": 20,
+     "objectives": [
+      {
+       "id": "3.1",
+       "title": "Describe the functionality of these endpoint technologies"
+      },
+      {
+       "id": "3.2",
+       "title": "Identify components of an operating system"
+      },
+      {
+       "id": "3.3",
+       "title": "Describe the role of attribution in an investigation"
+      },
+      {
+       "id": "3.4",
+       "title": "Identify type of evidence used based on provided logs"
+      },
+      {
+       "id": "3.5",
+       "title": "Compare tampered and untampered disk image"
+      },
+      {
+       "id": "3.6",
+       "title": "Interpret operating system, application, or command line logs"
+      },
+      {
+       "id": "3.7",
+       "title": "Interpret the output report of a malware analysis tool"
+      }
+     ]
+    },
+    {
+     "id": "4",
+     "short": "CB-Net",
+     "title": "Network Intrusion Analysis",
+     "weight": 20,
+     "objectives": [
+      {
+       "id": "4.1",
+       "title": "Map the provided events to source technologies"
+      },
+      {
+       "id": "4.2",
+       "title": "Compare impact and no impact for these items"
+      },
+      {
+       "id": "4.3",
+       "title": "Compare deep packet inspection with packet filtering and stateful firewall operation"
+      },
+      {
+       "id": "4.4",
+       "title": "Compare inline traffic interrogation and taps or traffic monitoring"
+      },
+      {
+       "id": "4.5",
+       "title": "Compare the characteristics of data obtained from taps vs. traffic monitoring and transactional data"
+      },
+      {
+       "id": "4.6",
+       "title": "Extract files from a TCP stream when given a PCAP file and Wireshark"
+      },
+      {
+       "id": "4.7",
+       "title": "Identify key elements in an intrusion from a given PCAP file"
+      },
+      {
+       "id": "4.8",
+       "title": "Interpret the fields in protocol headers as related to intrusion analysis"
+      },
+      {
+       "id": "4.9",
+       "title": "Interpret common artifact elements from an event to identify an alert"
+      },
+      {
+       "id": "4.10",
+       "title": "Interpret basic regular expressions"
+      }
+     ]
+    },
+    {
+     "id": "5",
+     "short": "CB-Policy",
+     "title": "Security Policies and Procedures",
+     "weight": 15,
+     "objectives": [
+      {
+       "id": "5.1",
+       "title": "Describe management concepts"
+      },
+      {
+       "id": "5.2",
+       "title": "Describe the elements in an incident response plan as stated in NIST.SP800-61"
+      },
+      {
+       "id": "5.3",
+       "title": "Apply the incident handling process to an event"
+      },
+      {
+       "id": "5.4",
+       "title": "Map elements to these steps of analysis based on the NIST.SP800-61"
+      },
+      {
+       "id": "5.5",
+       "title": "Map the organization stakeholders against the NIST IR categories"
+      },
+      {
+       "id": "5.6",
+       "title": "Describe concepts as documented in NIST.SP800-86"
+      },
+      {
+       "id": "5.7",
+       "title": "Identify these elements used for network profiling"
+      },
+      {
+       "id": "5.8",
+       "title": "Identify these elements used for server profiling"
+      },
+      {
+       "id": "5.9",
+       "title": "Identify protected data in a network"
+      },
+      {
+       "id": "5.10",
+       "title": "Classify intrusion events into categories as defined by security models"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
