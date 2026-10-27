@@ -53,3 +53,8 @@
 - AWS DVA (key 'AWS DVA'): 864 questions, weights 32/26/24/18. AWS CloudOps (key 'AWS CloudOps', replaces SysOps SOA-C02): 742 questions, weights 22/22/22/16/18.
 - Caveats: AI-written, not expert-reviewed; weights from a secondary guide; task titles from memory. Tests: all passed.
 - Remaining: AWS AI Practitioner, Microsoft AZ-104/SC-900/SC-300/MS-900, top-up of the five original certs.
+
+## AWS AI Practitioner AIF-C01 (VER v14-11)
+- Key 'AWS AIF', 726 questions, weights 20/24/28/14/14 (confirmed via Tutorials Dojo). 65 questions; 90-minute duration is from memory.
+- Same AI-written, not expert-reviewed caveats. Tests: all passed.
+- Remaining: Microsoft AZ-104, SC-900, SC-300, MS-900; top-up of the five original certs.

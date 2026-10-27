@@ -1,0 +1,8 @@
+CERT="AWS AIF";CODE="AIF-C01";LABEL="AWS Certified AI Practitioner (AIF-C01)";STATUS="current (65 questions, 90 minutes, pass 700/1000)";SOURCE="https://aws.amazon.com/certification/certified-ai-practitioner/"
+DOMAINS=[
+("1","AIF-Fund","Fundamentals of AI and ML",20,[("1.1","Explain basic AI concepts and terminologies"),("1.2","Identify practical use cases for AI"),("1.3","Describe the ML development lifecycle")]),
+("2","AIF-GenAI","Fundamentals of Generative AI",24,[("2.1","Explain the basic concepts of generative AI"),("2.2","Understand the capabilities and limitations of generative AI for solving business problems"),("2.3","Describe AWS infrastructure and technologies for building generative AI applications")]),
+("3","AIF-FM","Applications of Foundation Models",28,[("3.1","Describe design considerations for applications that use foundation models"),("3.2","Choose effective prompt engineering techniques"),("3.3","Describe the training and fine-tuning process for foundation models"),("3.4","Describe methods to evaluate foundation model performance")]),
+("4","AIF-RAI","Guidelines for Responsible AI",14,[("4.1","Explain the development of AI systems that are responsible"),("4.2","Recognize the importance of transparent and explainable models")]),
+("5","AIF-Gov","Security, Compliance, and Governance for AI Solutions",14,[("5.1","Explain methods to secure AI systems"),("5.2","Recognize governance and compliance regulations for AI systems")])]
+REVIEW="AI-written, AI-audited, not expert-reviewed. Weights confirmed from a secondary guide (Tutorials Dojo); duration of 90 minutes and task titles are from memory."
