@@ -5,7 +5,8 @@
   "description": "Gamified study app for IT certifications. Static site, no build step.",
   "scripts": {
     "test": "node tests/run-all.cjs",
-    "build:content": "python3 content-src/build.py content-bundle-check"
+    "build:content": "python3 content-src/build.py content-bundle-check",
+    "build:web": "node tools/build-web.js"
   },
   "devDependencies": {
     "jsdom": "^24.0.0",

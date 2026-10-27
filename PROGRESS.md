@@ -5,6 +5,9 @@
 - Content: 1,164 questions (Sec+ 298, CCNA 246, CISSP 228, Linux+ 200, AWS CCP 192), 12 IOS labs, 32 Sec+ PBQs.
 - SW VER: cert-terminal-v13-0.
 
+## Done this session
+- Added tools/build-web.js (+ `npm run build:web`) and .github/workflows/pages.yml (publishes only deploy files). Verified locally: www/ served under /REPO/, SW installs (36 cached entries), offline reload works. NOT yet verified on GitHub or a phone.
+
 ## Next (roadmap)
 2. Deploy to GitHub Pages; verify install + offline on a real phone (also tests Pyodide under CSP and live sync).
 3. Maskable icon.
