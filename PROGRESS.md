@@ -112,3 +112,9 @@
 ## Settings toggles for study aids (VER v14-20)
 - Settings > Study aids: checkboxes for Learning ramp (state.ramp), Confidence rating (state.conf) and Cause prompt (state.mlogPrompt). All default to on when the flag is absent, so old data and backups behave as before. Saved with the existing Save button (saveSettings/fillSettings in js/10-app.js, markup in index.html).
 - tests/v19b.js (7 checks, named v19b so run-all picks it up); full suite green.
+
+## Readiness gate (VER v14-21)
+- New js/29-readiness-gate.js (index.html + sw.js SHELL). Shown on Coverage per cert and as a line in the Last-48-hours pack.
+- Verdict READY / ALMOST / NOT YET from 5 required checks: (1) 3 full-length timed mocks (real question count, finished within the time limit +10%), (2) last 3 each at the target (default 80%, adjustable 60-95, state.gateTarget), (3) every domain 70%+ across those mocks, (4) an official vendor sample test score of 75%+ entered by the user within 45 days (state.sample, new, additive), (5) latest mock within 14 days. A sixth calibration check (wrong-while-"Sure" over 20% with 8+ rated) blocks READY but missing data does not.
+- The bars are this app's own heuristics, not vendor pass scores; the panel says so and that the app's questions are AI-written. Old data and backups load unchanged.
+- Tests: tests/v19c.js (21 checks); full suite green.

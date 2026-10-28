@@ -150,6 +150,12 @@
       "name": "Confidence rating and calibration",
       "status": "passing",
       "verify": "node tests/v19a.js; answer a daily question after tapping Guess and getting it right: expect the lucky-guess note; Coverage shows the Confidence check line after 10 rated answers"
+    },
+    {
+      "id": "readiness-gate",
+      "name": "Readiness gate (mocks, domain floor, official sample score, freshness, calibration)",
+      "status": "passing",
+      "verify": "node tests/v19c.js; Coverage shows Readiness gate with NOT YET; enter an official sample score and finish full mocks to see it move"
     }
   ]
 }
