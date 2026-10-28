@@ -108,3 +108,7 @@
 - Optional "How sure are you?" (Sure / Think so / Guess) before a practice MCQ. state.clog, additive, capped at 600. A correct Guess is a lucky guess: qs[id].l = 0 and streak reset, so it stays in review. A wrong Sure is a confident error and returns in Retry my misses. Coverage shows a calibration line after 10 rated answers (overconfident / underconfident / matched).
 - Off in exam mode, timed drills, incidents and drills; state.conf === false disables it (no Settings toggle yet).
 - Not done: the readiness gate and the external official-sample-test check. Readiness % still counts lucky guesses as correct. Tests: tests/v19a.js (16 checks); full suite green.
+
+## Settings toggles for study aids (VER v14-20)
+- Settings > Study aids: checkboxes for Learning ramp (state.ramp), Confidence rating (state.conf) and Cause prompt (state.mlogPrompt). All default to on when the flag is absent, so old data and backups behave as before. Saved with the existing Save button (saveSettings/fillSettings in js/10-app.js, markup in index.html).
+- tests/v19b.js (7 checks, named v19b so run-all picks it up); full suite green.

@@ -6,7 +6,7 @@ Object.assign(app,{
   MLOG_CAUSES:{gap:'Did not know it',misread:'Misread the question',trap:'Fell for a trap option',guess:'Guessed'},
   mlogPrompt(st,credit){
     const S=this.session;
-    if(credit>=1||!S||!S.active||S.mode==='exam'||st.drill||st.incident||st.type!=='mcq')return;
+    if(credit>=1||this.state.mlogPrompt===false||!S||!S.active||S.mode==='exam'||st.drill||st.incident||st.type!=='mcq')return;
     const fb=document.getElementById('mcq-fb');if(!fb)return;
     S.mlogStep=S.step;
     const btns=Object.entries(this.MLOG_CAUSES).map(([k,v])=>`<button class="btn sm" data-click="app.mlogTag('${k}')">${esc(v)}</button>`).join('');

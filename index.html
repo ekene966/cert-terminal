@@ -70,6 +70,10 @@
         <select id="cfg-diff"><option value="Normal">Normal</option><option value="Hard">Hard (tougher AI questions, −10 XP per wrong answer, hints cost double)</option></select>
         <div class="mt"><label style="color:var(--text)"><input type="checkbox" id="cfg-adapt"> Adaptive: every 3rd session targets my weakest domain</label></div>
         <div><label style="color:var(--text)"><input type="checkbox" id="cfg-sound"> Sound effects</label></div>
+        <div class="mt tiny dim upper">Study aids (practice only; never in exam mode)</div>
+        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-ramp"> Learning ramp: hints and build-up questions for items I keep missing</label></div>
+        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-conf"> Ask how sure I am before each answer</label></div>
+        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-mlog"> Ask why I missed a question</label></div>
         <div class="mt tiny dim upper">Display (applies at once)</div>
         <div class="row mt"><label class="small">Text size <select id="cfg-fs" style="width:auto" data-change="app.setUi()"><option value="s">Small</option><option value="m">Normal</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
         <label class="small">Theme <select id="cfg-theme" style="width:auto" data-change="app.setUi()"><option value="dark">Dark terminal</option><option value="light">Light</option><option value="contrast">High contrast</option></select></label>
