@@ -144,6 +144,12 @@
       "name": "Mistake log, exam technique drill, last-48-hours pack",
       "status": "passing",
       "verify": "node tests/v18a.js; miss a question and tag a cause; Coverage > Exam technique > pacing drill; Coverage > Last-48-hours pack > Print"
+    },
+    {
+      "id": "confidence",
+      "name": "Confidence rating and calibration",
+      "status": "passing",
+      "verify": "node tests/v19a.js; answer a daily question after tapping Guess and getting it right: expect the lucky-guess note; Coverage shows the Confidence check line after 10 rated answers"
     }
   ]
 }

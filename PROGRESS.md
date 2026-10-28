@@ -102,3 +102,9 @@
 - Exam technique: NOT/EXCEPT/LEAST/BEST/FIRST/MOST/ONLY/ALWAYS/NEVER highlighted in question stems (escaped first); strategy card with per-cert seconds-per-question budget (from EXAM_SPEC; default 75s); pacing drill = 10 questions with a per-question time limit. Tips are general; the card tells the user to check each vendor's current exam rules.
 - Last-48-hours pack: Coverage button opens a printable overlay with countdown, plan, weakest objectives, key facts from missed/weak items and accuracy by domain. Print hides the rest of the page.
 - Not done: confidence ratings and the external readiness gate (offered earlier). Tests: tests/v18a.js (16 checks), full suite green.
+
+## Confidence rating (VER v14-19)
+- New js/28-confidence.js (index.html + sw.js SHELL). Hooks: render_mcq and answerMCQ (js/10-app.js), covPractice (js/13-app-content-plan.js).
+- Optional "How sure are you?" (Sure / Think so / Guess) before a practice MCQ. state.clog, additive, capped at 600. A correct Guess is a lucky guess: qs[id].l = 0 and streak reset, so it stays in review. A wrong Sure is a confident error and returns in Retry my misses. Coverage shows a calibration line after 10 rated answers (overconfident / underconfident / matched).
+- Off in exam mode, timed drills, incidents and drills; state.conf === false disables it (no Settings toggle yet).
+- Not done: the readiness gate and the external official-sample-test check. Readiness % still counts lucky guesses as correct. Tests: tests/v19a.js (16 checks); full suite green.

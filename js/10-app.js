@@ -413,7 +413,7 @@ Return JSON with:
       <div class="box mb"><span class="tiny a upper">${st.incident?'Decision '+esc(st.time?'· '+st.time:''):'Scenario'}</span><div class="qtext" style="font-size:16px;margin:6px 0 0">${qHtml(st.question)}</div></div>
       <div id="mcq-opts">${opts}</div><div id="mcq-fb" class="box mt h"></div>
       <div class="right mt sticky-next"><button id="mcq-next" class="btn h" data-click="app.advance()">${S.step===S.steps.length-1?'Finish »':'Next »'}</button></div></div>`;
-    this.rampMcq(st);
+    this.rampMcq(st);this.confPrompt(st);
     if(st.timeLimit){
       this.timerLeft=st.timeLimit;const t0=Date.now();
       this.timer=setInterval(()=>{this.timerLeft=Math.max(0,st.timeLimit-(Date.now()-t0)/1000);const b=$('tbar');if(b)b.style.width=(100*this.timerLeft/st.timeLimit)+'%';if(this.timerLeft<=0){this.clearTimer();this.answerMCQ(-1)}},100);
@@ -438,7 +438,7 @@ Return JSON with:
     if(full)h+=`<p>${esc(st.correctExplanation)}</p>`;
     else{const w=!timeout&&st.wrongExplanations[idx];h+=(w?`<p class="a">${st.incident?'What happened':'Why this is wrong'}: ${esc(w)}</p>`:'')+`<p class="g">${st.incident?'Best move':'Correct logic'}: ${esc(st.correctExplanation)}</p>`}
     h+=`<div class="mt row">${this.extraBtns(st)}<button class="btn sm cyan" data-click="app.explainMore(${idx})">Ask AI to explain deeper</button></div><div id="explain" class="small mt"></div>`;
-    fb.innerHTML=h;this.rampAfter(st,credit);this.mlogPrompt(st,credit);$('mcq-next').classList.remove('h');this.xpBadge();this.undoShow();
+    fb.innerHTML=h;this.rampAfter(st,credit);this.mlogPrompt(st,credit);this.confAfter(st,credit);$('mcq-next').classList.remove('h');this.xpBadge();this.undoShow();
   },
   async explainMore(idx){
     const st=this.cur(),box=$('explain');
