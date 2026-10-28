@@ -88,3 +88,10 @@
 - Bug found by the suite: CISSP exceeded the 2,000-question limit in packParse (js/09-packs-sync.js), so the loader rejected the whole file. packParse now takes an optional maxQ; only the built-content loader (js/13-app-content-plan.js) passes 6000. Imported user packs keep the 2,000 cap.
 - Tests that hard-coded CISSP's old 228 questions now derive counts from the manifest.
 - Caveats unchanged: AI-written, not expert-reviewed; most new items are definition recall from fact tables.
+
+## Learning ramp for hard questions (VER v14-17)
+- New js/26-hard-ramp.js (registered in index.html and sw.js SHELL). Hooks: render_mcq/answerMCQ (js/10-app.js), render_pbq/pbqCheck (js/14-app-pbq-packs.js).
+- "Hard" = 2+ tries and accuracy under 50%, or last try missed under 75% (level 1 tricky); 3+ tries under 34% (level 2 stubborn). MCQ stats come from state.qs (content-file questions); PBQ stats are new state.pqs {n,c,l,t} (additive, old data and backups load unchanged).
+- MCQ: banner, hints rule out wrong answers (1 at level 1, 2 at level 2, -25% credit each), and a miss or hinted answer queues 2-3 easier same-domain questions. PBQ: hint 1 shows how many rows are right, hint 2 names the wrong rows (never the answers, -15% each); a missed hard PBQ is retried once later in the session.
+- Never active in exam mode; state.ramp === false disables it (no Settings toggle yet).
+- Limits: built-in-bank MCQs outside the content files have no per-question stats, so they never become "hard". Tests: tests/v17a.js (18 checks). Full suite green.

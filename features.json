@@ -132,6 +132,12 @@
       "name": "Core cert top-up: CCNA 1996, AWS CCP 1040, Linux+ 1710, CISSP 2962, Security+ 1648",
       "status": "passing",
       "verify": "npm test green; node tests/v16a.js; open Coverage for each cert and confirm no 'no questions yet' objectives; CISSP exam loads 125 questions"
+    },
+    {
+      "id": "hard-ramp",
+      "name": "Learning ramp for hard MCQ and PBQ items",
+      "status": "passing",
+      "verify": "node tests/v17a.js; in the app miss one question twice, then reopen it in a daily session and expect the LEARNING RAMP box with hints"
     }
   ]
 }

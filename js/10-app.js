@@ -413,6 +413,7 @@ Return JSON with:
       <div class="box mb"><span class="tiny a upper">${st.incident?'Decision '+esc(st.time?'· '+st.time:''):'Scenario'}</span><div class="qtext" style="font-size:16px;margin:6px 0 0">${qHtml(st.question)}</div></div>
       <div id="mcq-opts">${opts}</div><div id="mcq-fb" class="box mt h"></div>
       <div class="right mt sticky-next"><button id="mcq-next" class="btn h" data-click="app.advance()">${S.step===S.steps.length-1?'Finish »':'Next »'}</button></div></div>`;
+    this.rampMcq(st);
     if(st.timeLimit){
       this.timerLeft=st.timeLimit;const t0=Date.now();
       this.timer=setInterval(()=>{this.timerLeft=Math.max(0,st.timeLimit-(Date.now()-t0)/1000);const b=$('tbar');if(b)b.style.width=(100*this.timerLeft/st.timeLimit)+'%';if(this.timerLeft<=0){this.clearTimer();this.answerMCQ(-1)}},100);
@@ -421,7 +422,7 @@ Return JSON with:
   answerMCQ(idx){
     const S=this.session,st=this.cur();if(!S.active||S.answered||st.type!=='mcq')return;
     this.undoSnap();S.answered=true;const rem=this.timerLeft;this.clearTimer();
-    const timeout=idx<0,credit=timeout?0:(st.credits?st.credits[idx]:(idx===st.correctIndex?1:0)),full=credit>=1;
+    const timeout=idx<0,credit=timeout?0:this.rampFactor()*(st.credits?st.credits[idx]:(idx===st.correctIndex?1:0)),full=credit>=1;
     S.graded++;S.correct+=credit;this.recQ(st.question,credit);
     let gain=Math.round(50*credit);if(full&&st.timeLimit&&rem>0)gain+=Math.round(20*rem/st.timeLimit);if(!credit&&this.state.difficulty==='Hard')gain-=10;
     S.xp+=gain;
@@ -437,7 +438,7 @@ Return JSON with:
     if(full)h+=`<p>${esc(st.correctExplanation)}</p>`;
     else{const w=!timeout&&st.wrongExplanations[idx];h+=(w?`<p class="a">${st.incident?'What happened':'Why this is wrong'}: ${esc(w)}</p>`:'')+`<p class="g">${st.incident?'Best move':'Correct logic'}: ${esc(st.correctExplanation)}</p>`}
     h+=`<div class="mt row">${this.extraBtns(st)}<button class="btn sm cyan" data-click="app.explainMore(${idx})">Ask AI to explain deeper</button></div><div id="explain" class="small mt"></div>`;
-    fb.innerHTML=h;$('mcq-next').classList.remove('h');this.xpBadge();this.undoShow();
+    fb.innerHTML=h;this.rampAfter(st,credit);$('mcq-next').classList.remove('h');this.xpBadge();this.undoShow();
   },
   async explainMore(idx){
     const st=this.cur(),box=$('explain');
