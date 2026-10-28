@@ -95,3 +95,10 @@
 - MCQ: banner, hints rule out wrong answers (1 at level 1, 2 at level 2, -25% credit each), and a miss or hinted answer queues 2-3 easier same-domain questions. PBQ: hint 1 shows how many rows are right, hint 2 names the wrong rows (never the answers, -15% each); a missed hard PBQ is retried once later in the session.
 - Never active in exam mode; state.ramp === false disables it (no Settings toggle yet).
 - Limits: built-in-bank MCQs outside the content files have no per-question stats, so they never become "hard". Tests: tests/v17a.js (18 checks). Full suite green.
+
+## Mistake log, exam technique, last-48-hours pack (VER v14-18)
+- New js/27-exam-skills.js (index.html + sw.js SHELL). Hooks: answerMCQ (js/10-app.js), covPractice (js/13-app-content-plan.js), qHtml keyword highlight (js/01-util.js), print/.kw CSS (css/app.css).
+- Mistake log: after a miss, tag the cause (didn't know / misread / trap / guessed). state.mlog, additive, capped at 400. Coverage shows a summary and advice after 5+ entries. Not shown in exam mode.
+- Exam technique: NOT/EXCEPT/LEAST/BEST/FIRST/MOST/ONLY/ALWAYS/NEVER highlighted in question stems (escaped first); strategy card with per-cert seconds-per-question budget (from EXAM_SPEC; default 75s); pacing drill = 10 questions with a per-question time limit. Tips are general; the card tells the user to check each vendor's current exam rules.
+- Last-48-hours pack: Coverage button opens a printable overlay with countdown, plan, weakest objectives, key facts from missed/weak items and accuracy by domain. Print hides the rest of the page.
+- Not done: confidence ratings and the external readiness gate (offered earlier). Tests: tests/v18a.js (16 checks), full suite green.

@@ -14,8 +14,9 @@ function toast(msg,kind='g'){const t=$('toast');t.className='toast '+kind;t.text
 
 /* ---- tiny safe markdown for AI text ---- */
 /* question text with optional fenced exhibits (``` ... ```) -> prose paragraphs and monospaced boxes */
+function kwHi(h){return h.replace(/\b(not|except|least)\b/gi,'<b class="kw">$1</b>').replace(/\b(BEST|FIRST|MOST|ONLY|ALWAYS|NEVER)\b/g,'<b class="kw">$1</b>')}
 function qHtml(src){
-  return String(src??'').split(/```[^\n]*\n?([\s\S]*?)```/g).map((part,i)=>i%2?`<pre class="codebox exhibit">${esc(part.replace(/\n+$/,''))}</pre>`:(part.trim()?`<span style="display:block;white-space:pre-wrap">${esc(part.trim())}</span>`:'')).join('');
+  return String(src??'').split(/```[^\n]*\n?([\s\S]*?)```/g).map((part,i)=>i%2?`<pre class="codebox exhibit">${esc(part.replace(/\n+$/,''))}</pre>`:(part.trim()?`<span style="display:block;white-space:pre-wrap">${kwHi(esc(part.trim()))}</span>`:'')).join('');
 }
 function md(src){
   return String(src??'').split(/(```[\s\S]*?```)/g).map(part=>{

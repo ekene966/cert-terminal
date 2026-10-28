@@ -138,6 +138,12 @@
       "name": "Learning ramp for hard MCQ and PBQ items",
       "status": "passing",
       "verify": "node tests/v17a.js; in the app miss one question twice, then reopen it in a daily session and expect the LEARNING RAMP box with hints"
+    },
+    {
+      "id": "exam-skills",
+      "name": "Mistake log, exam technique drill, last-48-hours pack",
+      "status": "passing",
+      "verify": "node tests/v18a.js; miss a question and tag a cause; Coverage > Exam technique > pacing drill; Coverage > Last-48-hours pack > Print"
     }
   ]
 }

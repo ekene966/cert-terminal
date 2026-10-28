@@ -121,3 +121,6 @@ html[data-theme="contrast"] .dim,html[data-theme="contrast"] .tiny{color:#d0d0d0
 .ios-task>span:first-child{flex:none;width:1.2em}
 .codebox.exhibit{white-space:pre;overflow-x:auto;margin:8px 0;font-size:12px;line-height:1.35}
 .qtext .codebox{max-width:100%}
+
+.kw{color:var(--amber,#fb0);text-decoration:underline}
+@media print{body>*:not(#cram){display:none!important}#cram{position:static;background:#fff;color:#000;display:block;padding:0}#cram .btn{display:none}#cram .box{max-height:none;overflow:visible}}

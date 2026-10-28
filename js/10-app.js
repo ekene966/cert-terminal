@@ -438,7 +438,7 @@ Return JSON with:
     if(full)h+=`<p>${esc(st.correctExplanation)}</p>`;
     else{const w=!timeout&&st.wrongExplanations[idx];h+=(w?`<p class="a">${st.incident?'What happened':'Why this is wrong'}: ${esc(w)}</p>`:'')+`<p class="g">${st.incident?'Best move':'Correct logic'}: ${esc(st.correctExplanation)}</p>`}
     h+=`<div class="mt row">${this.extraBtns(st)}<button class="btn sm cyan" data-click="app.explainMore(${idx})">Ask AI to explain deeper</button></div><div id="explain" class="small mt"></div>`;
-    fb.innerHTML=h;this.rampAfter(st,credit);$('mcq-next').classList.remove('h');this.xpBadge();this.undoShow();
+    fb.innerHTML=h;this.rampAfter(st,credit);this.mlogPrompt(st,credit);$('mcq-next').classList.remove('h');this.xpBadge();this.undoShow();
   },
   async explainMore(idx){
     const st=this.cur(),box=$('explain');
