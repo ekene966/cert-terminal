@@ -136,21 +136,29 @@ const app={
       <div class="box dim"><div class="tiny dim upper">Review queue</div><div class="big ${due?'a':'dim'}">${due} due</div><div class="tiny dim">${queued} item${queued===1?'':'s'} tracked</div></div>
     </div>
     
-    <details class="mb"><summary class="b">More practice: reviews, drills, simulators</summary><div class="mt"><div class="box">
-        <h2>Training_Hub</h2>
-        <div class="grid g2" style="gap:10px">
-          <button class="hub ${due?'hot':''}" data-click="app.startReview()"><b>Review queue</b><span>${queued?`${due} due · spaced repetition`:'Nothing queued yet. Misses land here.'}</span></button>
-          <button class="hub ${bossReady?'hot':'lock'}" data-click="app.startBoss()"><b>${bossReady?'⚔ Boss Battle':'🔒 Boss Battle'}</b><span>${bossReady?'10 timed questions: unlocked!':`Unlocks every 7th session (${s.completed%7}/7)`}</span></button>
+    <section class="dash-practice mb">
+      <div class="section-heading"><div><div class="eyebrow">Choose one next step</div><h2>Practice</h2></div><span class="tiny dim">You can find every mode below</span></div>
+      <div class="practice-choices">
+        <button class="practice-choice ${due?'hot':''}" data-click="app.startReview()"><span class="choice-icon">↻</span><span><b>Review queue</b><small>${queued?`${due} due now`:'Nothing due yet'}</small></span><span class="choice-arrow">→</span></button>
+        <button class="practice-choice" data-click="app.startQuick()"><span class="choice-icon">⚡</span><span><b>5-minute focus</b><small>Work on weak spots</small></span><span class="choice-arrow">→</span></button>
+        <button class="practice-choice" data-click="app.examSetup()"><span class="choice-icon">✓</span><span><b>Exam simulator</b><small>${(s.exams||[]).filter(x=>x.track===s.track).length?'Timed practice exam':'Try a timed mock'}</small></span><span class="choice-arrow">→</span></button>
+      </div>
+      <details class="practice-more"><summary>Explore other practice modes</summary><div class="practice-groups">
+        <div><div class="eyebrow">Hands-on</div><div class="grid g2">
+          <button class="hub" data-click="app.startIncident()"><b>Incident Response</b><span>Make decisions in a live scenario</span></button>
+          <button class="hub" data-click="app.startPbqLab()"><b>PBQ Lab</b><span>Matching, ordering and firewall tasks</span></button>
+          <button class="hub" data-click="app.startHelpdesk()"><b>Helpdesk Simulator</b><span>Resolve realistic support tickets</span></button>
+          <button class="hub" data-click="app.startInterview()"><b>Interview Simulator</b><span>Practice open questions</span></button>
+        </div></div>
+        <div><div class="eyebrow">Quick drills</div><div class="grid g2">
           <button class="hub" data-click="app.startSubnet()"><b>Subnet Gym</b><span>Unlimited offline drills</span></button>
-          <button class="hub" data-click="app.startPorts()"><b>Port Drill</b><span>10 rapid-fire, offline</span></button>
-          <button class="hub" data-click="app.startIncident()"><b>Incident Response</b><span>Story scenario, decisions have consequences</span></button>
-          <button class="hub" data-click="app.examSetup()"><b>📝 Exam Simulator</b><span>${(s.exams||[]).filter(x=>x.track===s.track).length?'Last: '+(s.exams||[]).filter(x=>x.track===s.track).slice(-1)[0].pct+'% · timed, scored by domain':'Timed practice exam, scored by domain'}</span></button>
-          <button class="hub" data-click="app.startPbqLab()"><b>🧩 PBQ Lab</b><span>Matching, ordering, firewall rules, subnetting</span></button>
-          <button class="hub" data-click="app.startHelpdesk()"><b>🎫 Helpdesk Simulator</b><span>3 tickets · write scripts, AI code review</span></button>
-          <button class="hub" data-click="app.startInterview()"><b>🎤 Interview Simulator</b><span>5 open questions · AI-graded</span></button>
-          <button class="hub" data-click="app.showView('library')"><b>Study Library</b><span>Ports, IOS, crypto, attacks, acronyms</span></button>
-        </div>
-      </div></div><div class="mt"><div class="box mb"><h2>Drill_Arcade</h2><div class="grid g4" style="gap:10px">${arcade}</div><div class="tiny dim mt">Drills never touch your mastery stats. XP from all drills is capped at 200 per day.</div></div></div></details>
+          <button class="hub" data-click="app.startPorts()"><b>Port Drill</b><span>10 rapid-fire questions</span></button>
+          <button class="hub ${bossReady?'hot':'lock'}" data-click="app.startBoss()"><b>${bossReady?'Boss Battle':'Boss Battle locked'}</b><span>${bossReady?'10 timed questions':'Unlocks every 7th session'}</span></button>
+          <button class="hub" data-click="app.showView('library')"><b>Study Library</b><span>Reference guides and saved notes</span></button>
+        </div></div>
+        <div class="mt"><div class="eyebrow">Drill arcade</div><div class="grid g4">${arcade}</div><div class="tiny dim mt">Arcade drills do not change mastery stats.</div></div>
+      </div></details>
+    </section>
     <div class="box mb"><h2>Skill_Mastery_Breakdown</h2><div class="grid g6">${heat}</div></div>
     <div class="grid g2 mb">
       <div class="box"><h2>Syllabus_Progress</h2>${prog}</div>

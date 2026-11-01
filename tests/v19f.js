@@ -1,0 +1,15 @@
+const fs=require('fs');const {JSDOM}=require('jsdom');
+const B=''+process.env.CT_SINGLE+'/';const html=fs.readFileSync(B+'index.html','utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>true;w.HTMLCanvasElement.prototype.getContext=()=>null;
+ w.fetch=async(u)=>{const path=B+String(u).replace(/^\.?\//,'');if(!fs.existsSync(path))return{ok:false,status:404,json:async()=>({})};return{ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(path,'utf8'))}}}});
+let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
+setTimeout(()=>{const w=dom.window,a=w.eval('app'),D=w.document;
+ a.state.track='Security+';a.state.myCerts=['Security+'];a.renderDash();
+ const choices=D.querySelectorAll('.practice-choice'),more=D.querySelector('.practice-more'),hub=D.querySelectorAll('.practice-more .hub');
+ ok(choices.length===3,'dashboard exposes exactly three recommended practice choices');
+ ok(/Review queue/.test(choices[0].textContent)&&/5-minute focus/.test(choices[1].textContent)&&/Exam simulator/.test(choices[2].textContent),'recommended choices are review, focus and exam');
+ ok(more&&/Explore other practice modes/.test(more.textContent),'remaining modes are behind progressive disclosure');
+ ok(hub.length>=6,'hands-on and drill modes remain available when expanded');
+ ok(D.querySelector('.dash-practice')&&D.querySelector('.section-heading'),'dashboard uses the refreshed responsive practice section');
+ console.log(fails?'FAILS '+fails:'ALL PASS');
+},1200);
