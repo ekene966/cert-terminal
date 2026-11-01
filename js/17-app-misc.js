@@ -118,14 +118,17 @@ Return JSON: results = one entry per item with index (the # number), verdict, is
     const newRank=this.rankInfo().name,wk=this.weakest(),nx=this.nextUnit();
     S.active=false;
     const missed=S.missed.slice(0,6).map(m=>{const o=typeof m==='string'?{t:m,kw:m,d:''}:m;return`<li>${esc(o.t)} ${resBtn(o.kw||o.t,SHORT2CERT[o.d]||'Security+',true)}</li>`}).join('');
+    const domainRows=Object.entries(S.domainStats||{}).filter(([,d])=>d.total).sort((a,b)=>b[1].total-a[1].total).map(([d,v])=>`<div class="row small mt"><span class="grow">${esc(d)}</span><span class="${v.correct/v.total>=.8?'g':v.correct?'a':'r'}">${Math.round(100*v.correct/v.total)}%</span><span class="tiny dim">${v.correct%1?`${v.correct.toFixed(1)}/${v.total}`:`${v.correct}/${v.total}`}</span></div>`).join('');
+    const nextAction=mode==='daily'&&missed?'Review the missed items below, then return tomorrow for the next spaced session.':wk?`Next best move: drill ${esc(wk.domain)} before starting another full session.`:`Next best move: ${esc(nx.sub)}.`;
     $('v-results').innerHTML=`<div class="center"><h1 style="font-size:28px" class="mb">${mode==='boss'?(won?'⚔ Boss defeated':'Boss survived you'):'Session_Terminated'}</h1>
       <div class="grid g4" style="max-width:720px;margin:0 auto 18px"><div class="box"><div class="tiny dim">Score</div><div class="big c">${pct}%</div></div><div class="box"><div class="tiny dim">XP earned</div><div class="big g">+${xp}</div></div><div class="box"><div class="tiny dim">Streak</div><div class="big a">${s.streak} 🔥</div></div><div class="box"><div class="tiny dim">Rank</div><div class="b p" style="font-size:16px;margin-top:8px">${esc(newRank)}</div>${newRank!==oldRank?'<div class="tiny a">RANK UP!</div>':''}</div></div></div>
       <div class="box mb" style="max-width:720px;margin:0 auto 14px"><h2>Post-Action_Report</h2>
         <p class="small">${lines.map(esc).join('<br>')}</p>
         ${S.debrief?`<p class="small c"><b>Debrief:</b> ${esc(S.debrief)}</p>`:''}
+        ${domainRows?`<div class="mt"><b class="small">Performance by domain</b>${domainRows}</div>`:''}
         ${S.graduated?`<p class="small g">${S.graduated} item(s) graduated from your review queue.</p>`:''}
         ${missed?`<p class="small a mb" style="margin-bottom:2px">Missed (queued for spaced review):</p><ul class="md small">${missed}</ul>`:'<p class="small g">Nothing missed.</p>'}
-        <p class="small dim">${wk?`Weakest domain: ${esc(wk.domain)}. Adaptive mode will target it soon.`:`Next up: ${esc(nx.sub)}.`}</p></div>
+        <p class="small dim">${nextAction}</p></div>
       ${newAch.length?`<div class="box mb" style="max-width:720px;margin:0 auto 14px;border-color:var(--purple)"><h2 style="color:var(--purple)">Achievement_Unlocked</h2>${newAch.map(a=>`<div>🏆 <b class="p">${esc(a.n)}</b> <span class="dim small">${esc(a.d)}</span></div>`).join('')}</div>`:''}
       <div class="center"><button class="btn lg" data-click="app.showView('dash')">Return to base</button></div>`;
     this.showView('results');

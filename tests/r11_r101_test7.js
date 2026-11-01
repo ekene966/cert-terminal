@@ -124,7 +124,7 @@ setTimeout(async()=>{
     else{const L=app.cur().lab;for(const s of L.steps)app.cliRun(s.command);app.advance();}
     ok(!d.getElementById('v-results').classList.contains('h'),tr+' finishes');
     app.showView('dash');
-    ok(d.getElementById('v-dash').innerHTML.includes('Drill_Arcade'),tr+' dashboard ok');
+    ok(d.getElementById('v-dash').innerHTML.includes('Drill arcade'),tr+' dashboard ok');
   }
   app.state.track='French Tech';app.state.cached=null;await app.startDaily();
   ok(d.getElementById('step-area').innerHTML.length>0,'fr session render');
