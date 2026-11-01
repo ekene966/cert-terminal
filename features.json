@@ -162,6 +162,12 @@
       "name": "Interface pass: setup search and presets, bottom tab bar, Dash readiness hero, collapsed Coverage",
       "status": "passing",
       "verify": "node tests/v19d.js; open on a 390px-wide screen: bottom tab bar, setup quick picks and search, Dash hero card, Coverage collapsed. Still to confirm on a real phone."
+    },
+    {
+      "id": "daily-results",
+      "name": "Daily session results: domain breakdown and next action",
+      "status": "passing",
+      "verify": "node tests/v19e.js; complete a daily session and check the results report for per-domain performance and a next-step recommendation"
     }
   ]
 }

@@ -1,0 +1,18 @@
+const fs=require('fs');const {JSDOM}=require('jsdom');
+const B=''+process.env.CT_SINGLE+'/';const html=fs.readFileSync(B+'index.html','utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>true;w.HTMLCanvasElement.prototype.getContext=()=>null;
+ w.fetch=async(u)=>{const path=B+String(u).replace(/^\.?\//,'');if(!fs.existsSync(path))return{ok:false,status:404,json:async()=>({})};return{ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(path,'utf8'))}}}});
+let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
+setTimeout(()=>{const w=dom.window,a=w.eval('app'),D=w.document;
+ a.state.track='Security+';a.state.cached=null;
+ a.startRun({mode:'daily',steps:[{type:'mcq',question:'Q1',options:['A'],correctIndex:0,correctExplanation:'yes',wrongExplanations:[''],domain:'Threats'},{type:'mcq',question:'Q2',options:['A'],correctIndex:0,correctExplanation:'yes',wrongExplanations:[''],domain:'Threats'},{type:'mcq',question:'Q3',options:['A'],correctIndex:0,correctExplanation:'yes',wrongExplanations:[''],domain:'Operations'}],label:'Daily'});
+ a.session.step=1;a.session.domainStats={Threats:{correct:1,total:2}};
+ a.cache();
+ ok(a.state.cached.domainStats.Threats.total===2,'paused daily session preserves domain performance');
+ a.session.step=2;a.session.graded=2;a.session.correct=1;a.session.xp=40;a.session.missed=[{t:'Q2',kw:'Q2',d:'Threats'}];a.session.domainStats.Operations={correct:1,total:1};a.finish();
+ const text=D.getElementById('v-results').textContent;
+ ok(/Performance by domain/.test(text),'results show performance by domain');
+ ok(/Threats/.test(text)&&/Operations/.test(text),'results include each answered domain');
+ ok(/Review the missed items below/.test(text),'daily results give an actionable next step');
+ console.log(fails?'FAILS '+fails:'ALL PASS');
+},1200);

@@ -246,7 +246,7 @@ const app={
   cur(){return this.session.steps[this.session.step]},
   startRun(c){
     this.clearTimer();
-    this.session={active:true,mode:c.mode,steps:c.steps,step:c.step||0,correct:c.correct||0,graded:c.graded||0,xp:c.xp||0,missed:c.missed||[],label:c.label,meta:c.meta||{},debrief:c.debrief||'',graduated:0,answered:false};
+    this.session={active:true,mode:c.mode,steps:c.steps,step:c.step||0,correct:c.correct||0,graded:c.graded||0,xp:c.xp||0,missed:c.missed||[],label:c.label,meta:c.meta||{},debrief:c.debrief||'',domainStats:c.domainStats||{},graduated:0,answered:false};
     this.showView('session');
     $('sess-loading').classList.add('h');$('sess-body').classList.remove('h');
     this.renderStep();
@@ -255,7 +255,7 @@ const app={
   cacheable(){return['daily','review','boss','incident'].includes(this.session.mode)},
   cache(){
     const S=this.session;if(!this.cacheable())return;
-    this.state.cached={mode:S.mode,steps:S.steps,step:S.step,correct:S.correct,graded:S.graded,xp:S.xp,missed:S.missed,label:S.label,meta:S.meta,debrief:S.debrief};this.save();
+    this.state.cached={mode:S.mode,steps:S.steps,step:S.step,correct:S.correct,graded:S.graded,xp:S.xp,missed:S.missed,label:S.label,meta:S.meta,debrief:S.debrief,domainStats:S.domainStats};this.save();
   },
   pauseSession(silent){
     const S=this.session;if(!S.active)return;
@@ -266,6 +266,11 @@ const app={
   },
   resume(){const c=this.state.cached;if(!c)return;this.startRun({...c});toast('Session resumed.','c')},
   advance(){const S=this.session;S.step++;if(S.step>=S.steps.length)return this.finish();this.cache();this.renderStep()},
+  recordRunDomain(domain,credit){
+    if(!domain)return;
+    const d=this.session.domainStats[domain]||(this.session.domainStats[domain]={correct:0,total:0});
+    d.total++;d.correct+=credit;
+  },
   clearTimer(){if(this.timer){clearInterval(this.timer);this.timer=null}},
 
   /* ---------- starting modes ---------- */
@@ -403,7 +408,7 @@ Return JSON with:
   rateFlash(ok){
     const S=this.session,st=this.cur();if(!S.active||S.answered||!$('fc')||!$('fc').classList.contains('flipped'))return;
     S.answered=true;S.graded++;
-    if(ok){S.correct++;S.xp+=10;sfx.ok()}else{sfx.bad();S.missed.push({t:st.front,kw:kwFor(st),d:st.domain})}
+    if(ok){S.correct++;this.recordRunDomain(st.domain,1);S.xp+=10;sfx.ok()}else{this.recordRunDomain(st.domain,0);sfx.bad();S.missed.push({t:st.front,kw:kwFor(st),d:st.domain})}
     if(st.srId)this.srResult(st.srId,ok);else if(!ok&&!st.drill)this.srAdd('flash',{front:st.front,back:st.back,say:st.say||''},st.domain);
     this.xpBadge();const stepNo=S.step;setTimeout(()=>{if(this.session===S&&S.active&&S.step===stepNo)this.advance()},250);
   },
@@ -425,7 +430,7 @@ Return JSON with:
     const S=this.session,st=this.cur();if(!S.active||S.answered||st.type!=='mcq')return;
     this.undoSnap();S.answered=true;const rem=this.timerLeft;this.clearTimer();
     const timeout=idx<0,credit=timeout?0:this.rampFactor()*(st.credits?st.credits[idx]:(idx===st.correctIndex?1:0)),full=credit>=1;
-    S.graded++;S.correct+=credit;this.recQ(st.question,credit);
+    S.graded++;S.correct+=credit;this.recordRunDomain(st.domain,credit);this.recQ(st.question,credit);
     let gain=Math.round(50*credit);if(full&&st.timeLimit&&rem>0)gain+=Math.round(20*rem/st.timeLimit);if(!credit&&this.state.difficulty==='Hard')gain-=10;
     S.xp+=gain;
     const btns=[...document.querySelectorAll('#mcq-opts .opt')];btns.forEach(b=>b.disabled=true);
@@ -461,7 +466,7 @@ Return JSON with:
     const S=this.session,st=this.cur(),inp=$('ty-in');if(!S.active||S.answered||!inp||!inp.value.trim())return;
     S.answered=true;const norm=x=>String(x).toLowerCase().replace(/\s+/g,'').replace(/^\//,''),ok=st.accept.some(a=>norm(a)===norm(inp.value));
     inp.disabled=true;S.graded++;
-    if(ok){S.correct++;S.xp+=15;sfx.ok();if(st.kind==='subnet')this.state.subnetCorrect++}else{sfx.bad();S.missed.push({t:st.prompt,kw:kwFor(st),d:st.domain})}
+    if(ok){S.correct++;this.recordRunDomain(st.domain,1);S.xp+=15;sfx.ok();if(st.kind==='subnet')this.state.subnetCorrect++}else{this.recordRunDomain(st.domain,0);sfx.bad();S.missed.push({t:st.prompt,kw:kwFor(st),d:st.domain})}
     const fb=$('ty-fb');fb.classList.remove('h');fb.className='box mt '+(ok?'':'red');
     fb.innerHTML=`<b class="${ok?'g':'r'}">${ok?'CORRECT':'INCORRECT'}</b>${ok?'':`<p class="a">Answer: ${esc(st.accept[0])}</p>`}<p class="small">${esc(st.explain)}</p><div class="mt">${this.extraBtns(st)}</div>`;
     $('ty-next').classList.remove('h');this.xpBadge();
