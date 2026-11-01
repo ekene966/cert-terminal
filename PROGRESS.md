@@ -126,3 +126,9 @@
 - Coverage: per-cert provenance and the objective-by-objective list are collapsed; the gate shows a progress bar. Small dim text raised in contrast.
 - Tests: tests/v19d.js (16 checks). Updated three older tests whose assumptions changed with the new markup, same intent: v16a (reads vendor names from the new group summaries), e2e-csp and e2e-ios (dismiss the welcome by clicking Skip explicitly, since the first button in it is now a quick pick). Full suite green.
 - Verified in a 390px Chromium render only; not yet on a real phone.
+
+## Deploy prep (VER v14-22)
+- Not published: the session was denied push access to ekene966/cert-terminal, so nothing was pushed and Pages was not enabled. Blocker and options are in DEPLOY.md. Recommendation: keep the source repo private and publish www/ from a second public repo.
+- New tests/e2e-offline.cjs (11 checks, in run-all): www/ served under a /cert-terminal/ subpath, service worker installs, offline reload keeps the same question bank, a daily session starts, no CSP violations, manifest start_url relative. Full suite green.
+- Finding: a cert's content is cached only once the service worker controls the page. The first visit's early loads are not cached, so open the app twice online after choosing certs before relying on offline.
+- Still unverified: a real phone, the hosted URL, Pyodide download, live Cloudflare sync.

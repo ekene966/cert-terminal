@@ -81,3 +81,9 @@ The design comes from a sibling branch of the app. I removed its `http://[::1]:*
 
 ## v14: per-cert content loading
 `content/manifest.json` is now v2: `{"v":2,"files":[{"file","cert","title","q","core"}]}`. The app downloads only the cert files it needs (your selected certs, the active track, or a cert you open in the Exam Simulator); everything downloaded is cached for offline use. Old v1 manifests (a plain list of file names) still load everything. `build.py` merges the manifest on partial builds. To add a cert: add `content-src/<slug>/`, a `TRACK_META` entry, then run `python3 content-src/build.py .`. Bump `VER` in `sw.js`.
+
+## Publishing to GitHub Pages (v14-22)
+- `node tools/build-web.js` builds `www/` (deploy files only). `tests/e2e-offline.cjs` builds it, serves it under a `/cert-terminal/` subpath in real Chromium, installs the service worker, goes offline, reloads and starts a session.
+- GitHub Pages on a **private** repo needs a paid GitHub plan. Options: (a) make the source repo public (this publishes content-src/, proxy/, tests/ and tools/ as source, but the app files are the same either way); or (b) keep the source repo private and create a second public repo that holds only the contents of `www/` (set Pages source to "Deploy from a branch", main, / (root)).
+- Add the final site origin (for example `https://<user>.github.io`) to `ALLOWED_ORIGINS` in the proxy Worker before using sync from the hosted app.
+- First visit must be online; open the app once more (or reload) so the service worker holds the files, then check Settings > Offline & install.
