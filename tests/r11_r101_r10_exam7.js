@@ -73,6 +73,6 @@ setTimeout(async()=>{try{
  ok(!app.session.steps.some(q=>q.question===hid),'reported question excluded from exams');
  app.examFinish(true);
  // dashboard button
- app.showView('dash');ok(d.getElementById('v-dash').innerHTML.includes('Exam Simulator'),'hub button present');
+ app.showView('dash');ok(d.getElementById('v-dash').innerHTML.includes('Exam simulator'),'exam simulator choice present');
 }catch(e){fails++;console.log('FAIL '+e.stack)}
  console.log(fails?'EXAM FAILED':'EXAM OK');process.exit(fails?1:0)},300);
