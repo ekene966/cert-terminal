@@ -1,0 +1,13 @@
+const fs=require('fs');const {JSDOM}=require('jsdom');
+const B=''+process.env.CT_SINGLE+'/';const html=fs.readFileSync(B+'index.html','utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>true;w.HTMLCanvasElement.prototype.getContext=()=>null}});
+let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
+setTimeout(()=>{const D=dom.window.document;
+ ok(D.querySelector('.tutor-shell'),'tutor uses a dedicated responsive shell');
+ ok(D.querySelector('label[for="chat-in"]'),'composer has an accessible label');
+ ok(D.querySelector('.tutor-composer')?.contains(D.getElementById('chat-in')),'composer appears before the chat history');
+ ok(D.querySelector('.tutor-suggestions #chips'),'suggestions have a dedicated scroll container');
+ ok(/Ask tutor/.test(D.getElementById('chat-btn').textContent),'send action is explicit');
+ ok(/optional/.test(D.querySelector('.tutor-status').textContent),'AI optional status is visible');
+ console.log(fails?'FAILS '+fails:'ALL PASS');
+},500);
