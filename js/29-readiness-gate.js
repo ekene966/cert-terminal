@@ -44,6 +44,7 @@ Object.assign(app,{
     const g=this.gateEval(f.cert),col=g.verdict==='READY'?'g':g.verdict==='ALMOST'?'a':'r',sm=(this.state.sample||{})[f.cert];
     const rows=g.checks.map(c=>`<li class="${c.ok===true?'g':c.ok===false?'r':'dim'}">${c.ok===true?'✓':c.ok===false?'✗':'·'} ${esc(c.txt)}${c.ok===false?`<br><span class="tiny dim">${esc(c.fix)}</span>`:''}</li>`).join('');
     return`<div class="box mt"><div class="row" style="gap:8px"><b>Readiness gate</b><span class="tag ${col}">${g.verdict}</span><span class="tiny dim">${g.met} of ${g.total} checks</span></div>
+      <div class="herogate"><div class="gbar ${g.verdict==='READY'?'ok':g.verdict==='ALMOST'?'':'bad'}"><i style="width:${Math.round(100*g.met/g.total)}%"></i></div></div>
       <ul class="small" style="list-style:none;padding-left:0">${rows}</ul>
       <div class="row small" style="gap:10px;flex-wrap:wrap"><label class="tiny dim">Official sample test score % <input type="number" min="0" max="100" style="width:80px" value="${sm?esc(String(sm.pct)):''}" data-change="app.gateSetSample('${esc(f.cert)}',this.value)"></label>
       <label class="tiny dim">Mock target % <input type="number" min="60" max="95" style="width:80px" value="${g.T}" data-change="app.gateSetTarget(this.value)"></label></div>

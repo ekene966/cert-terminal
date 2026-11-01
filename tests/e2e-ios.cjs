@@ -7,7 +7,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
  const viol=[],errs=[];pg.on('console',m=>{const t=m.text();if(/Content Security Policy|Refused to/i.test(t))viol.push(t);if(m.type()==='error'&&!/Failed to load resource/.test(t))errs.push(t)});pg.on('pageerror',e=>errs.push('PAGEERR '+e.message));
  await pg.goto(`http://localhost:${srv.address().port}/`);await pg.waitForTimeout(1200);
  const out=[];const ok=(c,m)=>out.push((c?'PASS ':'FAIL ')+m);
- const w=await pg.$('#welcome [data-click]');if(w)await w.click();
+ const w=await pg.$('#welcome [data-click="app.dismissWelcome()"]');if(w)await w.click();
  await pg.evaluate(()=>{app.state.track='CCNA';app.state.myCerts=['CCNA'];app.showView('dash')});
  const det=await pg.$('details:has(summary:has-text("IOS labs"))');ok(!!det,'IOS labs panel on the dashboard');
  await pg.evaluate(()=>{const d=[...document.querySelectorAll('details')].find(x=>/IOS labs/.test(x.textContent));d.open=true});

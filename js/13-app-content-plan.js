@@ -186,7 +186,7 @@ Object.assign(app,{
     this.dlText('cert-terminal-reports-'+localDate()+'.json',JSON.stringify({app:'CERT//TERMINAL v12',reports:f},null,2));
   },
 
-  dashHeroOpen(){return''},
+  dashHeroOpen(){try{return this.dashHero()}catch(e){return''}},
   quickBtn(){
     const f=this.quickFile();if(!f)return'';
     return`<button class="btn block mt" data-click="app.startQuick()">⏱ 5-minute session · ${esc(f.cert)} weak spots</button>`;
@@ -211,10 +211,11 @@ Object.assign(app,{
       const stat=list=>{let seen=0,n=0,c=0;list.forEach(m=>{const r=qs[bankId(m.q)];if(r&&r.n){seen++;n+=r.n;c+=r.c}});return{total:list.length,seen,acc:n?Math.round(100*c/n):null}};
       const all=stat(mine),pct=a=>a===null?'--':a+'%';
       h+=`<div class="box mb"><div class="row" style="justify-content:space-between;gap:8px"><b class="c">${esc(f.cert)} · ${esc(ex.label||code)}</b><span class="tiny dim">objectives checked ${esc(ex.checked||f.checked||'?')}${f.rev?' · pack '+esc(f.rev):''}</span></div>`;
-      if(ex.status)h+=`<div class="tiny dim">${esc(ex.status)}${ex.source?` · <a href="${esc(ex.source)}" target="_blank" rel="noopener noreferrer">official page</a>`:''}</div>`;
+      if(ex.status)h+=`<details class="tiny dim"><summary>Source and version</summary>${esc(ex.status)}${ex.source?` · <a href="${esc(ex.source)}" target="_blank" rel="noopener noreferrer">official page</a>`:''}</details>`;
       h+=`<div class="small mt"><b>${all.total}</b> questions · <b>${all.seen}</b> seen · accuracy <b>${pct(all.acc)}</b></div>`;
       if(f.review)h+=`<div class="tiny a">${esc(f.review)}</div>`;
       h+=this.covPractice(f);
+      h+=`<details class="mt"><summary class="small"><b>Objective-by-objective detail</b> <span class="tiny dim">${(ex.domains||[]).length} domains</span></summary>`;
       (ex.domains||[]).forEach(d=>{
         const dl=mine.filter(m=>m.d===d.short),ds=stat(dl);
         h+=`<div class="mt"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(d.id)} ${esc(d.title)} <span class="tiny dim">· ${+d.weight||0}% of exam</span></b><span class="tiny">${ds.total} q · ${ds.seen} seen · ${pct(ds.acc)}</span></div>`;
@@ -226,7 +227,7 @@ Object.assign(app,{
         if(!(d.objectives||[]).length)h+=`<div class="tiny dim">Objective list for this exam version is not loaded; domain totals only.</div>`;
         h+=`</div>`;
       });
-      h+=`</div>`;
+      h+=`</details></div>`;
     }
     h+=this.covChart();h+=this.covNotebook();
     const errs=(C.errs||[]).map(x=>x.replace(/^~/,''));

@@ -156,6 +156,12 @@
       "name": "Readiness gate (mocks, domain floor, official sample score, freshness, calibration)",
       "status": "passing",
       "verify": "node tests/v19c.js; Coverage shows Readiness gate with NOT YET; enter an official sample score and finish full mocks to see it move"
+    },
+    {
+      "id": "ui-pass",
+      "name": "Interface pass: setup search and presets, bottom tab bar, Dash readiness hero, collapsed Coverage",
+      "status": "passing",
+      "verify": "node tests/v19d.js; open on a 390px-wide screen: bottom tab bar, setup quick picks and search, Dash hero card, Coverage collapsed. Still to confirm on a real phone."
     }
   ]
 }

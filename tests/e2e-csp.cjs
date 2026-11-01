@@ -12,7 +12,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
  const noInline=await pg.evaluate(()=>document.querySelectorAll('[onclick],[onchange],[oninput],[onkeydown]').length);
  ok(noInline===0,'no inline on* attributes left in the DOM ('+noInline+')');
  const clickIf=async sel=>{const el=(await pg.$$(sel))[0];if(!el)return false;try{if(await el.isVisible()){await el.click({timeout:2000});return true}}catch(e){}return false};
- await clickIf('#welcome [data-click]');await pg.waitForTimeout(200);
+ await clickIf('#welcome [data-click="app.dismissWelcome()"]');await pg.waitForTimeout(200);
  for(const v of ['cov','library','tutor','settings','dash'])ok(await clickIf(`[data-click="app.showView('${v}')"]`),'nav click works: '+v);
  const startBtns=await pg.$$eval('#v-dash [data-click]',els=>els.map(e=>e.getAttribute('data-click')).filter(x=>/start|drill|daily|run/i.test(x)));
  ok(startBtns.length>0,'start buttons on dashboard: '+startBtns.slice(0,4).join(' | '));

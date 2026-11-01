@@ -118,3 +118,11 @@
 - Verdict READY / ALMOST / NOT YET from 5 required checks: (1) 3 full-length timed mocks (real question count, finished within the time limit +10%), (2) last 3 each at the target (default 80%, adjustable 60-95, state.gateTarget), (3) every domain 70%+ across those mocks, (4) an official vendor sample test score of 75%+ entered by the user within 45 days (state.sample, new, additive), (5) latest mock within 14 days. A sixth calibration check (wrong-while-"Sure" over 20% with 8+ rated) blocks READY but missing data does not.
 - The bars are this app's own heuristics, not vendor pass scores; the panel says so and that the app's questions are AI-written. Old data and backups load unchanged.
 - Tests: tests/v19c.js (21 checks); full suite green.
+
+## Interface pass (VER v14-22)
+- Setup screen: quick picks (Security+, CCNA, AWS Cloud Practitioner, Security+ & CCNA), search box, per-vendor collapsible groups with selected counts, sticky Skip/Start row (js/10-app.js openSetup; helpers in new js/30-ui-refresh.js).
+- Phones (760px and under): fixed bottom tab bar replaces the wrapping top nav; sticky-next and toast offsets moved above it; safe-area padding for iOS. "AI TUTOR" label shortened to TUTOR. Stale "v13" header label removed.
+- Dash: new hero card (dashHero in js/30-ui-refresh.js, hooked via dashHeroOpen in js/13-app-content-plan.js) with the readiness gate verdict, a progress bar, days to exam and the one best next action.
+- Coverage: per-cert provenance and the objective-by-objective list are collapsed; the gate shows a progress bar. Small dim text raised in contrast.
+- Tests: tests/v19d.js (16 checks). Updated three older tests whose assumptions changed with the new markup, same intent: v16a (reads vendor names from the new group summaries), e2e-csp and e2e-ios (dismiss the welcome by clicking Skip explicitly, since the first button in it is now a quick pick). Full suite green.
+- Verified in a 390px Chromium render only; not yet on a real phone.

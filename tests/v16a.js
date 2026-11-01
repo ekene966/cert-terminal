@@ -20,7 +20,7 @@ setTimeout(async()=>{try{
   if(app.session&&app.session.active)app.pauseSession();
  }
  app.openSetup();const d=w.document;
- const vendors=[...d.querySelectorAll('#welcome-box .small.dim')].map(x=>x.textContent).filter(x=>/^(CompTIA|Cisco|AWS|Microsoft|ISC2)$/.test(x));
+ const vendors=[...d.querySelectorAll('#welcome-box details.su-v summary b')].map(x=>x.textContent).filter(x=>/^(CompTIA|Cisco|AWS|Microsoft|ISC2)$/.test(x));
  ok(vendors.join()==='CompTIA,Cisco,AWS,Microsoft,ISC2','setup groups certs by vendor: '+vendors.join());
  ok(d.querySelectorAll('.su-cert').length===JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files.length,'every cert listed');
 }catch(e){ok(false,'exception '+e.stack)}process.exit(process.exitCode||0)},800);
