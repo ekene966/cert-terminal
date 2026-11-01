@@ -3,7 +3,7 @@
 The single file `index.html` still works by double-clicking it. To **install** it and use it **offline**, it has to be served over https (service workers do not run from `file://`). Free, simple option: GitHub Pages.
 
 1. Create a GitHub repository and push this whole folder (the repo keeps everything; only the deploy files are published).
-2. Repository Settings -> Pages -> Source: **GitHub Actions**. Every push to `main` runs `.github/workflows/pages.yml`, which runs `node tools/build-web.js` (copies only index.html, sw.js, manifest, icons, css/, js/, content/ into `www/`) and publishes it. Address: `https://YOURNAME.github.io/REPO/`. Local preview: `npm run build:web`, then serve `www/`.
+2. Every push to `main` runs `.github/workflows/pages.yml`, which runs `node tools/build-web.js` (copies only index.html, sw.js, manifest, icons, css/, js/, content/ into `www/`) and publishes it. The workflow enables GitHub Pages automatically when repository permissions and the plan allow it; otherwise set Repository Settings -> Pages -> Source to **GitHub Actions** once. Address: `https://YOURNAME.github.io/REPO/`. Local preview: `npm run build:web`, then serve `www/`.
 3. Chrome/Edge: use the install icon in the address bar (or Settings -> Offline & install -> Install app). On Android: browser menu -> Install app. On iPhone/iPad: Share -> Add to Home Screen.
 4. Open Settings -> **Download Python for offline use** once while online (about 13 MB). After that the app, the exam simulator, PBQs, packs and Python tickets all work with no connection. AI features still need internet (or a local model such as Ollama).
 5. Optional: Settings -> **Keep my data** asks the browser not to clear your progress when space is low.
