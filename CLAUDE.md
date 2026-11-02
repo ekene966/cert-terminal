@@ -36,7 +36,7 @@ Core promise: fully usable offline with the built-in bank; AI is optional. Goal:
 
 ## Commands
 - Full tests: `npm test` (runs `tests/run-all.cjs`: `tools/check_globals.js`, jsdom tests, then Chromium e2e under CSP incl. `e2e-offline.cjs`). Needs `jsdom` and `playwright` resolvable (set `NODE_PATH` if installed elsewhere). Takes about 3 minutes; run it in the background and poll a log rather than a long foreground call.
-- `run-all.cjs` only picks up test files named `r11_*`, `v1<digit>*`, `content11`, `soak`, `ios-sim`, `pbq-secplus`. Name new tests like `v19e.js` or they will silently not run.
+- `run-all.cjs` only picks up test files named `r11_*`, `v<two digits>*` (v10 to v99), `content11`, `soak`, `ios-sim`, `pbq-secplus`, plus the `e2e-*.cjs` list inside it. Name new tests like `v21b.js` or they will silently not run.
 - Test harness: copy the first 6 lines of an existing test (e.g. `tests/v19a.js`); it uses `tools/single.py` output via `CT_SINGLE`. `app` is reachable as `w.eval('app')`.
 - `tools/check_globals.js` fails on duplicate top-level names OR duplicate `app` method names across `js/*.js`, and on a missing SW SHELL entry. Prefix new methods; hook into existing methods with a one-line call rather than redefining them.
 - Rebuild content: `python3 content-src/build.py . <slug>` (args: root, slug). Writes `content/<slug>.json` and `content/manifest.json`.

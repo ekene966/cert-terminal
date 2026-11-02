@@ -1,6 +1,6 @@
 {
   "_note": "status: passing = verification steps were run and succeeded; untested = built but not verified on real device/host; todo = not started. Never mark passing without running the verify steps.",
-  "version": "14.34.0",
+  "version": "14.36.0",
   "features": [
     {
       "id": "offline-bank",
@@ -113,8 +113,9 @@
     {
       "id": "capacitor-android",
       "name": "Capacitor Android",
-      "status": "todo",
-      "verify": "Roadmap step 4"
+      "status": "untested",
+      "verify": "node tests/v21a.js; run the \"Android debug APK\" workflow, install the APK on a phone, open it, create a backup (share sheet appears) and confirm the header is not under the status bar",
+      "caveat": "Not compiled locally (no Android SDK in the sandbox); CI is the first real build"
     },
     {
       "id": "native",

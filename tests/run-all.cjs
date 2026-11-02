@@ -6,7 +6,7 @@ const out=fs.mkdtempSync(path.join(os.tmpdir(),'ct-single-'));
 let r=spawnSync('python3',[path.join(root,'tools','single.py'),root,out],{stdio:'inherit'});
 if(r.status!==0){console.error('single-file build failed');process.exit(1)}
 const env={...process.env,CT_SINGLE:out};
-const files=fs.readdirSync(__dirname).filter(f=>/^(r11_|v1\d|content11|soak|ios-sim|pbq-secplus).*\.js$/.test(f)).sort();
+const files=fs.readdirSync(__dirname).filter(f=>/^(r11_|v\d\d|content11|soak|ios-sim|pbq-secplus).*\.js$/.test(f)).sort();
 let bad=0;
 spawnSync('node',[path.join(root,'tools','check_globals.js')],{stdio:'inherit'}).status&&bad++;
 for(const f of files){

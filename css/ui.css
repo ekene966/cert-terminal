@@ -200,3 +200,20 @@ html[data-theme="light"] .btn.amber:hover,html[data-theme="light"] .btn.amber:fo
 html[data-theme="light"] .btn.red:hover,html[data-theme="light"] .btn.red:focus-visible{color:var(--red)}
 html[data-theme="light"] .btn.primary:hover,html[data-theme="light"] .btn.lg.cyan:hover,html[data-theme="light"] .btn.primary:focus-visible,html[data-theme="light"] .btn.lg.cyan:focus-visible{color:#fff}
 .sess-bar{border-bottom:1px solid var(--bd)}
+
+/* ---- native app (Capacitor) safe areas: Android injects --safe-area-inset-*; iOS/web use env() ---- */
+:root{
+  --sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));
+  --sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));
+  --sal:var(--safe-area-inset-left,env(safe-area-inset-left,0px));
+  --sar:var(--safe-area-inset-right,env(safe-area-inset-right,0px));
+}
+body{padding-top:var(--sat);padding-right:var(--sar)}
+@media(min-width:1024px){body{padding-left:calc(var(--side) + var(--sal));padding-top:var(--sat)}header.top{padding-top:calc(22px + var(--sat));padding-left:calc(14px + var(--sal))}}
+@media(min-width:761px) and (max-width:1023px){body{padding-left:var(--sal)}header.top{top:var(--sat)}}
+@media(max-width:760px){
+  body{padding-left:var(--sal);padding-bottom:calc(64px + var(--sab))}
+  nav#nav{padding-bottom:calc(6px + var(--sab));padding-left:calc(4px + var(--sal));padding-right:calc(4px + var(--sar))}
+  .sticky-next{bottom:calc(72px + var(--sab))}.toast{bottom:calc(84px + var(--sab))}
+  .settings .set-save{bottom:calc(76px + var(--sab))}
+}

@@ -90,3 +90,12 @@ The design comes from a sibling branch of the app. I removed its `http://[::1]:*
 
 ## Security and recovery (v14-35)
 See SECURITY.md. Owner tasks before store submission: run `bash tools/pyodide-pins.sh` online and paste the pins into js/07-pyodide.js, add the deployed origin to the proxy `ALLOWED_ORIGINS`, and rotate any key ever pasted into a chat.
+
+## Android app (Capacitor)
+- The Android project lives in `android/` and is never published to Pages (`tools/build-web.js` only copies the web files). App id `app.certterminal.trainer`, web files from `www/`, served inside the app as `https://localhost`.
+- **Get an installable APK without installing Android Studio:** GitHub repo, Actions tab, "Android debug APK", Run workflow. When it finishes, download the artifact `cert-terminal-debug-apk`, unzip it, copy the `.apk` to the phone and open it (allow "install unknown apps" for your file manager or browser once). It is signed with a debug key: fine for testing, not for the Play Store.
+- Local build (needs JDK 21 and the Android SDK): `npm ci && node tools/build-web.js && npx cap sync android && cd android && ./gradlew assembleDebug`.
+- After changing web files, run `node tools/build-web.js && npx cap sync android` so the app bundle picks them up.
+- **Proxy Worker:** add `https://localhost` to `ALLOWED_ORIGINS` (this is the origin of the Android app) next to your GitHub Pages origin.
+- Files the app saves (backups, exports, reports) open the Android share sheet instead of downloading, because the WebView cannot download blobs.
+- Not done yet: release signing and an `.aab` for Google Play (needs a keystore kept outside the repo), push reminders, biometric lock and the native key store (roadmap step 5), iOS.

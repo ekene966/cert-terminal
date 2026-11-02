@@ -56,7 +56,7 @@ Object.assign(app,{
   },
   dsDownloadCorrupt(){
     const raw=this.dsGet(DS_KEY+'.corrupt')||this.dsGet(DS_KEY)||'';
-    try{const b=new Blob([raw],{type:'text/plain'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='cert-terminal-damaged-save.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(e){toast('Could not create the download.','red')}
+    try{this.dlText('cert-terminal-damaged-save.txt',raw,'text/plain')}catch(e){toast('Could not create the download.','red')}
   },
   dsStartFresh(){
     if(!confirm('Start with empty progress? The damaged copy stays on this device until you reset all data.'))return;
