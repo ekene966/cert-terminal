@@ -180,6 +180,12 @@
       "name": "Mobile-friendly tutor interface with accessible composer",
       "status": "passing",
       "verify": "node tests/v19g.js; open Tutor on a phone-sized viewport and confirm the composer, prompt chips, bounded chat and optional status are visible"
+    },
+    {
+      "id": "mobile-results-layout",
+      "name": "Readable mobile exam results and domain breakdown",
+      "status": "passing",
+      "verify": "node tests/v19h.js; open exam results at a phone width and confirm domain scores stack cleanly, bars remain readable, and review misses have comfortable spacing"
     }
   ]
 }
