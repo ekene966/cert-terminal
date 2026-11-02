@@ -148,6 +148,11 @@
 - Added mobile spacing and light-theme contrast for result bars and review-miss details, while keeping desktop tables unchanged.
 - Test: tests/v19h.js; targeted regression passed.
 
+## Mobile session overflow fix (VER v14-27)
+- Fixed the practice session's horizontal overflow on phone-sized screens.
+- Flex inputs now shrink correctly, answer controls stack at narrow widths, and long question text cannot widen the page.
+- Test: tests/v19i.js; targeted regression passed.
+
 ## Deploy prep (VER v14-22)
 - Not published: the session was denied push access to ekene966/cert-terminal, so nothing was pushed and Pages was not enabled. Blocker and options are in DEPLOY.md. Recommendation: keep the source repo private and publish www/ from a second public repo.
 - New tests/e2e-offline.cjs (11 checks, in run-all): www/ served under a /cert-terminal/ subpath, service worker installs, offline reload keeps the same question bank, a daily session starts, no CSP violations, manifest start_url relative. Full suite green.

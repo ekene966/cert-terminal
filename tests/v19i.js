@@ -1,0 +1,11 @@
+const fs=require('fs');
+const root=process.env.CT_SINGLE||__dirname+'/..';
+const css=fs.readFileSync(__dirname+'/../css/app.css','utf8');
+const exam=fs.readFileSync(__dirname+'/../js/10-app.js','utf8');
+let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
+ok(/html,body\{overflow-x:hidden\}/.test(css),'document prevents horizontal page overflow');
+ok(/\.grow\{flex:1 1 0;min-width:0\}/.test(css),'flex inputs can shrink inside phone rows');
+ok(/#step-area \.row:has\(>#ty-in\)/.test(css),'typed answers use a narrow-screen layout');
+ok(/id="ty-in"/.test(exam),'typed-answer renderer remains wired');
+console.log(fails?'FAILS '+fails:'ALL PASS');
+process.exit(fails?1:0);
