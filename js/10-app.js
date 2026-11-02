@@ -24,7 +24,7 @@ const app={
   openSetup(){
     const s=this.state,all=EXAM_TRACKS(),sel=s.myCerts.length?s.myCerts:(s.track&&all.includes(s.track)?[s.track]:[]);
     const dt=this.examDateFor(sel[0]||'Security+')||'2026-12-31';
-    $('welcome-box').innerHTML=`<h2>Set_Up</h2>
+    $('welcome-box').innerHTML=`<h2>Set up</h2>
       <p>Pick the certification(s) you are studying and your exam date. That is all you need. Everything else is optional.</p>
       <div class="row mt" style="gap:6px;flex-wrap:wrap"><span class="tiny dim">Quick picks</span><button class="btn sm" data-click="app.suPreset('Security+')">Security+</button><button class="btn sm" data-click="app.suPreset('CCNA')">CCNA</button><button class="btn sm" data-click="app.suPreset('AWS CCP')">AWS Cloud Practitioner</button><button class="btn sm" data-click="app.suPreset('Security+,CCNA')">Security+ &amp; CCNA</button></div>
       <input id="su-q" class="mt" placeholder="Search certs, e.g. AZ-104, Linux, SAA" data-input="app.suFilter()" aria-label="Search certifications">
@@ -118,24 +118,24 @@ const app={
     const act=Array.from({length:14},(_,i)=>{const d=addDays(today,i-13),n=s.log.filter(l=>l.d===d).length;return`<i class="${n>1?'l2':n?'l1':''}" title="${d}: ${n} session(s)"></i>`}).join('');
     const ach=ACH.map(a=>`<div class="badge ${s.ach[a.id]?'on':''}"><b>${s.ach[a.id]?'🏆 ':'🔒 '}${esc(a.n)}</b>${esc(a.d)}</div>`).join('');
     $('v-dash').innerHTML=`
-    ${this.dashHeroOpen()}<div class="mb"><div class="box cyan">
-        <h2>Today's_Objective</h2>
-        <div class="row"><span class="tag c">${esc(cert)}</span>${unit.focus?'<span class="tag a">weak-spot focus</span>':''}${bonus?'<span class="tag p">bonus · ½ XP</span>':''}</div>
-        <div class="b mt" style="font-size:17px">${esc(unit.sub)}</div><div class="small dim mb">${esc(unit.domainTitle)}</div>
-        ${s.cached?`<button class="btn lg block cyan" data-click="app.resume()">▶ Resume session (${s.cached.step+1}/${s.cached.steps.length}) · ${esc(s.cached.label)}</button><div class="right tiny mt"><a href="#" class="dim" data-click="event.preventDefault();app.discard()">discard saved session</a></div>`:`<button class="btn lg block cyan" data-click="app.startDaily()">${bonus?'Bonus session (½ XP)':"Start today's session"}</button>`}
-        ${this.quickBtn()}
-        <div class="mt row"><span class="small">Track</span>${trackSelect}</div>
-      </div></div>
     ${this.backupNote()}
-    ${this.dashPractice()}
-    ${this.iosPanel()}
-    <div class="grid g4 mb">
-      <div class="box"><div class="tiny dim upper">Streak</div><div class="big a">${s.streak} 🔥</div><div class="tiny dim">best ${s.bestStreak} · ❄ ${s.freezes} freeze${s.freezes===1?'':'s'}</div></div>
-      <div class="box"><div class="tiny dim upper">XP · ${esc(rk.name)}</div><div class="big g">${s.xp}</div><div class="bar mt"><i style="width:${rk.pct}%"></i></div><div class="tiny dim">${rk.next?`${rk.next.t-s.xp} XP to ${esc(rk.next.n)}`:'Max rank'}</div></div>
-      <div class="box cyan"><div class="tiny dim upper">Est. ${exam?'exam readiness':'mastery'}</div><div class="big c">${rd}%</div><div class="tiny dim">${wk?`weakest: ${esc(wk.domain)} (${Math.round(wk.p*100)}%)`:(exam?'weighted by exam domains':'accuracy across domains')}</div>${cd?`<div class="tiny a">${cd}</div>`:''}</div>
-      <div class="box dim"><div class="tiny dim upper">Review queue</div><div class="big ${due?'a':'dim'}">${due} due</div><div class="tiny dim">${queued} item${queued===1?'':'s'} tracked</div></div>
+    <section class="today mb">
+      <div class="eyebrow">Today</div>
+      <div class="row mt" style="margin-top:8px"><span class="tag c">${esc(cert)}</span>${unit.focus?'<span class="tag a">weak-spot focus</span>':''}${bonus?'<span class="tag p">bonus · ½ XP</span>':''}</div>
+      <div class="t-title">${esc(unit.sub)}</div><div class="t-sub">${esc(unit.domainTitle)}</div>
+      <div class="t-actions">
+        ${s.cached?`<button class="btn lg block cyan" data-click="app.resume()">▶ Resume session (${s.cached.step+1}/${s.cached.steps.length}) · ${esc(s.cached.label)}</button>`:`<button class="btn lg block cyan" data-click="app.startDaily()">${bonus?'Bonus session (½ XP)':"Start today's session"}</button>`}
+        ${this.quickBtn().replace(' mt"','"')}
+      </div>
+      <div class="t-more"><span>Track</span>${trackSelect}${s.cached?'<a href="#" class="dim" data-click="event.preventDefault();app.discard()">discard saved session</a>':''}</div>
+    </section>
+    <div class="stats mb">
+      <div class="stat"><div class="k">Streak</div><div class="v a">${s.streak} 🔥</div><div class="s">best ${s.bestStreak} · ❄ ${s.freezes} freeze${s.freezes===1?'':'s'}</div></div>
+      <div class="stat"><div class="k">XP · ${esc(rk.name)}</div><div class="v g">${s.xp}</div><div class="bar mt" style="margin-top:8px"><i style="width:${rk.pct}%"></i></div><div class="s">${rk.next?`${rk.next.t-s.xp} XP to ${esc(rk.next.n)}`:'Max rank'}</div></div>
+      <div class="stat"><div class="k">${exam?'Exam readiness':'Mastery'}</div><div class="v c">${rd}%</div><div class="s">${wk?`weakest: ${esc(wk.domain)} (${Math.round(wk.p*100)}%)`:(exam?'weighted by exam domains':'accuracy across domains')}</div>${cd?`<div class="s a">${cd}</div>`:''}</div>
+      <div class="stat"><div class="k">Review queue</div><div class="v ${due?'a':'dim'}">${due} due</div><div class="s">${queued} item${queued===1?'':'s'} tracked</div></div>
     </div>
-    
+    ${this.dashHeroOpen()}
     <section class="dash-practice mb">
       <div class="section-heading"><div><div class="eyebrow">Choose one next step</div><h2>Practice</h2></div><span class="tiny dim">You can find every mode below</span></div>
       <div class="practice-choices">
@@ -159,12 +159,16 @@ const app={
         <div class="mt"><div class="eyebrow">Drill arcade</div><div class="grid g4">${arcade}</div><div class="tiny dim mt">Arcade drills do not change mastery stats.</div></div>
       </div></details>
     </section>
-    <div class="box mb"><h2>Skill_Mastery_Breakdown</h2><div class="grid g6">${heat}</div></div>
-    <div class="grid g2 mb">
-      <div class="box"><h2>Syllabus_Progress</h2>${prog}</div>
-      <div class="box"><h2>Last_14_Days</h2><div class="act">${act}</div><div class="tiny dim mt">Dark = rest day · green = sessions completed</div></div>
-    </div>
-    <details><summary class="b">Achievements</summary><div class="mt"><div class="box"><h2>Achievements</h2><div class="grid g4" style="gap:10px">${ach}</div></div></div></details>`;
+    ${this.iosPanel()}
+    <details class="more-sec mb"><summary>Progress &amp; more</summary><div class="inner">
+      ${this.dashPractice()}
+      <div class="box"><h2>Skill mastery</h2><div class="grid g6">${heat}</div></div>
+      <div class="grid g2">
+        <div class="box"><h2>Syllabus progress</h2>${prog}</div>
+        <div class="box"><h2>Last 14 days</h2><div class="act">${act}</div><div class="tiny dim mt">Dark = rest day · green = sessions completed</div></div>
+      </div>
+      <div class="box"><h2>Achievements</h2><div class="grid g4" style="gap:10px">${ach}</div></div>
+    </div></details>`;
   },
   setTrack(v){this.state.track=v;this.save();this.renderDash();this.ensureContent()},
   discard(){if(confirm('Discard the saved session?')){this.state.cached=null;this.save();this.renderDash()}},

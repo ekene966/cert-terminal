@@ -12,7 +12,7 @@ setTimeout(async()=>{const w=dom.window,d=w.document,a=w.eval('app'),s=a.state;
  ok(d.getElementById('welcome').classList.contains('h')&&s.seenWelcome&&s.myCerts.join()==='Linux+,CISSP'&&s.track==='Linux+'&&s.examDates.CISSP==='2026-12-15','setup saved: '+s.myCerts+' track '+s.track);
  const dash=d.getElementById('v-dash');
  ok(dash.querySelectorAll('details').length===2,'two collapsed sections');
- const first=dash.innerHTML.search(/Today's_Objective/),more=dash.innerHTML.search(/Explore other practice modes/),choices=dash.innerHTML.search(/Choose one next step/);
+ const first=dash.innerHTML.search(/class="today/),more=dash.innerHTML.search(/Explore other practice modes/),choices=dash.innerHTML.search(/Choose one next step/);
  ok(first>=0&&first<choices&&choices<more,'order: Today first, recommended choices next, extras inside progressive disclosure');
  ok(/5-minute session/.test(dash.textContent)&&/Targeted practice/.test(dash.textContent),'quick session + targeted practice shown');
  const opts=[...dash.querySelectorAll('select option')].map(o=>o.textContent);ok(opts[0]&&/Linux/.test(opts[0])&&/CISSP/.test(opts[1]),'track list leads with my certs');

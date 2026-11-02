@@ -48,7 +48,7 @@ setTimeout(async()=>{try{
  h=d.getElementById('v-results').innerHTML;
  ok(S.active===false&&!d.getElementById('v-results').classList.contains('h'),'results shown');
  ok(h.includes('70%')&&h.includes('14/20')&&h.includes('Borderline'),'score 14/20=70% -> Borderline band');
- ok(h.includes('By_Domain')&&h.includes('Review_Misses (6)')&&h.includes('Your answer: (unanswered)')&&h.includes('Learn more'),'domain table + review with learn links');
+ ok(h.includes('By domain')&&h.includes('Review misses (6)')&&h.includes('Your answer: (unanswered)')&&h.includes('Learn more'),'domain table + review with learn links');
  ok(Object.keys(app.state.sr).length>sr0&&Object.keys(app.state.sr).length-sr0<=6,'misses queued in SR ('+(Object.keys(app.state.sr).length-sr0)+')');
  ok(app.state.xp-xp0===28&&app.state.exams.length===2&&app.state.exams[1].pct===70,'XP=2/correct (28) and history recorded');
  ok(JSON.stringify(app.state.domains)!==doms0,'domain mastery updated');

@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#050505">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/ui.css">
 </head>
 <body>
 <div class="crt"></div><canvas id="confetti"></canvas><div id="toast" class="toast h" role="status" aria-live="polite"></div>
@@ -16,13 +17,13 @@
 
 <div class="wrap">
 <header class="top">
-  <div><h1>CERT//TERMINAL<span class="cur"></span></h1><div class="tiny c">certs · cloud · automation · languages</div></div>
+  <div><h1>CERT//TERMINAL<span class="cur"></span></h1></div>
   <nav id="nav">
-    <button data-v="dash" data-click="app.showView('dash')">DASH</button>
-    <button data-v="cov" data-click="app.showView('cov')">COVERAGE</button>
-    <button data-v="library" data-click="app.showView('library')">LIBRARY</button>
-    <button data-v="tutor" data-click="app.showView('tutor')">TUTOR</button>
-    <button data-v="settings" data-click="app.showView('settings')">SETTINGS</button>
+    <button data-v="dash" data-click="app.showView('dash')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></button>
+    <button data-v="cov" data-click="app.showView('cov')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M22 20H2"/></svg><span>Progress</span></button>
+    <button data-v="library" data-click="app.showView('library')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/></svg><span>Library</span></button>
+    <button data-v="tutor" data-click="app.showView('tutor')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.3A8 8 0 1121 12z"/></svg><span>Tutor</span></button>
+    <button data-v="settings" data-click="app.showView('settings')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button>
   </nav>
   <div class="chips"><span class="a" title="Streak">🔥 <b id="h-streak">0</b></span><span class="g"><b id="h-xp">0</b> XP</span><span class="c">[ <span id="h-rank">INIT</span> ]</span></div>
 </header>
@@ -34,7 +35,7 @@
 
   <section id="v-library" class="h">
     <div class="box mb">
-      <h2>Study_Library</h2>
+      <h2>Study library</h2>
       <input id="lib-q" placeholder="Search ports, commands, attacks, acronyms…" data-input="app.libFilter()" aria-label="Search library">
       <div class="row mt"><button class="btn cyan sm" data-click="app.genLesson()" id="lesson-btn">AI DEEP-DIVE: TODAY'S TOPIC</button><span class="tiny dim">Needs an AI provider key · cached after generation</span></div>
       <div id="lesson" class="mt"></div>
@@ -58,10 +59,26 @@
     </div>
   </section>
 
-  <section id="v-settings" class="h box">
-    <h2>Configuration</h2>
-    <div class="grid g2">
-      <div>
+  <section id="v-settings" class="h settings">
+    <div class="set-card box"><h2>Study</h2>
+        <label for="cfg-diff">Difficulty</label>
+        <select id="cfg-diff"><option value="Normal">Normal</option><option value="Hard">Hard (tougher AI questions, −10 XP per wrong answer, hints cost double)</option></select>
+        <div class="mt"><label style="color:var(--text)"><input type="checkbox" id="cfg-adapt"> Adaptive: every 3rd session targets my weakest domain</label></div>
+        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-sound"> Sound effects</label></div>
+        <div class="mt tiny dim upper">Study aids (practice only; never in exam mode)</div>
+        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-ramp"> Learning ramp: hints and build-up questions for items I keep missing</label></div>
+        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-conf"> Ask how sure I am before each answer</label></div>
+        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-mlog"> Ask why I missed a question</label></div>
+        <label for="cfg-secver" class="mt">Security+ exam version</label><select id="cfg-secver" data-change="app.setSecVer(this.value)"><option value="V8">V8 (SY0-801, expected launch on or around 17 Nov 2026)</option><option value="V7">V7 (SY0-701, retires 11 Jun 2027)</option></select><p class="tiny dim">Sets the exam domain weights and the version named in AI prompts. AI questions already cached were written for whichever version was active at the time.</p>
+        <label for="cfg-exam" class="mt">Exam / target date (optional, shows a countdown)</label><input type="date" id="cfg-exam">
+    </div>
+    <div class="set-card box"><h2>Appearance</h2>
+        <div class="mt tiny dim upper">Display (applies at once)</div>
+        <div class="row mt"><label class="small">Text size <select id="cfg-fs" style="width:auto" data-change="app.setUi()"><option value="s">Small</option><option value="m">Normal</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
+        <label class="small">Theme <select id="cfg-theme" style="width:auto" data-change="app.setUi()"><option value="dark">Dark</option><option value="light">Light</option><option value="contrast">High contrast</option></select></label>
+        <label class="small">Effects <select id="cfg-fx" style="width:auto" data-change="app.setUi()"><option value="on">Animations on</option><option value="off">Off (calmer)</option></select></label></div>
+    </div>
+    <div class="set-card box"><h2>AI tutor (optional)</h2>
         <label for="cfg-prov">AI provider <span class="dim">(optional: the built-in questions work without it)</span></label>
         <select id="cfg-prov" data-change="app.provChange()"></select>
         <div id="cfg-base-wrap" class="h"><label for="cfg-base" class="mt">Base URL</label><input id="cfg-base" placeholder="https://…" autocomplete="off" spellcheck="false"></div>
@@ -73,23 +90,9 @@
         <p class="tiny dim" id="cfg-prov-note"></p>
         <div class="row mt"><button class="btn" data-click="app.saveSettings()">Save</button><button class="btn cyan" data-click="app.testKey()">Test connection</button><button class="btn amber" data-click="app.clearKey()">Clear key</button></div>
         <div id="cfg-test" class="tiny mt"></div>
-      </div>
-      <div>
-        <label for="cfg-diff">Difficulty</label>
-        <select id="cfg-diff"><option value="Normal">Normal</option><option value="Hard">Hard (tougher AI questions, −10 XP per wrong answer, hints cost double)</option></select>
-        <div class="mt"><label style="color:var(--text)"><input type="checkbox" id="cfg-adapt"> Adaptive: every 3rd session targets my weakest domain</label></div>
-        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-sound"> Sound effects</label></div>
-        <div class="mt tiny dim upper">Study aids (practice only; never in exam mode)</div>
-        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-ramp"> Learning ramp: hints and build-up questions for items I keep missing</label></div>
-        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-conf"> Ask how sure I am before each answer</label></div>
-        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-mlog"> Ask why I missed a question</label></div>
-        <div class="mt tiny dim upper">Display (applies at once)</div>
-        <div class="row mt"><label class="small">Text size <select id="cfg-fs" style="width:auto" data-change="app.setUi()"><option value="s">Small</option><option value="m">Normal</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
-        <label class="small">Theme <select id="cfg-theme" style="width:auto" data-change="app.setUi()"><option value="dark">Dark terminal</option><option value="light">Light</option><option value="contrast">High contrast</option></select></label>
-        <label class="small">Effects <select id="cfg-fx" style="width:auto" data-change="app.setUi()"><option value="on">Scanlines and animation</option><option value="off">Off (calmer)</option></select></label></div>
         <div><label style="color:var(--text)"><input type="checkbox" id="cfg-verify"> Fact-check AI questions before a session (one extra API call; replaces questions the checker rejects)</label></div>
-        <label for="cfg-secver" class="mt">Security+ exam version</label><select id="cfg-secver" data-change="app.setSecVer(this.value)"><option value="V8">V8 (SY0-801, expected launch on or around 17 Nov 2026)</option><option value="V7">V7 (SY0-701, retires 11 Jun 2027)</option></select><p class="tiny dim">Sets the exam domain weights and the version named in AI prompts. AI questions already cached were written for whichever version was active at the time.</p>
-        <label for="cfg-exam" class="mt">Exam / target date (optional, shows a countdown)</label><input type="date" id="cfg-exam">
+    </div>
+    <div class="set-card box"><h2>Content</h2>
         <label class="mt">Flagged content (questions you reported are hidden from future sessions)</label>
         <div id="flag-list" class="box" style="padding:8px 12px"></div>
         <div class="row mt"><button class="btn cyan sm" data-click="app.copyFlagReport()">Copy report for review</button> <button class="btn sm" data-click="app.downloadFlagReport()">Download report file</button></div>
@@ -97,13 +100,11 @@
         <div id="pack-list" class="small"></div>
         <div class="row mt"><button class="btn cyan sm" data-click="$('pack-imp').click()">Import pack (.json / .csv)</button><input type="file" id="pack-imp" class="h" accept=".json,.csv,text/csv,application/json" data-change="app.importPack(event)"><button class="btn sm" data-click="app.downloadExamplePack()">Example pack</button><button class="btn sm" data-click="app.exportCachePack()">Export my AI cache</button></div>
         <p class="tiny dim">Packs add multiple-choice and performance questions to daily sessions, drills and exams, offline. Imported questions are only as good as their author: use ⚑ Report on anything wrong.</p>
+    </div>
+    <div class="set-card box"><h2>Your data and backup</h2>
         <label class="mt">Progress data (API key is never exported)</label>
         <div class="row"><button class="btn cyan sm" data-click="app.exportData()">Export JSON</button><button class="btn cyan sm" data-click="$('imp').click()">Import JSON</button><input type="file" id="imp" class="h" accept=".json" data-change="app.importData(event)"><button class="btn red sm" data-click="app.resetData()">Factory reset</button></div>
-      </div>
-    </div>
-    <div class="grid g2 mt">
-      <div>
-        <h2>Backup_&amp;_Sync</h2>
+<div class="mt"></div>
         <label for="sync-pass">Passphrase (encrypts backups and cloud sync)</label>
         <input type="password" id="sync-pass" autocomplete="new-password" placeholder="something long you will remember">
         <div><label style="color:var(--text)"><input type="checkbox" id="sync-remember" data-change="app.rememberPass()"> Remember until I close this tab (never saved to disk)</label></div>
@@ -113,18 +114,17 @@
         <div class="row"><button class="btn sm" data-click="app.linkBackupFile()">Choose backup file…</button><button class="btn sm h" id="bk-resume" data-click="app.resumeBackup()">Resume</button><button class="btn sm red h" id="bk-unlink" data-click="app.unlinkBackupFile()">Stop</button></div>
         <p class="tiny dim" id="bk-file-status"></p>
         <p class="tiny dim">Tip: choose a file inside Google Drive, OneDrive or Dropbox and your other devices get it too.</p>
-      </div>
-      <div>
-        <h2>Cloud_Sync</h2>
+    </div>
+    <div class="set-card box"><h2>Cloud sync</h2>
         <p class="tiny dim">Uses your own proxy Worker (see proxy/README.md) and the "My own proxy" settings above. Your data is encrypted here before upload, so the server only stores ciphertext.</p>
         <div class="row"><button class="btn cyan sm" data-click="app.syncNow()">Sync now</button></div>
         <div><label style="color:var(--text)"><input type="checkbox" id="sync-auto" data-change="app.setAutoSync()"> Sync when the app opens and after each session</label></div>
         <p class="tiny dim" id="bk-sync-status"></p>
-        <h2 class="mt">Offline_&amp;_Install</h2>
+<h2 class="mt">Offline &amp; install</h2>
         <div id="off-status"></div>
         <div class="row mt"><button class="btn cyan sm h" id="btn-install" data-click="app.installApp()">Install app</button><button class="btn cyan sm" id="btn-py" data-click="app.downloadPython()">Download Python for offline use</button><button class="btn sm" data-click="app.persistStorage()">Keep my data</button></div>
-      </div>
     </div>
+    <div class="set-save"><button class="btn lg cyan" data-click="app.saveSettings()">Save settings</button></div>
   </section>
 
   <section id="v-session" class="h">
@@ -136,7 +136,7 @@
 
   <section id="v-results" class="h"></section>
 </main>
-<footer>CERT//TERMINAL v13 · <span id="sys-date"></span></footer>
+<footer>CERT//TERMINAL v14 · <span id="sys-date"></span></footer>
 </div>
 
 <script src="js/01-util.js"></script>

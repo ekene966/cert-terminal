@@ -34,7 +34,7 @@ Object.assign(app,{
     let act;
     if(g.verdict==='READY')act=['Open the Last-48-hours pack',`app.cramOpen('${esc(f.id)}')`,'Evidence looks consistent. Review, rest, then sit the exam.'];
     else if(fail===2)act=['Drill my weakest objectives',`app.startWeak('${esc(f.id)}')`,'A domain is under 70% in your mocks.'];
-    else if(fail===3)act=['Add my official sample score',"app.showView('cov')",'Take the vendor\'s free sample test, then enter your score on Coverage.'];
+    else if(fail===3)act=['Add my official sample score',"app.showView('cov')",'Take the vendor\'s free sample test, then enter your score on the Progress tab.'];
     else if(fail===5)act=[miss?`Retry my misses (${miss})`:'Drill my weakest objectives',miss?`app.startMisses('${esc(f.id)}')`:`app.startWeak('${esc(f.id)}')`,'Your "Sure" answers are not holding up.'];
     else act=['Take a full-length mock',"app.examSetup()",'Real question count, timer on. This is what the gate measures.'];
     return`<div class="mb"><div class="box ${col==='ok'?'':col==='bad'?'amber':'cyan'}"><div class="herogate"><b>${esc(cert)}</b><span class="tag ${g.verdict==='READY'?'g':g.verdict==='ALMOST'?'a':'r'}">${g.verdict}</span><span class="tiny dim">${esc(days)}</span></div>

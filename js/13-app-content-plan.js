@@ -142,14 +142,14 @@ Object.assign(app,{
     const files=(this.content&&this.content.files||[]).filter(f=>f.nq&&(this.state.track==='Mixed'?['Security+','CCNA'].includes(f.cert):this.state.track===f.cert));
     if(!files.length)return'';
     const rows=files.map(f=>{const miss=this.missedIds(f.id).length;return`<div class="row" style="gap:8px;margin:4px 0"><span class="tag c">${esc(f.cert)}</span><span class="tiny dim">${esc(this.dashPlan(f))}</span><button class="btn cyan" data-click="app.startWeak('${esc(f.id)}')">Drill weakest objectives</button><button class="btn amber" data-click="app.startMisses('${esc(f.id)}')" ${miss?'':'disabled'}>Retry misses (${miss})</button></div>`}).join('');
-    return`<div class="box mb"><div class="tiny dim upper">Targeted practice</div>${rows}<div class="tiny dim mt">Plan and per-objective detail are on the COVERAGE tab.</div></div>`;
+    return`<div class="box mb"><div class="tiny dim upper">Targeted practice</div>${rows}<div class="tiny dim mt">Plan and per-objective detail are on the Progress tab.</div></div>`;
   },
   covNotebook(){
     const qs=this.state.qs||{},miss=this.missedIds().sort((a,b)=>String(qs[bankId(b.q)].t).localeCompare(String(qs[bankId(a.q)].t)));
-    if(!miss.length)return`<div class="box mb"><h2>Mistakes_Notebook</h2><p class="small dim">Nothing here yet. Questions you miss will be listed with the answer and why, until you get them right.</p></div>`;
+    if(!miss.length)return`<div class="box mb"><h2>Mistakes notebook</h2><p class="small dim">Nothing here yet. Questions you miss will be listed with the answer and why, until you get them right.</p></div>`;
     const L='ABCD';
     const items=miss.slice(0,40).map(m=>`<details class="mt"><summary class="small"><span class="tiny dim">${esc(m.ob||m.d)}</span> ${esc(m.q)}</summary><div class="small mt"><b class="g">${L[m.a]}. ${esc(m.o[m.a])}</b><div class="dim">${esc(m.why)}</div>${m.rf?`<div class="tiny"><a href="${esc(m.rf)}" target="_blank" rel="noopener noreferrer">official reference</a></div>`:''}</div></details>`).join('');
-    return`<div class="box mb"><div class="row" style="justify-content:space-between;gap:8px"><h2>Mistakes_Notebook <span class="tiny dim">(${miss.length})</span></h2><button class="btn" data-click="app.exportAnki()">Export for Anki</button></div>${items}${miss.length>40?`<div class="tiny dim mt">Showing the 40 most recent.</div>`:''}</div>`;
+    return`<div class="box mb"><div class="row" style="justify-content:space-between;gap:8px"><h2>Mistakes notebook <span class="tiny dim">(${miss.length})</span></h2><button class="btn" data-click="app.exportAnki()">Export for Anki</button></div>${items}${miss.length>40?`<div class="tiny dim mt">Showing the 40 most recent.</div>`:''}</div>`;
   },
   exportAnki(){
     const miss=this.missedIds();if(!miss.length){toast('No missed questions to export.','amber');return}
@@ -203,7 +203,7 @@ Object.assign(app,{
   },
   renderCov(){
     const el=$('v-cov');if(!el)return;const s=this.state,C=this.content||{files:[],msg:'',errs:[]},qs=s.qs||{};
-    let h=`<div class="box mb"><h2>Coverage_Map</h2><p class="small dim">For each official exam objective: how many questions the app has, how many you have seen, and your accuracy on them. Questions are AI-written and checked by AI; they are not expert-reviewed. Use ⚑ Report on anything wrong.</p></div>`;
+    let h=`<div class="box mb"><h2>Exam coverage</h2><p class="small dim">For each official exam objective: how many questions the app has, how many you have seen, and your accuracy on them. Questions are AI-written and checked by AI; they are not expert-reviewed. Use ⚑ Report on anything wrong.</p></div>`;
     if(C.msg)h+=`<div class="box amber mb small">${esc(C.msg)}</div>`;
     if(!C.files.length&&!C.msg)h+=`<div class="box amber mb small">No question files loaded yet.</div>`;
     for(const f of C.files){

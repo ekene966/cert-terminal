@@ -5,9 +5,9 @@ const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'h
 let f=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)f++};
 setTimeout(()=>{const w=dom.window,a=w.eval('app'),s=a.state;s.track='CCNA';a.showView('dash');
  let t=w.document.getElementById('v-dash').textContent;ok(/Targeted practice/.test(t)&&/Retry misses \(0\)/.test(t),'dashboard shows targeted practice');
- a.showView('cov');ok(/Mistakes_Notebook/.test(w.document.getElementById('v-cov').textContent),'empty notebook');
+ a.showView('cov');ok(/Mistakes notebook/.test(w.document.getElementById('v-cov').textContent),'empty notebook');
  a.startWeak('ccna');for(let i=0;i<10;i++){a.answerMCQ((a.cur().correctIndex+1)%4);if(i<9)a.advance()}a.advance();
- a.showView('cov');t=w.document.getElementById('v-cov').textContent;ok(/Mistakes_Notebook \(10\)/.test(t),'notebook lists 10 misses');
+ a.showView('cov');t=w.document.getElementById('v-cov').textContent;ok(/Mistakes notebook \(10\)/.test(t),'notebook lists 10 misses');
  let dl=null;const oc=w.HTMLAnchorElement.prototype.click;w.HTMLAnchorElement.prototype.click=function(){dl=this.download};
  a.exportAnki();ok(/\.tsv$/.test(dl||''),'export triggers a .tsv download ('+dl+')');
  a.showView('dash');ok(/Retry misses \(10\)/.test(w.document.getElementById('v-dash').textContent),'dashboard shows 10 misses');

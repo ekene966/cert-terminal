@@ -191,3 +191,12 @@
 - Security+ +52 (c17_scen_more.py: Threats, Architecture, Concepts, Governance) to 1,888. CCNA +41 (c11_scenarios2.py, includes subnetting, show-output and applied items; some are short applied facts rather than full scenarios) to 2,062. Old questions all kept.
 - Dropped a CCNA NIC-teaming item as off-syllabus and replaced an invented ACL term. Same caveats: AI-written, not expert-reviewed.
 - Scenario share still below the 30% goal; more batches are needed for every cert. Linux+, AWS CCP and CISSP got one small batch each in v14-31 and none here.
+
+## UI redesign (VER v14-33)
+- Why: owner found the UI cluttered and hard to navigate. Screenshots showed ten equal neon-bordered boxes on the Dash and a single mega-form in Settings.
+- New css/ui.css (index.html + sw.js SHELL), loaded after app.css, overrides presentation only: neutral dark surface (light theme kept), one accent colour, soft cards, system sans-serif UI font (monospace kept for code, IOS terminal and big numbers), no scanlines, filled primary button, plain headings.
+- Navigation: left sidebar with icons at 1024px+, pill tabs at tablet widths, icon tab bar at the bottom on phones. Labels: Home, Progress (was Coverage), Library, Tutor, Settings. data-v ids unchanged.
+- Dash (js/10-app.js renderDash): one Today card with a single big Start button, a 4-tile stat strip, readiness card, three practice choices, IOS labs, then one collapsed "Progress & more" (targeted practice, skill mastery, syllabus, 14-day activity, achievements). Same data, less on screen.
+- Settings (index.html): one card per topic (Study, Appearance, AI tutor, Content, Your data and backup, Cloud sync) plus a sticky Save. All element ids unchanged. Library: Learning Resources table collapsed by default.
+- Headings with terminal underscores renamed (Coverage_Map -> Exam coverage etc.). Tests updated for the new wording, same intent: v12e (Today card found by class, not the old heading), v12b and r11_r101_r10_exam7 (heading names), r11_prov101 (footer version string v14).
+- Verified in Chromium at 390, 820 and 1280px, dark and light. Not yet seen on a real phone. Not redesigned: the quiz/exam/PBQ/IOS session screens and the Coverage page internals inherit the new look but were not restructured.
