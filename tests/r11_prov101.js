@@ -42,6 +42,6 @@ setTimeout(async()=>{try{const app=w.eval('app'),d=w.document,s=app.state,PROV=w
  handler=c=>R({data:[]});set('openai','k','m');d.getElementById('cfg-key').value='k';await app.loadModels();ok(/no models/.test(msg.textContent),'empty list reported');
  // switching provider drops the loaded list for the new provider
  set('mistral','k','mistral-small-latest');ok([...d.querySelectorAll('#models option')].map(o=>o.value).includes('mistral-large-latest'),'other providers keep their built-in suggestions');
- ok(d.body.innerHTML.includes('LOAD MODELS')&&d.querySelector('footer').textContent.includes('v13'),'button present and version shows v12');
+ ok(d.body.innerHTML.includes('LOAD MODELS')&&d.querySelector('footer').textContent.includes('v14'),'button present and version shows v12');
  console.log(fails?'PROV101 FAILS '+fails:'PROV101 OK');
 }catch(x){console.log('FAIL exception',x.stack)}process.exit(0)},500);

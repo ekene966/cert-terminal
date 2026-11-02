@@ -11,14 +11,14 @@ Object.assign(app,{
     $('sess-loading').classList.add('h');$('sess-body').classList.remove('h');
     $('sess-progress').textContent='[ EXAM ]';$('sess-label').textContent='Setup';$('sess-xp').textContent='';
     const last=(s.exams||[]).slice(-3).reverse().map(e=>`<div class="tiny dim">${esc(e.d)} · ${esc(TRACK_META[e.track]?TRACK_META[e.track].label:e.track)} · ${e.n} questions · <b class="${e.pct>=85?'g':e.pct>=70?'a':'r'}">${e.pct}%</b></div>`).join('');
-    $('step-area').innerHTML=`<div style="max-width:620px;margin:0 auto"><div class="box mb"><h2>Exam_Simulator</h2>
+    $('step-area').innerHTML=`<div style="max-width:620px;margin:0 auto"><div class="box mb"><h2>Exam simulator</h2>
       <p class="small">Timed, no feedback until you finish. Move freely between questions, mark items for review, then submit for a score by domain.</p>
       <label for="ex-track">Exam</label><select id="ex-track" data-change="app.examInfo()">${tracks.map(k=>`<option value="${esc(k)}" ${k===cur?'selected':''}>${esc(TRACK_META[k].full)}</option>`).join('')}</select>
       <label for="ex-n" class="mt">Length</label><select id="ex-n" data-change="app.examInfo()"><option value="0">Real format · length and time limit of the actual exam</option><option value="20">Quick · 20 questions</option><option value="40">Half · 40 questions</option><option value="65">AWS-length · 65 questions</option><option value="90">Full · 90 questions</option></select>
       <div class="mt"><label style="color:var(--text)"><input type="checkbox" id="ex-timed" checked> Timed</label></div>
       <p id="ex-info" class="small mt"></p>
       <div class="row mt"><button class="btn lg" data-click="app.startExam()">Start exam</button><button class="btn" data-click="app.showView('dash')">Back</button></div></div>
-      ${last?`<div class="box"><h2>Recent_Attempts</h2>${last}</div>`:''}</div>`;
+      ${last?`<div class="box"><h2>Recent attempts</h2>${last}</div>`:''}</div>`;
     this.examInfo();
   },
   examInfo(){
@@ -161,8 +161,8 @@ Do not copy real exam questions; write original ones.`,temperature:.85,timeoutMs
     $('v-results').innerHTML=`<div style="max-width:760px;margin:0 auto"><h1 class="center mb" style="font-size:26px">Exam_Complete</h1>
       <div class="grid g4 mb"><div class="box center"><div class="tiny dim">Score</div><div class="big ${band[0]}">${pct}%</div></div><div class="box center"><div class="tiny dim">Correct</div><div class="big c">${f1(correct)}/${n}</div></div><div class="box center"><div class="tiny dim">Time</div><div class="big">${Math.floor(secs/60)}m</div></div><div class="box center"><div class="tiny dim">XP</div><div class="big g">+${xp}</div></div></div>
       <div class="box mb"><p class="${band[0]}"><b>${band[1]}</b></p><p class="tiny dim">This band is a rule of thumb, not a prediction. Real exams use scaled scoring, and these questions are practice questions, not official ones.</p>${prev.length?`<p class="tiny dim">Previous attempts: ${prev.map(x=>x.pct+'%').join(' · ')}</p>`:''}</div>
-      <div class="box mb"><h2>By_Domain</h2><div class="tbl-wrap"><table class="domain-table"><tbody>${table}</tbody></table></div>${weak.length?`<p class="small a">Focus next: ${weak.map(r=>esc(r.d.title)).join(', ')}.</p>`:''}</div>
-      <div class="box mb"><h2>Review_Misses (${wrong.length})</h2><div class="review-list">${wrong.length?review+'<p class="tiny dim mt">Missed multiple-choice questions were added to your spaced-repetition queue.</p>':'<p class="g">Perfect score.</p>'}</div></div>
+      <div class="box mb"><h2>By domain</h2><div class="tbl-wrap"><table class="domain-table"><tbody>${table}</tbody></table></div>${weak.length?`<p class="small a">Focus next: ${weak.map(r=>esc(r.d.title)).join(', ')}.</p>`:''}</div>
+      <div class="box mb"><h2>Review misses (${wrong.length})</h2><div class="review-list">${wrong.length?review+'<p class="tiny dim mt">Missed multiple-choice questions were added to your spaced-repetition queue.</p>':'<p class="g">Perfect score.</p>'}</div></div>
       <div class="row center" style="justify-content:center"><button class="btn lg" data-click="app.examSetup()">New exam</button><button class="btn lg" data-click="app.showView('dash')">Return to base</button></div></div>`;
     this.showView('results');
     if(pct>=85){confetti();sfx.done()}else sfx.ok();

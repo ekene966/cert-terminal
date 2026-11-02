@@ -3,7 +3,7 @@
    state.clog = [{id,k,ok,cp,t}] (additive, capped 600). k: sure | think | guess.
    A correct "guess" is a lucky guess: it is not treated as mastered (qs[id].l = 0, streak reset).
    A wrong "sure" is a confident error: flagged, returns in "Retry my misses".
-   Never active in exam mode, timed drills, incidents or drills. Calibration summary shows on Coverage. */
+   Never active in exam mode, timed drills, incidents or drills. Calibration summary shows on Progress. */
 Object.assign(app,{
   CONF_LEVELS:{sure:'Sure',think:'Think so',guess:'Guess'},
   confOn(st){const S=this.session;return this.state.conf!==false&&!!S&&S.active&&S.mode!=='exam'&&st&&st.type==='mcq'&&!st.drill&&!st.incident&&!st.timeLimit},

@@ -122,7 +122,7 @@ Return JSON: results = one entry per item with index (the # number), verdict, is
     const nextAction=mode==='daily'&&missed?'Review the missed items below, then return tomorrow for the next spaced session.':wk?`Next best move: drill ${esc(wk.domain)} before starting another full session.`:`Next best move: ${esc(nx.sub)}.`;
     $('v-results').innerHTML=`<div class="center"><h1 style="font-size:28px" class="mb">${mode==='boss'?(won?'⚔ Boss defeated':'Boss survived you'):'Session_Terminated'}</h1>
       <div class="grid g4" style="max-width:720px;margin:0 auto 18px"><div class="box"><div class="tiny dim">Score</div><div class="big c">${pct}%</div></div><div class="box"><div class="tiny dim">XP earned</div><div class="big g">+${xp}</div></div><div class="box"><div class="tiny dim">Streak</div><div class="big a">${s.streak} 🔥</div></div><div class="box"><div class="tiny dim">Rank</div><div class="b p" style="font-size:16px;margin-top:8px">${esc(newRank)}</div>${newRank!==oldRank?'<div class="tiny a">RANK UP!</div>':''}</div></div></div>
-      <div class="box mb" style="max-width:720px;margin:0 auto 14px"><h2>Post-Action_Report</h2>
+      <div class="box mb" style="max-width:720px;margin:0 auto 14px"><h2>Post-action report</h2>
         <p class="small">${lines.map(esc).join('<br>')}</p>
         ${S.debrief?`<p class="small c"><b>Debrief:</b> ${esc(S.debrief)}</p>`:''}
         ${domainRows?`<div class="mt"><b class="small">Performance by domain</b>${domainRows}</div>`:''}
