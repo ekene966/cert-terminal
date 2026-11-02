@@ -6,7 +6,7 @@ const app={
   state:DEFAULT_STATE(),session:{active:false},chat:[],genToken:0,timer:null,timerLeft:0,
   /* ---------- boot / state ---------- */
   init(){
-    this.loadState();this.dsAfterLoad();this.applyUi();this.rebuildAiIdx();applySecVer(this.state.secVer);this.rebuildPacks();this.migrateModels();this.streakCheck();this.loadContent();
+    this.loadState();this.dsAfterLoad();this.natBoot();this.applyUi();this.rebuildAiIdx();applySecVer(this.state.secVer);this.rebuildPacks();this.migrateModels();this.streakCheck();this.loadContent();
     $('sys-date').textContent=localDate();
     this.updateAll();this.showView('dash');
     if(!this.state.seenWelcome)this.openSetup();
@@ -68,7 +68,7 @@ const app={
   },
   rankInfo(){let i=0;RANKS.forEach((r,k)=>{if(this.state.xp>=r.t)i=k});const cur=RANKS[i],nx=RANKS[i+1];return{name:cur.n,next:nx,pct:nx?Math.round(100*(this.state.xp-cur.t)/(nx.t-cur.t)):100}},
   updateHeader(){const s=this.state;$('h-streak').textContent=s.streak;$('h-xp').textContent=s.xp;$('h-rank').textContent=this.rankInfo().name},
-  updateAll(){this.updateHeader();this.renderDash()},
+  updateAll(){this.updateHeader();this.renderDash();this.rmPlanSoon()},
 
   /* ---------- navigation ---------- */
   showView(id){
@@ -174,7 +174,7 @@ const app={
   discard(){if(confirm('Discard the saved session?')){this.state.cached=null;this.save();this.renderDash()}},
 
   /* ---------- settings ---------- */
-  fillSettings(){const s=this.state;this.dsRenderRecovery();this.dsRenderKeyLock();this.dxRender();this.provFill();try{$('cfg-secver').value=s.secVer||'V8'}catch(e){}this.renderPacks();this.fillUi();try{localStorage.removeItem('certTerminalPass');const p=sessionStorage.getItem('certTerminalPass');if(p&&!$('sync-pass').value){$('sync-pass').value=p;$('sync-remember').checked=true}}catch(e){}this.renderBackup();this.renderOffline();$('cfg-diff').value=s.difficulty;$('cfg-adapt').checked=s.adaptive;$('cfg-sound').checked=s.sound;$('cfg-ramp').checked=s.ramp!==false;$('cfg-conf').checked=s.conf!==false;$('cfg-mlog').checked=s.mlogPrompt!==false;$('cfg-exam').value=s.examDate||'';$('cfg-verify').checked=s.verify!==false;this.renderFlags();$('cfg-test').textContent=''},
+  fillSettings(){const s=this.state;this.dsRenderRecovery();this.dsRenderKeyLock();this.dxRender();this.natRender();this.provFill();try{$('cfg-secver').value=s.secVer||'V8'}catch(e){}this.renderPacks();this.fillUi();try{localStorage.removeItem('certTerminalPass');const p=sessionStorage.getItem('certTerminalPass');if(p&&!$('sync-pass').value){$('sync-pass').value=p;$('sync-remember').checked=true}}catch(e){}this.renderBackup();this.renderOffline();$('cfg-diff').value=s.difficulty;$('cfg-adapt').checked=s.adaptive;$('cfg-sound').checked=s.sound;$('cfg-ramp').checked=s.ramp!==false;$('cfg-conf').checked=s.conf!==false;$('cfg-mlog').checked=s.mlogPrompt!==false;$('cfg-exam').value=s.examDate||'';$('cfg-verify').checked=s.verify!==false;this.renderFlags();$('cfg-test').textContent=''},
   saveSettings(){const s=this.state;this.readProvider();s.difficulty=$('cfg-diff').value;s.adaptive=$('cfg-adapt').checked;s.sound=$('cfg-sound').checked;s.ramp=$('cfg-ramp').checked;s.conf=$('cfg-conf').checked;s.mlogPrompt=$('cfg-mlog').checked;s.examDate=$('cfg-exam').value;s.verify=$('cfg-verify').checked;this.save();toast('Configuration saved.')},
   clearKey(){
     const s=this.state,P=PROVIDERS[s.provider];$('cfg-key').value='';s.apiKey=P.noKey?NO_KEY:'';
@@ -204,7 +204,7 @@ const app={
     $('models').innerHTML=((this.modelList&&this.modelList[s.provider])||P.models).map(m=>`<option value="${esc(m)}">`).join('');
     $('cfg-base-wrap').classList.toggle('h',!P.editBase);$('cfg-base').value=P.editBase?(s.baseUrl||P.base||''):'';
     $('cfg-base').placeholder=P.isProxy?'https://your-proxy.workers.dev/v1':'https://…/v1';
-    $('cfg-key-note').textContent=P.noKey?'This runs on your own computer, so no key is sent anywhere.':P.isProxy?'The real provider key lives only on your proxy server. This access code can be revoked without touching the real key.':(s.keyVault?'Stored encrypted on this device (passphrase protected) and sent only to '+P.label+'. It is held in memory while unlocked. Still use a restricted key with a spending cap.':'Stored in plain text in this browser\'s localStorage and sent only to '+P.label+'. Anything that can run script on this page (extensions, XSS) can read it. Protect it with a passphrase below, use a restricted key with a spending cap, never save it on a shared computer, or use the proxy option.');
+    $('cfg-key-note').textContent=P.noKey?'This runs on your own computer, so no key is sent anywhere.':P.isProxy?'The real provider key lives only on your proxy server. This access code can be revoked without touching the real key.':((this.nkActive&&this.nkActive())?'Stored in the Android Keystore and sent only to '+P.label+'. It is never written to the app\'s normal storage. Still use a restricted key with a spending cap.':s.keyVault?'Stored encrypted on this device (passphrase protected) and sent only to '+P.label+'. It is held in memory while unlocked. Still use a restricted key with a spending cap.':'Stored in plain text in this browser\'s localStorage and sent only to '+P.label+'. Anything that can run script on this page (extensions, XSS) can read it. Protect it with a passphrase below, use a restricted key with a spending cap, never save it on a shared computer, or use the proxy option.');
     const small=/mini|nano|small|lite|haiku|flash|\b[1-9]b\b|\b1[0-4]b\b|llama3|phi|gemma/i.test(s.model||'');
     $('cfg-prov-note').textContent=(P.local?'Local models are free and private, but small ones write weaker questions and grade less reliably: keep the fact-check on. ':'')+(small&&!P.local?'Smaller or faster models are cheaper but make more mistakes; keep the fact-check on. ':'')+'Model names change often: if you get "model not found", check the provider\'s current list'+(P.keyUrl?' ('+P.keyUrl+')':'')+'.';
     $('cfg-test').textContent='';
@@ -235,10 +235,10 @@ const app={
     try{const r=await gemini({prompt:'Reply with the single word OK.',temperature:0,timeoutMs:20000});o.className='tiny mt g';o.textContent='Connected: '+r.trim().slice(0,40)}
     catch(e){o.className='tiny mt r';o.textContent=e.message}
   },
-  exportData(){this.markBackup();this.save();const d={...this.state};delete d.apiKey;delete d.keyVault;delete d.cached;delete d.sync;delete d.autoBackup;delete d.backupEnc;d.provs=Object.fromEntries(Object.entries(d.provs||{}).map(([k,v])=>[k,{model:v.model,base:v.base}]));this.dlText(`cert_terminal_save_${localDate()}.json`,JSON.stringify(d,null,2))},
+  exportData(){this.markBackup();this.save();const d={...this.state};delete d.apiKey;delete d.keyVault;delete d.cached;delete d.sync;delete d.autoBackup;delete d.backupEnc;delete d.appLock;delete d.privacy;delete d.remindOn;delete d.remindAt;delete d.haptics;d.provs=Object.fromEntries(Object.entries(d.provs||{}).map(([k,v])=>[k,{model:v.model,base:v.base}]));this.dlText(`cert_terminal_save_${localDate()}.json`,JSON.stringify(d,null,2))},
   importData(e){
     const f=e.target.files[0];if(!f)return;const r=new FileReader();
-    r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(typeof p.v!=='number'||typeof p.xp!=='number'||p.v<3)throw 0;this.dsStash('beforerestore');this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:this.state.apiKey,provider:this.state.provider,model:this.state.model,baseUrl:this.state.baseUrl,provs:this.state.provs,cached:null,sync:this.state.sync,autoBackup:this.state.autoBackup,backupEnc:this.state.backupEnc,keyVault:this.state.keyVault});this.dsUnblock();this.state.ptr=Object.assign({Mixed:0,'Security+':0,CCNA:0},p.ptr);this.rebuildPacks();this.save();toast('Progress imported.');this.showView('dash')}catch(x){toast('Invalid or unsupported save file (v3 exports only).','red')}e.target.value=''};
+    r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(typeof p.v!=='number'||typeof p.xp!=='number'||p.v<3)throw 0;this.dsStash('beforerestore');this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:this.state.apiKey,provider:this.state.provider,model:this.state.model,baseUrl:this.state.baseUrl,provs:this.state.provs,cached:null,sync:this.state.sync,autoBackup:this.state.autoBackup,backupEnc:this.state.backupEnc,keyVault:this.state.keyVault},this.dvKeep(this.state));this.dsUnblock();this.state.ptr=Object.assign({Mixed:0,'Security+':0,CCNA:0},p.ptr);this.rebuildPacks();this.save();toast('Progress imported.');this.showView('dash')}catch(x){toast('Invalid or unsupported save file (v3 exports only).','red')}e.target.value=''};
     r.readAsText(f);
   },
   resetData(){if(confirm('DANGER: wipe ALL local data including your API key?')){this.dsWipeAll();location.reload()}},

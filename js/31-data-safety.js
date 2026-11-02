@@ -32,7 +32,7 @@ Object.assign(app,{
   dsWrite(){
     if(this.dsBlocked)return false;
     let json;try{json=this.dsSerialize()}catch(e){return this.dsFail(e)}
-    this.dsReseal();this.dsKeyWarn();
+    this.dsReseal();this.dsKeyWarn();if(this.nkSync)this.nkSync();
     const now=Date.now();
     if(now-this.dsLastRot>DS_ROT_MS){
       const cur=this.dsGet(DS_KEY);
@@ -81,7 +81,7 @@ Object.assign(app,{
     if(this.busy&&this.busy()){toast('Finish or pause your session first.','amber');return}
     if(!confirm('Replace your current progress with this copy? Your current progress is saved as a recovery copy first.'))return;
     const cur=this.state;if(!this.dsBlocked)this.dsStash('beforerestore');
-    this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:cur.apiKey,provider:cur.provider,model:cur.model,baseUrl:cur.baseUrl,provs:cur.provs,cached:null,sync:cur.sync,autoBackup:cur.autoBackup,backupEnc:cur.backupEnc,keyVault:cur.keyVault});
+    this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:cur.apiKey,provider:cur.provider,model:cur.model,baseUrl:cur.baseUrl,provs:cur.provs,cached:null,sync:cur.sync,autoBackup:cur.autoBackup,backupEnc:cur.backupEnc,keyVault:cur.keyVault},this.dvKeep(cur));
     this.dsUnblock();this.dsLastRot=Date.now();this.save();this.updateAll();this.dsRenderRecovery();toast('Restored.','g');
   },
   /* ask the browser not to evict our storage; once per session, only after the user has real progress */
@@ -93,12 +93,12 @@ Object.assign(app,{
   keyLocked:false,vaultPass:'',dsKeysJson:'',dsSealing:false,dsLockWarned:false,
   dsStripKey(k){return(!k||k===NO_KEY)?(k||''):''},
   dsSerialize(){
-    const s=this.state;if(!s.keyVault)return JSON.stringify(s);
+    const s=this.state;if(!(s.keyVault||this.nkActive()))return JSON.stringify(s);
     const c={...s,apiKey:this.dsStripKey(s.apiKey)};
     c.provs=Object.fromEntries(Object.entries(s.provs||{}).map(([k,v])=>[k,{...v,key:this.dsStripKey(v&&v.key)}]));
     return JSON.stringify(c);
   },
-  dsPayload(){const s=this.state,o={apiKey:this.dsStripKey(s.apiKey)?s.apiKey:'',provs:{}};for(const [k,v] of Object.entries(s.provs||{}))if(v&&v.key&&v.key!==NO_KEY)o.provs[k]=v.key;return o},
+  dsPayload(){const s=this.state,o={apiKey:(s.apiKey&&s.apiKey!==NO_KEY)?s.apiKey:'',provs:{}};for(const [k,v] of Object.entries(s.provs||{}))if(v&&v.key&&v.key!==NO_KEY)o.provs[k]=v.key;return o},
   dsAfterLoad(){if(this.state.keyVault){this.keyLocked=true;this.vaultPass='';const s=this.state;s.apiKey=this.dsStripKey(s.apiKey);for(const v of Object.values(s.provs||{}))if(v)v.key=this.dsStripKey(v.key)}},
   dsKeyWarn(){
     if(this.keyLocked&&!this.dsLockWarned&&this.dsStripKey(this.state.apiKey)===''&&this.state.apiKey&&this.state.apiKey!==NO_KEY)return;
@@ -153,6 +153,7 @@ Object.assign(app,{
   dsRenderKeyLock(){
     const el=document.getElementById('ds-keylock');if(!el)return;
     const st=this.state;
+    if(this.nkActive()){el.innerHTML='<label class="mt">API key storage</label><p class="tiny dim">In the Android app your key is stored in the Android Keystore (encrypted, hardware-backed where the phone supports it) and is never written to the app\'s normal storage. No passphrase needed.</p>';return}
     if(!st.keyVault)el.innerHTML=`<label class="mt">Protect my API key (optional)</label><p class="tiny dim">By default the key is stored unencrypted in this browser. A passphrase stores it encrypted instead; you enter it once per session to use AI. If you forget it, just enter the key again.</p><div class="row"><input type="password" id="dsl-1" class="grow" placeholder="Passphrase (8+ characters)" autocomplete="new-password" aria-label="Passphrase"><input type="password" id="dsl-2" class="grow" placeholder="Repeat passphrase" autocomplete="new-password" aria-label="Repeat passphrase"></div><div class="row mt"><button class="btn sm" data-click="app.dsLockKey()">Protect key</button></div>`;
     else if(this.keyLocked)el.innerHTML=`<label class="mt">API key is locked</label><div class="row"><input type="password" id="dsu-set" class="grow" placeholder="Key passphrase" autocomplete="current-password" aria-label="Key passphrase"><button class="btn sm" data-click="app.dsUnlock('dsu-set')">Unlock</button></div>`;
     else el.innerHTML=`<label class="mt">API key is protected</label><p class="tiny dim">Stored encrypted. It is unlocked for this session.</p><div class="row"><button class="btn sm" data-click="app.dsRemoveLock()">Remove protection</button></div>`;

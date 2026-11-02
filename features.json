@@ -1,6 +1,6 @@
 {
   "_note": "status: passing = verification steps were run and succeeded; untested = built but not verified on real device/host; todo = not started. Never mark passing without running the verify steps.",
-  "version": "14.36.0",
+  "version": "14.38.0",
   "features": [
     {
       "id": "offline-bank",
@@ -119,9 +119,10 @@
     },
     {
       "id": "native",
-      "name": "Keychain, push, biometric, haptics, share",
-      "status": "todo",
-      "verify": "Roadmap step 5"
+      "name": "Native features (secure key storage, app lock, reminders, haptics, share)",
+      "status": "untested",
+      "verify": "node tests/v22a.js; on an Android phone: install the APK, enter a key, restart the app (key still works), turn on app lock, background the app for over 30 s, enable a reminder and check the notification arrives",
+      "caveat": "Logic fully tested with a fake Capacitor; not yet run on a real device"
     },
     {
       "id": "store",
@@ -260,6 +261,24 @@
       "name": "Every objective has at least 5 questions",
       "status": "passing",
       "verify": "python3 audit check: no objective under 5 questions across the 22 content files"
+    },
+    {
+      "id": "native-key-storage",
+      "name": "Android Keystore for API keys (never in localStorage)",
+      "status": "untested",
+      "verify": "node tests/v22a.js; real device not yet checked"
+    },
+    {
+      "id": "app-lock",
+      "name": "Biometric/device-PIN app lock with privacy screen",
+      "status": "untested",
+      "verify": "node tests/v22a.js; real device not yet checked"
+    },
+    {
+      "id": "study-reminders",
+      "name": "Daily local-notification reminders (7-day rolling plan)",
+      "status": "untested",
+      "verify": "node tests/v22a.js; confirm delivery on a phone"
     }
   ]
-}
+}\n

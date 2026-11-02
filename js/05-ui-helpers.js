@@ -1,6 +1,6 @@
 'use strict';
 /* ============ SOUND + CONFETTI ============ */
-const sfx={ctx:null,tone(f,d,t='square',v=.04,delay=0){if(!app.state.sound)return;try{this.ctx=this.ctx||new(window.AudioContext||window.webkitAudioContext)();const c=this.ctx,o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+delay;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d)}catch(e){}},ok(){this.tone(660,.1);this.tone(880,.12,'square',.04,.09)},bad(){this.tone(170,.25,'sawtooth')},done(){[523,659,784,1047].forEach((f,i)=>this.tone(f,.16,'square',.04,i*.1))}};
+const sfx={ctx:null,tone(f,d,t='square',v=.04,delay=0){if(!app.state.sound)return;try{this.ctx=this.ctx||new(window.AudioContext||window.webkitAudioContext)();const c=this.ctx,o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+delay;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+d)}catch(e){}},ok(){app.hp&&app.hp('ok');this.tone(660,.1);this.tone(880,.12,'square',.04,.09)},bad(){app.hp&&app.hp('bad');this.tone(170,.25,'sawtooth')},done(){app.hp&&app.hp('done');[523,659,784,1047].forEach((f,i)=>this.tone(f,.16,'square',.04,i*.1))}};
 function confetti(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const cv=$('confetti'),x=cv.getContext('2d');if(!x)return;cv.width=innerWidth;cv.height=innerHeight;

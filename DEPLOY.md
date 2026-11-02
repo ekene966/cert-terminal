@@ -99,3 +99,8 @@ See SECURITY.md. Owner tasks before store submission: run `bash tools/pyodide-pi
 - **Proxy Worker:** add `https://localhost` to `ALLOWED_ORIGINS` (this is the origin of the Android app) next to your GitHub Pages origin.
 - Files the app saves (backups, exports, reports) open the Android share sheet instead of downloading, because the WebView cannot download blobs.
 - Not done yet: release signing and an `.aab` for Google Play (needs a keystore kept outside the repo), push reminders, biometric lock and the native key store (roadmap step 5), iOS.
+
+## Native features (v14-38)
+- Settings, "On this device" (Android app only): app lock, hide in recents and block screenshots, daily reminder with a time, haptics. The API key is stored in the Android Keystore automatically.
+- Reminders are local notifications planned for the next 7 days each time the app opens or you finish a session. Android may deliver them a few minutes late when the phone is idle (they are intentionally not exact-time alarms).
+- The APK build fails in CI if it requests an unexpected permission (see "Check the permissions" in `.github/workflows/android.yml`).
