@@ -27,6 +27,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const all=JSON.stringify(dump(w));
  ok(!all.includes(SECRET),'the key appears nowhere in storage after protection, including older recovery copies');
  ok(a.state.apiKey===SECRET,'the key stays available in memory for this session');
+ // the helper text under the key field must describe the real storage state
+ a.fillSettings();
+ ok(/Stored encrypted/.test(D.getElementById('cfg-key-note').textContent)&&!/plain text/.test(D.getElementById('cfg-key-note').textContent),'key note says encrypted (not plain text) while protected');
  // reload
  let seed=dump(w);d=await mk(seed);w=d.window;a=w.eval('app');D=w.document;
  ok(a.keyLocked===true&&a.state.apiKey==='','after reload the key is locked and AI is off (offline mode)');
@@ -50,4 +53,5 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  a.dsStash('presync');ok(!w.localStorage.getItem(K+'.presync').includes(SECRET2),'recovery copies never contain the key');
  // remove protection
  w.confirm=()=>true;a.dsRemoveLock();ok(!a.state.keyVault&&w.localStorage.getItem(K).includes(SECRET2),'removing protection stores the key unencrypted again (as before)');
+ a.fillSettings();ok(/plain text/.test(D.getElementById('cfg-key-note').textContent),'key note says plain text again after protection is removed');
  console.log(fails?'FAILED':'ALL PASS');process.exit(fails?1:0)})();
