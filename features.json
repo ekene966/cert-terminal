@@ -186,6 +186,12 @@
       "name": "Readable mobile exam results and domain breakdown",
       "status": "passing",
       "verify": "node tests/v19h.js; open exam results at a phone width and confirm domain scores stack cleanly, bars remain readable, and review misses have comfortable spacing"
+    },
+    {
+      "id": "mobile-session-overflow",
+      "name": "Phone-safe practice session layout",
+      "status": "passing",
+      "verify": "node tests/v19i.js; open a drill at 390px and confirm the page has no horizontal overflow and answer controls fit the viewport"
     }
   ]
 }
