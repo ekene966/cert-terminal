@@ -186,3 +186,8 @@
 - All earlier questions kept (verified per cert: 0 missing), so saved progress is unaffected. Same caveats: AI-written, not expert-reviewed.
 - Scenario share is still far below the 30% goal for every cert: roughly 14% Security+, low single digits elsewhere. Realistic next steps: another 150+ per cert in batches, and an owner spot-check using audit/review-sheet.md style sampling for the new items.
 - One CCNA item (AAA authorisation fallback) was dropped because its explanation was not solid enough to ship.
+
+## Scenario batch 4 (VER v14-32)
+- Security+ +52 (c17_scen_more.py: Threats, Architecture, Concepts, Governance) to 1,888. CCNA +41 (c11_scenarios2.py, includes subnetting, show-output and applied items; some are short applied facts rather than full scenarios) to 2,062. Old questions all kept.
+- Dropped a CCNA NIC-teaming item as off-syllabus and replaced an invented ACL term. Same caveats: AI-written, not expert-reviewed.
+- Scenario share still below the 30% goal; more batches are needed for every cert. Linux+, AWS CCP and CISSP got one small batch each in v14-31 and none here.
