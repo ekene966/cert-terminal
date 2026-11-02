@@ -41,11 +41,18 @@
   </section>
 
   <section id="v-tutor" class="h">
-    <div class="box">
-      <h2>AI_Tutor</h2>
-      <div id="chat" class="chat"><div class="msg m small">Ask me anything about Security+ or CCNA. I keep answers short and exam-focused.</div></div>
-      <div class="row mt" id="chips"></div>
-      <div class="row mt"><textarea id="chat-in" rows="2" placeholder="e.g. Explain the difference between IDS and IPS with an example" data-keydown="event.preventDefault(); app.tutorSend()" data-key="Enter" data-key-shift="no"></textarea><button class="btn" data-click="app.tutorSend()" id="chat-btn">Send</button></div>
+    <div class="tutor-shell">
+      <div class="tutor-head">
+        <div><div class="eyebrow">Study companion</div><h1>AI Tutor</h1><p class="small dim">Short, exam-focused explanations for your current track.</p></div>
+        <span class="tutor-status"><i></i> optional</span>
+      </div>
+      <div class="tutor-composer">
+        <label for="chat-in">What do you want to understand?</label>
+        <div class="composer-row"><textarea id="chat-in" rows="2" placeholder="Ask about a concept, command, or exam scenario…" data-keydown="event.preventDefault(); app.tutorSend()" data-key="Enter" data-key-shift="no"></textarea><button class="btn cyan" data-click="app.tutorSend()" id="chat-btn">Ask tutor <span aria-hidden="true">→</span></button></div>
+        <div class="tiny dim mt">Press Enter to send · AI is optional and requires a provider key</div>
+      </div>
+      <div class="tutor-suggestions"><div class="eyebrow">Try a prompt</div><div id="chips"></div></div>
+      <div id="chat" class="chat"><div class="msg m small">Hi! Choose a prompt above or ask me anything about your certification.</div></div>
     </div>
   </section>
 

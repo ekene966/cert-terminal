@@ -138,6 +138,11 @@
 - Added responsive card styling with larger touch targets, hover/focus states, and a single-column mobile layout.
 - Tests: tests/v19d.js and tests/v19e.js pass; full suite retains the pre-existing sync and local-browser environment failures.
 
+## Tutor mobile refresh (VER v14-25)
+- Rebuilt the Tutor screen around a compact responsive shell with the composer first, bounded chat history, horizontally scrolling prompt chips, and a visible optional-AI status.
+- Fixed light-theme contrast for the textarea and tutor messages.
+- Test: tests/v19g.js; targeted regression passed. Full suite retains the pre-existing sync and local-browser environment failures.
+
 ## Deploy prep (VER v14-22)
 - Not published: the session was denied push access to ekene966/cert-terminal, so nothing was pushed and Pages was not enabled. Blocker and options are in DEPLOY.md. Recommendation: keep the source repo private and publish www/ from a second public repo.
 - New tests/e2e-offline.cjs (11 checks, in run-all): www/ served under a /cert-terminal/ subpath, service worker installs, offline reload keeps the same question bank, a daily session starts, no CSP violations, manifest start_url relative. Full suite green.
