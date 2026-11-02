@@ -172,3 +172,18 @@ html[data-theme="light"] .tiny.dim{color:#555}
  header.top{margin-bottom:12px}
 }
 #welcome-box>.right.mt{position:sticky;bottom:0;background:var(--surface,#0d0d0d);padding:10px 0;margin-top:8px;border-top:1px solid rgba(0,255,65,.3)}
+/* v14-23 responsive pass: grids may shrink below content width, media and form controls never exceed the screen */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,svg,video,canvas,select,input,textarea{max-width:100%}
+.g2,.g3,.g4,.g6,.practice-choices{min-width:0}
+.g2>*,.g3>*,.g4>*,.g6>*,.practice-choices>*{min-width:0}
+.practice-choice{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.practice-choice>span:nth-child(2){min-width:0;flex:1}
+pre,.codebox{max-width:100%;overflow-x:auto}
+@media(max-width:680px){.practice-choices{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:12px}}
+@media(max-width:360px){body{font-size:14px}.wrap{padding:10px}}
+@media(min-width:761px) and (max-width:1100px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1400px){.wrap{max-width:1240px}}
+@media(min-width:1900px){.wrap{max-width:1400px}}
+@media(max-height:480px) and (orientation:landscape){nav#nav button{padding:8px 2px;min-height:36px}body{padding-bottom:calc(46px + env(safe-area-inset-bottom))}}

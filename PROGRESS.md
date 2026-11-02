@@ -158,3 +158,8 @@
 - New tests/e2e-offline.cjs (11 checks, in run-all): www/ served under a /cert-terminal/ subpath, service worker installs, offline reload keeps the same question bank, a daily session starts, no CSP violations, manifest start_url relative. Full suite green.
 - Finding: a cert's content is cached only once the service worker controls the page. The first visit's early loads are not cached, so open the app twice online after choosing certs before relying on offline.
 - Still unverified: a real phone, the hosted URL, Pyodide download, live Cloudflare sync.
+
+## Responsive pass (VER v14-27)
+- Found with a real-browser width sweep: the Dash grid forced the page to 488px wide on phones (horizontal scroll at 320-390px). Fixed in css/app.css (grids use minmax(0,1fr) and may shrink; media/inputs capped at 100%; tablet 6-col grid; wider .wrap at 1400px+ and 1900px+; short-landscape tab bar).
+- New tests/e2e-responsive.cjs (in run-all): 5 views x 7 widths (320 to 1920) must have no page-level horizontal scroll. Confirmed it fails without the CSS and passes with it.
+- Not covered: tables/chips that scroll inside their own container (intended), quiz/exam/PBQ/IOS screens (not swept), real phones and iPad.
