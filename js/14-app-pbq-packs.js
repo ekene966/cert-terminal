@@ -95,7 +95,7 @@ Object.assign(app,{
     s.packs=s.packs.filter(x=>x.id!==id);s.packQ.mcq=s.packQ.mcq.filter(m=>m.pack!==id);s.packQ.pbq=s.packQ.pbq.filter(m=>m.pack!==id);
     this.rebuildPacks();this.save();this.renderPacks();toast('Pack removed.','amber');
   },
-  dlText(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()},
+  dlText(name,text,type){if(this.isNative&&this.isNative()){this.nativeSave(name,text,type);return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()},
   downloadExamplePack(){this.dlText('example-pack.json',JSON.stringify(packExample(),null,2))},
   exportCachePack(){
     const s=this.state,qs=[];

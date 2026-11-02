@@ -1,0 +1,12 @@
+{
+  "appId": "app.certterminal.trainer",
+  "appName": "CERT//TERMINAL",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

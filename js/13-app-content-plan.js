@@ -155,8 +155,7 @@ Object.assign(app,{
     const miss=this.missedIds();if(!miss.length){toast('No missed questions to export.','amber');return}
     const L='ABCD',c=x=>String(x).replace(/[\t\r\n]+/g,' ').trim();
     const rows=miss.map(m=>[c(m.q+'  '+m.o.map((o,i)=>L[i]+') '+o).join('  ')),c(L[m.a]+') '+m.o[m.a]+' — '+m.why),c(m.cp+' '+(m.ob||m.d))].join('\t'));
-    const blob=new Blob([rows.join('\n')],{type:'text/tab-separated-values'}),a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);a.download='cert-terminal-misses-'+localDate()+'.tsv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    this.dlText('cert-terminal-misses-'+localDate()+'.tsv',rows.join('\n'),'text/tab-separated-values');
     toast('Exported '+miss.length+' cards. In Anki: File > Import, fields separated by tab.','g');
   },
 

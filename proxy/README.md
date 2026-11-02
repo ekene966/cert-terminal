@@ -9,7 +9,7 @@ Deploy `proxy-worker.js` as a Cloudflare Worker (free tier is enough):
    compatibility_date = "2025-01-01"
    [vars]
    UPSTREAM_BASE = "https://api.openai.com/v1"      # any OpenAI-compatible endpoint
-   ALLOWED_ORIGINS = "https://YOURNAME.github.io"    # where you host the app; NOT "*"
+   ALLOWED_ORIGINS = "https://YOURNAME.github.io,https://localhost"    # where you host the app, plus https://localhost for the Android app; NOT "*"
    ALLOWED_MODELS = "gpt-4o-mini"
    MAX_TOKENS = "4096"
    RATE_PER_MIN = "20"
