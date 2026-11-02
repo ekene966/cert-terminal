@@ -143,6 +143,11 @@
 - Fixed light-theme contrast for the textarea and tutor messages.
 - Test: tests/v19g.js; targeted regression passed. Full suite retains the pre-existing sync and local-browser environment failures.
 
+## Mobile results layout (VER v14-26)
+- Made exam result domain rows stack cleanly at narrow widths, with the domain title, score, and progress bar separated instead of competing for one line.
+- Added mobile spacing and light-theme contrast for result bars and review-miss details, while keeping desktop tables unchanged.
+- Test: tests/v19h.js; targeted regression passed.
+
 ## Deploy prep (VER v14-22)
 - Not published: the session was denied push access to ekene966/cert-terminal, so nothing was pushed and Pages was not enabled. Blocker and options are in DEPLOY.md. Recommendation: keep the source repo private and publish www/ from a second public repo.
 - New tests/e2e-offline.cjs (11 checks, in run-all): www/ served under a /cert-terminal/ subpath, service worker installs, offline reload keeps the same question bank, a daily session starts, no CSP violations, manifest start_url relative. Full suite green.

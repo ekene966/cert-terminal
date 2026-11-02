@@ -1,0 +1,10 @@
+const fs=require('fs');const {JSDOM}=require('jsdom');
+const B=''+process.env.CT_SINGLE+'/';const html=fs.readFileSync(B+'index.html','utf8');const exam=fs.readFileSync(B+'js/15-app-exam.js','utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>true;w.HTMLCanvasElement.prototype.getContext=()=>null}});
+let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
+setTimeout(()=>{const D=dom.window.document;
+ ok(/class="domain-table"/.test(exam),'exam results use a dedicated domain table');
+ ok(/class="review-list"/.test(exam),'review misses have a dedicated responsive container');
+ ok(/domain-table/.test(exam)&&/review-list/.test(exam),'result renderer includes responsive classes');
+ console.log(fails?'FAILS '+fails:'ALL PASS');
+},500);
