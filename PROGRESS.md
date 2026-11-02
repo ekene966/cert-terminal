@@ -163,3 +163,9 @@
 - Found with a real-browser width sweep: the Dash grid forced the page to 488px wide on phones (horizontal scroll at 320-390px). Fixed in css/app.css (grids use minmax(0,1fr) and may shrink; media/inputs capped at 100%; tablet 6-col grid; wider .wrap at 1400px+ and 1900px+; short-landscape tab bar).
 - New tests/e2e-responsive.cjs (in run-all): 5 views x 7 widths (320 to 1920) must have no page-level horizontal scroll. Confirmed it fails without the CSS and passes with it.
 - Not covered: tables/chips that scroll inside their own container (intended), quiz/exam/PBQ/IOS screens (not swept), real phones and iPad.
+
+## Maskable icon + iOS home-screen icon (VER v14-28)
+- New icon-maskable-512.png (full-bleed background, glyph inside the 80% safe circle) replaces the old manifest entry that reused icon-512.png as "maskable" (its green border would be cropped). New apple-touch-icon.png (180x180) plus theme-color and apple-touch-icon links in index.html, since iOS ignores the manifest for home-screen icons.
+- Registered in manifest, sw.js SHELL and tools/build-web.js. New tests/e2e-icons.cjs (14 checks, in run-all).
+- Not verified: how it looks on a real Android launcher mask or an iPhone home screen. Check after deploy (remove and re-add the app, since launchers cache icons).
+- Note: the manifest link is still injected by js/09-packs-sync.js pwaInit, not static in index.html; works, left as is.
