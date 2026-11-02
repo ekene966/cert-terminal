@@ -1,0 +1,2991 @@
+{
+ "Security+": [
+  {
+   "n": 1,
+   "idx": 977,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "Which malware or attack is described as: Overwhelms a system to make it unavailable?",
+   "options": [
+    "Data exfiltration",
+    "Session hijacking",
+    "Dictionary attack",
+    "Denial of service"
+   ],
+   "correctIndex": 3,
+   "explanation": "Denial of service: Overwhelms a system to make it unavailable."
+  },
+  {
+   "n": 2,
+   "idx": 70,
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "Which governance document or structure is described as: Boards, committees and roles overseeing security?",
+   "options": [
+    "Governance structure",
+    "Centralized governance",
+    "Disaster recovery plan",
+    "Offboarding policy"
+   ],
+   "correctIndex": 0,
+   "explanation": "Governance structure: Boards, committees and roles overseeing security."
+  },
+  {
+   "n": 3,
+   "idx": 143,
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "For third-party risk, what is 'Vendor offboarding'?",
+   "options": [
+    "Contract term allowing inspection of a vendor",
+    "Removing access and retrieving data at contract end",
+    "Authorized testing of a supplier's defenses",
+    "Situation where interests could bias decisions"
+   ],
+   "correctIndex": 1,
+   "explanation": "Vendor offboarding: Removing access and retrieving data at contract end."
+  },
+  {
+   "n": 4,
+   "idx": 974,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "Which malware or attack is described as: Runs in memory using legitimate tools?",
+   "options": [
+    "Fileless malware",
+    "Data exfiltration",
+    "Command injection",
+    "Password spraying"
+   ],
+   "correctIndex": 0,
+   "explanation": "Fileless malware: Runs in memory using legitimate tools."
+  },
+  {
+   "n": 5,
+   "idx": 773,
+   "domain": "Threats",
+   "objective": "2.1",
+   "question": "Which threat management term is described as: Automated check for known weaknesses?",
+   "options": [
+    "Threat hunting",
+    "Dark web monitoring",
+    "False positive",
+    "Vulnerability scan"
+   ],
+   "correctIndex": 3,
+   "explanation": "Vulnerability scan: Automated check for known weaknesses."
+  },
+  {
+   "n": 6,
+   "idx": 1437,
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "Which monitoring term is described as: Reference security configuration standard?",
+   "options": [
+    "NetFlow",
+    "Dashboard",
+    "SNMP trap",
+    "Benchmark"
+   ],
+   "correctIndex": 3,
+   "explanation": "Benchmark: Reference security configuration standard."
+  },
+  {
+   "n": 7,
+   "idx": 1275,
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "For security operations, what is 'Endpoint detection and response'?",
+   "options": [
+    "Reducing attack surface by removing unneeded features",
+    "Monitors endpoints and helps investigate and contain threats",
+    "Centrally applies settings to Windows systems",
+    "Signs mail so receivers can verify it was not altered"
+   ],
+   "correctIndex": 1,
+   "explanation": "Endpoint detection and response: Monitors endpoints and helps investigate and contain threats."
+  },
+  {
+   "n": 8,
+   "idx": 1356,
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "In vulnerability management, what is 'Network scanner'?",
+   "options": [
+    "How often updates are applied",
+    "Examines code without running it",
+    "Discovers hosts and open ports",
+    "Tests the running application"
+   ],
+   "correctIndex": 2,
+   "explanation": "Network scanner: Discovers hosts and open ports."
+  },
+  {
+   "n": 9,
+   "idx": 392,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "Attackers register 'examp1e.com' hoping users will mistype or misread the real 'example.com'. This is called:",
+   "options": [
+    "Pharming",
+    "Domain hijacking",
+    "Typosquatting",
+    "DNS tunnelling"
+   ],
+   "correctIndex": 2,
+   "explanation": "Typosquatting uses similar-looking domains to deceive users."
+  },
+  {
+   "n": 10,
+   "idx": 1205,
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "Which data protection term is described as: How long data must be kept?",
+   "options": [
+    "Data in transit",
+    "Data processor",
+    "Restricted data",
+    "Data retention"
+   ],
+   "correctIndex": 3,
+   "explanation": "Data retention: How long data must be kept."
+  },
+  {
+   "n": 11,
+   "idx": 1483,
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "In identity and access management, what is 'Password complexity'?",
+   "options": [
+    "Controls and records elevated access",
+    "Rules about character types and length",
+    "System-enforced labels determine access",
+    "Code that changes every short interval"
+   ],
+   "correctIndex": 1,
+   "explanation": "Password complexity: Rules about character types and length."
+  },
+  {
+   "n": 12,
+   "idx": 1370,
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "In vulnerability management, what is 'Validation of remediation'?",
+   "options": [
+    "Rescan to confirm the fix",
+    "Rates severity from 0 to 10",
+    "How often updates are applied",
+    "Authorized simulated attack"
+   ],
+   "correctIndex": 0,
+   "explanation": "Validation of remediation: Rescan to confirm the fix."
+  },
+  {
+   "n": 13,
+   "idx": 1218,
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "In resilience and recovery, what is 'Mean time to repair'?",
+   "options": [
+    "Average time needed to fix a failed component",
+    "Records changes to help recover from failure",
+    "Copies data changed since the last full backup",
+    "Space with basic facilities and no equipment"
+   ],
+   "correctIndex": 0,
+   "explanation": "Mean time to repair: Average time needed to fix a failed component."
+  },
+  {
+   "n": 14,
+   "idx": 1264,
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Which resilience term is described as: Keeps critical functions running during disruption?",
+   "options": [
+    "Disaster recovery plan",
+    "Recovery time objective",
+    "Business continuity plan",
+    "Geographic dispersion"
+   ],
+   "correctIndex": 2,
+   "explanation": "Business continuity plan: Keeps critical functions running during disruption."
+  },
+  {
+   "n": 15,
+   "idx": 27,
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "A company decides to buy cyber insurance to cover potential breach costs. Which risk treatment is this?",
+   "options": [
+    "Avoid",
+    "Accept",
+    "Mitigate",
+    "Transfer"
+   ],
+   "correctIndex": 3,
+   "explanation": "Insurance shifts the financial impact to a third party, which is risk transfer."
+  },
+  {
+   "n": 16,
+   "idx": 508,
+   "domain": "Operations",
+   "objective": "4.8",
+   "question": "Which log would best reveal which websites a user visited through a corporate proxy?",
+   "options": [
+    "Firewall NAT table only",
+    "Database logs",
+    "Proxy logs",
+    "Badge reader logs"
+   ],
+   "correctIndex": 2,
+   "explanation": "Proxy and web filter logs record URLs and categories."
+  },
+  {
+   "n": 17,
+   "idx": 160,
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "Which third-party risk item is described as: Ongoing review of a supplier's performance?",
+   "options": [
+    "Statement of work",
+    "Vendor assessment",
+    "Vendor monitoring",
+    "Questionnaires"
+   ],
+   "correctIndex": 2,
+   "explanation": "Vendor monitoring: Ongoing review of a supplier's performance."
+  },
+  {
+   "n": 18,
+   "idx": 1522,
+   "domain": "Operations",
+   "objective": "4.6",
+   "question": "For automation, what is 'Runbook'?",
+   "options": [
+    "Documented procedure that can be automated",
+    "Creates and removes accounts through workflows",
+    "Defined steps for handling a type of event",
+    "Automated limits that prevent unsafe actions"
+   ],
+   "correctIndex": 0,
+   "explanation": "Runbook: Documented procedure that can be automated."
+  },
+  {
+   "n": 19,
+   "idx": 1536,
+   "domain": "Operations",
+   "objective": "4.6",
+   "question": "For automation, what is 'Employee retention benefit'?",
+   "options": [
+    "Same process produces the same result",
+    "Reviewing templates before deployment",
+    "Automation removes repetitive tasks",
+    "Cost of quick fixes that need rework"
+   ],
+   "correctIndex": 2,
+   "explanation": "Employee retention benefit: Automation removes repetitive tasks."
+  },
+  {
+   "n": 20,
+   "idx": 1646,
+   "domain": "Operations",
+   "objective": "4.8",
+   "question": "Which data source or artifact is described as: Records who reached a resource?",
+   "options": [
+    "Access log",
+    "Endpoint log",
+    "Disk image",
+    "IPS/IDS log"
+   ],
+   "correctIndex": 0,
+   "explanation": "Access log: Records who reached a resource."
+  },
+  {
+   "n": 21,
+   "idx": 252,
+   "domain": "Governance",
+   "objective": "5.5",
+   "question": "Which audit or testing term is described as: Tester has no prior knowledge?",
+   "options": [
+    "Known environment test",
+    "Physical penetration test",
+    "Unknown environment test",
+    "Attestation of assessment"
+   ],
+   "correctIndex": 2,
+   "explanation": "Unknown environment test: Tester has no prior knowledge."
+  },
+  {
+   "n": 22,
+   "idx": 165,
+   "domain": "Governance",
+   "objective": "5.4",
+   "question": "For compliance, what is 'Compliance monitoring'?",
+   "options": [
+    "Person whose personal data is processed",
+    "Documenting adherence to requirements",
+    "Requirements that vary by jurisdiction",
+    "Ongoing checks that rules are followed"
+   ],
+   "correctIndex": 3,
+   "explanation": "Compliance monitoring: Ongoing checks that rules are followed."
+  },
+  {
+   "n": 23,
+   "idx": 368,
+   "domain": "Threats",
+   "objective": "2.4",
+   "question": "Two processes update the same resource and the result depends on which finishes first, letting an attacker exploit the gap. What is this called?",
+   "options": [
+    "Buffer overflow",
+    "SQL injection",
+    "Race condition",
+    "Memory leak"
+   ],
+   "correctIndex": 2,
+   "explanation": "Race conditions (including TOCTOU) occur when timing between operations can be exploited."
+  },
+  {
+   "n": 24,
+   "idx": 1367,
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "In vulnerability management, what is 'Remediation'?",
+   "options": [
+    "Finds flaws in software",
+    "Fixing a vulnerability",
+    "Authorized simulated attack",
+    "Rescan to confirm the fix"
+   ],
+   "correctIndex": 1,
+   "explanation": "Remediation: Fixing a vulnerability."
+  },
+  {
+   "n": 25,
+   "idx": 685,
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "In cryptography, what is 'Certificate signing request'?",
+   "options": [
+    "Replacing data with a nonsensitive placeholder",
+    "Common asymmetric algorithm based on factoring",
+    "Third party holds a copy of a key for recovery",
+    "Request containing a public key sent to a CA"
+   ],
+   "correctIndex": 3,
+   "explanation": "Certificate signing request: Request containing a public key sent to a CA."
+  },
+  {
+   "n": 26,
+   "idx": 986,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "Which malware or attack is described as: Uses leaked username and password pairs?",
+   "options": [
+    "Credential stuffing",
+    "Out-of-cycle logging",
+    "Password spraying",
+    "Rogue access point"
+   ],
+   "correctIndex": 0,
+   "explanation": "Credential stuffing: Uses leaked username and password pairs."
+  },
+  {
+   "n": 27,
+   "idx": 738,
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "Which cryptographic term is described as: Protocol that encrypts data in transit?",
+   "options": [
+    "Transport Layer Security",
+    "Self-signed certificate",
+    "Homomorphic encryption",
+    "Hardware security module"
+   ],
+   "correctIndex": 0,
+   "explanation": "Transport Layer Security: Protocol that encrypts data in transit."
+  },
+  {
+   "n": 28,
+   "idx": 1561,
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "In incident response, what is 'Detection and analysis'?",
+   "options": [
+    "Specific steps for a ransomware event",
+    "Group responsible for managing incidents",
+    "Passing an incident to higher authority",
+    "Identifying and confirming an incident"
+   ],
+   "correctIndex": 3,
+   "explanation": "Detection and analysis: Identifying and confirming an incident."
+  },
+  {
+   "n": 29,
+   "idx": 836,
+   "domain": "Threats",
+   "objective": "2.3",
+   "question": "In attack methods, what is 'Impersonation'?",
+   "options": [
+    "Weak Wi-Fi that exposes traffic",
+    "Phishing carried out over voice calls",
+    "Pretending to be someone trusted",
+    "Fraudulent email that tricks users"
+   ],
+   "correctIndex": 2,
+   "explanation": "Impersonation: Pretending to be someone trusted."
+  },
+  {
+   "n": 30,
+   "idx": 998,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "Which malware or attack is described as: Unauthorized transfer of data out?",
+   "options": [
+    "Data exfiltration",
+    "Session hijacking",
+    "Password spraying",
+    "Impossible travel"
+   ],
+   "correctIndex": 0,
+   "explanation": "Data exfiltration: Unauthorized transfer of data out."
+  },
+  {
+   "n": 31,
+   "idx": 1014,
+   "domain": "Threats",
+   "objective": "2.6",
+   "question": "Regarding AI risks, what is 'Insecure plugin'?",
+   "options": [
+    "Extension that gives a model unsafe abilities",
+    "Corrupting training data to change model behavior",
+    "Recovering training data from model outputs",
+    "Records of where training data came from"
+   ],
+   "correctIndex": 0,
+   "explanation": "Insecure plugin: Extension that gives a model unsafe abilities."
+  },
+  {
+   "n": 32,
+   "idx": 878,
+   "domain": "Threats",
+   "objective": "2.4",
+   "question": "Which description fits the weakness 'Cross-site scripting'?",
+   "options": [
+    "Injecting script that runs in other users' browsers",
+    "Removing OS restrictions that weakens security",
+    "Installing apps from outside the official store",
+    "Data left in memory or storage allocated to others"
+   ],
+   "correctIndex": 0,
+   "explanation": "Cross-site scripting: Injecting script that runs in other users' browsers."
+  },
+  {
+   "n": 33,
+   "idx": 995,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "Which malware or attack is described as: Evidence that a system may have been breached?",
+   "options": [
+    "Privilege escalation",
+    "Indicator of compromise",
+    "Out-of-cycle logging",
+    "Account lockout indicator"
+   ],
+   "correctIndex": 1,
+   "explanation": "Indicator of compromise: Evidence that a system may have been breached."
+  },
+  {
+   "n": 34,
+   "idx": 179,
+   "domain": "Governance",
+   "objective": "5.4",
+   "question": "For compliance, what is 'GLBA'?",
+   "options": [
+    "Right of individuals to control their personal data",
+    "US law on protection of financial customer data",
+    "Taking reasonable steps to protect information",
+    "Recorded confirmation that someone has read a policy"
+   ],
+   "correctIndex": 1,
+   "explanation": "GLBA: US law on protection of financial customer data."
+  },
+  {
+   "n": 35,
+   "idx": 58,
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "Which governance document or structure is described as: Defines how people may use organization resources?",
+   "options": [
+    "Acceptable use policy",
+    "Governance structure",
+    "External considerations",
+    "Governance committee"
+   ],
+   "correctIndex": 0,
+   "explanation": "Acceptable use policy: Defines how people may use organization resources."
+  },
+  {
+   "n": 36,
+   "idx": 1262,
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Which resilience term is described as: Provides power during long outages?",
+   "options": [
+    "Generator",
+    "Warm site",
+    "Journaling",
+    "Snapshot"
+   ],
+   "correctIndex": 0,
+   "explanation": "Generator: Provides power during long outages."
+  },
+  {
+   "n": 37,
+   "idx": 283,
+   "domain": "Governance",
+   "objective": "5.6",
+   "question": "For security awareness, what is 'Gamification'?",
+   "options": [
+    "Understanding surroundings and risks",
+    "Using game elements to engage learners",
+    "Creating content that fits the audience",
+    "Training users to spot unusual events"
+   ],
+   "correctIndex": 1,
+   "explanation": "Gamification: Using game elements to engage learners."
+  },
+  {
+   "n": 38,
+   "idx": 1596,
+   "domain": "Operations",
+   "objective": "4.7",
+   "question": "Which incident response term is described as: Collecting and analyzing evidence?",
+   "options": [
+    "Chain of custody",
+    "Lessons learned",
+    "Digital forensics",
+    "Root cause analysis"
+   ],
+   "correctIndex": 2,
+   "explanation": "Digital forensics: Collecting and analyzing evidence."
+  },
+  {
+   "n": 39,
+   "idx": 260,
+   "domain": "Governance",
+   "objective": "5.5",
+   "question": "Which audit or testing term is described as: Compares current state to a standard?",
+   "options": [
+    "Defensive team",
+    "Reconnaissance",
+    "Gap assessment",
+    "Audit finding"
+   ],
+   "correctIndex": 2,
+   "explanation": "Gap assessment: Compares current state to a standard."
+  },
+  {
+   "n": 40,
+   "idx": 13,
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Which placement of a network IPS gives it the ability to actively block malicious traffic?",
+   "options": [
+    "Out-of-band on a SPAN port",
+    "Inline in the traffic path",
+    "On an isolated management VLAN with no traffic",
+    "As a passive tap copy"
+   ],
+   "correctIndex": 1,
+   "explanation": "An inline sensor sits in the path and can drop packets. Passive or mirrored placement can only alert."
+  },
+  {
+   "n": 41,
+   "idx": 109,
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "Which risk management term is described as: Shifting risk to another party such as insurance?",
+   "options": [
+    "Risk tolerance",
+    "Risk threshold",
+    "Risk exception",
+    "Risk transfer"
+   ],
+   "correctIndex": 3,
+   "explanation": "Risk transfer: Shifting risk to another party such as insurance."
+  },
+  {
+   "n": 42,
+   "idx": 1399,
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "Which vulnerability management term is described as: Repeating scans to verify results?",
+   "options": [
+    "CVSS base score",
+    "Rescanning",
+    "Remediation",
+    "Bug bounty"
+   ],
+   "correctIndex": 1,
+   "explanation": "Rescanning: Repeating scans to verify results."
+  },
+  {
+   "n": 43,
+   "idx": 669,
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "Which change management item is described as: Approved reference state of a system?",
+   "options": [
+    "Maintenance window",
+    "Change advisory board",
+    "Documentation updates",
+    "Configuration baseline"
+   ],
+   "correctIndex": 3,
+   "explanation": "Configuration baseline: Approved reference state of a system."
+  },
+  {
+   "n": 44,
+   "idx": 690,
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "In cryptography, what is 'Trusted Platform Module'?",
+   "options": [
+    "Chip that stores keys and measures boot integrity",
+    "A public key encrypts and a private key decrypts",
+    "One-way function producing a fixed-length digest",
+    "Method for two parties to agree on a shared secret"
+   ],
+   "correctIndex": 0,
+   "explanation": "Trusted Platform Module: Chip that stores keys and measures boot integrity."
+  },
+  {
+   "n": 45,
+   "idx": 163,
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "Which third-party risk item is described as: Removing access and retrieving data at contract end?",
+   "options": [
+    "Statement of work",
+    "Vendor offboarding",
+    "Rules of engagement",
+    "Vendor assessment"
+   ],
+   "correctIndex": 1,
+   "explanation": "Vendor offboarding: Removing access and retrieving data at contract end."
+  },
+  {
+   "n": 46,
+   "idx": 315,
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "Placing a WAF, a network firewall, endpoint protection and user training in the same environment is best described as:",
+   "options": [
+    "Security through obscurity",
+    "Defense in depth",
+    "Single point of failure",
+    "Gap analysis"
+   ],
+   "correctIndex": 1,
+   "explanation": "Defense in depth layers multiple controls so that failure of one does not expose the whole environment."
+  },
+  {
+   "n": 47,
+   "idx": 935,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "In security threats, what is 'Cryptojacking'?",
+   "options": [
+    "Forces use of a weaker protocol version",
+    "Hijacks resources to mine cryptocurrency",
+    "Uses leaked username and password pairs",
+    "Precomputed table of hashes for cracking"
+   ],
+   "correctIndex": 1,
+   "explanation": "Cryptojacking: Hijacks resources to mine cryptocurrency."
+  },
+  {
+   "n": 48,
+   "idx": 1462,
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "In identity and access management, what is 'Multifactor authentication'?",
+   "options": [
+    "Combines different types of proof",
+    "Verifying a person's real identity",
+    "Prevents reuse of recent passwords",
+    "Removing access when a user leaves"
+   ],
+   "correctIndex": 0,
+   "explanation": "Multifactor authentication: Combines different types of proof."
+  },
+  {
+   "n": 49,
+   "idx": 1135,
+   "domain": "Architecture",
+   "objective": "3.2",
+   "question": "Which network security component is described as: Sits in front of servers to handle incoming requests?",
+   "options": [
+    "Proxy server",
+    "Reverse proxy",
+    "Split tunnel",
+    "Full tunnel"
+   ],
+   "correctIndex": 1,
+   "explanation": "Reverse proxy: Sits in front of servers to handle incoming requests."
+  },
+  {
+   "n": 50,
+   "idx": 408,
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "Defining servers, networks and firewall rules in version-controlled code files so they can be reproduced consistently is known as:",
+   "options": [
+    "Software-defined perimeter",
+    "Platform as a service",
+    "Infrastructure as code",
+    "Microsegmentation"
+   ],
+   "correctIndex": 2,
+   "explanation": "IaC makes environments repeatable and reviewable, reducing configuration drift."
+  },
+  {
+   "n": 51,
+   "idx": 517,
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "An employee leaves the company today. Which action is most appropriate for their accounts?",
+   "options": [
+    "Leave them active for 90 days in case of questions",
+    "Give the password to the employee's team",
+    "Rename the account and leave access unchanged",
+    "Disable them and revoke access promptly"
+   ],
+   "correctIndex": 3,
+   "explanation": "Prompt deprovisioning prevents orphaned accounts and insider misuse."
+  },
+  {
+   "n": 52,
+   "idx": 630,
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "Which security concept is described as: Decoy system that attracts and studies attackers?",
+   "options": [
+    "Honeypot",
+    "Data plane",
+    "Fail-safe",
+    "Zero Trust"
+   ],
+   "correctIndex": 0,
+   "explanation": "Honeypot: Decoy system that attracts and studies attackers."
+  },
+  {
+   "n": 53,
+   "idx": 897,
+   "domain": "Threats",
+   "objective": "2.4",
+   "question": "Which vulnerability is described as: Known flaws remain open to exploitation?",
+   "options": [
+    "Race condition",
+    "Buffer overflow",
+    "Misconfiguration",
+    "Unpatched system"
+   ],
+   "correctIndex": 3,
+   "explanation": "Unpatched system: Known flaws remain open to exploitation."
+  },
+  {
+   "n": 54,
+   "idx": 161,
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "Which third-party risk item is described as: Standard lists of security questions for vendors?",
+   "options": [
+    "Vendor assessment",
+    "Vendor monitoring",
+    "Work order",
+    "Questionnaires"
+   ],
+   "correctIndex": 3,
+   "explanation": "Questionnaires: Standard lists of security questions for vendors."
+  },
+  {
+   "n": 55,
+   "idx": 240,
+   "domain": "Governance",
+   "objective": "5.5",
+   "question": "Which audit or testing term is described as: Review performed by an independent party?",
+   "options": [
+    "Reconnaissance",
+    "Offensive team",
+    "External audit",
+    "Defensive team"
+   ],
+   "correctIndex": 2,
+   "explanation": "External audit: Review performed by an independent party."
+  },
+  {
+   "n": 56,
+   "idx": 957,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "In security threats, what is 'Beaconing'?",
+   "options": [
+    "Network of compromised machines under remote control",
+    "Uses a stolen hash to authenticate without the password",
+    "Hidden access that bypasses normal authentication",
+    "Regular outbound contact from malware to a controller"
+   ],
+   "correctIndex": 3,
+   "explanation": "Beaconing: Regular outbound contact from malware to a controller."
+  },
+  {
+   "n": 57,
+   "idx": 766,
+   "domain": "Threats",
+   "objective": "2.1",
+   "question": "Which threat management term is described as: Public identifier for a disclosed vulnerability?",
+   "options": [
+    "CVE",
+    "CVSS",
+    "OSINT",
+    "Impact"
+   ],
+   "correctIndex": 0,
+   "explanation": "CVE: Public identifier for a disclosed vulnerability."
+  },
+  {
+   "n": 58,
+   "idx": 575,
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "Which statement describes the security concept 'Deterrent control'?",
+   "options": [
+    "Data stays accurate and unaltered",
+    "Discourages an attacker from trying",
+    "Splits sensitive tasks between people",
+    "Failure that defaults to a secure state"
+   ],
+   "correctIndex": 1,
+   "explanation": "Deterrent control: Discourages an attacker from trying."
+  },
+  {
+   "n": 59,
+   "idx": 1046,
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "In security architecture, what is 'Virtualization'?",
+   "options": [
+    "Runs multiple virtual machines on one host",
+    "Defines infrastructure in versioned files",
+    "Shared by organizations with common needs",
+    "Processing data near where it is produced"
+   ],
+   "correctIndex": 0,
+   "explanation": "Virtualization: Runs multiple virtual machines on one host."
+  },
+  {
+   "n": 60,
+   "idx": 927,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "In security threats, what is 'Keylogger'?",
+   "options": [
+    "Uses leaked username and password pairs",
+    "Records keystrokes to capture secrets",
+    "Runs in memory using legitimate tools",
+    "Taking over an authenticated session"
+   ],
+   "correctIndex": 1,
+   "explanation": "Keylogger: Records keystrokes to capture secrets."
+  },
+  {
+   "n": 61,
+   "idx": 1558,
+   "domain": "Operations",
+   "objective": "4.6",
+   "question": "Which automation concept is described as: Automation lets small teams do more?",
+   "options": [
+    "Workforce multiplier",
+    "Efficiency benefit",
+    "Complexity cost",
+    "Continuous integration"
+   ],
+   "correctIndex": 0,
+   "explanation": "Workforce multiplier: Automation lets small teams do more."
+  },
+  {
+   "n": 62,
+   "idx": 448,
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Which metric describes the average time it takes to repair a failed component and return it to service?",
+   "options": [
+    "MTBF",
+    "RPO",
+    "MTTR",
+    "ALE"
+   ],
+   "correctIndex": 2,
+   "explanation": "Mean time to repair measures how quickly failures are fixed."
+  },
+  {
+   "n": 63,
+   "idx": 1257,
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Which resilience term is described as: Cannot be altered or deleted for a set time?",
+   "options": [
+    "Incremental backup",
+    "Tabletop exercise",
+    "Failover cluster",
+    "Immutable backup"
+   ],
+   "correctIndex": 3,
+   "explanation": "Immutable backup: Cannot be altered or deleted for a set time."
+  },
+  {
+   "n": 64,
+   "idx": 620,
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "Which security concept is described as: Verify every request and never trust by default?",
+   "options": [
+    "Need to know",
+    "Integrity",
+    "Zero Trust",
+    "Gap analysis"
+   ],
+   "correctIndex": 2,
+   "explanation": "Zero Trust: Verify every request and never trust by default."
+  },
+  {
+   "n": 65,
+   "idx": 719,
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "Which cryptographic term is described as: Trusted entity that issues digital certificates?",
+   "options": [
+    "Certificate pinning",
+    "Certificate authority",
+    "Wildcard certificate",
+    "Homomorphic encryption"
+   ],
+   "correctIndex": 1,
+   "explanation": "Certificate authority: Trusted entity that issues digital certificates."
+  },
+  {
+   "n": 66,
+   "idx": 310,
+   "domain": "Concepts",
+   "objective": "1.1",
+   "question": "After a ransomware incident, the team restores affected servers from clean backups. Which control type is the restoration?",
+   "options": [
+    "Corrective",
+    "Preventive",
+    "Deterrent",
+    "Directive"
+   ],
+   "correctIndex": 0,
+   "explanation": "Corrective controls reduce the impact of an event and restore normal operation, as restoring from backup does."
+  },
+  {
+   "n": 67,
+   "idx": 1252,
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Which resilience term is described as: Copies data changed since the last full backup?",
+   "options": [
+    "Geographic dispersion",
+    "Mean time to repair",
+    "Differential backup",
+    "Incremental backup"
+   ],
+   "correctIndex": 2,
+   "explanation": "Differential backup: Copies data changed since the last full backup."
+  },
+  {
+   "n": 68,
+   "idx": 384,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "Entering ' OR '1'='1 into a login field and gaining access indicates which vulnerability?",
+   "options": [
+    "Cross-site request forgery",
+    "Directory traversal",
+    "SQL injection",
+    "Buffer overflow"
+   ],
+   "correctIndex": 2,
+   "explanation": "The condition always evaluates to true, bypassing the login check, which shows the input reached the query unfiltered."
+  },
+  {
+   "n": 69,
+   "idx": 330,
+   "domain": "Concepts",
+   "objective": "1.2",
+   "question": "Which statement describes 'fail-forward' in change management?",
+   "options": [
+    "Fixing the problem in place and continuing rather than reverting to the old state",
+    "Always restoring the previous version immediately",
+    "Skipping testing to save time",
+    "Delaying the change until next year"
+   ],
+   "correctIndex": 0,
+   "explanation": "Fail-forward means resolving issues in the new state instead of reverting, used when rollback is impractical."
+  },
+  {
+   "n": 70,
+   "idx": 1618,
+   "domain": "Operations",
+   "objective": "4.8",
+   "question": "For investigation data, what is 'Automated report'?",
+   "options": [
+    "Scheduled summary of security data",
+    "Records who reached a resource",
+    "Records detected suspicious activity",
+    "Records web requests through a proxy"
+   ],
+   "correctIndex": 0,
+   "explanation": "Automated report: Scheduled summary of security data."
+  },
+  {
+   "n": 71,
+   "idx": 688,
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "In cryptography, what is 'OCSP stapling'?",
+   "options": [
+    "Asymmetric method with shorter keys for similar strength",
+    "Allows computation on data while it stays encrypted",
+    "Server attaches a signed status response to the handshake",
+    "Method for two parties to agree on a shared secret"
+   ],
+   "correctIndex": 2,
+   "explanation": "OCSP stapling: Server attaches a signed status response to the handshake."
+  },
+  {
+   "n": 72,
+   "idx": 1517,
+   "domain": "Operations",
+   "objective": "4.5",
+   "question": "Which IAM concept is described as: Disables login after repeated failures?",
+   "options": [
+    "OpenID Connect",
+    "Password history",
+    "Deprovisioning",
+    "Account lockout"
+   ],
+   "correctIndex": 3,
+   "explanation": "Account lockout: Disables login after repeated failures."
+  },
+  {
+   "n": 73,
+   "idx": 101,
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "Which risk management term is described as: Document listing risks and their treatment?",
+   "options": [
+    "Risk appetite",
+    "Risk threshold",
+    "Risk transfer",
+    "Risk register"
+   ],
+   "correctIndex": 3,
+   "explanation": "Risk register: Document listing risks and their treatment."
+  },
+  {
+   "n": 74,
+   "idx": 1330,
+   "domain": "Operations",
+   "objective": "4.2",
+   "question": "In asset management, what is 'Certificate of destruction'?",
+   "options": [
+    "Proof that media was destroyed",
+    "Tracking authorized software use",
+    "Formally removing a system from service",
+    "Person accountable for an asset"
+   ],
+   "correctIndex": 0,
+   "explanation": "Certificate of destruction: Proof that media was destroyed."
+  },
+  {
+   "n": 75,
+   "idx": 1443,
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "Which monitoring term is described as: Consistent clocks so logs line up?",
+   "options": [
+    "Antivirus alerts",
+    "Time synchronization",
+    "Agentless monitoring",
+    "Baseline behavior"
+   ],
+   "correctIndex": 1,
+   "explanation": "Time synchronization: Consistent clocks so logs line up."
+  },
+  {
+   "n": 76,
+   "idx": 79,
+   "domain": "Governance",
+   "objective": "5.2",
+   "question": "In risk management, what is 'Risk assessment'?",
+   "options": [
+    "Amount of variation in risk that is acceptable",
+    "Process of identifying and evaluating risks",
+    "Stopping the activity that creates the risk",
+    "Formal approval not to follow a requirement"
+   ],
+   "correctIndex": 1,
+   "explanation": "Risk assessment: Process of identifying and evaluating risks."
+  },
+  {
+   "n": 77,
+   "idx": 433,
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "Which protocol protects data in transit between a user's browser and a bank's website?",
+   "options": [
+    "AES-XTS",
+    "RAID",
+    "NTFS",
+    "TLS"
+   ],
+   "correctIndex": 3,
+   "explanation": "TLS encrypts data moving over the network."
+  },
+  {
+   "n": 78,
+   "idx": 510,
+   "domain": "Operations",
+   "objective": "4.3",
+   "question": "After a scan returns 400 findings, which approach best decides what to fix first?",
+   "options": [
+    "Rank by severity, exposure and asset value",
+    "Fix findings in alphabetical order by host name",
+    "Fix whichever findings are quickest to close",
+    "Fix the oldest findings before newer ones"
+   ],
+   "correctIndex": 0,
+   "explanation": "Risk-based prioritisation focuses effort where impact and likelihood are highest."
+  },
+  {
+   "n": 79,
+   "idx": 1414,
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "For monitoring, what is 'Agentless monitoring'?",
+   "options": [
+    "Collects data remotely without software on the host",
+    "Collects and correlates log data from many sources",
+    "Storing logs for later use or compliance",
+    "Reference security configuration standard"
+   ],
+   "correctIndex": 0,
+   "explanation": "Agentless monitoring: Collects data remotely without software on the host."
+  },
+  {
+   "n": 80,
+   "idx": 1273,
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "For security operations, what is 'Baseline configuration'?",
+   "options": [
+    "Only approved apps may execute",
+    "Mandatory access control for Linux",
+    "Verifies boot software is trusted",
+    "Approved secure starting settings"
+   ],
+   "correctIndex": 3,
+   "explanation": "Baseline configuration: Approved secure starting settings."
+  },
+  {
+   "n": 81,
+   "idx": 435,
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "Replacing a credit card number with a random surrogate value that maps back to the original in a secure vault is called:",
+   "options": [
+    "Hashing",
+    "Tokenization",
+    "Masking",
+    "Salting"
+   ],
+   "correctIndex": 1,
+   "explanation": "Tokenization keeps real data out of systems that do not need it."
+  },
+  {
+   "n": 82,
+   "idx": 1554,
+   "domain": "Operations",
+   "objective": "4.6",
+   "question": "Which automation concept is described as: Automation saves time and reduces effort?",
+   "options": [
+    "Efficiency benefit",
+    "Consistency benefit",
+    "Workforce multiplier",
+    "Complexity cost"
+   ],
+   "correctIndex": 0,
+   "explanation": "Efficiency benefit: Automation saves time and reduces effort."
+  },
+  {
+   "n": 83,
+   "idx": 1415,
+   "domain": "Operations",
+   "objective": "4.4",
+   "question": "For monitoring, what is 'User behavior analytics'?",
+   "options": [
+    "Triggers when a value passes a limit",
+    "Detects anomalies in user activity",
+    "Software on the host reports data",
+    "Visual summary of security metrics"
+   ],
+   "correctIndex": 1,
+   "explanation": "User behavior analytics: Detects anomalies in user activity."
+  },
+  {
+   "n": 84,
+   "idx": 458,
+   "domain": "Operations",
+   "objective": "4.1",
+   "question": "Which technology checks a device's patch level and antivirus status before allowing it onto the network?",
+   "options": [
+    "Network access control",
+    "DNS filtering",
+    "A web application firewall",
+    "A VPN concentrator"
+   ],
+   "correctIndex": 0,
+   "explanation": "NAC enforces health and identity checks, quarantining non-compliant devices."
+  },
+  {
+   "n": 85,
+   "idx": 1254,
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Which resilience term is described as: Copies data to another location continuously?",
+   "options": [
+    "Replication",
+    "Generator",
+    "Multipath",
+    "Cold site"
+   ],
+   "correctIndex": 0,
+   "explanation": "Replication: Copies data to another location continuously."
+  },
+  {
+   "n": 86,
+   "idx": 910,
+   "domain": "Threats",
+   "objective": "2.4",
+   "question": "Which vulnerability is described as: Data left in memory or storage allocated to others?",
+   "options": [
+    "Resource reuse",
+    "Memory injection",
+    "Buffer overflow",
+    "Race condition"
+   ],
+   "correctIndex": 0,
+   "explanation": "Resource reuse: Data left in memory or storage allocated to others."
+  },
+  {
+   "n": 87,
+   "idx": 157,
+   "domain": "Governance",
+   "objective": "5.3",
+   "question": "Which third-party risk item is described as: Details scope, deliverables and timelines?",
+   "options": [
+    "Vendor assessment",
+    "Questionnaires",
+    "Conflict of interest",
+    "Statement of work"
+   ],
+   "correctIndex": 3,
+   "explanation": "Statement of work: Details scope, deliverables and timelines."
+  },
+  {
+   "n": 88,
+   "idx": 1099,
+   "domain": "Architecture",
+   "objective": "3.1",
+   "question": "Which architecture model or concept is described as: Isolated network in a public cloud?",
+   "options": [
+    "Network segmentation",
+    "Virtual private cloud",
+    "Platform diversity",
+    "Infrastructure as code"
+   ],
+   "correctIndex": 1,
+   "explanation": "Virtual private cloud: Isolated network in a public cloud."
+  },
+  {
+   "n": 89,
+   "idx": 339,
+   "domain": "Concepts",
+   "objective": "1.3",
+   "question": "A single certificate that secures *.example.com and any one-level subdomain is called a:",
+   "options": [
+    "Self-signed certificate",
+    "Wildcard certificate",
+    "Code-signing certificate",
+    "Extended validation certificate"
+   ],
+   "correctIndex": 1,
+   "explanation": "Wildcard certificates cover a domain and its direct subdomains with one certificate."
+  },
+  {
+   "n": 90,
+   "idx": 1242,
+   "domain": "Architecture",
+   "objective": "3.4",
+   "question": "Which resilience term is described as: Fully equipped alternate site ready almost immediately?",
+   "options": [
+    "Hot site",
+    "Snapshot",
+    "RAID 10",
+    "Warm site"
+   ],
+   "correctIndex": 0,
+   "explanation": "Hot site: Fully equipped alternate site ready almost immediately."
+  },
+  {
+   "n": 91,
+   "idx": 1338,
+   "domain": "Operations",
+   "objective": "4.2",
+   "question": "Which asset management term is described as: Labels used to identify and track equipment?",
+   "options": [
+    "Asset tagging",
+    "Asset owner",
+    "Acquisition process",
+    "Enumeration"
+   ],
+   "correctIndex": 0,
+   "explanation": "Asset tagging: Labels used to identify and track equipment."
+  },
+  {
+   "n": 92,
+   "idx": 1031,
+   "domain": "Threats",
+   "objective": "2.6",
+   "question": "Which AI-related threat is described as: Input altered to fool a model?",
+   "options": [
+    "Prompt injection",
+    "Adversarial example",
+    "Algorithmic bias",
+    "Prompt filtering"
+   ],
+   "correctIndex": 1,
+   "explanation": "Adversarial example: Input altered to fool a model."
+  },
+  {
+   "n": 93,
+   "idx": 280,
+   "domain": "Governance",
+   "objective": "5.6",
+   "question": "For security awareness, what is 'Recurring training'?",
+   "options": [
+    "Environment where staff report without fear",
+    "Measures such as click rates and reports",
+    "Regular refreshers to keep skills current",
+    "Teaches how to protect sensitive operations"
+   ],
+   "correctIndex": 2,
+   "explanation": "Recurring training: Regular refreshers to keep skills current."
+  },
+  {
+   "n": 94,
+   "idx": 73,
+   "domain": "Governance",
+   "objective": "5.1",
+   "question": "Which governance document or structure is described as: Units manage their own policy?",
+   "options": [
+    "Data classification policy",
+    "External considerations",
+    "Business continuity policy",
+    "Decentralized governance"
+   ],
+   "correctIndex": 3,
+   "explanation": "Decentralized governance: Units manage their own policy."
+  },
+  {
+   "n": 95,
+   "idx": 1168,
+   "domain": "Architecture",
+   "objective": "3.3",
+   "question": "For data protection, what is 'Restricted data'?",
+   "options": [
+    "Controls how files can be used after sharing",
+    "Creation, use, storage, sharing and disposal",
+    "Highest sensitivity requiring strict control",
+    "Destroys keys so encrypted data is unreadable"
+   ],
+   "correctIndex": 2,
+   "explanation": "Restricted data: Highest sensitivity requiring strict control."
+  },
+  {
+   "n": 96,
+   "idx": 879,
+   "domain": "Threats",
+   "objective": "2.4",
+   "question": "Which description fits the weakness 'Cross-site request forgery'?",
+   "options": [
+    "Installing apps from outside the official store",
+    "Tricks a logged-in browser into sending unwanted requests",
+    "Outcome depends on timing of simultaneous actions",
+    "Unneeded services that expand the attack surface"
+   ],
+   "correctIndex": 1,
+   "explanation": "Cross-site request forgery: Tricks a logged-in browser into sending unwanted requests."
+  },
+  {
+   "n": 97,
+   "idx": 960,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "In security threats, what is 'Resource consumption indicator'?",
+   "options": [
+    "Inserts false DNS data into a resolver",
+    "Runs in memory using legitimate tools",
+    "Unusual CPU, memory or bandwidth use",
+    "Secretly collects user information"
+   ],
+   "correctIndex": 2,
+   "explanation": "Resource consumption indicator: Unusual CPU, memory or bandwidth use."
+  },
+  {
+   "n": 98,
+   "idx": 950,
+   "domain": "Threats",
+   "objective": "2.5",
+   "question": "In security threats, what is 'Rainbow table'?",
+   "options": [
+    "Precomputed table of hashes for cracking",
+    "Many failed logins that suggest an attack",
+    "Rogue access point that mimics a real one",
+    "Gaining higher permissions than intended"
+   ],
+   "correctIndex": 0,
+   "explanation": "Rainbow table: Precomputed table of hashes for cracking."
+  },
+  {
+   "n": 99,
+   "idx": 769,
+   "domain": "Threats",
+   "objective": "2.1",
+   "question": "Which threat management term is described as: Intelligence from publicly available sources?",
+   "options": [
+    "TTPs",
+    "CVE",
+    "Impact",
+    "OSINT"
+   ],
+   "correctIndex": 3,
+   "explanation": "OSINT: Intelligence from publicly available sources."
+  },
+  {
+   "n": 100,
+   "idx": 1612,
+   "domain": "Operations",
+   "objective": "4.8",
+   "question": "For investigation data, what is 'IPS/IDS log'?",
+   "options": [
+    "Records traffic and device events",
+    "Scheduled summary of security data",
+    "Records detected suspicious activity",
+    "Data about data such as time and author"
+   ],
+   "correctIndex": 2,
+   "explanation": "IPS/IDS log: Records detected suspicious activity."
+  }
+ ],
+ "CCNA": [
+  {
+   "n": 1,
+   "idx": 417,
+   "domain": "Fundamentals",
+   "objective": "1.6",
+   "question": "For IPv4 addressing, what is the '/22 mask'?",
+   "options": [
+    "Private range common in small networks",
+    "255.255.252.0 with 1,022 usable hosts",
+    "255.255.255.192 with 62 usable hosts",
+    "255.255.255.128 with 126 usable hosts"
+   ],
+   "correctIndex": 1,
+   "explanation": "/22 mask: 255.255.252.0 with 1,022 usable hosts."
+  },
+  {
+   "n": 2,
+   "idx": 1584,
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "Which ACL concept is described as: Adds a description to an ACL entry?",
+   "options": [
+    "remark",
+    "ACL on IPv6",
+    "Named ACL",
+    "any keyword"
+   ],
+   "correctIndex": 0,
+   "explanation": "remark: Adds a description to an ACL entry."
+  },
+  {
+   "n": 3,
+   "idx": 1580,
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "Which ACL concept is described as: Applies an ACL to VTY lines?",
+   "options": [
+    "access-class",
+    "host keyword",
+    "any keyword",
+    "Implicit deny"
+   ],
+   "correctIndex": 0,
+   "explanation": "access-class: Applies an ACL to VTY lines."
+  },
+  {
+   "n": 4,
+   "idx": 910,
+   "domain": "Access",
+   "objective": "2.6",
+   "question": "Which wireless architecture element is described as: Used for client mobility relay?",
+   "options": [
+    "WLC dynamic interface",
+    "WLC AP-manager interface",
+    "WLC virtual interface",
+    "WLC high availability"
+   ],
+   "correctIndex": 2,
+   "explanation": "WLC virtual interface: Used for client mobility relay."
+  },
+  {
+   "n": 5,
+   "idx": 913,
+   "domain": "Access",
+   "objective": "2.6",
+   "question": "Which wireless architecture element is described as: Used when APs serve multiple WLANs in FlexConnect?",
+   "options": [
+    "WLC virtual interface",
+    "Trunk link for APs",
+    "WLC dynamic interface",
+    "Split-MAC architecture"
+   ],
+   "correctIndex": 1,
+   "explanation": "Trunk link for APs: Used when APs serve multiple WLANs in FlexConnect."
+  },
+  {
+   "n": 6,
+   "idx": 1437,
+   "domain": "Services",
+   "objective": "4.7",
+   "question": "Which QoS term is described as: Sensitive to loss and jitter?",
+   "options": [
+    "Class selector",
+    "Video traffic",
+    "Best effort",
+    "Tail drop"
+   ],
+   "correctIndex": 1,
+   "explanation": "Video traffic: Sensitive to loss and jitter."
+  },
+  {
+   "n": 7,
+   "idx": 1620,
+   "domain": "Net-Security",
+   "objective": "5.7",
+   "question": "Which Layer 2 security feature is described as: Learned addresses are saved to the configuration?",
+   "options": [
+    "Sticky MAC",
+    "Port security",
+    "Trusted port",
+    "Unused ports"
+   ],
+   "correctIndex": 0,
+   "explanation": "Sticky MAC: Learned addresses are saved to the configuration."
+  },
+  {
+   "n": 8,
+   "idx": 1330,
+   "domain": "Services",
+   "objective": "4.4",
+   "question": "For monitoring protocols, what is 'SNMP'?",
+   "options": [
+    "Community strings with bulk operations",
+    "Sets the severity sent to the server",
+    "Protocol for monitoring and managing devices",
+    "Software on a device that answers queries"
+   ],
+   "correctIndex": 2,
+   "explanation": "SNMP: Protocol for monitoring and managing devices."
+  },
+  {
+   "n": 9,
+   "idx": 880,
+   "domain": "Access",
+   "objective": "2.5",
+   "question": "Which spanning tree item is described as: Message switches exchange to build the tree?",
+   "options": [
+    "BPDU",
+    "Loop Guard",
+    "Max age",
+    "Root Guard"
+   ],
+   "correctIndex": 0,
+   "explanation": "BPDU: Message switches exchange to build the tree."
+  },
+  {
+   "n": 10,
+   "idx": 1158,
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "Which OSPF concept is described as: Neighbors decide master and slave for database exchange?",
+   "options": [
+    "SPF algorithm",
+    "Hello interval",
+    "ExStart state",
+    "2-Way state"
+   ],
+   "correctIndex": 2,
+   "explanation": "ExStart state: Neighbors decide master and slave for database exchange."
+  },
+  {
+   "n": 11,
+   "idx": 1415,
+   "domain": "Services",
+   "objective": "4.7",
+   "question": "Which QoS term is described as: Prioritizes traffic to meet performance needs?",
+   "options": [
+    "LLQ",
+    "CoS",
+    "WRED",
+    "QoS"
+   ],
+   "correctIndex": 3,
+   "explanation": "QoS: Prioritizes traffic to meet performance needs."
+  },
+  {
+   "n": 12,
+   "idx": 1515,
+   "domain": "Net-Security",
+   "objective": "5.1",
+   "question": "Which security concept is described as: Attack on an unknown vulnerability?",
+   "options": [
+    "Exploit",
+    "Spoofing",
+    "Malware",
+    "Zero-day"
+   ],
+   "correctIndex": 3,
+   "explanation": "Zero-day: Attack on an unknown vulnerability."
+  },
+  {
+   "n": 13,
+   "idx": 893,
+   "domain": "Access",
+   "objective": "2.6",
+   "question": "For Cisco wireless architecture, what is 'Trunk link for APs'?",
+   "options": [
+    "Controller functions run on a switch or AP",
+    "Used when APs serve multiple WLANs in FlexConnect",
+    "Pre-configuring APs with controller addresses",
+    "Terminates CAPWAP tunnels in older designs"
+   ],
+   "correctIndex": 1,
+   "explanation": "Trunk link for APs: Used when APs serve multiple WLANs in FlexConnect."
+  },
+  {
+   "n": 14,
+   "idx": 98,
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "What is the default administrative distance of a static route?",
+   "options": [
+    "0",
+    "90",
+    "1",
+    "110"
+   ],
+   "correctIndex": 2,
+   "explanation": "Lower administrative distance is preferred; static routes default to 1."
+  },
+  {
+   "n": 15,
+   "idx": 1528,
+   "domain": "Net-Security",
+   "objective": "5.1",
+   "question": "Which security concept is described as: Keeping resources usable?",
+   "options": [
+    "Availability",
+    "Mitigation",
+    "Vulnerability",
+    "Insider threat"
+   ],
+   "correctIndex": 0,
+   "explanation": "Availability: Keeping resources usable."
+  },
+  {
+   "n": 16,
+   "idx": 1253,
+   "domain": "Services",
+   "objective": "4.1",
+   "question": "Which NAT term is described as: Marks the inside interface?",
+   "options": [
+    "ip nat pool",
+    "ip nat inside",
+    "Dynamic NAT",
+    "NAT drawback"
+   ],
+   "correctIndex": 1,
+   "explanation": "ip nat inside: Marks the inside interface."
+  },
+  {
+   "n": 17,
+   "idx": 1966,
+   "domain": "Automation",
+   "objective": "6.7",
+   "question": "For JSON-encoded data, what is 'JSON versus XML'?",
+   "options": [
+    "Converting data structures into text",
+    "Objects or arrays inside other objects",
+    "JSON is lighter and easier to read",
+    "Always a string in double quotes"
+   ],
+   "correctIndex": 2,
+   "explanation": "JSON versus XML: JSON is lighter and easier to read."
+  },
+  {
+   "n": 18,
+   "idx": 1459,
+   "domain": "Services",
+   "objective": "4.9",
+   "question": "For file transfer and device memory, what is 'IOS upgrade verification'?",
+   "options": [
+    "Stores the startup configuration",
+    "Operating system file stored in flash",
+    "TCP file transfer with authentication",
+    "Checking the MD5 or SHA hash of the image"
+   ],
+   "correctIndex": 3,
+   "explanation": "IOS upgrade verification: Checking the MD5 or SHA hash of the image."
+  },
+  {
+   "n": 19,
+   "idx": 1715,
+   "domain": "Net-Security",
+   "objective": "5.8",
+   "question": "Which AAA concept is described as: Verifying identity?",
+   "options": [
+    "RADIUS protocol",
+    "Authorization",
+    "Local database",
+    "Authentication"
+   ],
+   "correctIndex": 3,
+   "explanation": "Authentication: Verifying identity."
+  },
+  {
+   "n": 20,
+   "idx": 1443,
+   "domain": "Services",
+   "objective": "4.9",
+   "question": "For file transfer and device memory, what is 'FTP control port'?",
+   "options": [
+    "UDP 69",
+    "TCP 20 in active mode",
+    "Stores IOS images",
+    "TCP 21"
+   ],
+   "correctIndex": 3,
+   "explanation": "FTP control port: TCP 21."
+  },
+  {
+   "n": 21,
+   "idx": 159,
+   "domain": "Net-Security",
+   "objective": "5.1",
+   "question": "Which attack floods a switch with fake source MAC addresses to fill its table?",
+   "options": [
+    "DHCP starvation",
+    "ARP spoofing",
+    "VLAN hopping",
+    "MAC flooding"
+   ],
+   "correctIndex": 3,
+   "explanation": "A full table makes the switch flood frames like a hub."
+  },
+  {
+   "n": 22,
+   "idx": 1598,
+   "domain": "Net-Security",
+   "objective": "5.7",
+   "question": "For Layer 2 security, what is 'Trusted port'?",
+   "options": [
+    "Displays violation counters for a port",
+    "Prevents rogue switches on edge ports",
+    "Allowed to receive DHCP server messages",
+    "Drops violating frames and sends a log"
+   ],
+   "correctIndex": 2,
+   "explanation": "Trusted port: Allowed to receive DHCP server messages."
+  },
+  {
+   "n": 23,
+   "idx": 726,
+   "domain": "Access",
+   "objective": "2.1",
+   "question": "Which VLAN or trunking item is described as: Native VLANs differ at two ends of a trunk?",
+   "options": [
+    "Black hole VLAN",
+    "VLAN database",
+    "VLAN mismatch",
+    "show vlan brief"
+   ],
+   "correctIndex": 2,
+   "explanation": "VLAN mismatch: Native VLANs differ at two ends of a trunk."
+  },
+  {
+   "n": 24,
+   "idx": 1652,
+   "domain": "Net-Security",
+   "objective": "5.5",
+   "question": "For VPNs, what is 'GRE'?",
+   "options": [
+    "Encapsulates many protocols but does not encrypt",
+    "One-way agreement between peers on security parameters",
+    "Verifies integrity using algorithms such as SHA",
+    "Dynamic multipoint VPN for hub-and-spoke scaling"
+   ],
+   "correctIndex": 0,
+   "explanation": "GRE: Encapsulates many protocols but does not encrypt."
+  },
+  {
+   "n": 25,
+   "idx": 500,
+   "domain": "Fundamentals",
+   "objective": "1.8",
+   "question": "Which IPv6 fact is described as: Private IPv6 addresses?",
+   "options": [
+    "Unique local fc00::/7",
+    "Router advertisement",
+    "No broadcast in IPv6",
+    "Link-local fe80::/10"
+   ],
+   "correctIndex": 0,
+   "explanation": "Unique local fc00::/7: Private IPv6 addresses."
+  },
+  {
+   "n": 26,
+   "idx": 385,
+   "domain": "Fundamentals",
+   "objective": "1.5",
+   "question": "Which transport layer item is described as: Ports 1024 through 49151?",
+   "options": [
+    "TCP window size",
+    "Registered ports",
+    "Well-known ports",
+    "Streaming video"
+   ],
+   "correctIndex": 1,
+   "explanation": "Registered ports: Ports 1024 through 49151."
+  },
+  {
+   "n": 27,
+   "idx": 607,
+   "domain": "Fundamentals",
+   "objective": "1.12",
+   "question": "Which virtualization term is described as: Common platform for building and running containers?",
+   "options": [
+    "PaaS",
+    "VRF",
+    "SaaS",
+    "Docker"
+   ],
+   "correctIndex": 3,
+   "explanation": "Docker: Common platform for building and running containers."
+  },
+  {
+   "n": 28,
+   "idx": 1338,
+   "domain": "Services",
+   "objective": "4.4",
+   "question": "For monitoring protocols, what is 'SNMP inform'?",
+   "options": [
+    "Numeric identifier for a MIB object",
+    "Adds authentication and encryption",
+    "Trap that requires acknowledgement",
+    "Community strings with no encryption"
+   ],
+   "correctIndex": 2,
+   "explanation": "SNMP inform: Trap that requires acknowledgement."
+  },
+  {
+   "n": 29,
+   "idx": 832,
+   "domain": "Access",
+   "objective": "2.5",
+   "question": "In spanning tree, what is 'Discarding state'?",
+   "options": [
+    "RSTP state for blocked ports",
+    "Macro to make a switch root",
+    "4 in the revised cost scale",
+    "15 seconds in classic STP"
+   ],
+   "correctIndex": 0,
+   "explanation": "Discarding state: RSTP state for blocked ports."
+  },
+  {
+   "n": 30,
+   "idx": 89,
+   "domain": "Access",
+   "objective": "2.6",
+   "question": "Which AP mode is used to monitor the RF environment and detect rogue devices without serving clients?",
+   "options": [
+    "Local",
+    "Monitor",
+    "FlexConnect",
+    "Sniffer"
+   ],
+   "correctIndex": 1,
+   "explanation": "Monitor mode scans channels for IDS and location services."
+  },
+  {
+   "n": 31,
+   "idx": 927,
+   "domain": "Access",
+   "objective": "2.8",
+   "question": "For device management, what is 'TACACS+'?",
+   "options": [
+    "Uses the local username database for line login",
+    "Out-of-band management through a serial connection",
+    "AAA protocol that encrypts only the password",
+    "AAA protocol that encrypts the whole packet and separates functions"
+   ],
+   "correctIndex": 3,
+   "explanation": "TACACS+: AAA protocol that encrypts the whole packet and separates functions."
+  },
+  {
+   "n": 32,
+   "idx": 572,
+   "domain": "Fundamentals",
+   "objective": "1.11",
+   "question": "Which wireless term is described as: Measures coverage and interference before deploying?",
+   "options": [
+    "Site survey",
+    "Beamforming",
+    "2.4 GHz band",
+    "Monitor mode"
+   ],
+   "correctIndex": 0,
+   "explanation": "Site survey: Measures coverage and interference before deploying."
+  },
+  {
+   "n": 33,
+   "idx": 903,
+   "domain": "Access",
+   "objective": "2.6",
+   "question": "Which wireless architecture element is described as: APs managed through a cloud controller?",
+   "options": [
+    "Control plane in split-MAC",
+    "Embedded wireless controller",
+    "Autonomous AP architecture",
+    "Cloud-based AP architecture"
+   ],
+   "correctIndex": 3,
+   "explanation": "Cloud-based AP architecture: APs managed through a cloud controller."
+  },
+  {
+   "n": 34,
+   "idx": 1953,
+   "domain": "Automation",
+   "objective": "6.6",
+   "question": "Which tool or concept is described as: Manages infrastructure with versioned files?",
+   "options": [
+    "Declarative approach",
+    "Infrastructure as code",
+    "Imperative approach",
+    "Ansible playbook"
+   ],
+   "correctIndex": 1,
+   "explanation": "Infrastructure as code: Manages infrastructure with versioned files."
+  },
+  {
+   "n": 35,
+   "idx": 1793,
+   "domain": "Automation",
+   "objective": "6.2",
+   "question": "In network automation, what is 'Control plane'?",
+   "options": [
+    "Applies AI to IT operations",
+    "Makes forwarding decisions",
+    "Learns patterns from data",
+    "Uses patterns to forecast issues"
+   ],
+   "correctIndex": 1,
+   "explanation": "Control plane: Makes forwarding decisions."
+  },
+  {
+   "n": 36,
+   "idx": 676,
+   "domain": "Access",
+   "objective": "2.1",
+   "question": "In VLANs and trunks, what is 'Access port'?",
+   "options": [
+    "Carries traffic for a single VLAN",
+    "Stores VLAN definitions on a switch",
+    "Lists VLANs and their access ports",
+    "Limits which VLANs cross a trunk"
+   ],
+   "correctIndex": 0,
+   "explanation": "Access port: Carries traffic for a single VLAN."
+  },
+  {
+   "n": 37,
+   "idx": 206,
+   "domain": "Automation",
+   "objective": "6.7",
+   "question": "In JSON, how are key-value pairs enclosed?",
+   "options": [
+    "Square brackets",
+    "Parentheses",
+    "Curly braces",
+    "Angle brackets"
+   ],
+   "correctIndex": 2,
+   "explanation": "Objects use { } with quoted keys."
+  },
+  {
+   "n": 38,
+   "idx": 975,
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "In the routing table, what is 'Static route (S)'?",
+   "options": [
+    "Displays the IPv4 routing table",
+    "Route learned through OSPF",
+    "Cost based on bandwidth",
+    "Route configured manually"
+   ],
+   "correctIndex": 3,
+   "explanation": "Static route (S): Route configured manually."
+  },
+  {
+   "n": 39,
+   "idx": 1897,
+   "domain": "Automation",
+   "objective": "6.5",
+   "question": "Which API term is described as: Metadata sent with a request?",
+   "options": [
+    "PATCH",
+    "Header",
+    "Payload",
+    "Webhook"
+   ],
+   "correctIndex": 1,
+   "explanation": "Header: Metadata sent with a request."
+  },
+  {
+   "n": 40,
+   "idx": 951,
+   "domain": "Access",
+   "objective": "2.8",
+   "question": "Which management access item is described as: Encrypted web management?",
+   "options": [
+    "Telnet",
+    "RADIUS",
+    "SSH",
+    "HTTPS"
+   ],
+   "correctIndex": 3,
+   "explanation": "HTTPS: Encrypted web management."
+  },
+  {
+   "n": 41,
+   "idx": 1835,
+   "domain": "Automation",
+   "objective": "6.2",
+   "question": "Which automation or SDN term is described as: Devices configure themselves on first boot?",
+   "options": [
+    "Controller-based networking",
+    "Intent-based networking",
+    "Benefit of automation",
+    "Zero-touch provisioning"
+   ],
+   "correctIndex": 3,
+   "explanation": "Zero-touch provisioning: Devices configure themselves on first boot."
+  },
+  {
+   "n": 42,
+   "idx": 1659,
+   "domain": "Net-Security",
+   "objective": "5.5",
+   "question": "For VPNs, what is 'Security association'?",
+   "options": [
+    "Provides confidentiality, integrity and authentication",
+    "Dynamic multipoint VPN for hub-and-spoke scaling",
+    "Provides tunnels with multicast support and encryption",
+    "One-way agreement between peers on security parameters"
+   ],
+   "correctIndex": 3,
+   "explanation": "Security association: One-way agreement between peers on security parameters."
+  },
+  {
+   "n": 43,
+   "idx": 468,
+   "domain": "Fundamentals",
+   "objective": "1.8",
+   "question": "For IPv6, what is 'Double colon'?",
+   "options": [
+    "Replaces one run of all-zero groups only once",
+    "Does not provide DNS without extra options",
+    "Builds an interface ID from the MAC address",
+    "Assigned to many nodes and reached at the nearest"
+   ],
+   "correctIndex": 0,
+   "explanation": "Double colon: Replaces one run of all-zero groups only once."
+  },
+  {
+   "n": 44,
+   "idx": 510,
+   "domain": "Fundamentals",
+   "objective": "1.8",
+   "question": "Which IPv6 fact is described as: IPv6 replacement for ARP?",
+   "options": [
+    "No broadcast in IPv6",
+    "Unique local fc00::/7",
+    "Neighbor Discovery Protocol",
+    "Link-local fe80::/10"
+   ],
+   "correctIndex": 2,
+   "explanation": "Neighbor Discovery Protocol: IPv6 replacement for ARP."
+  },
+  {
+   "n": 45,
+   "idx": 1579,
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "Which ACL concept is described as: Close to the source?",
+   "options": [
+    "Extended ACL numbers",
+    "Wildcard mask for /24",
+    "Standard ACL placement",
+    "Extended ACL placement"
+   ],
+   "correctIndex": 3,
+   "explanation": "Extended ACL placement: Close to the source."
+  },
+  {
+   "n": 46,
+   "idx": 33,
+   "domain": "Fundamentals",
+   "objective": "1.6",
+   "question": "What is the wildcard mask that matches a /27 network?",
+   "options": [
+    "0.0.0.15",
+    "0.0.0.31",
+    "0.0.0.63",
+    "0.0.0.7"
+   ],
+   "correctIndex": 1,
+   "explanation": "Wildcard is the inverse of 255.255.255.224, which is 0.0.0.31."
+  },
+  {
+   "n": 47,
+   "idx": 657,
+   "domain": "Fundamentals",
+   "objective": "1.13",
+   "question": "Which switching concept is described as: Host announces its own IP to MAC mapping?",
+   "options": [
+    "Frame flooding",
+    "Gratuitous ARP",
+    "Broadcast domain",
+    "Autonegotiation"
+   ],
+   "correctIndex": 1,
+   "explanation": "Gratuitous ARP: Host announces its own IP to MAC mapping."
+  },
+  {
+   "n": 48,
+   "idx": 1489,
+   "domain": "Net-Security",
+   "objective": "5.1",
+   "question": "In network security, what is 'Social engineering'?",
+   "options": [
+    "Weakness that can be exploited",
+    "Manipulating people for access",
+    "Potential danger to an asset",
+    "Faking an identity or address"
+   ],
+   "correctIndex": 1,
+   "explanation": "Social engineering: Manipulating people for access."
+  },
+  {
+   "n": 49,
+   "idx": 1145,
+   "domain": "Connectivity",
+   "objective": "3.4",
+   "question": "Which OSPF concept is described as: 32-bit identifier chosen manually, by loopback or by highest IP?",
+   "options": [
+    "Dead interval",
+    "OSPF router ID",
+    "SPF algorithm",
+    "ExStart state"
+   ],
+   "correctIndex": 1,
+   "explanation": "OSPF router ID: 32-bit identifier chosen manually, by loopback or by highest IP."
+  },
+  {
+   "n": 50,
+   "idx": 224,
+   "domain": "Access",
+   "objective": "2.1",
+   "question": "Fa0/3 should be in the same VLAN as Fa0/1 and Fa0/2 but its user cannot reach them. What fixes it?\n```\nSW1# show vlan brief\nVLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Fa0/5, Fa0/6, Fa0/7, Fa0/8\n10   SALES                            active    Fa0/1, Fa0/2\n20   ENGINEERING                      active    Fa0/3\n99   NATIVE                           active\n```",
+   "options": [
+    "Move Fa0/3 to VLAN 10 with switchport access vlan 10",
+    "Create VLAN 20 on the switch",
+    "Change Fa0/3 to a trunk port",
+    "Add Fa0/3 to the native VLAN 99"
+   ],
+   "correctIndex": 0,
+   "explanation": "Ports in different VLANs are in different broadcast domains. Fa0/3 is in VLAN 20 while Fa0/1 and Fa0/2 are in VLAN 10."
+  },
+  {
+   "n": 51,
+   "idx": 1671,
+   "domain": "Net-Security",
+   "objective": "5.5",
+   "question": "Which VPN term is described as: Negotiates the IPsec tunnel parameters?",
+   "options": [
+    "Transform set",
+    "IKE phase 1",
+    "IKE UDP port",
+    "IKE phase 2"
+   ],
+   "correctIndex": 3,
+   "explanation": "IKE phase 2: Negotiates the IPsec tunnel parameters."
+  },
+  {
+   "n": 52,
+   "idx": 390,
+   "domain": "Fundamentals",
+   "objective": "1.5",
+   "question": "Which transport layer item is described as: TCP 25?",
+   "options": [
+    "TFTP",
+    "HTTP",
+    "SMTP",
+    "DNS"
+   ],
+   "correctIndex": 2,
+   "explanation": "SMTP: TCP 25."
+  },
+  {
+   "n": 53,
+   "idx": 273,
+   "domain": "Fundamentals",
+   "objective": "1.1",
+   "question": "Which network component or architecture is described as: Switch that also routes between VLANs?",
+   "options": [
+    "Collapsed core",
+    "Layer 3 switch",
+    "Internet VPN",
+    "Layer 2 switch"
+   ],
+   "correctIndex": 1,
+   "explanation": "Layer 3 switch: Switch that also routes between VLANs."
+  },
+  {
+   "n": 54,
+   "idx": 1492,
+   "domain": "Net-Security",
+   "objective": "5.1",
+   "question": "In network security, what is 'Reconnaissance'?",
+   "options": [
+    "Gathering information about a target",
+    "Likelihood and impact of a threat",
+    "Preventing unauthorized disclosure",
+    "Fraudulent messages that trick users"
+   ],
+   "correctIndex": 0,
+   "explanation": "Reconnaissance: Gathering information about a target."
+  },
+  {
+   "n": 55,
+   "idx": 1582,
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "Which ACL concept is described as: Shows which ACL is applied to an interface?",
+   "options": [
+    "ip access-group out",
+    "ACL order mistake",
+    "show ip interface",
+    "established keyword"
+   ],
+   "correctIndex": 2,
+   "explanation": "show ip interface: Shows which ACL is applied to an interface."
+  },
+  {
+   "n": 56,
+   "idx": 666,
+   "domain": "Fundamentals",
+   "objective": "1.13",
+   "question": "Which switching concept is described as: Learns and remembers the secure MAC address?",
+   "options": [
+    "Broadcast domain",
+    "Store-and-forward",
+    "Port security sticky",
+    "show mac address-table"
+   ],
+   "correctIndex": 2,
+   "explanation": "Port security sticky: Learns and remembers the secure MAC address."
+  },
+  {
+   "n": 57,
+   "idx": 276,
+   "domain": "Fundamentals",
+   "objective": "1.1",
+   "question": "Which network component or architecture is described as: Centrally manages many lightweight access points?",
+   "options": [
+    "Wireless LAN controller",
+    "On-premises deployment",
+    "Cloud-based networking",
+    "Next-generation firewall"
+   ],
+   "correctIndex": 0,
+   "explanation": "Wireless LAN controller: Centrally manages many lightweight access points."
+  },
+  {
+   "n": 58,
+   "idx": 281,
+   "domain": "Fundamentals",
+   "objective": "1.1",
+   "question": "Which network component or architecture is described as: Core and distribution layers combined in one device set?",
+   "options": [
+    "Hybrid cloud",
+    "Collapsed core",
+    "Cisco DNA Center",
+    "Layer 3 switch"
+   ],
+   "correctIndex": 1,
+   "explanation": "Collapsed core: Core and distribution layers combined in one device set."
+  },
+  {
+   "n": 59,
+   "idx": 1108,
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "Which static routing item is described as: Covers many subnets with one entry?",
+   "options": [
+    "Summary static route",
+    "Default static route",
+    "Static route drawback",
+    "Static route benefit"
+   ],
+   "correctIndex": 0,
+   "explanation": "Summary static route: Covers many subnets with one entry."
+  },
+  {
+   "n": 60,
+   "idx": 789,
+   "domain": "Access",
+   "objective": "2.4",
+   "question": "For EtherChannel, what is 'no switchport'?",
+   "options": [
+    "Combined capacity of the member links",
+    "Converts a switch port to a routed port",
+    "Uses hash of addresses to pick a link",
+    "Forms an EtherChannel with no protocol"
+   ],
+   "correctIndex": 1,
+   "explanation": "no switchport: Converts a switch port to a routed port."
+  },
+  {
+   "n": 61,
+   "idx": 1667,
+   "domain": "Net-Security",
+   "objective": "5.5",
+   "question": "Which VPN term is described as: Connects an individual user to a network?",
+   "options": [
+    "Split tunneling",
+    "Cisco AnyConnect",
+    "GRE over IPsec",
+    "Remote access VPN"
+   ],
+   "correctIndex": 3,
+   "explanation": "Remote access VPN: Connects an individual user to a network."
+  },
+  {
+   "n": 62,
+   "idx": 209,
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "What does the number 65 represent in this routing table entry?\n```\nO     192.168.50.0/24 [110/65] via 10.1.1.2, 00:00:41, Serial0/0/0\n```",
+   "options": [
+    "The administrative distance of OSPF",
+    "The OSPF cost (metric) to reach 192.168.50.0/24",
+    "The number of routers between R1 and the network",
+    "The age of the route in seconds"
+   ],
+   "correctIndex": 1,
+   "explanation": "In [AD/metric] the first number is the administrative distance (110 for OSPF) and the second is the metric, which for OSPF is the cumulative interface cost."
+  },
+  {
+   "n": 63,
+   "idx": 1039,
+   "domain": "Connectivity",
+   "objective": "3.2",
+   "question": "For packet forwarding, what is 'Fast switching'?",
+   "options": [
+    "Allows source and size options",
+    "Router cannot deliver the packet",
+    "Each packet handled by the CPU",
+    "Uses a route cache"
+   ],
+   "correctIndex": 3,
+   "explanation": "Fast switching: Uses a route cache."
+  },
+  {
+   "n": 64,
+   "idx": 371,
+   "domain": "Fundamentals",
+   "objective": "1.5",
+   "question": "What should a network engineer know about 'Voice over IP'?",
+   "options": [
+    "Flag that begins closing a connection",
+    "Flag that abruptly resets a connection",
+    "Receiver controls the sender's rate",
+    "Typically uses UDP for low delay"
+   ],
+   "correctIndex": 3,
+   "explanation": "Voice over IP: Typically uses UDP for low delay."
+  },
+  {
+   "n": 65,
+   "idx": 568,
+   "domain": "Fundamentals",
+   "objective": "1.11",
+   "question": "Which wireless term is described as: Divides channels for multiple clients at once?",
+   "options": [
+    "OFDMA",
+    "Roaming",
+    "RSSI",
+    "BSSID"
+   ],
+   "correctIndex": 0,
+   "explanation": "OFDMA: Divides channels for multiple clients at once."
+  },
+  {
+   "n": 66,
+   "idx": 22,
+   "domain": "Fundamentals",
+   "objective": "1.5",
+   "question": "Which application commonly uses UDP because low latency matters more than reliability?",
+   "options": [
+    "File transfer with FTP",
+    "Web browsing with HTTPS",
+    "Voice over IP",
+    "Email with SMTP"
+   ],
+   "correctIndex": 2,
+   "explanation": "Real-time media tolerates some loss but not delay."
+  },
+  {
+   "n": 67,
+   "idx": 986,
+   "domain": "Connectivity",
+   "objective": "3.1",
+   "question": "In the routing table, what is 'Metric'?",
+   "options": [
+    "Backup route with a higher administrative distance",
+    "Router finds the exit interface for a next hop address",
+    "Value used to choose the best path within a protocol",
+    "Trustworthiness of a route source, lower is preferred"
+   ],
+   "correctIndex": 2,
+   "explanation": "Metric: Value used to choose the best path within a protocol."
+  },
+  {
+   "n": 68,
+   "idx": 967,
+   "domain": "Access",
+   "objective": "2.8",
+   "question": "Which management access item is described as: Separate network used only for management?",
+   "options": [
+    "transport input ssh",
+    "In-band management",
+    "TACACS+ transport",
+    "Out-of-band management"
+   ],
+   "correctIndex": 3,
+   "explanation": "Out-of-band management: Separate network used only for management."
+  },
+  {
+   "n": 69,
+   "idx": 216,
+   "domain": "Fundamentals",
+   "objective": "1.4",
+   "question": "GigabitEthernet0/2 shows down/down. Which problem fits best?\n```\nR1# show ip interface brief\nInterface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0     192.168.1.1     YES manual up                    up\nGigabitEthernet0/1     10.0.0.1        YES manual administratively down down\nGigabitEthernet0/2     10.0.1.1        YES manual down                  down\nGigabitEthernet0/3     10.0.2.1        YES manual up                    down\n```",
+   "options": [
+    "A Layer 1 problem such as a missing or faulty cable, or a powered-off neighbour",
+    "A Layer 2 encapsulation mismatch",
+    "The interface was shut down by an administrator",
+    "A wrong default gateway on the connected host"
+   ],
+   "correctIndex": 0,
+   "explanation": "Status down with protocol down means no physical signal is detected. Check the cable, the port at the other end, and whether the neighbour is powered on and enabled."
+  },
+  {
+   "n": 70,
+   "idx": 1356,
+   "domain": "Services",
+   "objective": "4.4",
+   "question": "For monitoring protocols, what is 'Syslog severity 7'?",
+   "options": [
+    "Debugging",
+    "Emergency",
+    "Warning",
+    "Critical"
+   ],
+   "correctIndex": 0,
+   "explanation": "Syslog severity 7: Debugging."
+  },
+  {
+   "n": 71,
+   "idx": 506,
+   "domain": "Fundamentals",
+   "objective": "1.8",
+   "question": "Which IPv6 fact is described as: Builds an interface ID from the MAC address?",
+   "options": [
+    "SLAAC",
+    "/64 prefix",
+    "EUI-64",
+    "Dual stack"
+   ],
+   "correctIndex": 2,
+   "explanation": "EUI-64: Builds an interface ID from the MAC address."
+  },
+  {
+   "n": 72,
+   "idx": 1464,
+   "domain": "Services",
+   "objective": "4.9",
+   "question": "Which file or memory term is described as: TCP 20 in active mode?",
+   "options": [
+    "FTP data port",
+    "Flash memory",
+    "Passive FTP",
+    "show version"
+   ],
+   "correctIndex": 0,
+   "explanation": "FTP data port: TCP 20 in active mode."
+  },
+  {
+   "n": 73,
+   "idx": 1979,
+   "domain": "Automation",
+   "objective": "6.7",
+   "question": "Which JSON element is described as: Numeric value with no quotes?",
+   "options": [
+    "JSON object",
+    "JSON array",
+    "JSON string",
+    "JSON number"
+   ],
+   "correctIndex": 3,
+   "explanation": "JSON number: Numeric value with no quotes."
+  },
+  {
+   "n": 74,
+   "idx": 1273,
+   "domain": "Services",
+   "objective": "4.2",
+   "question": "For core network services, what is 'Stratum 16'?",
+   "options": [
+    "UDP 123",
+    "Unsynchronized",
+    "Lists NTP peers",
+    "Verifies the time source"
+   ],
+   "correctIndex": 1,
+   "explanation": "Stratum 16: Unsynchronized."
+  },
+  {
+   "n": 75,
+   "idx": 1370,
+   "domain": "Services",
+   "objective": "4.4",
+   "question": "Which monitoring term is described as: Community strings with bulk operations?",
+   "options": [
+    "authPriv",
+    "SNMPv3",
+    "SNMPv2c",
+    "SNMP GET"
+   ],
+   "correctIndex": 2,
+   "explanation": "SNMPv2c: Community strings with bulk operations."
+  },
+  {
+   "n": 76,
+   "idx": 1796,
+   "domain": "Automation",
+   "objective": "6.2",
+   "question": "In network automation, what is 'Southbound API'?",
+   "options": [
+    "Connects the controller to network devices",
+    "Physical network that carries overlay traffic",
+    "Devices configure themselves on first boot",
+    "Overlay and underlay working as one system"
+   ],
+   "correctIndex": 0,
+   "explanation": "Southbound API: Connects the controller to network devices."
+  },
+  {
+   "n": 77,
+   "idx": 107,
+   "domain": "Connectivity",
+   "objective": "3.2",
+   "question": "Which three criteria determine route selection in order of precedence?",
+   "options": [
+    "Metric, AD, then prefix length",
+    "AD, prefix length, then metric",
+    "Metric, prefix length, then AD",
+    "Prefix length, administrative distance, then metric"
+   ],
+   "correctIndex": 3,
+   "explanation": "Longest match first, then AD between sources, then metric."
+  },
+  {
+   "n": 78,
+   "idx": 1075,
+   "domain": "Connectivity",
+   "objective": "3.3",
+   "question": "For static routing, what is 'Static route with exit interface'?",
+   "options": [
+    "ip route 0.0.0.0 0.0.0.0 next hop",
+    "Discards traffic to a prefix",
+    "Specifies the next router address",
+    "Specifies the outgoing interface"
+   ],
+   "correctIndex": 3,
+   "explanation": "Static route with exit interface: Specifies the outgoing interface."
+  },
+  {
+   "n": 79,
+   "idx": 1255,
+   "domain": "Services",
+   "objective": "4.1",
+   "question": "Which NAT term is described as: Creates a static translation?",
+   "options": [
+    "Public pool exhaustion",
+    "clear ip nat translation *",
+    "ip nat inside source list pool",
+    "ip nat inside source static"
+   ],
+   "correctIndex": 3,
+   "explanation": "ip nat inside source static: Creates a static translation."
+  },
+  {
+   "n": 80,
+   "idx": 948,
+   "domain": "Access",
+   "objective": "2.8",
+   "question": "Which management access item is described as: Unencrypted remote CLI on TCP 23?",
+   "options": [
+    "Telnet",
+    "SSH",
+    "HTTP",
+    "Console"
+   ],
+   "correctIndex": 0,
+   "explanation": "Telnet: Unencrypted remote CLI on TCP 23."
+  },
+  {
+   "n": 81,
+   "idx": 142,
+   "domain": "Services",
+   "objective": "4.3",
+   "question": "Which port does a DHCP server listen on?",
+   "options": [
+    "UDP 68",
+    "TCP 67",
+    "UDP 67",
+    "UDP 53"
+   ],
+   "correctIndex": 2,
+   "explanation": "Servers use UDP 67, clients use UDP 68."
+  },
+  {
+   "n": 82,
+   "idx": 1182,
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "For first hop redundancy, what is 'HSRP hello'?",
+   "options": [
+    "Displays HSRP status",
+    "0000.0C07.ACxx for version 1",
+    "3 seconds by default",
+    "MAC used with the virtual IP"
+   ],
+   "correctIndex": 2,
+   "explanation": "HSRP hello: 3 seconds by default."
+  },
+  {
+   "n": 83,
+   "idx": 1275,
+   "domain": "Services",
+   "objective": "4.2",
+   "question": "For core network services, what is 'ntp master'?",
+   "options": [
+    "Discover, Offer, Request, Acknowledge",
+    "Command to sync with an upstream server",
+    "Synchronizes clocks across devices",
+    "Makes a device an authoritative source"
+   ],
+   "correctIndex": 3,
+   "explanation": "ntp master: Makes a device an authoritative source."
+  },
+  {
+   "n": 84,
+   "idx": 242,
+   "domain": "Access",
+   "objective": "2.5",
+   "question": "Which switch becomes the root bridge?\n```\nSwitch   Priority   MAC address\nSW-A     32769      0019.e8a1.0001\nSW-B     32769      0019.e8a1.00aa\nSW-C     4097       0019.e8ff.00cc\nSW-D     32769      0019.e8a1.0000\n```",
+   "options": [
+    "SW-D, because it has the lowest MAC address",
+    "SW-A, because it is listed first",
+    "SW-C, because it has the lowest bridge priority",
+    "SW-B, because it has the highest MAC address"
+   ],
+   "correctIndex": 2,
+   "explanation": "The root bridge has the lowest bridge ID, which is compared by priority first and MAC address second. SW-C has priority 4097 (4096 + VLAN 1)."
+  },
+  {
+   "n": 85,
+   "idx": 442,
+   "domain": "Fundamentals",
+   "objective": "1.6",
+   "question": "Which IPv4 fact is described as: 255.255.255.252 with 2 usable hosts?",
+   "options": [
+    "/29 mask",
+    "/32 mask",
+    "/30 mask",
+    "/27 mask"
+   ],
+   "correctIndex": 2,
+   "explanation": "/30 mask: 255.255.255.252 with 2 usable hosts."
+  },
+  {
+   "n": 86,
+   "idx": 1887,
+   "domain": "Automation",
+   "objective": "6.5",
+   "question": "Which API term is described as: Unauthorized, authentication required?",
+   "options": [
+    "HTTP 204",
+    "HTTP 201",
+    "HTTP 200",
+    "HTTP 401"
+   ],
+   "correctIndex": 3,
+   "explanation": "HTTP 401: Unauthorized, authentication required."
+  },
+  {
+   "n": 87,
+   "idx": 1215,
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "Which FHRP concept is described as: Lowers priority when an uplink fails?",
+   "options": [
+    "HSRP standby router",
+    "HSRP group number",
+    "Virtual MAC address",
+    "Interface tracking"
+   ],
+   "correctIndex": 3,
+   "explanation": "Interface tracking: Lowers priority when an uplink fails."
+  },
+  {
+   "n": 88,
+   "idx": 259,
+   "domain": "Fundamentals",
+   "objective": "1.1",
+   "question": "In network design, what is 'Spine-leaf'?",
+   "options": [
+    "Small office home office using a single router device",
+    "Forwards packets between networks using Layer 3 addresses",
+    "Runs network functions as software on standard hardware",
+    "Data center design where every leaf connects to every spine"
+   ],
+   "correctIndex": 3,
+   "explanation": "Spine-leaf: Data center design where every leaf connects to every spine."
+  },
+  {
+   "n": 89,
+   "idx": 1204,
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "Which FHRP concept is described as: Takes over if the active router fails?",
+   "options": [
+    "HSRP standby router",
+    "HSRP group number",
+    "Virtual IP address",
+    "Interface tracking"
+   ],
+   "correctIndex": 0,
+   "explanation": "HSRP standby router: Takes over if the active router fails."
+  },
+  {
+   "n": 90,
+   "idx": 1213,
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "Which FHRP concept is described as: Active virtual gateway that assigns virtual MACs?",
+   "options": [
+    "GLBP",
+    "GLBP AVG",
+    "HSRP",
+    "VRRP master"
+   ],
+   "correctIndex": 1,
+   "explanation": "GLBP AVG: Active virtual gateway that assigns virtual MACs."
+  },
+  {
+   "n": 91,
+   "idx": 585,
+   "domain": "Fundamentals",
+   "objective": "1.12",
+   "question": "For virtualization, what is 'Virtual machine'?",
+   "options": [
+    "Cloud used by a single organization",
+    "Software computer with its own OS",
+    "Network device delivered as a VM",
+    "Resources scale up and down on demand"
+   ],
+   "correctIndex": 1,
+   "explanation": "Virtual machine: Software computer with its own OS."
+  },
+  {
+   "n": 92,
+   "idx": 1898,
+   "domain": "Automation",
+   "objective": "6.5",
+   "question": "Which API term is described as: Data in the body of a request?",
+   "options": [
+    "NETCONF",
+    "REST API",
+    "Payload",
+    "RESTCONF"
+   ],
+   "correctIndex": 2,
+   "explanation": "Payload: Data in the body of a request."
+  },
+  {
+   "n": 93,
+   "idx": 1807,
+   "domain": "Automation",
+   "objective": "6.2",
+   "question": "In network automation, what is 'Configuration drift'?",
+   "options": [
+    "Repeating an operation gives the same result",
+    "Using software to configure and manage networks",
+    "Physical network that carries overlay traffic",
+    "Devices differ from the intended configuration"
+   ],
+   "correctIndex": 3,
+   "explanation": "Configuration drift: Devices differ from the intended configuration."
+  },
+  {
+   "n": 94,
+   "idx": 1202,
+   "domain": "Connectivity",
+   "objective": "3.5",
+   "question": "Which FHRP concept is described as: MAC used with the virtual IP?",
+   "options": [
+    "HSRP group number",
+    "Interface tracking",
+    "Virtual MAC address",
+    "show standby brief"
+   ],
+   "correctIndex": 2,
+   "explanation": "Virtual MAC address: MAC used with the virtual IP."
+  },
+  {
+   "n": 95,
+   "idx": 638,
+   "domain": "Fundamentals",
+   "objective": "1.13",
+   "question": "For switching, what is 'Jumbo frame'?",
+   "options": [
+    "Frames circulate endlessly without STP",
+    "Resolves an IP address to a MAC address",
+    "Frame larger than 1500 bytes payload",
+    "Maps MAC addresses to switch ports"
+   ],
+   "correctIndex": 2,
+   "explanation": "Jumbo frame: Frame larger than 1500 bytes payload."
+  },
+  {
+   "n": 96,
+   "idx": 484,
+   "domain": "Fundamentals",
+   "objective": "1.8",
+   "question": "For IPv6, what is 'Solicited-node multicast'?",
+   "options": [
+    "Used by NDP to reach a specific neighbor",
+    "Host asks routers to announce themselves",
+    "Asks for a neighbor's link-layer address",
+    "Does not provide DNS without extra options"
+   ],
+   "correctIndex": 0,
+   "explanation": "Solicited-node multicast: Used by NDP to reach a specific neighbor."
+  },
+  {
+   "n": 97,
+   "idx": 850,
+   "domain": "Access",
+   "objective": "2.5",
+   "question": "In spanning tree, what is 'BPDU'?",
+   "options": [
+    "Protects against unidirectional link failures",
+    "Best path toward the root on a non-root switch",
+    "Message switches exchange to build the tree",
+    "Priority plus MAC address plus VLAN extension"
+   ],
+   "correctIndex": 2,
+   "explanation": "BPDU: Message switches exchange to build the tree."
+  },
+  {
+   "n": 98,
+   "idx": 493,
+   "domain": "Fundamentals",
+   "objective": "1.8",
+   "question": "For IPv6, what is 'Router ID in OSPFv3'?",
+   "options": [
+    "Server assigns addresses and options",
+    "Still a 32-bit value in dotted form",
+    "Typical site allocation from a provider",
+    "Last 64 bits of a typical IPv6 address"
+   ],
+   "correctIndex": 1,
+   "explanation": "Router ID in OSPFv3: Still a 32-bit value in dotted form."
+  },
+  {
+   "n": 99,
+   "idx": 1562,
+   "domain": "Net-Security",
+   "objective": "5.6",
+   "question": "For access control lists, what is 'ACL on IPv6'?",
+   "options": [
+    "100 to 199 and 2000 to 2699",
+    "Top-down until a match",
+    "Uses ipv6 traffic-filter",
+    "Matches return TCP traffic"
+   ],
+   "correctIndex": 2,
+   "explanation": "ACL on IPv6: Uses ipv6 traffic-filter."
+  }
+ ]
+}
