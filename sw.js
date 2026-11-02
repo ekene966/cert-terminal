@@ -3,7 +3,7 @@
    - Google Fonts: cached after first use.
    - The Python runtime (Pyodide) is cached by the app itself in the 'pyodide-cdn-v1' cache; this file never touches it.
    - API calls (POST, other origins) are never intercepted. */
-const VER = 'cert-terminal-v14-30';
+const VER = 'cert-terminal-v14-31';
 const FONTS = 'ct-fonts-v1';
 const SHELL = ['./', './index.html', './css/app.css', './js/01-util.js', './js/02-syllabus.js', './js/03-bank.js', './js/04-ai.js', './js/05-ui-helpers.js', './js/06-drills-content.js', './js/07-pyodide.js', './js/08-pbq.js', './js/09-packs-sync.js', './js/10-app.js', './js/11-app-cli-writing.js', './js/12-app-sync.js', './js/13-app-content-plan.js', './js/14-app-pbq-packs.js', './js/15-app-exam.js', './js/16-app-sims.js', './js/17-app-misc.js', './js/18-app-levels.js', './js/19-events.js', './js/20-app-comfort.js', './js/21-ios-sim.js', './js/22-ios-labs.js', './js/23-app-ios.js', './js/24-pbq-secplus.js', './js/25-certs-extra.js', './js/26-hard-ramp.js', './js/27-exam-skills.js', './js/28-confidence.js', './js/29-readiness-gate.js', './js/30-ui-refresh.js', './manifest.webmanifest', './content/manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 

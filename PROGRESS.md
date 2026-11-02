@@ -180,3 +180,9 @@
 - Added 88 more scenario MCQs (1,729 to 1,817): content-src/security-plus/c14_scen_ops.py (43, all of Operations 4.1-4.8) and c15_scen_mix.py (45 across 1.x, 2.x, 3.x, 5.x). Two batches total: 169 scenario items. Existing questions unchanged.
 - Scenario-length share is about 14% (definition-template share fell from 82% to 74%), still well short of the 30% goal (needs about 450 more). Next batches: Threats 2.x and Architecture 3.x depth, then Security+ exhibit items (log lines, config snippets), then CCNA.
 - Same caveats: AI-written, not expert-reviewed.
+
+## Scenario and exhibit questions across the core five (VER v14-31)
+- Security+ +19 exhibit items (log lines, headers, firewall rules, process trees, cloud policy; c16_exhibits.py) to 1,836. CCNA +25 scenario/show-output items (c10_scenarios.py) to 2,021. Linux+ +19 (c8_scenarios.py) to 1,729. AWS CCP +15 (c7_scenarios.py) to 1,055. CISSP +21 manager-style best-answer items (c8_scenarios.py) to 2,983.
+- All earlier questions kept (verified per cert: 0 missing), so saved progress is unaffected. Same caveats: AI-written, not expert-reviewed.
+- Scenario share is still far below the 30% goal for every cert: roughly 14% Security+, low single digits elsewhere. Realistic next steps: another 150+ per cert in batches, and an owner spot-check using audit/review-sheet.md style sampling for the new items.
+- One CCNA item (AAA authorisation fallback) was dropped because its explanation was not solid enough to ship.
