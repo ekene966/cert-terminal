@@ -87,3 +87,6 @@ The design comes from a sibling branch of the app. I removed its `http://[::1]:*
 - GitHub Pages on a **private** repo needs a paid GitHub plan. Options: (a) make the source repo public (this publishes content-src/, proxy/, tests/ and tools/ as source, but the app files are the same either way); or (b) keep the source repo private and create a second public repo that holds only the contents of `www/` (set Pages source to "Deploy from a branch", main, / (root)).
 - Add the final site origin (for example `https://<user>.github.io`) to `ALLOWED_ORIGINS` in the proxy Worker before using sync from the hosted app.
 - First visit must be online; open the app once more (or reload) so the service worker holds the files, then check Settings > Offline & install.
+
+## Security and recovery (v14-35)
+See SECURITY.md. Owner tasks before store submission: run `bash tools/pyodide-pins.sh` online and paste the pins into js/07-pyodide.js, add the deployed origin to the proxy `ALLOWED_ORIGINS`, and rotate any key ever pasted into a chat.

@@ -38,6 +38,13 @@ def Facts(dom,obj,pairs,fwd,back=None,why="{a}: {b}.",rsn="{ob} belongs to {oa},
             wrongs=[(p[idx],rs.format(a=a,b=b,oa=p[0],ob=p[1])) if direction=='f' else (p[idx],rs.format(a=a,b=b,oa=p[0],ob=p[1])) for p in pick]
             ALL.append(dict(dom=dom,obj=obj,q=q,c=c,w=wrongs,why=why.format(a=a,b=b),ref=ref,exams=exams,grp=g))
 def norm(s):return set(re.findall(r'[a-z0-9]+',s.lower()))
+def enrich_reason(r,why):
+    """A wrong-answer note shorter than 22 characters ('Not related.') teaches nothing: keep it and add the explanation of the right answer."""
+    r=(r or '').strip()
+    if len(r)>=22:return r
+    w=(why or '').strip()
+    if len(w)>300:w=w[:297].rstrip()+'...'
+    return (r.rstrip('.')+'. ' if r else '')+'Not the answer here: '+w
 def build(track="Security+",domains=DOMS,seed=0):
     out=[];errs=[]
     for i,x in enumerate(ALL):
@@ -46,7 +53,7 @@ def build(track="Security+",domains=DOMS,seed=0):
         opts[t]=x['c']
         slots=[j for j in range(4) if j!=t]
         for s,(wt,wreason) in zip(slots,x['w']):
-            opts[s]=wt;wr[s]=wreason
+            opts[s]=wt;wr[s]=enrich_reason(wreason,x['why'])
         d={"type":"mcq","domain":x['dom'],"objective":x['obj'],"question":x['q'],"options":opts,"correctIndex":t,"explanation":x['why'],"wrong":wr}
         if x['ref']:d['ref']=x['ref']
         if x['exams']:d['exams']=x['exams']

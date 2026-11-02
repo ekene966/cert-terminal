@@ -11,9 +11,10 @@
 <link rel="stylesheet" href="css/ui.css">
 </head>
 <body>
-<div class="crt"></div><canvas id="confetti"></canvas><div id="toast" class="toast h" role="status" aria-live="polite"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="crt"></div><canvas id="confetti" aria-hidden="true"></canvas><div id="toast" class="toast h" role="status" aria-live="polite"></div>
 
-<div id="welcome" class="modal h"><div class="box" id="welcome-box"></div></div>
+<div id="welcome" class="modal h" role="dialog" aria-modal="true" aria-label="Set up"><div class="box" id="welcome-box"></div></div>
 
 <div class="wrap">
 <header class="top">
@@ -28,7 +29,7 @@
   <div class="chips"><span class="a" title="Streak">🔥 <b id="h-streak">0</b></span><span class="g"><b id="h-xp">0</b> XP</span><span class="c">[ <span id="h-rank">INIT</span> ]</span></div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section id="v-dash"></section>
 
   <section id="v-cov" class="h"></section>
@@ -90,6 +91,7 @@
         <p class="tiny dim" id="cfg-prov-note"></p>
         <div class="row mt"><button class="btn" data-click="app.saveSettings()">Save</button><button class="btn cyan" data-click="app.testKey()">Test connection</button><button class="btn amber" data-click="app.clearKey()">Clear key</button></div>
         <div id="cfg-test" class="tiny mt"></div>
+<div id="ds-keylock"></div>
         <div><label style="color:var(--text)"><input type="checkbox" id="cfg-verify"> Fact-check AI questions before a session (one extra API call; replaces questions the checker rejects)</label></div>
     </div>
     <div class="set-card box"><h2>Content</h2>
@@ -104,6 +106,7 @@
     <div class="set-card box"><h2>Your data and backup</h2>
         <label class="mt">Progress data (API key is never exported)</label>
         <div class="row"><button class="btn cyan sm" data-click="app.exportData()">Export JSON</button><button class="btn cyan sm" data-click="$('imp').click()">Import JSON</button><input type="file" id="imp" class="h" accept=".json" data-change="app.importData(event)"><button class="btn red sm" data-click="app.resetData()">Factory reset</button></div>
+<div id="ds-recovery"></div>
 <div class="mt"></div>
         <label for="sync-pass">Passphrase (encrypts backups and cloud sync)</label>
         <input type="password" id="sync-pass" autocomplete="new-password" placeholder="something long you will remember">
@@ -123,6 +126,9 @@
 <h2 class="mt">Offline &amp; install</h2>
         <div id="off-status"></div>
         <div class="row mt"><button class="btn cyan sm h" id="btn-install" data-click="app.installApp()">Install app</button><button class="btn cyan sm" id="btn-py" data-click="app.downloadPython()">Download Python for offline use</button><button class="btn sm" data-click="app.persistStorage()">Keep my data</button></div>
+    </div>
+    <div class="set-card box"><h2>Diagnostics</h2>
+<div id="dx-box"></div>
     </div>
     <div class="set-save"><button class="btn lg cyan" data-click="app.saveSettings()">Save settings</button></div>
   </section>
@@ -169,5 +175,7 @@
 <script src="js/28-confidence.js"></script>
 <script src="js/29-readiness-gate.js"></script>
 <script src="js/30-ui-refresh.js"></script>
+<script src="js/31-data-safety.js"></script>
+<script src="js/32-diagnostics.js"></script>
 </body>
 </html>
