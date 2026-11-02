@@ -18,7 +18,7 @@ for(const f of files){
 }
 let hasPw=true;try{require.resolve('playwright')}catch(e){hasPw=false}
 if(hasPw){
-  for(const name of ['e2e-csp.cjs','e2e-ios.cjs','e2e-offline.cjs','e2e-responsive.cjs','e2e-icons.cjs']){
+  for(const name of ['e2e-csp.cjs','e2e-ios.cjs','e2e-offline.cjs','e2e-responsive.cjs','e2e-icons.cjs','e2e-a11y.cjs']){
     const p=spawnSync('node',[path.join(__dirname,name)],{encoding:'utf8',timeout:180000});
     const l=(p.stdout||'').split('\n');const f=l.filter(x=>x.startsWith('FAIL'));
     console.log((f.length||p.status?'FAIL ':'ok   ')+name+'  (real browser, CSP enforced: '+l.filter(x=>x.startsWith('PASS')).length+' passed)');

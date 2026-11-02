@@ -1,10 +1,10 @@
 {
   "_note": "status: passing = verification steps were run and succeeded; untested = built but not verified on real device/host; todo = not started. Never mark passing without running the verify steps.",
-  "version": "13.0.0",
+  "version": "14.34.0",
   "features": [
     {
       "id": "offline-bank",
-      "name": "Offline question bank (1,164 Qs, 5 certs)",
+      "name": "Offline question bank (22,649 Qs, 22 certs; AI-written, not expert-reviewed)",
       "status": "passing",
       "verify": "npm test (content11.js); load app with network off"
     },
@@ -101,13 +101,14 @@
       "id": "pwa-install",
       "name": "PWA install + offline on real phone",
       "status": "untested",
-      "verify": "Roadmap step 2"
+      "verify": "Roadmap step 2",
+      "caveat": "Hosted at GitHub Pages; not yet verified on a real phone"
     },
     {
       "id": "maskable-icon",
       "name": "Maskable icon",
-      "status": "todo",
-      "verify": "Roadmap step 3"
+      "status": "passing",
+      "verify": "node tests/e2e-icons.cjs; remove and re-add the app on a phone to see the launcher icon"
     },
     {
       "id": "capacitor-android",
@@ -192,6 +193,72 @@
       "name": "Phone-safe practice session layout",
       "status": "passing",
       "verify": "node tests/v19i.js; open a drill at 390px and confirm the page has no horizontal overflow and answer controls fit the viewport"
+    },
+    {
+      "id": "data-safety",
+      "name": "Damaged or unreadable saves are never overwritten; rolling recovery copies; failed saves reported",
+      "status": "passing",
+      "verify": "CT_SINGLE=<single build> node tests/v20a.js; corrupt localStorage certTerminalState and reload: a recovery notice appears and the raw copy is kept"
+    },
+    {
+      "id": "recovery-copies",
+      "name": "Settings lists recovery copies (previous, before sync, before restore) with one-tap restore",
+      "status": "passing",
+      "verify": "node tests/v20a.js; Settings, Your data and backup"
+    },
+    {
+      "id": "key-vault",
+      "name": "Optional passphrase protection for API keys (encrypted at rest, locked = offline mode)",
+      "status": "passing",
+      "verify": "node tests/v20c.js; Settings, AI tutor, Protect key. Not the same as a native keystore"
+    },
+    {
+      "id": "pyodide-integrity",
+      "name": "Pyodide files verified: strict pins when set, trust-on-first-use otherwise; no unchecked fallback",
+      "status": "passing",
+      "verify": "node tests/v20b.js. PY_PINS is empty until the owner runs tools/pyodide-pins.sh online and pastes the output"
+    },
+    {
+      "id": "xss-fuzz",
+      "name": "esc, md, qHtml and pack import tested against XSS payloads; CSP asserts",
+      "status": "passing",
+      "verify": "node tests/v20b.js"
+    },
+    {
+      "id": "diagnostics",
+      "name": "Local-only error log with redacted, copyable report",
+      "status": "passing",
+      "verify": "node tests/v20d.js; Settings, Diagnostics"
+    },
+    {
+      "id": "a11y-axe",
+      "name": "No serious or critical axe issues on main screens, both themes, phone and desktop; keyboard checks",
+      "status": "passing",
+      "verify": "node tests/e2e-a11y.cjs (31 checks). Not tested with a real screen reader"
+    },
+    {
+      "id": "ui-redesign",
+      "name": "Design system, sidebar and tab-bar navigation, focused Dash, card Settings",
+      "status": "passing",
+      "verify": "node tests/e2e-responsive.cjs; node tests/v19d.js; view at 390, 820 and 1280px"
+    },
+    {
+      "id": "done-for-today",
+      "name": "Dash shows a clear finished state after the daily session",
+      "status": "passing",
+      "verify": "node tests/v20d.js"
+    },
+    {
+      "id": "wrong-answer-notes",
+      "name": "Every wrong option has an explanatory note (stub notes enriched at build time)",
+      "status": "passing",
+      "verify": "python3 content-src/build.py . then check no wrong note is under 22 characters"
+    },
+    {
+      "id": "thin-objectives",
+      "name": "Every objective has at least 5 questions",
+      "status": "passing",
+      "verify": "python3 audit check: no objective under 5 questions across the 22 content files"
     }
   ]
 }

@@ -6,7 +6,7 @@ const app={
   state:DEFAULT_STATE(),session:{active:false},chat:[],genToken:0,timer:null,timerLeft:0,
   /* ---------- boot / state ---------- */
   init(){
-    this.loadState();this.applyUi();this.rebuildAiIdx();applySecVer(this.state.secVer);this.rebuildPacks();this.migrateModels();this.streakCheck();this.loadContent();
+    this.loadState();this.dsAfterLoad();this.applyUi();this.rebuildAiIdx();applySecVer(this.state.secVer);this.rebuildPacks();this.migrateModels();this.streakCheck();this.loadContent();
     $('sys-date').textContent=localDate();
     this.updateAll();this.showView('dash');
     if(!this.state.seenWelcome)this.openSetup();
@@ -25,7 +25,7 @@ const app={
     const s=this.state,all=EXAM_TRACKS(),sel=s.myCerts.length?s.myCerts:(s.track&&all.includes(s.track)?[s.track]:[]);
     const dt=this.examDateFor(sel[0]||'Security+')||'2026-12-31';
     $('welcome-box').innerHTML=`<h2>Set up</h2>
-      <p>Pick the certification(s) you are studying and your exam date. That is all you need. Everything else is optional.</p>
+      <p>Two steps: <b>1.</b> pick the certification(s) you are studying, <b>2.</b> set your exam date. Everything else is optional and you can change it later in Settings.</p>
       <div class="row mt" style="gap:6px;flex-wrap:wrap"><span class="tiny dim">Quick picks</span><button class="btn sm" data-click="app.suPreset('Security+')">Security+</button><button class="btn sm" data-click="app.suPreset('CCNA')">CCNA</button><button class="btn sm" data-click="app.suPreset('AWS CCP')">AWS Cloud Practitioner</button><button class="btn sm" data-click="app.suPreset('Security+,CCNA')">Security+ &amp; CCNA</button></div>
       <input id="su-q" class="mt" placeholder="Search certs, e.g. AZ-104, Linux, SAA" data-input="app.suFilter()" aria-label="Search certifications">
       <div class="mt" id="su-list">${[...new Set(all.map(k=>TRACK_META[k].vendor||'Other'))].sort((a,b)=>{const o=['CompTIA','Cisco','AWS','Microsoft','ISC2'],i=o.indexOf(a),j=o.indexOf(b);return (i<0?99:i)-(j<0?99:j)}).map(v=>{const ks=all.filter(k=>(TRACK_META[k].vendor||'Other')===v),n=ks.filter(k=>sel.includes(k)).length;return`<details class="su-v" ${n?'open':''}><summary class="small"><b>${esc(v)}</b> <span class="tiny dim">${ks.length} exams</span> <span class="tiny g su-n">${n?n+' selected':''}</span></summary>`+ks.map(k=>`<label class="su-l" style="display:block;color:var(--text);padding:6px 0"><input type="checkbox" class="su-cert" value="${esc(k)}" ${sel.includes(k)?'checked':''} data-change="app.suCount()"> ${esc(TRACK_META[k].full)}</label>`).join('')+`</details>`}).join('')}</div>
@@ -33,8 +33,8 @@ const app={
       <div class="right mt"><button class="btn" data-click="app.dismissWelcome()">Skip</button> <button class="btn lg" data-click="app.finishSetup()">Start</button></div>
       <details class="mt small dim"><summary>What else is in here</summary>
         <p>Daily session and review queue (spaced repetition), mock exams, hands-on labs, drills, an incident simulator, interview and helpdesk practice, a study library, and an AI tutor. All are under <b>More practice</b> on the dashboard.</p>
-        <p>AI features (tutor, generated questions, graded writing) are optional. Add a key in Settings later if you want them; the 1,100+ built-in questions work without one.</p></details>`;
-    $('welcome').classList.remove('h');
+        <p>AI features (tutor, generated questions, graded writing) are optional. Add a key in Settings later if you want them; the thousands of built-in questions work without one.</p></details>`;
+    $('welcome').classList.remove('h');try{const q=$('su-q');if(q)q.focus()}catch(e){}
   },
   finishSetup(){
     const s=this.state,picked=[...document.querySelectorAll('.su-cert:checked')].map(x=>x.value),d=$('su-date').value;
@@ -46,16 +46,16 @@ const app={
   loadState(){
     try{
       const raw=localStorage.getItem('certTerminalState');if(!raw)return;
-      const p=JSON.parse(raw),d=DEFAULT_STATE();
+      const p=JSON.parse(raw),d=DEFAULT_STATE();this.dsCheckNewer(p);
       if(p.v<3){ // migrate v2
         d.xp=p.xp||0;d.streak=p.streak||0;d.bestStreak=p.streak||0;d.lastActive=p.lastActive||null;d.freezes=p.freezeTokens??1;d.apiKey=p.apiKey||'';d.model=p.model||d.model;d.difficulty=p.difficulty||'Normal';d.track=p.track||'Mixed';d.seenWelcome=!!p.hasSeenWelcome;
         for(const k in (p.domains||{}))d.domains[DOMAIN_RENAME[k]||k]=p.domains[k];
         this.state=d;return;
       }
       this.state=Object.assign(d,p);if(!this.state.hist||typeof this.state.hist!=='object')this.state.hist={};if(!Array.isArray(this.state.myCerts))this.state.myCerts=[];if(!this.state.lv||typeof this.state.lv!=='object')this.state.lv={};if(!Array.isArray(this.state.aiq))this.state.aiq=[];if(!this.state.aqs||typeof this.state.aqs!=='object')this.state.aqs={};if(!this.state.examDates||typeof this.state.examDates!=='object')this.state.examDates={};this.state.ptr=Object.assign({Mixed:0,'Security+':0,CCNA:0},p.ptr);
-    }catch(e){this.state=DEFAULT_STATE()}
+    }catch(e){this.dsLoadFailed(e)}
   },
-  save(){try{localStorage.setItem('certTerminalState',JSON.stringify(this.state))}catch(e){}this.updateHeader();if(this.state.autoBackup&&this.fileHandle)this.scheduleBackup()},
+  save(){this.dsWrite();this.updateHeader();if(this.state.autoBackup&&this.fileHandle)this.scheduleBackup()},
   streakCheck(){
     const s=this.state,t=localDate();
     if(s.lastActive&&s.streak>0){
@@ -83,7 +83,7 @@ const app={
     if(id==='cov')this.renderCov();
     if(id==='library')this.renderLibrary();
     if(id==='settings')this.fillSettings();
-    window.scrollTo(0,0);
+    window.scrollTo(0,0);this.a11yAfterView(id);
   },
 
   /* ---------- syllabus helpers ---------- */
@@ -109,7 +109,7 @@ const app={
     const cert=unit.cert,exam=s.track==='Mixed'||!!TRACK_META[s.track].exam;
     let cd='';if(s.examDate){const dl=dayNum(s.examDate)-dayNum(today);if(dl>=0){const rem=unitsFor(s.track).filter(u=>!s.done[u.id]).length;cd=`${dl}d to target · ~${Math.ceil(rem/Math.max(dl/7,1))} sessions/wk to cover the syllabus`}}
     const tOpt=k=>`<option value="${esc(k)}" ${s.track===k?'selected':''}>${esc(k==='Mixed'?'Mixed: Security+ & CCNA':TRACK_META[k].label)}</option>`,allT=['Mixed',...Object.keys(TRACK_META)],mine=s.myCerts||[];
-    const trackSelect=`<select style="width:auto" data-change="app.setTrack(this.value)">${mine.length?`${mine.map(tOpt).join('')}<optgroup label="Other tracks">${allT.filter(k=>!mine.includes(k)).map(tOpt).join('')}</optgroup>`:allT.map(tOpt).join('')}</select> <a href="#" class="tiny" style="color:var(--cyan)" data-click="event.preventDefault();app.openSetup()">${mine.length?'change my certs':'set up my certs'}</a>`;
+    const trackSelect=`<select style="width:auto" aria-label="Track" data-change="app.setTrack(this.value)">${mine.length?`${mine.map(tOpt).join('')}<optgroup label="Other tracks">${allT.filter(k=>!mine.includes(k)).map(tOpt).join('')}</optgroup>`:allT.map(tOpt).join('')}</select> <a href="#" class="tiny" style="color:var(--cyan)" data-click="event.preventDefault();app.openSetup()">${mine.length?'change my certs':'set up my certs'}</a>`;
     const arcade=DRILLS.map(d=>`<button class="hub" data-click="app.startDrill('${d.id}')"><b>${esc(d.name)}</b><span>${esc(d.desc)}</span></button>`).join('');
     const heat=this.trackDomains().map(d=>{const st=s.domains[d.short]||{correct:0,total:0},p=st.total?Math.round(100*st.correct/st.total):null;
       return`<div class="heat ${p===null?'':p>=80?'ok':p>=50?'mid':'low'}" title="${esc(d.title)}"><div class="tiny">${esc(d.short)}</div><b>${p===null?'--':p+'%'}</b><div class="tiny dim">${st.total} Qs · ${d.w}% of exam</div></div>`}).join('');
@@ -118,13 +118,13 @@ const app={
     const act=Array.from({length:14},(_,i)=>{const d=addDays(today,i-13),n=s.log.filter(l=>l.d===d).length;return`<i class="${n>1?'l2':n?'l1':''}" title="${d}: ${n} session(s)"></i>`}).join('');
     const ach=ACH.map(a=>`<div class="badge ${s.ach[a.id]?'on':''}"><b>${s.ach[a.id]?'🏆 ':'🔒 '}${esc(a.n)}</b>${esc(a.d)}</div>`).join('');
     $('v-dash').innerHTML=`
-    ${this.backupNote()}
+    ${this.dsBanner()}${this.backupNote()}
     <section class="today mb">
-      <div class="eyebrow">Today</div>
+      <div class="eyebrow">${bonus&&!s.cached?'Today · done ✓':'Today'}</div>
       <div class="row mt" style="margin-top:8px"><span class="tag c">${esc(cert)}</span>${unit.focus?'<span class="tag a">weak-spot focus</span>':''}${bonus?'<span class="tag p">bonus · ½ XP</span>':''}</div>
-      <div class="t-title">${esc(unit.sub)}</div><div class="t-sub">${esc(unit.domainTitle)}</div>
+      ${bonus&&!s.cached?`<div class="t-title">Today's session is complete</div><div class="t-sub">Streak ${s.streak} 🔥 · Up next: ${esc(unit.sub)}. Come back tomorrow, or do a bonus session for half XP.</div>`:`<div class="t-title">${esc(unit.sub)}</div><div class="t-sub">${esc(unit.domainTitle)}</div>`}
       <div class="t-actions">
-        ${s.cached?`<button class="btn lg block cyan" data-click="app.resume()">▶ Resume session (${s.cached.step+1}/${s.cached.steps.length}) · ${esc(s.cached.label)}</button>`:`<button class="btn lg block cyan" data-click="app.startDaily()">${bonus?'Bonus session (½ XP)':"Start today's session"}</button>`}
+        ${s.cached?`<button class="btn lg block cyan" data-click="app.resume()">▶ Resume session (${s.cached.step+1}/${s.cached.steps.length}) · ${esc(s.cached.label)}</button>`:`<button class="btn lg block ${bonus?'':'cyan'}" data-click="app.startDaily()">${bonus?'Bonus session (½ XP)':"Start today's session"}</button>`}
         ${this.quickBtn().replace(' mt"','"')}
       </div>
       <div class="t-more"><span>Track</span>${trackSelect}${s.cached?'<a href="#" class="dim" data-click="event.preventDefault();app.discard()">discard saved session</a>':''}</div>
@@ -174,7 +174,7 @@ const app={
   discard(){if(confirm('Discard the saved session?')){this.state.cached=null;this.save();this.renderDash()}},
 
   /* ---------- settings ---------- */
-  fillSettings(){const s=this.state;this.provFill();try{$('cfg-secver').value=s.secVer||'V8'}catch(e){}this.renderPacks();this.fillUi();try{localStorage.removeItem('certTerminalPass');const p=sessionStorage.getItem('certTerminalPass');if(p&&!$('sync-pass').value){$('sync-pass').value=p;$('sync-remember').checked=true}}catch(e){}this.renderBackup();this.renderOffline();$('cfg-diff').value=s.difficulty;$('cfg-adapt').checked=s.adaptive;$('cfg-sound').checked=s.sound;$('cfg-ramp').checked=s.ramp!==false;$('cfg-conf').checked=s.conf!==false;$('cfg-mlog').checked=s.mlogPrompt!==false;$('cfg-exam').value=s.examDate||'';$('cfg-verify').checked=s.verify!==false;this.renderFlags();$('cfg-test').textContent=''},
+  fillSettings(){const s=this.state;this.dsRenderRecovery();this.dsRenderKeyLock();this.dxRender();this.provFill();try{$('cfg-secver').value=s.secVer||'V8'}catch(e){}this.renderPacks();this.fillUi();try{localStorage.removeItem('certTerminalPass');const p=sessionStorage.getItem('certTerminalPass');if(p&&!$('sync-pass').value){$('sync-pass').value=p;$('sync-remember').checked=true}}catch(e){}this.renderBackup();this.renderOffline();$('cfg-diff').value=s.difficulty;$('cfg-adapt').checked=s.adaptive;$('cfg-sound').checked=s.sound;$('cfg-ramp').checked=s.ramp!==false;$('cfg-conf').checked=s.conf!==false;$('cfg-mlog').checked=s.mlogPrompt!==false;$('cfg-exam').value=s.examDate||'';$('cfg-verify').checked=s.verify!==false;this.renderFlags();$('cfg-test').textContent=''},
   saveSettings(){const s=this.state;this.readProvider();s.difficulty=$('cfg-diff').value;s.adaptive=$('cfg-adapt').checked;s.sound=$('cfg-sound').checked;s.ramp=$('cfg-ramp').checked;s.conf=$('cfg-conf').checked;s.mlogPrompt=$('cfg-mlog').checked;s.examDate=$('cfg-exam').value;s.verify=$('cfg-verify').checked;this.save();toast('Configuration saved.')},
   clearKey(){
     const s=this.state,P=PROVIDERS[s.provider];$('cfg-key').value='';s.apiKey=P.noKey?NO_KEY:'';
@@ -235,13 +235,13 @@ const app={
     try{const r=await gemini({prompt:'Reply with the single word OK.',temperature:0,timeoutMs:20000});o.className='tiny mt g';o.textContent='Connected: '+r.trim().slice(0,40)}
     catch(e){o.className='tiny mt r';o.textContent=e.message}
   },
-  exportData(){this.markBackup();this.save();const d={...this.state};delete d.apiKey;delete d.cached;delete d.sync;delete d.autoBackup;delete d.backupEnc;d.provs=Object.fromEntries(Object.entries(d.provs||{}).map(([k,v])=>[k,{model:v.model,base:v.base}]));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download=`cert_terminal_save_${localDate()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},
+  exportData(){this.markBackup();this.save();const d={...this.state};delete d.apiKey;delete d.keyVault;delete d.cached;delete d.sync;delete d.autoBackup;delete d.backupEnc;d.provs=Object.fromEntries(Object.entries(d.provs||{}).map(([k,v])=>[k,{model:v.model,base:v.base}]));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download=`cert_terminal_save_${localDate()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},
   importData(e){
     const f=e.target.files[0];if(!f)return;const r=new FileReader();
-    r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(typeof p.v!=='number'||typeof p.xp!=='number'||p.v<3)throw 0;this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:this.state.apiKey,provider:this.state.provider,model:this.state.model,baseUrl:this.state.baseUrl,provs:this.state.provs,cached:null,sync:this.state.sync,autoBackup:this.state.autoBackup,backupEnc:this.state.backupEnc});this.state.ptr=Object.assign({Mixed:0,'Security+':0,CCNA:0},p.ptr);this.rebuildPacks();this.save();toast('Progress imported.');this.showView('dash')}catch(x){toast('Invalid or unsupported save file (v3 exports only).','red')}e.target.value=''};
+    r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(typeof p.v!=='number'||typeof p.xp!=='number'||p.v<3)throw 0;this.dsStash('beforerestore');this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:this.state.apiKey,provider:this.state.provider,model:this.state.model,baseUrl:this.state.baseUrl,provs:this.state.provs,cached:null,sync:this.state.sync,autoBackup:this.state.autoBackup,backupEnc:this.state.backupEnc,keyVault:this.state.keyVault});this.dsUnblock();this.state.ptr=Object.assign({Mixed:0,'Security+':0,CCNA:0},p.ptr);this.rebuildPacks();this.save();toast('Progress imported.');this.showView('dash')}catch(x){toast('Invalid or unsupported save file (v3 exports only).','red')}e.target.value=''};
     r.readAsText(f);
   },
-  resetData(){if(confirm('DANGER: wipe ALL local data including your API key?')){try{localStorage.removeItem('certTerminalState')}catch(e){}location.reload()}},
+  resetData(){if(confirm('DANGER: wipe ALL local data including your API key?')){this.dsWipeAll();location.reload()}},
 
   /* ---------- spaced repetition ---------- */
   srAdd(kind,data,domain){
@@ -410,7 +410,7 @@ Return JSON with:
   xpBadge(){const x=this.session.xp;$('sess-xp').textContent=`${x>=0?'+':''}${x} XP`},
   render_flash(st){
     $('step-area').innerHTML=`<div class="center small c upper">Concept review</div>
-    <div class="flash" id="fc" tabindex="0" role="button" aria-label="Flashcard. Press space to flip." data-click="app.flip()">
+    <div class="flash" id="fc" tabindex="0" role="button" data-click="app.flip()">
       <div class="flash-in"><div class="face front box"><div><div class="tiny c upper">Term</div><h3>${esc(st.front)}</h3><div class="tiny dim" style="margin-top:28px">Click or press Space to flip</div></div></div>
       <div class="face back box cyan"><div style="padding:16px"><div class="tiny g upper">Answer</div><p>${esc(st.back)}</p></div></div></div></div>
     <div id="fc-act" class="center mt h"><div class="row" style="justify-content:center"><button class="btn" data-click="app.rateFlash(true)">✓ Got it [G]</button> <button class="btn amber" data-click="app.rateFlash(false)">✗ Review again [M]</button></div><div class="mt">${this.extraBtns(st)}</div></div>`;

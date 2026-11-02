@@ -1,6 +1,15 @@
 'use strict';
 /* ============ PYTHON SANDBOX (Pyodide in a Web Worker) ============ */
 const PY_URL='https://cdn.jsdelivr.net/npm/pyodide@0.26.4/';
+/* Integrity pins: file path relative to PY_URL -> SHA-256 hex. Generate with tools/pyodide-pins.sh and paste here.
+   While a file has no pin, trust-on-first-use applies: its hash is remembered on first download and every later load must match. */
+const PY_PINS={};
+/* Pure decision used by the worker: 'ok' (matches a pin or the remembered hash), 'new' (first sight, remember it), 'bad' (mismatch). */
+function pyCheck(rel,hash,pins,known){
+  if(pins&&Object.prototype.hasOwnProperty.call(pins,rel))return pins[rel]===hash?'ok':'bad';
+  if(known)return known===hash?'ok':'bad';
+  return'new';
+}
 const PY_HARNESS=[
 'import json, sys, io',
 'def _run(src, entry, cases_json, setup):',
@@ -58,16 +67,28 @@ const PY_HARNESS=[
 function pyWorkerMain(){
   let py=null;
   const origFetch=typeof self.fetch==='function'?self.fetch.bind(self):null,origImport=typeof self.importScripts==='function'?self.importScripts.bind(self):null;
+  let BASE='',PINS={};
+  async function sha256(buf){const h=await crypto.subtle.digest('SHA-256',buf);return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+  function integrityError(msg){const e=new Error(msg);e.integrity=true;return e}
   async function cached(url,name){
-    const c=await caches.open(name);let r=await c.match(url);
-    if(!r){r=await origFetch(url);if(!r.ok)throw new Error('Could not download '+url+' ('+r.status+')');await c.put(url,r.clone())}
+    const c=await caches.open(name);let r=await c.match(url),fresh=false;
+    if(!r){r=await origFetch(url);if(!r.ok)throw new Error('Could not download '+url+' ('+r.status+')');fresh=true}
+    if(BASE&&url.indexOf(BASE)===0&&crypto&&crypto.subtle){
+      const rel=url.slice(BASE.length),hk=BASE+'__sha256__/'+rel;
+      const hash=await sha256(await r.clone().arrayBuffer());
+      const kr=await c.match(hk),known=kr?await kr.text():'';
+      const verdict=pyCheck(rel,hash,PINS,known);
+      if(verdict==='bad'){try{await c.delete(url);await c.delete(hk)}catch(x){}throw integrityError('Integrity check failed for '+rel+'. The file does not match what was trusted before. Reload to download it again, or contact the app owner.')}
+      if(verdict==='new')await c.put(hk,new Response(hash));
+    }
+    if(fresh)await c.put(url,r.clone());
     return r;
   }
   self.onmessage=async function(e){
     const m=e.data;
     try{
       if(m.type==='init'){
-        let entry=m.url+'pyodide.js';
+        let entry=m.url+'pyodide.js';BASE=m.url;PINS=m.pins||{};
         // Offline support: serve the runtime from the Cache API (filled on first use). Falls back to the plain network path when caches are unavailable.
         if(typeof caches!=='undefined'&&origFetch&&origImport&&m.cache){
           try{
@@ -78,7 +99,7 @@ function pyWorkerMain(){
             entry=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));
             self.fetch=function(u,o){const x=typeof u==='string'?u:(u&&u.url)||String(u);return x.indexOf(base)===0?cached(x,m.cache):origFetch(u,o)};
             self.importScripts=function(){return origImport.apply(self,Array.prototype.map.call(arguments,u=>u===base+'pyodide.asm.js'?asmUrl:u))};
-          }catch(err){if(origFetch)self.fetch=origFetch;if(origImport)self.importScripts=origImport;entry=m.url+'pyodide.js'}
+          }catch(err){if(err&&err.integrity)throw err;if(origFetch)self.fetch=origFetch;if(origImport)self.importScripts=origImport;entry=m.url+'pyodide.js'}
         }
         importScripts(entry);
         py=await loadPyodide({indexURL:m.url});
@@ -114,11 +135,11 @@ const PyRunner={
   },
   start(){
     if(this.ready)return this.ready;
-    const blob=new Blob(['('+pyWorkerMain.toString()+')()'],{type:'text/javascript'});
+    const blob=new Blob([pyCheck.toString()+'\n('+pyWorkerMain.toString()+')()'],{type:'text/javascript'});
     const w=new Worker(URL.createObjectURL(blob));this.w=w;
     w.onmessage=e=>{const p=this.pending.get(e.data.id);if(p){this.pending.delete(e.data.id);e.data.ok?p.res(e.data):p.rej(new Error(e.data.error))}};
     w.onerror=()=>{this.kill()};
-    this.ready=this.call({type:'init',url:PY_URL,cache:PY_CACHE,harness:PY_HARNESS},120000).catch(err=>{this.kill();throw err});
+    this.ready=this.call({type:'init',url:PY_URL,cache:PY_CACHE,harness:PY_HARNESS,pins:PY_PINS},120000).catch(err=>{this.kill();throw err});
     return this.ready;
   },
   async run(src,entry,tests,setup){

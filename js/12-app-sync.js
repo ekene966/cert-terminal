@@ -3,7 +3,7 @@
 Object.assign(app,{
   /* ---------- backup, sync and offline ---------- */
   snapshot(){
-    const d={...this.state};delete d.apiKey;delete d.cached;delete d.sync;delete d.autoBackup;delete d.backupEnc;
+    const d={...this.state};delete d.apiKey;delete d.keyVault;delete d.cached;delete d.sync;delete d.autoBackup;delete d.backupEnc;
     d.provs=Object.fromEntries(Object.entries(d.provs||{}).map(([k,v])=>[k,{model:v.model,base:v.base}]));
     return d;
   },
@@ -21,7 +21,7 @@ Object.assign(app,{
   applySnapshot(p){
     if(!p||typeof p.v!=='number'||typeof p.xp!=='number'||p.v<3)throw new Error('This is not a CERT//TERMINAL save.');
     const cur=this.state;
-    this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:cur.apiKey,provider:cur.provider,model:cur.model,baseUrl:cur.baseUrl,provs:cur.provs,cached:null,sync:cur.sync,autoBackup:cur.autoBackup,backupEnc:cur.backupEnc});
+    this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:cur.apiKey,provider:cur.provider,model:cur.model,baseUrl:cur.baseUrl,provs:cur.provs,cached:null,sync:cur.sync,autoBackup:cur.autoBackup,backupEnc:cur.backupEnc,keyVault:cur.keyVault});this.dsUnblock();
     this.state.ptr=Object.assign({Mixed:0,'Security+':0,CCNA:0},p.ptr);
     this.rebuildPacks();this.save();this.updateAll();
   },
@@ -54,7 +54,7 @@ Object.assign(app,{
     if(this.busy())throw new Error('Finish or pause your current session first.');
     const p=await openBackupText(text,pass);
     if(!silent&&!confirm(`Replace the progress on this device with this backup?\n\nBackup: ${this.summ(p)}\nThis device: ${this.summ(this.state)}\n\nYour API keys stay as they are.`))return false;
-    this.applySnapshot(p);toast('Backup restored.','g');this.showView('dash');return true;
+    this.dsStash('beforerestore');this.applySnapshot(p);toast('Backup restored.','g');this.showView('dash');return true;
   },
   /* automatic backup to a user-chosen file (File System Access API: Chrome/Edge) */
   async linkBackupFile(){
@@ -139,11 +139,11 @@ Object.assign(app,{
       const rp=await decryptEnvelope(rem.blob,pass);
       const pull=()=>{
         if(this.busy())throw new Error('Finish or pause your session, then sync again.');
-        this.applySnapshot(rp);this.markSynced(rem.rev,this.snapHash(this.snapshot()));
+        this.dsStash('presync');this.applySnapshot(rp);this.markSynced(rem.rev,this.snapHash(this.snapshot()));
       };
       if(!dirty){pull();say('Synced: downloaded newer progress from the cloud.');return}
       if(auto){say('Conflict: this device and the cloud both changed. Open Settings → Sync now to choose.','amber');return}
-      const useCloud=confirm(`Both this device and the cloud have changes.\n\nCloud: ${this.summ(rp)}\nThis device: ${this.summ(snap)}\n\nOK = replace this device with the cloud copy.\nCancel = keep this device and overwrite the cloud.`);
+      const useCloud=confirm(`Both this device and the cloud have changes.\n\nCloud: ${this.summ(rp)}\nThis device: ${this.summ(snap)}\n\nOK = replace this device with the cloud copy (a recovery copy of this device is kept).\nCancel = keep this device and overwrite the cloud.`);
       if(useCloud){pull();say('Replaced this device with the cloud copy.')}
       else{await this.syncPush(snap,lh,rem.rev,pass);say('Kept this device and overwrote the cloud copy.')}
     }catch(e){say('Sync failed: '+e.message,'red')}
