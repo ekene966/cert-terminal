@@ -175,3 +175,8 @@
 - Added 81 scenario MCQs (1,648 to 1,729): content-src/security-plus/c11_scen_d12.py (31), c12_scen_d34.py (32), c13_scen_d5.py (18), across every objective 1.1 to 5.6. Each has a realistic situation, three plausible wrong options with a reason for each. 2.6 items are V8-only (exams=["SY0-801"]).
 - Existing questions unchanged and still present; progress ids come from the question text (bankId), so option reshuffling does not affect saved progress.
 - Still to do: scenario share is now about 5%, target 30%+ (needs roughly 450 more). Same caveats: AI-written, not expert-reviewed. Exhibit-style Security+ items (log excerpts, config snippets) not started. CCNA scenarios not started.
+
+## Security+ scenario questions, batch 2 (VER v14-30)
+- Added 88 more scenario MCQs (1,729 to 1,817): content-src/security-plus/c14_scen_ops.py (43, all of Operations 4.1-4.8) and c15_scen_mix.py (45 across 1.x, 2.x, 3.x, 5.x). Two batches total: 169 scenario items. Existing questions unchanged.
+- Scenario-length share is about 14% (definition-template share fell from 82% to 74%), still well short of the 30% goal (needs about 450 more). Next batches: Threats 2.x and Architecture 3.x depth, then Security+ exhibit items (log lines, config snippets), then CCNA.
+- Same caveats: AI-written, not expert-reviewed.
