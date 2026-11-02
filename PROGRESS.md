@@ -200,3 +200,9 @@
 - Settings (index.html): one card per topic (Study, Appearance, AI tutor, Content, Your data and backup, Cloud sync) plus a sticky Save. All element ids unchanged. Library: Learning Resources table collapsed by default.
 - Headings with terminal underscores renamed (Coverage_Map -> Exam coverage etc.). Tests updated for the new wording, same intent: v12e (Today card found by class, not the old heading), v12b and r11_r101_r10_exam7 (heading names), r11_prov101 (footer version string v14).
 - Verified in Chromium at 390, 820 and 1280px, dark and light. Not yet seen on a real phone. Not redesigned: the quiz/exam/PBQ/IOS session screens and the Coverage page internals inherit the new look but were not restructured.
+
+## Thin-objective fill (VER v14-34)
+- Audit first: all 22 cert files have 0 structural defects (every item has 4 distinct options and an explanation). The real gap was thin coverage: 72 objectives in 7 certs had under 5 questions (38 had exactly one).
+- Added 435 questions in c9/c12/c8_fill.py files: CCNA Automation +55, CCNA Cybersecurity +80, CCNP ENCOR +81, CCST Networking +60, CCNA +52, CySA+ +10, AWS DVA +5. Every objective now has at least 5 questions (4 sit at exactly 5: A+ Core 2 one, CCNA three). Total bank 22,649. All earlier questions kept (0 lost).
+- Quality note: the CCST Networking fill is the weakest (entry-level, short items, some still easy by elimination). CCNP, Cyber, Automation and CCNA fills are applied/scenario style. Not expert-reviewed.
+- Short stems like "What is WEP?" in A+ Core 2 are thin but not broken; not changed.
