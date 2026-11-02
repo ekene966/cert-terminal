@@ -6,8 +6,10 @@ ok(cfg.appId==='app.certterminal.trainer'&&cfg.webDir==='www'&&cfg.server&&cfg.s
 ok(cfg.android&&cfg.android.allowMixedContent===false&&cfg.android.webContentsDebuggingEnabled===false,'mixed content blocked and WebView debugging off');
 const man=fs.readFileSync(R('android/app/src/main/AndroidManifest.xml'),'utf8');
 ok(/allowBackup="false"/.test(man)&&/usesCleartextTraffic="false"/.test(man),'Android backup off (keys/progress not extractable) and cleartext traffic off');
-const perms=[...man.matchAll(/uses-permission android:name="([^"]+)"/g)].map(m=>m[1]);
-ok(perms.length===1&&perms[0]==='android.permission.INTERNET','only the INTERNET permission is requested ('+perms.join(',')+')');
+const permLines=[...man.matchAll(/<uses-permission[^>]*>/g)].map(m=>m[0]);
+const own=permLines.filter(l=>!/tools:node="remove"/.test(l)).map(l=>(l.match(/android:name="([^"]+)"/)||[])[1]);
+ok(own.length===1&&own[0]==='android.permission.INTERNET','the app itself requests only INTERNET ('+own.join(',')+'); plugins add notifications, vibrate, biometrics when merged');
+ok(permLines.some(l=>/SCHEDULE_EXACT_ALARM/.test(l)&&/tools:node="remove"/.test(l)),'the restricted exact-alarm permission is explicitly removed (reminders are inexact)');
 ok(/android:exported="true"/.test(man.split('<activity')[1].split('</activity>')[0]),'launcher activity is exported (required) and the provider is not');
 ok(/<provider[\s\S]*android:exported="false"/.test(man),'file provider is not exported');
 const gr=fs.readFileSync(R('android/app/build.gradle'),'utf8');

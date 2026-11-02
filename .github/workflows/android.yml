@@ -4,9 +4,9 @@ name: Android debug APK
 on:
   workflow_dispatch:
   push:
-    paths: ['android/**', 'capacitor.config.json', 'js/33-native.js', '.github/workflows/android.yml']
+    paths: ['android/**', 'capacitor.config.json', 'js/33-native.js', 'js/34-native-features.js', '.github/workflows/android.yml']
   pull_request:
-    paths: ['android/**', 'capacitor.config.json', 'js/33-native.js', '.github/workflows/android.yml']
+    paths: ['android/**', 'capacitor.config.json', 'js/33-native.js', 'js/34-native-features.js', '.github/workflows/android.yml']
 permissions:
   contents: read
 jobs:
@@ -37,6 +37,15 @@ jobs:
           echo "APK: $APK ($(du -h "$APK" | cut -f1))"
           unzip -l "$APK" | grep -E "assets/public/(index.html|sw.js|manifest.webmanifest)" 
           unzip -l "$APK" | grep -c "assets/public/content/.*\.json" 
+      - name: Check the permissions in the built APK
+        run: |
+          APK=$(ls android/app/build/outputs/apk/debug/*.apk | head -1)
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$AAPT" dump permissions "$APK" | tee perms.txt
+          # allowed: internet, notifications, vibrate, boot/wake (reminders), biometrics, and androidx's own receiver permission
+          BAD=$(grep -o "name='[^']*'" perms.txt | sed "s/name='//;s/'//" | grep -vE '^(android.permission.(INTERNET|POST_NOTIFICATIONS|VIBRATE|RECEIVE_BOOT_COMPLETED|WAKE_LOCK|USE_BIOMETRIC|USE_FINGERPRINT)|.*\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)$' || true)
+          if [ -n "$BAD" ]; then echo "Unexpected permissions:"; echo "$BAD"; exit 1; fi
+          if grep -q SCHEDULE_EXACT_ALARM perms.txt; then echo "SCHEDULE_EXACT_ALARM must not be requested"; exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: cert-terminal-debug-apk

@@ -8,5 +8,14 @@
   "android": {
     "allowMixedContent": false,
     "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notify",
+      "iconColor": "#34D399"
+    },
+    "PrivacyScreen": {
+      "enable": false
+    }
   }
 }

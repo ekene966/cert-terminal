@@ -3,7 +3,7 @@
 Object.assign(app,{
   /* ---------- backup, sync and offline ---------- */
   snapshot(){
-    const d={...this.state};delete d.apiKey;delete d.keyVault;delete d.cached;delete d.sync;delete d.autoBackup;delete d.backupEnc;
+    const d={...this.state};delete d.apiKey;delete d.keyVault;delete d.cached;delete d.sync;delete d.autoBackup;delete d.backupEnc;delete d.appLock;delete d.privacy;delete d.remindOn;delete d.remindAt;delete d.haptics;
     d.provs=Object.fromEntries(Object.entries(d.provs||{}).map(([k,v])=>[k,{model:v.model,base:v.base}]));
     return d;
   },
@@ -21,7 +21,7 @@ Object.assign(app,{
   applySnapshot(p){
     if(!p||typeof p.v!=='number'||typeof p.xp!=='number'||p.v<3)throw new Error('This is not a CERT//TERMINAL save.');
     const cur=this.state;
-    this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:cur.apiKey,provider:cur.provider,model:cur.model,baseUrl:cur.baseUrl,provs:cur.provs,cached:null,sync:cur.sync,autoBackup:cur.autoBackup,backupEnc:cur.backupEnc,keyVault:cur.keyVault});this.dsUnblock();
+    this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:cur.apiKey,provider:cur.provider,model:cur.model,baseUrl:cur.baseUrl,provs:cur.provs,cached:null,sync:cur.sync,autoBackup:cur.autoBackup,backupEnc:cur.backupEnc,keyVault:cur.keyVault},this.dvKeep(cur));this.dsUnblock();
     this.state.ptr=Object.assign({Mixed:0,'Security+':0,CCNA:0},p.ptr);
     this.rebuildPacks();this.save();this.updateAll();
   },

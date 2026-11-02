@@ -217,3 +217,13 @@ body{padding-top:var(--sat);padding-right:var(--sar)}
   .sticky-next{bottom:calc(72px + var(--sab))}.toast{bottom:calc(84px + var(--sab))}
   .settings .set-save{bottom:calc(76px + var(--sab))}
 }
+
+/* ---- app lock (native app only): while html[data-locked] everything except #lock is hidden ---- */
+#lock{display:none;position:fixed;inset:0;z-index:20000;align-items:center;justify-content:center;background:var(--bg);padding:24px;text-align:center}
+html[data-locked] #lock{display:flex}
+html[data-locked] body>*:not(#lock){visibility:hidden!important}
+.lock-in{max-width:360px}
+.lock-mark{font-family:var(--mono);font-size:44px;font-weight:700;color:var(--green);margin-bottom:12px}
+.lock-in h1{font-size:20px;margin:0 0 8px}
+.lock-in p{color:var(--dim);margin:0 0 18px}
+.lock-in .btn{width:100%}
