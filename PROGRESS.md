@@ -169,3 +169,9 @@
 - Registered in manifest, sw.js SHELL and tools/build-web.js. New tests/e2e-icons.cjs (14 checks, in run-all).
 - Not verified: how it looks on a real Android launcher mask or an iPhone home screen. Check after deploy (remove and re-add the app, since launchers cache icons).
 - Note: the manifest link is still injected by js/09-packs-sync.js pwaInit, not static in index.html; works, left as is.
+
+## Security+ scenario questions, batch 1 (VER v14-29)
+- Why: the accuracy audit (audit/REPORT.md) found 82% of the bank is definition recall and about 1% scenario items.
+- Added 81 scenario MCQs (1,648 to 1,729): content-src/security-plus/c11_scen_d12.py (31), c12_scen_d34.py (32), c13_scen_d5.py (18), across every objective 1.1 to 5.6. Each has a realistic situation, three plausible wrong options with a reason for each. 2.6 items are V8-only (exams=["SY0-801"]).
+- Existing questions unchanged and still present; progress ids come from the question text (bankId), so option reshuffling does not affect saved progress.
+- Still to do: scenario share is now about 5%, target 30%+ (needs roughly 450 more). Same caveats: AI-written, not expert-reviewed. Exhibit-style Security+ items (log excerpts, config snippets) not started. CCNA scenarios not started.
