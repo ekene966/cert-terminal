@@ -40,11 +40,16 @@
   <section id="v-library" class="h">
     <div class="box mb">
       <h2>Study library</h2>
-      <input id="lib-q" placeholder="Search ports, commands, attacks, acronyms…" data-input="app.libFilter()" aria-label="Search library">
-      <div class="row mt"><button class="btn cyan sm" data-click="app.genLesson()" id="lesson-btn">AI DEEP-DIVE: TODAY'S TOPIC</button><span class="tiny dim">Needs an AI provider key · cached after generation</span></div>
-      <div id="lesson" class="mt"></div>
+      <input id="lib-q" type="search" placeholder="Search ports, commands, attacks, acronyms…" data-input="app.libFilter()" aria-label="Search library">
+      <div id="lib-count" class="tiny dim mt" role="status" aria-live="polite"></div>
     </div>
     <div id="lib-body"></div>
+    <details class="row-disc" id="lesson-wrap">
+      <summary>AI lesson</summary>
+      <div class="row"><button class="btn cyan sm" data-click="app.genLesson()" id="lesson-btn">Next topic in my plan</button><button class="btn sm" data-click="app.genLessonFromSearch()" id="lesson-q-btn">Lesson on my search</button></div>
+      <div class="tiny dim mt">Needs an AI provider key · cached after generation. "My search" writes a lesson on whatever is typed in the search box above.</div>
+      <div id="lesson" class="mt"></div>
+    </details>
   </section>
 
   <section id="v-tutor" class="h">

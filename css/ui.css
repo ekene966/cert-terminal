@@ -392,3 +392,32 @@ pre code{background:none;padding:0;color:inherit}
 .term-line .g,.ios-term .g{color:#30d158}
 .ios-task,.ios-grid>div>.box{background:var(--card2)}
 .row-disc>summary>.tiny{margin-left:auto}
+
+/* ---- v14-40: tutor answers + library lesson ---- */
+.chat{height:auto;max-height:none;overflow:visible;gap:12px;padding:4px 0 24px}
+.msg{line-height:1.55;font-size:16px;overflow-wrap:anywhere;scroll-margin-top:12px}
+.msg.m{max-width:min(100%,46rem);padding:14px 18px 12px;background:var(--card);box-shadow:var(--shadow);border-radius:20px 20px 20px 6px}
+.msg.u{max-width:80%}
+.msg.m>:first-child{margin-top:0}
+.msg.m b{font-weight:650}
+.msg.m b.c{display:block;font-size:17px;margin:14px 0 4px;color:var(--text)}
+.msg.m b.c:first-child{margin-top:0}
+.msg ul.md,.msg ol.md{margin:6px 0 10px;padding-left:1.3em}
+.msg ul.md li,.msg ol.md li{margin:4px 0}
+.msg ul.md li::marker,.msg ol.md li::marker{color:var(--tint)}
+.msg code{background:var(--fill);border-radius:6px;padding:1px 6px;font-size:.92em}
+.msg pre{margin:10px 0;overflow-x:auto;white-space:pre;font-size:13px;line-height:1.45}
+.msg hr{border:0;border-top:.5px solid var(--sep);margin:12px 0}
+.msg .tbl-wrap{margin:10px 0;border-radius:12px;border:.5px solid var(--sep)}
+.msg table.md-t{width:100%;border-collapse:collapse;font-size:14.5px}
+.msg table.md-t th,.msg table.md-t td{padding:8px 12px;text-align:left;border-bottom:.5px solid var(--sep);vertical-align:top}
+.msg table.md-t th{background:var(--card2);font-weight:600}
+.msg table.md-t tr:last-child td{border-bottom:0}
+.msg-tools{display:flex;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:.5px solid var(--sep)}
+.msg.pulse,.msg.m.pulse{background:var(--fill);box-shadow:none}
+.lesson-card{background:var(--card2);border-radius:16px;padding:16px 18px;line-height:1.55}
+.lesson-card h3{font-size:19px;margin:4px 0 8px}
+.lesson-card ul.md{margin:4px 0 12px;padding-left:1.3em}
+.lesson-card b.small{display:block;margin-top:12px}
+#lesson-wrap .row{gap:8px;flex-wrap:wrap}
+#lib-q{margin-top:4px}
