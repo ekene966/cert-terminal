@@ -51,7 +51,7 @@ Object.assign(app,{
     document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
     if(!this.a11yInit){this.a11yInit=true;return}   // leave focus alone on first load so the skip link is the first Tab stop
     const sec=document.getElementById('v-'+id);if(!sec)return;
-    const h=sec.querySelector('h1,h2,.t-title')||sec;
+    const lt=document.getElementById('lt-h'),h=(lt&&lt.offsetParent!==null)?lt:(sec.querySelector('h1,h2,.t-title')||sec);
     if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');
     try{h.focus({preventScroll:true})}catch(e){}
   }

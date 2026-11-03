@@ -15,9 +15,9 @@ Object.assign(app,{
       <p class="small">Timed, no feedback until you finish. Move freely between questions, mark items for review, then submit for a score by domain.</p>
       <label for="ex-track">Exam</label><select id="ex-track" data-change="app.examInfo()">${tracks.map(k=>`<option value="${esc(k)}" ${k===cur?'selected':''}>${esc(TRACK_META[k].full)}</option>`).join('')}</select>
       <label for="ex-n" class="mt">Length</label><select id="ex-n" data-change="app.examInfo()"><option value="0">Real format · length and time limit of the actual exam</option><option value="20">Quick · 20 questions</option><option value="40">Half · 40 questions</option><option value="65">AWS-length · 65 questions</option><option value="90">Full · 90 questions</option></select>
-      <div class="mt"><label style="color:var(--text)"><input type="checkbox" id="ex-timed" checked> Timed</label></div>
+      <div class="mt"><label class="row-sw"><span>Timed</span><input type="checkbox" role="switch" id="ex-timed" checked></label></div>
       <p id="ex-info" class="small mt"></p>
-      <div class="row mt"><button class="btn lg" data-click="app.startExam()">Start exam</button><button class="btn" data-click="app.showView('dash')">Back</button></div></div>
+      <div class="row mt"><button class="btn lg cyan" data-click="app.startExam()">Start exam</button><button class="btn" data-click="app.showView('dash')">Back</button></div></div>
       ${last?`<div class="box"><h2>Recent attempts</h2>${last}</div>`:''}</div>`;
     this.examInfo();
   },
@@ -163,7 +163,7 @@ Do not copy real exam questions; write original ones.`,temperature:.85,timeoutMs
       <div class="box mb"><p class="${band[0]}"><b>${band[1]}</b></p><p class="tiny dim">This band is a rule of thumb, not a prediction. Real exams use scaled scoring, and these questions are practice questions, not official ones.</p>${prev.length?`<p class="tiny dim">Previous attempts: ${prev.map(x=>x.pct+'%').join(' · ')}</p>`:''}</div>
       <div class="box mb"><h2>By domain</h2><div class="tbl-wrap"><table class="domain-table"><tbody>${table}</tbody></table></div>${weak.length?`<p class="small a">Focus next: ${weak.map(r=>esc(r.d.title)).join(', ')}.</p>`:''}</div>
       <div class="box mb"><h2>Review misses (${wrong.length})</h2><div class="review-list">${wrong.length?review+'<p class="tiny dim mt">Missed multiple-choice questions were added to your spaced-repetition queue.</p>':'<p class="g">Perfect score.</p>'}</div></div>
-      <div class="row center" style="justify-content:center"><button class="btn lg" data-click="app.examSetup()">New exam</button><button class="btn lg" data-click="app.showView('dash')">Return to base</button></div></div>`;
+      <div class="row center" style="justify-content:center"><button class="btn lg cyan" data-click="app.examSetup()">New exam</button><button class="btn lg" data-click="app.showView('dash')">Return to base</button></div></div>`;
     this.showView('results');
     if(pct>=85){confetti();sfx.done()}else sfx.ok();
   },

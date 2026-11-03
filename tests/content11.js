@@ -41,13 +41,14 @@ const NCERT=JSON.parse(fs.readFileSync(B+'content/manifest.json','utf8')).files.
  const trim=JSON.parse(fs.readFileSync(B+'content/security-plus.json','utf8'));trim.questions=trim.questions.filter(q=>q.objective!=='2.6'&&q.objective!=='5.6');
  const w3=await mk('http:',{'content/security-plus.json':JSON.stringify(trim)});w3.eval('app').renderCov();const t3=w3.document.getElementById('v-cov').textContent;
  ok(/no questions yet/.test(t3)&&!/no questions yet/.test(t),'gaps are visible only when objectives lack questions');
- ok(new RegExp(SECN+' questions · 0 seen').test(t),'starts at '+SECN+' questions, 0 seen');
+ const cardVals=()=>{const c=[...w.document.querySelectorAll('#v-cov .cert-card')].find(x=>x.querySelector('h2')&&x.querySelector('h2').textContent==='Security+');return c?[...c.querySelectorAll('.cc-stats b')].map(b=>b.textContent):[]};
+ ok(JSON.stringify(cardVals())===JSON.stringify([String(SECN),'0','--']),'starts at '+SECN+' questions, 0 seen: '+cardVals());
  // 4 stats
  const q0=sec()[0],q1=sec()[1];
  app.recQ(q0.q,1);app.recQ(q0.q,0);app.recQ(q1.q,1);app.recQ('some AI generated question not in the bank',1);
  ok(Object.keys(s.qs).length===2&&s.qs[w.eval('bankId')(q0.q)].n===2,'answers recorded per bank question only (AI one ignored)');
  app.renderCov();t=w.document.getElementById('v-cov').textContent;
- ok(new RegExp(SECN+' questions · 2 seen · accuracy 67%').test(t),'coverage shows seen and accuracy (2 of 3 credit): '+(t.match(new RegExp(SECN+' questions[^A-Z]*'))||[''])[0].slice(0,60));
+ ok(JSON.stringify(cardVals())===JSON.stringify([String(SECN),'2','67%']),'coverage shows seen and accuracy (2 of 3 credit): '+cardVals());
  // 5 real exam flow records stats
  s.track='Security+';s.apiKey='';s.hidden=w.eval('PBQ_BANK.map(p=>bankId(p.title))');
  app.examSetup();w.document.getElementById('ex-n').value='20';await app.startExam();

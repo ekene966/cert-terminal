@@ -41,7 +41,7 @@ const srv=http.createServer((q,r)=>{let p=path.join(root,q.url.split('?')[0]);if
   // reach nav by keyboard and open Settings with Enter
   await pg.evaluate(()=>document.querySelector('#nav button[data-v="settings"]').focus());await pg.keyboard.press('Enter');await pg.waitForTimeout(250);
   ck(await pg.evaluate(()=>!document.getElementById('v-settings').classList.contains('h')&&document.querySelector('#nav button[data-v="settings"]').getAttribute('aria-current')==='page'),'Enter on a nav button opens the view and marks it current');
-  ck(await pg.evaluate(()=>{const a=document.activeElement;return !!a&&document.getElementById('v-settings').contains(a)}),'focus moves into the new view after navigation');
+  ck(await pg.evaluate(()=>{const a=document.activeElement;return !!a&&a.id==='lt-h'&&a.textContent==='Settings'}),'focus moves to the new screen title (Settings) after navigation');
   await pg.evaluate(()=>app.showView('dash'));await pg.waitForTimeout(150);
   await pg.evaluate(()=>app.startDaily());await pg.waitForTimeout(1500);
   const opts=await pg.evaluate(()=>[...document.querySelectorAll('#step-area button.btn')].length);

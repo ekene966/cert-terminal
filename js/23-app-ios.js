@@ -12,7 +12,7 @@ Object.assign(app,{
       return `<div class="row" style="justify-content:space-between;align-items:center;margin:4px 0"><span class="small"><b>${L.n}.</b> ${esc(L.title)} <span class="tiny dim">· ${esc(L.obj)} · ${esc(L.level)}</span></span><span class="row">${tag}<button class="btn sm cyan" data-click="app.startIosLab('${L.id}')">${b?'Retry':'Start'}</button></span></div>`;
     }).join('');
     const done=Object.keys(best).length;
-    return `<details class="box mb"><summary>CCNA hands-on: IOS labs <span class="tiny dim">(${done}/${IOS_LABS.length} tried)</span></summary><p class="small dim" style="margin:8px 0">A simulated Cisco router or switch. Type real commands; each task is checked from the device state. Abbreviations, <b>?</b> help, Tab completion and show commands work. Only a subset of IOS is supported.</p>${rows}</details>`;
+    return `<details class="row-disc"><summary>CCNA hands-on: IOS labs <span class="tiny dim">(${done}/${IOS_LABS.length} tried)</span></summary><p class="small dim" style="margin:8px 0">A simulated Cisco router or switch. Type real commands; each task is checked from the device state. Abbreviations, <b>?</b> help, Tab completion and show commands work. Only a subset of IOS is supported.</p>${rows}</details>`;
   },
   startIosLab(id){
     const L=IOS_LABS.find(x=>x.id===id);if(!L||!this.guardNew())return;

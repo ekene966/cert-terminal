@@ -31,7 +31,7 @@ setTimeout(async()=>{const w=dom.window,a=w.eval('app'),s=a.state;
  s.track='Mixed';a.renderDash();ok(/Security\+/.test(D.getElementById('v-dash').textContent),'Mixed track uses Security+ for the hero');
  // coverage tidy + header
  a.showView('cov');const h=D.getElementById('v-cov').innerHTML;
- ok(/<details class="mt"><summary class="small"><b>Objective-by-objective detail/.test(h)&&/Source and version/.test(h),'coverage: objectives and provenance collapsed');
+ ok(/<details class="row-disc"><summary><b>Objective-by-objective detail/.test(h)&&/Source and version/.test(h),'coverage: objectives and provenance collapsed');
  ok(/gbar/.test(h),'gate shown as a progress bar');
  ok(!/v13/.test(D.querySelector('header.top').textContent),'stale version label removed');
  console.log(fails?'FAILS '+fails:'ALL PASS');

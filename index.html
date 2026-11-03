@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file: blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file: blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' file: 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script src="js/00-lock-guard.js"></script>
 <title>CERT//TERMINAL</title>
 <meta name="theme-color" content="#050505">
@@ -20,7 +20,7 @@
 
 <div class="wrap">
 <header class="top">
-  <div><h1>CERT//TERMINAL<span class="cur"></span></h1></div>
+  <div class="brand" aria-hidden="true"><b>&gt;_</b> CERT//TERMINAL</div>
   <nav id="nav">
     <button data-v="dash" data-click="app.showView('dash')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></button>
     <button data-v="cov" data-click="app.showView('cov')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M22 20H2"/></svg><span>Progress</span></button>
@@ -28,8 +28,9 @@
     <button data-v="tutor" data-click="app.showView('tutor')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.3A8 8 0 1121 12z"/></svg><span>Tutor</span></button>
     <button data-v="settings" data-click="app.showView('settings')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button>
   </nav>
-  <div class="chips"><span class="a" title="Streak">🔥 <b id="h-streak">0</b></span><span class="g"><b id="h-xp">0</b> XP</span><span class="c">[ <span id="h-rank">INIT</span> ]</span></div>
 </header>
+<div class="lt" id="lt"><h1 id="lt-h" tabindex="-1">Today</h1>
+  <div class="chips" aria-label="Your progress"><span class="a" title="Streak"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.6 2.2c.3 2.3-.7 3.7-2 5.2-1.5 1.7-3.2 3.6-3.2 6.7a5.6 5.6 0 0 0 11.2 0c0-2.4-1-4-2.2-5.3.1 1.2-.3 2.2-1.1 2.8.3-3.2-.7-6.4-2.7-9.4zM12 21a3.6 3.6 0 0 1-3.6-3.6c0-1.6.9-2.6 1.9-3.7.5 1 1.2 1.7 2.1 2 0-.9.3-1.7.8-2.4 1 .8 2.4 2 2.4 4.1A3.6 3.6 0 0 1 12 21z" opacity=".95"/></svg><b id="h-streak">0</b></span><span class="g"><b id="h-xp">0</b> XP</span><span class="c"><span id="h-rank">INIT</span></span></div></div>
 
 <main id="main" tabindex="-1">
   <section id="v-dash"></section>
@@ -49,7 +50,7 @@
   <section id="v-tutor" class="h">
     <div class="tutor-shell">
       <div class="tutor-head">
-        <div><div class="eyebrow">Study companion</div><h1>AI Tutor</h1><p class="small dim">Short, exam-focused explanations for your current track.</p></div>
+        <div><div class="eyebrow">Study companion</div><h2>AI Tutor</h2><p class="small dim">Short, exam-focused explanations for your current track.</p></div>
         <span class="tutor-status"><i></i> optional</span>
       </div>
       <div class="tutor-composer">
@@ -66,19 +67,19 @@
     <div class="set-card box"><h2>Study</h2>
         <label for="cfg-diff">Difficulty</label>
         <select id="cfg-diff"><option value="Normal">Normal</option><option value="Hard">Hard (tougher AI questions, −10 XP per wrong answer, hints cost double)</option></select>
-        <div class="mt"><label style="color:var(--text)"><input type="checkbox" id="cfg-adapt"> Adaptive: every 3rd session targets my weakest domain</label></div>
-        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-sound"> Sound effects</label></div>
+        <div class="mt"><label class="row-sw"><span>Adaptive: every 3rd session targets my weakest domain</span><input type="checkbox" role="switch" id="cfg-adapt"></label></div>
+        <div><label class="row-sw"><span>Sound effects</span><input type="checkbox" role="switch" id="cfg-sound"></label></div>
         <div class="mt tiny dim upper">Study aids (practice only; never in exam mode)</div>
-        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-ramp"> Learning ramp: hints and build-up questions for items I keep missing</label></div>
-        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-conf"> Ask how sure I am before each answer</label></div>
-        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-mlog"> Ask why I missed a question</label></div>
+        <div><label class="row-sw"><span>Learning ramp: hints and build-up questions for items I keep missing</span><input type="checkbox" role="switch" id="cfg-ramp"></label></div>
+        <div><label class="row-sw"><span>Ask how sure I am before each answer</span><input type="checkbox" role="switch" id="cfg-conf"></label></div>
+        <div><label class="row-sw"><span>Ask why I missed a question</span><input type="checkbox" role="switch" id="cfg-mlog"></label></div>
         <label for="cfg-secver" class="mt">Security+ exam version</label><select id="cfg-secver" data-change="app.setSecVer(this.value)"><option value="V8">V8 (SY0-801, expected launch on or around 17 Nov 2026)</option><option value="V7">V7 (SY0-701, retires 11 Jun 2027)</option></select><p class="tiny dim">Sets the exam domain weights and the version named in AI prompts. AI questions already cached were written for whichever version was active at the time.</p>
         <label for="cfg-exam" class="mt">Exam / target date (optional, shows a countdown)</label><input type="date" id="cfg-exam">
     </div>
     <div class="set-card box"><h2>Appearance</h2>
         <div class="mt tiny dim upper">Display (applies at once)</div>
         <div class="row mt"><label class="small">Text size <select id="cfg-fs" style="width:auto" data-change="app.setUi()"><option value="s">Small</option><option value="m">Normal</option><option value="l">Large</option><option value="xl">Extra large</option></select></label>
-        <label class="small">Theme <select id="cfg-theme" style="width:auto" data-change="app.setUi()"><option value="dark">Dark</option><option value="light">Light</option><option value="contrast">High contrast</option></select></label>
+        <label class="small">Theme <select id="cfg-theme" style="width:auto" data-change="app.setUi()"><option value="auto">Match system</option><option value="dark">Dark</option><option value="light">Light</option><option value="contrast">High contrast</option></select></label>
         <label class="small">Effects <select id="cfg-fx" style="width:auto" data-change="app.setUi()"><option value="on">Animations on</option><option value="off">Off (calmer)</option></select></label></div>
     </div>
     <div class="set-card box"><h2>AI tutor (optional)</h2>
@@ -94,7 +95,7 @@
         <div class="row mt"><button class="btn" data-click="app.saveSettings()">Save</button><button class="btn cyan" data-click="app.testKey()">Test connection</button><button class="btn amber" data-click="app.clearKey()">Clear key</button></div>
         <div id="cfg-test" class="tiny mt"></div>
 <div id="ds-keylock"></div>
-        <div><label style="color:var(--text)"><input type="checkbox" id="cfg-verify"> Fact-check AI questions before a session (one extra API call; replaces questions the checker rejects)</label></div>
+        <div><label class="row-sw"><span>Fact-check AI questions before a session (one extra API call; replaces questions the checker rejects)</span><input type="checkbox" role="switch" id="cfg-verify"></label></div>
     </div>
     <div class="set-card box"><h2>Content</h2>
         <label class="mt">Flagged content (questions you reported are hidden from future sessions)</label>
@@ -112,7 +113,7 @@
 <div class="mt"></div>
         <label for="sync-pass">Passphrase (encrypts backups and cloud sync)</label>
         <input type="password" id="sync-pass" autocomplete="new-password" placeholder="something long you will remember">
-        <div><label style="color:var(--text)"><input type="checkbox" id="sync-remember" data-change="app.rememberPass()"> Remember until I close this tab (never saved to disk)</label></div>
+        <div><label class="row-sw"><span>Remember until I close this tab (never saved to disk)</span><input type="checkbox" role="switch" id="sync-remember" data-change="app.rememberPass()"></label></div>
         <p class="tiny dim">Forget it and encrypted backups cannot be recovered. API keys are never included in a backup.</p>
         <div class="row mt"><button class="btn cyan sm" data-click="app.backupNow()">Back up now (file)</button><button class="btn cyan sm" data-click="$('bk-imp').click()">Restore from file</button><input type="file" id="bk-imp" class="h" accept=".ctbak,.json" data-change="app.restoreFile(event)"></div>
         <label class="mt">Automatic backup to a file you choose (Chrome / Edge)</label>
@@ -123,7 +124,7 @@
     <div class="set-card box"><h2>Cloud sync</h2>
         <p class="tiny dim">Uses your own proxy Worker (see proxy/README.md) and the "My own proxy" settings above. Your data is encrypted here before upload, so the server only stores ciphertext.</p>
         <div class="row"><button class="btn cyan sm" data-click="app.syncNow()">Sync now</button></div>
-        <div><label style="color:var(--text)"><input type="checkbox" id="sync-auto" data-change="app.setAutoSync()"> Sync when the app opens and after each session</label></div>
+        <div><label class="row-sw"><span>Sync when the app opens and after each session</span><input type="checkbox" role="switch" id="sync-auto" data-change="app.setAutoSync()"></label></div>
         <p class="tiny dim" id="bk-sync-status"></p>
 <h2 class="mt">Offline &amp; install</h2>
         <div id="off-status"></div>
@@ -131,11 +132,11 @@
     </div>
     <div class="set-card box h" id="nat-card"><h2>On this device</h2>
       <p class="tiny dim" id="nat-keys"></p>
-      <div id="nat-lock-row"><label><input type="checkbox" id="nat-lock" data-change="app.lkToggle(this)"> Lock the app with fingerprint, face or device PIN</label></div>
-      <div id="nat-priv-row"><label><input type="checkbox" id="nat-priv" data-change="app.lkPrivacy(this)"> Hide the app in recent apps and block screenshots (while app lock is on)</label></div>
-      <div id="nat-remind-row"><label><input type="checkbox" id="nat-remind" data-change="app.rmToggle(this)"> Daily study reminder</label>
+      <div id="nat-lock-row"><label class="row-sw"><span>Lock the app with fingerprint, face or device PIN</span><input type="checkbox" role="switch" id="nat-lock" data-change="app.lkToggle(this)"></label></div>
+      <div id="nat-priv-row"><label class="row-sw"><span>Hide the app in recent apps and block screenshots (while app lock is on)</span><input type="checkbox" role="switch" id="nat-priv" data-change="app.lkPrivacy(this)"></label></div>
+      <div id="nat-remind-row"><label class="row-sw"><span>Daily study reminder</span><input type="checkbox" role="switch" id="nat-remind" data-change="app.rmToggle(this)"></label>
         <div class="row mt"><label for="nat-time" class="small">Reminder time</label><input type="time" id="nat-time" value="19:00" data-change="app.rmTimeSet(this)" style="width:auto"></div></div>
-      <div id="nat-hap-row"><label><input type="checkbox" id="nat-hap" data-change="app.hpToggle(this)"> Haptic feedback on answers</label></div>
+      <div id="nat-hap-row"><label class="row-sw"><span>Haptic feedback on answers</span><input type="checkbox" role="switch" id="nat-hap" data-change="app.hpToggle(this)"></label></div>
     </div>
     <div class="set-card box"><h2>Diagnostics</h2>
 <div id="dx-box"></div>
@@ -189,5 +190,6 @@
 <script src="js/32-diagnostics.js"></script>
 <script src="js/33-native.js"></script>
 <script src="js/34-native-features.js"></script>
+<script src="js/35-ui-shell.js"></script>
 </body>
 </html>

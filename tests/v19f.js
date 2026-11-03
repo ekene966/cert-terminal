@@ -5,7 +5,7 @@ const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'h
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
 setTimeout(()=>{const w=dom.window,a=w.eval('app'),D=w.document;
  a.state.track='Security+';a.state.myCerts=['Security+'];a.renderDash();
- const choices=D.querySelectorAll('.practice-choice'),more=D.querySelector('.practice-more'),hub=D.querySelectorAll('.practice-more .hub');
+ const choices=D.querySelectorAll('.dash-practice > .practice-choices > .practice-choice'),more=D.querySelector('.practice-more'),hub=D.querySelectorAll('.practice-more .practice-choice, .practice-more .hub');
  ok(choices.length===3,'dashboard exposes exactly three recommended practice choices');
  ok(/Review queue/.test(choices[0].textContent)&&/5-minute focus/.test(choices[1].textContent)&&/Exam simulator/.test(choices[2].textContent),'recommended choices are review, focus and exam');
  ok(more&&/Explore other practice modes/.test(more.textContent),'remaining modes are behind progressive disclosure');

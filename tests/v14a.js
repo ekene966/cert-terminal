@@ -6,7 +6,7 @@ let f=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)f++};
 setTimeout(async()=>{const w=dom.window,d=w.document,a=w.eval('app'),s=a.state;
  const H=d.documentElement;
  // ---- display settings
- ok(H.dataset.theme==='dark'&&H.dataset.fs==='m','defaults applied: dark, normal text');
+ ok(w.eval('app').state.ui.theme==='auto'&&/^(dark|light)$/.test(H.dataset.theme)&&H.dataset.fs==='m','defaults applied: theme follows the system (auto, resolved to '+H.dataset.theme+'), normal text');
  a.showView('settings');d.getElementById('cfg-fs').value='xl';d.getElementById('cfg-theme').value='light';d.getElementById('cfg-fx').value='off';a.setUi();
  ok(H.dataset.fs==='xl'&&H.dataset.theme==='light'&&H.dataset.fx==='off','setUi applies size, theme, effects');
  ok(JSON.parse(w.localStorage.getItem('certTerminalState')).ui.theme==='light','display choices persist');

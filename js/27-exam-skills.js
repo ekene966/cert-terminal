@@ -34,14 +34,14 @@ Object.assign(app,{
   skillsPanel(f){
     const b=this.paceBudget(f.cert),e=EXAM_SPEC[f.cert];
     const fmt=e?`${e.n} questions in ${e.min} minutes`:'check the vendor page for the format';
-    return`<details class="mt"><summary class="small"><b>Exam technique</b> <span class="tiny dim">pacing, traps, tools</span></summary>
+    return`<details class="row-disc"><summary><b>Exam technique</b><span class="sum-r">pacing, traps, tools</span></summary><div class="disc-body">
       <div class="small" style="padding:6px 0"><p>Format used in this app: ${esc(fmt)}. That is about <b>${b} seconds per question</b>.</p>
       <ul><li>Read the last line first (what is actually asked), then the scenario. Watch <b class="kw">NOT</b>, <b class="kw">EXCEPT</b>, <b class="kw">BEST</b>, <b class="kw">FIRST</b>.</li>
       <li>Rule out two options, then choose. Change an answer only if you can name the reason.</li>
       <li>If a question passes twice its time budget, flag it and move on. Never leave a blank.</li>
       <li>Performance tasks take longer: many exams show them first. If your exam lets you flag and return, do them after the quick questions.</li></ul>
       <p class="tiny dim">General guidance only. Rules differ by vendor and can change (for example whether you can go back to earlier questions), so read the vendor's current exam page before test day.</p>
-      <button class="btn cyan" data-click="app.startPace('${esc(f.id)}')">Pacing drill: 10 questions at ${b}s each</button></div></details>`;
+      <button class="btn cyan" data-click="app.startPace('${esc(f.id)}')">Pacing drill: 10 questions at ${b}s each</button></div></div></details>`;
   },
   startPace(fid){
     const f=(this.content.files||[]).find(x=>x.id===fid);if(!f)return;

@@ -2,12 +2,15 @@
 /* v12.5: comfort settings (text size, theme, effects), undo of the last answer, backup reminder. */
 const UNDO_SKIP=['exam','boss','incident'];            // timed or scored-as-a-whole modes: no take-backs
 const UNDO_DROP=['apiKey','provs','provider','model','baseUrl','cached','sync','autoBackup','backupEnc','aiq','ui']; // never snapshotted or restored
-const UI_DEFAULT={fs:'m',theme:'dark',fx:'on'};
+const UI_DEFAULT={fs:'m',theme:'auto',fx:'on'};
 Object.assign(app,{
   /* ---------- text size / theme / effects ---------- */
   applyUi(){
     const u=Object.assign({},UI_DEFAULT,this.state.ui||{}),h=document.documentElement;
-    h.dataset.fs=u.fs;h.dataset.theme=u.theme;h.dataset.fx=u.fx;
+    const mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
+    h.dataset.fs=u.fs;h.dataset.theme=u.theme==='auto'?(mq&&mq.matches?'dark':'light'):u.theme;h.dataset.fx=u.fx;
+    if(mq&&!this.uiMq){this.uiMq=mq;const f=()=>{if((this.state.ui||{}).theme==='auto'||!(this.state.ui||{}).theme)this.applyUi()};mq.addEventListener?mq.addEventListener('change',f):mq.addListener&&mq.addListener(f)}
+    const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',h.dataset.theme==='light'?'#f2f2f7':'#000000');
   },
   fillUi(){
     const u=Object.assign({},UI_DEFAULT,this.state.ui||{});
