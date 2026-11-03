@@ -22,3 +22,16 @@ npm test        # logic tests, content checks, duplicate-name check, real-browse
 python3 content-src/build.py .   # rebuild content/*.json from content-src/
 ```
 Code lives in `js/` as plain scripts loaded in a fixed order (see `index.html`). Buttons use `data-click` style attributes handled by `js/19-events.js`, so the page runs under a strict Content-Security-Policy. Bump `VER` in `sw.js` on every release.
+
+## Optional: ponytail (developer tooling, not part of the app)
+[ponytail](https://github.com/DietrichGebert/ponytail) is a third-party Claude Code plugin that nudges the agent toward the smallest working change. It is optional, is not a dependency, and is never shipped in the app. It works only in **local** Claude Code sessions (terminal or desktop app), not in cloud sessions.
+
+Install it in a local session, as two separate prompts:
+```
+/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail
+```
+Before you install, know that:
+- its hooks run Node.js scripts with your full user permissions, so `node` must be on your PATH and you are trusting the author and future updates;
+- it logs per-turn cost and the first line of each prompt to `~/.config/ponytail/band/` by default (turn off with its `ledger` option), and sends data out only if you set a webhook;
+- it was reviewed read-only, not exhaustively: its webhook and statusline scripts were not read. Keep it on `lite` here and review diffs; this project's `CLAUDE.md` already asks for the smallest change that works.

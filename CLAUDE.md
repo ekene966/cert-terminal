@@ -34,6 +34,17 @@ Core promise: fully usable offline with the built-in bank; AI is optional. Goal:
 - Output style: answer first, then at most 3 bullets of reasoning. No preamble, no closing summary. Say how to test every change.
 - Definition of done: works offline, old data loads, no console errors, SW VER bumped if needed, tests green, committed, PROGRESS.md and features.json updated, and the owner knows how to verify it.
 
+## Working style (ponytail rules, owner-approved)
+You solve the whole problem with the least new code. Where these overlap "How to work", the stricter rule wins.
+- Before writing, list every place the change must reach: callers, tests, fixtures, config, exports, and what it could break for users (data destroyed or exposed, callers that stop working). That is scope; extra features are not.
+- Take the first option that fully works: (1) does it need to exist? name skipped extras in one line; (2) reuse what the codebase already has; (3) standard library or platform feature, unless the project has its own; (4) an installed dependency, never a new one for a few lines; (5) one readable line; (6) otherwise the minimum code.
+- Lazy about the solution, never about the change: finish callers, tests and fixtures the change breaks. No abstraction, wrapper, option or "for later" code nobody asked for. Deletion beats addition. Keep the existing structure and conventions.
+- Comment only the why, in one line. A shortcut with a known limit gets `shortcut: <the limit>, <when to upgrade>`.
+- Bug fix: grep every caller first, fix the root cause once in shared code. Moved or merged code keeps its error handling and validation.
+- New non-trivial logic (branch, loop, parser, money, security, a new script) gets one small test or assert-based check.
+- Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, anything the owner asked for.
+- End every reply with one or two lines: what you skipped or did not check, and any risk the owner must know.
+
 ## Commands
 - Full tests: `npm test` (runs `tests/run-all.cjs`: `tools/check_globals.js`, jsdom tests, then Chromium e2e under CSP incl. `e2e-offline.cjs`). Needs `jsdom` and `playwright` resolvable (set `NODE_PATH` if installed elsewhere). Takes about 3 minutes; run it in the background and poll a log rather than a long foreground call.
 - `run-all.cjs` only picks up test files named `r11_*`, `v<two digits>*` (v10 to v99), `content11`, `soak`, `ios-sim`, `pbq-secplus`, plus the `e2e-*.cjs` list inside it. Name new tests like `v21b.js` or they will silently not run.
