@@ -275,3 +275,9 @@ Triggered by the engineering review. What changed, what was not done.
 - Honest result: overall scenario share moved from 2.0% to about 2.6%. The core five are still far below target (Security+ 8.3%, CCNA 3.3%, CISSP 0.9%, Linux+ 1.1%, AWS CCP 1.5%). The non-core batches are mostly short need-based items ("a company wants X, which service?"), better than term recall but weaker than full exam scenarios, and the audit heuristic counts few of them.
 - Pre-existing: 222 stems are shared by more than one question (progress ids use the stem text, so those share progress). One new collision was found and reworded.
 - Not expert-reviewed. Next: longer, multi-sentence scenarios for the core five; multi-select/ordering engine; fix the 222 shared stems.
+
+## Round 2: long scenarios for the core five (VER v14-44)
+- Added multi-sentence scenarios and exhibits: Security+ 17 (c19), CISSP 18 (c10), CCNA 11 (c14), Linux+ 11 (c10), AWS CCP 12 (c9). Bank: 23,070. Full `npm test` passes.
+- Scenario share (heuristic): Security+ 8.9%, CCNA 3.8%, AWS CCP 2.4%, Linux+ 1.7%, CISSP 1.4%; all 2.8%. Still far below the targets in `audit/BANK-STYLE.md`; each core cert needs several hundred more.
+- Decision: the 222 cross-cert shared stems (same concept, different certs, none inside one cert) are left alone. Rewording would reset progress on those items; the shared progress is low harm.
+- Next: more long scenarios per core cert, one cert per round; multi-select and ordering engine.
