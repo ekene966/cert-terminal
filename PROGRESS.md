@@ -264,3 +264,8 @@ Triggered by the engineering review. What changed, what was not done.
 ## CISSP scenario batch 1 (VER v14-41)
 - `content-src/cissp/c9_scenarios2.py`: 42 original scenario items across all 8 domains (situation + BEST/FIRST/MOST qualifier, a reason per wrong option). CISSP now 3,025 questions; full `npm test` passes.
 - Honest scale: scenario share moved only from 0.4% to 0.9%. Reaching the 60% target means roughly 1,800 items, so the target is multi-round work; next rounds: more CISSP, then Security+, CCNA, AWS CCP, Linux+. Not expert-reviewed.
+
+## Exam-style upgrade (VER v14-42)
+- New `js/36-exam-style.js`: "Scenario practice" button on each cert card in Progress (situation + BEST/FIRST/MOST items only, weakest/unseen first). Test `tests/v23d.js` (7 checks); full `npm test` passes. `features.json`: scenario-practice passing.
+- Decisions recorded in `CLAUDE.md` (Question style) and `audit/BANK-STYLE.md` (style comparison). Evidence on competitors was thin, so only Boson's published guidance and general item-writing rules were used.
+- Queue: Security+ scenario batch, then CCNA, AWS CCP, Linux+, more CISSP; multi-select/ordering engine; richer `why` on old items.

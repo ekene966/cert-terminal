@@ -279,6 +279,12 @@
       "name": "Daily local-notification reminders (7-day rolling plan)",
       "status": "untested",
       "verify": "node tests/v22a.js; confirm delivery on a phone"
+    },
+    {
+      "id": "scenario-practice",
+      "name": "Scenario practice drill (situation + BEST/FIRST/MOST questions only)",
+      "status": "passing",
+      "verify": "node tests/v23d.js (jsdom); open Progress, a cert card, tap Scenario practice"
     }
   ]
 }
