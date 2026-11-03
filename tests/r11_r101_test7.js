@@ -74,7 +74,7 @@ setTimeout(async()=>{
  // UI smoke
  const d=w.document,app=w.eval('app'),click=s=>d.querySelector(s).click();
  try{
-  ok(d.getElementById('v-dash').innerHTML.includes('Today'),'dashboard renders');
+  ok(/Start today's session|Resume session|Bonus session/.test(d.getElementById('v-dash').textContent)&&d.getElementById('v-dash').innerHTML.includes('class="today'),'dashboard renders (Today card with its main action)');
   await app.startDaily();
   ok(app.session.active&&app.session.steps.length===6,'daily started offline');
   // flashcards

@@ -37,9 +37,9 @@ Object.assign(app,{
     else if(fail===3)act=['Add my official sample score',"app.showView('cov')",'Take the vendor\'s free sample test, then enter your score on the Progress tab.'];
     else if(fail===5)act=[miss?`Retry my misses (${miss})`:'Drill my weakest objectives',miss?`app.startMisses('${esc(f.id)}')`:`app.startWeak('${esc(f.id)}')`,'Your "Sure" answers are not holding up.'];
     else act=['Take a full-length mock',"app.examSetup()",'Real question count, timer on. This is what the gate measures.'];
-    return`<div class="mb"><div class="box ${col==='ok'?'':col==='bad'?'amber':'cyan'}"><div class="herogate"><b>${esc(cert)}</b><span class="tag ${g.verdict==='READY'?'g':g.verdict==='ALMOST'?'a':'r'}">${g.verdict}</span><span class="tiny dim">${esc(days)}</span></div>
-      <div class="herogate mt"><div class="gbar ${col}"><i style="width:${Math.round(100*g.met/g.total)}%"></i></div><span class="tiny dim">${g.met} of ${g.total} checks</span></div>
-      <p class="small dim" style="margin:8px 0">${esc(act[2])}</p>
+    const pct=Math.round(100*g.met/g.total);
+    return`<div class="mb"><div class="box gate-card"><div class="gc-top"><span class="ring" style="--p:${pct};--c:var(--${g.verdict==='READY'?'tint':g.verdict==='ALMOST'?'amber':'red'})"><b>${pct}%</b></span><div class="gc-title"><div class="herogate"><b>${esc(cert)}</b><span class="tag ${g.verdict==='READY'?'g':g.verdict==='ALMOST'?'a':'r'}">${g.verdict}</span></div><div class="tiny dim">${esc(days)} · ${g.met} of ${g.total} checks</div></div></div>
+      <p class="small dim" style="margin:12px 0">${esc(act[2])}</p>
       <button class="btn block cyan" data-click="${act[1]}">${esc(act[0])}</button></div></div>`;
   }
 });

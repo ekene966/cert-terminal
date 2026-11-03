@@ -131,10 +131,16 @@ Object.assign(app,{
     const s=this.state,rel=s.track==='Mixed'?['Security+','CCNA'].includes(f.cert):s.track===f.cert;
     if(!rel)return'';
     const miss=this.missedIds(f.id).length,wk=this.weakGroups(f.id).slice(0,3).map(g=>`${esc(g.ob||g.d)}`).join(', ');
-    return`<div class="box cyan mt"><div class="row small" style="gap:8px"><b>Study plan</b><span class="grow"></span><label class="tiny dim">Exam date <input type="date" style="width:auto" value="${esc(this.examDateFor(f.cert))}" data-change="app.setExamDate('${esc(f.cert)}',this.value)"></label></div><div class="small">${esc(this.planLine(f))}</div>
-      <div class="small mt">${(()=>{const c=this.levelSummary(f);return'Levels: '+LEVEL_NAMES.map((n,i)=>`<span class="lvl lv${i}">${c[i]} ${n}</span>`).join(' ')})()}</div>
-      <div class="tiny dim mt">Weakest right now: ${wk||'--'} (never-seen objectives count as uncertain, and bigger exam domains weigh more).</div>
-      <div class="row mt"><button class="btn cyan" data-click="app.startWeak('${esc(f.id)}')">Drill weakest objectives (10)</button><button class="btn amber" data-click="app.startMisses('${esc(f.id)}')" ${miss?'':'disabled'}>Retry my misses (${miss})</button>${s.apiKey?`<button class="btn" data-click="app.startAi('${esc(f.id)}')">AI practice: weakest objective</button>`:''}</div>${(()=>{const a=this.aiStats(f.id);return a.cached?`<div class="tiny dim mt">AI practice so far: ${a.cached} saved · ${a.answered} answered${a.acc!==null?' · '+a.acc+'%':''} (kept separate from your built-in stats; AI questions are not expert-reviewed).</div>`:''})()}${this.gatePanel(f)}${this.mlogSummary(f.cert)}${this.confSummary(f.cert)}${this.skillsPanel(f)}<div class="row mt"><button class="btn" data-click="app.cramOpen('${esc(f.id)}')">Last-48-hours pack</button></div></div>`;
+    let g=null;try{g=this.gateEval(f.cert)}catch(e){}
+    const aiLine=(()=>{const a=this.aiStats(f.id);return a.cached?`<div class="tiny dim mt">AI practice so far: ${a.cached} saved · ${a.answered} answered${a.acc!==null?' · '+a.acc+'%':''} (kept separate from your built-in stats; AI questions are not expert-reviewed).</div>`:''})();
+    return`<div class="cc-actions"><button class="btn cyan" data-click="app.startWeak('${esc(f.id)}')">Drill weakest objectives (10)</button><button class="btn amber" data-click="app.startMisses('${esc(f.id)}')" ${miss?'':'disabled'}>Retry my misses (${miss})</button>${s.apiKey?`<button class="btn" data-click="app.startAi('${esc(f.id)}')">AI practice: weakest objective</button>`:''}</div>
+      <details class="row-disc" open><summary><span>Study plan</span><span class="sum-r">${esc(this.examDateFor(f.cert)||'')}</span></summary><div class="disc-body"><div class="small">${esc(this.planLine(f))}</div>
+        <label class="row-field">Exam date <input type="date" style="width:auto" value="${esc(this.examDateFor(f.cert))}" data-change="app.setExamDate('${esc(f.cert)}',this.value)"></label>
+        <div class="small mt">${(()=>{const c=this.levelSummary(f);return'Levels: '+LEVEL_NAMES.map((n,i)=>`<span class="lvl lv${i}">${c[i]} ${n}</span>`).join(' ')})()}</div>
+        <div class="tiny dim mt">Weakest right now: ${wk||'--'} (never-seen objectives count as uncertain, and bigger exam domains weigh more).</div>${aiLine}${this.mlogSummary(f.cert)}${this.confSummary(f.cert)}</div></details>
+      <details class="row-disc gate-wrap"><summary><span>Readiness gate</span>${g?`<span class="tag ${g.verdict==='READY'?'g':g.verdict==='ALMOST'?'a':'r'}">${g.verdict}</span>`:''}<span class="sum-r">${g?g.met+' of '+g.total+' checks':''}</span></summary><div class="disc-body">${this.gatePanel(f)}</div></details>
+      ${this.skillsPanel(f)}
+      <button class="practice-choice cram-row" data-click="app.cramOpen('${esc(f.id)}')"><span class="choice-icon">${ic('timer')}</span><span><b>Last-48-hours pack</b><small>A printable plan for the final two days</small></span><span class="choice-arrow">→</span></button>`;
   },
 
   dashPlan(f){const n=this.planNums(f);if(!n.date||n.dl<0)return'';return`${n.dl}d left`+(n.perDay?` · ${n.answeredToday} answered today, target ${n.perDay} new`:'')},
@@ -178,7 +184,7 @@ Object.assign(app,{
       return pts.length?`<polyline fill="none" stroke="${cols[k%5]}" stroke-width="2" points="${pts.join(' ')}"/>${pts.slice(-1).map(q=>`<circle cx="${q.split(',')[0]}" cy="${q.split(',')[1]}" r="3" fill="${cols[k%5]}"/>`).join('')}`:''}).join('');
     const grid=[0,50,100].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#333"/><text x="2" y="${y(v)+4}" fill="#8a8a8a" font-size="10">${v}</text>`).join('');
     const legend=certs.map((c,k)=>`<span class="tiny" style="color:${cols[k%5]}">━ ${esc(c)}</span>`).join(' ');
-    return`<div class="box mb"><h2>Progress <span class="tiny dim">· last 30 days</span></h2><svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto" role="img" aria-label="Questions answered per day (bars) and readiness per cert (lines)">${grid}${bars}${lines}<text x="${pl}" y="${Hh-6}" fill="#8a8a8a" font-size="10">${days[0].slice(5)}</text><text x="${W-pr-30}" y="${Hh-6}" fill="#8a8a8a" font-size="10">${today.slice(5)}</text></svg><div class="tiny dim">Bars: questions answered per day (hover for accuracy). Lines: readiness %, a rough guide.</div><div class="row" style="gap:10px">${legend}</div></div>`;
+    return`<div class="box mb"><h2>Progress <span class="tiny dim">· last 30 days</span></h2><svg class="chart" viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto" role="img" aria-label="Questions answered per day (bars) and readiness per cert (lines)">${grid}${bars}${lines}<text x="${pl}" y="${Hh-6}" fill="#8a8a8a" font-size="10">${days[0].slice(5)}</text><text x="${W-pr-30}" y="${Hh-6}" fill="#8a8a8a" font-size="10">${today.slice(5)}</text></svg><div class="tiny dim">Bars: questions answered per day (hover for accuracy). Lines: readiness %, a rough guide.</div><div class="row" style="gap:10px">${legend}</div></div>`;
   },
   downloadFlagReport(){
     const f=this.state.flagged;if(!f.length){toast('Nothing reported yet.','amber');return}
@@ -188,7 +194,7 @@ Object.assign(app,{
   dashHeroOpen(){try{return this.dashHero()}catch(e){return''}},
   quickBtn(){
     const f=this.quickFile();if(!f)return'';
-    return`<button class="btn block mt" data-click="app.startQuick()">⏱ 5-minute session · ${esc(f.cert)} weak spots</button>`;
+    return`<button class="btn block mt" data-click="app.startQuick()">${ic('timer')} 5-minute session · ${esc(f.cert)}</button>`;
   },
   quickFile(){
     const s=this.state,fs=(this.content&&this.content.files||[]).filter(f=>f.nq&&(s.track==='Mixed'?['Security+','CCNA'].includes(f.cert):s.track===f.cert));
@@ -202,19 +208,19 @@ Object.assign(app,{
   },
   renderCov(){
     const el=$('v-cov');if(!el)return;const s=this.state,C=this.content||{files:[],msg:'',errs:[]},qs=s.qs||{};
-    let h=`<div class="box mb"><h2>Exam coverage</h2><p class="small dim">For each official exam objective: how many questions the app has, how many you have seen, and your accuracy on them. Questions are AI-written and checked by AI; they are not expert-reviewed. Use ⚑ Report on anything wrong.</p></div>`;
+    let h=`<div class="intro"><h2>Exam coverage</h2><p class="small dim">For each official exam objective: how many questions the app has, how many you have seen, and your accuracy on them. Questions are AI-written and checked by AI; they are not expert-reviewed. Use ⚑ Report on anything wrong.</p></div>`;
     if(C.msg)h+=`<div class="box amber mb small">${esc(C.msg)}</div>`;
     if(!C.files.length&&!C.msg)h+=`<div class="box amber mb small">No question files loaded yet.</div>`;
     for(const f of C.files){
       const code=this.examFor(f),ex=f.exams[code]||{},mine=MCQ_BANK.filter(m=>m.cp===f.id);
       const stat=list=>{let seen=0,n=0,c=0;list.forEach(m=>{const r=qs[bankId(m.q)];if(r&&r.n){seen++;n+=r.n;c+=r.c}});return{total:list.length,seen,acc:n?Math.round(100*c/n):null}};
       const all=stat(mine),pct=a=>a===null?'--':a+'%';
-      h+=`<div class="box mb"><div class="row" style="justify-content:space-between;gap:8px"><b class="c">${esc(f.cert)} · ${esc(ex.label||code)}</b><span class="tiny dim">objectives checked ${esc(ex.checked||f.checked||'?')}${f.rev?' · pack '+esc(f.rev):''}</span></div>`;
-      if(ex.status)h+=`<details class="tiny dim"><summary>Source and version</summary>${esc(ex.status)}${ex.source?` · <a href="${esc(ex.source)}" target="_blank" rel="noopener noreferrer">official page</a>`:''}</details>`;
-      h+=`<div class="small mt"><b>${all.total}</b> questions · <b>${all.seen}</b> seen · accuracy <b>${pct(all.acc)}</b></div>`;
-      if(f.review)h+=`<div class="tiny a">${esc(f.review)}</div>`;
+      const rel=s.track==='Mixed'?['Security+','CCNA'].includes(f.cert):s.track===f.cert;let g=null;try{if(rel)g=this.gateEval(f.cert)}catch(e){}
+      const gp=g?Math.round(100*g.met/g.total):null,vt=g?(g.verdict==='READY'?'g':g.verdict==='ALMOST'?'a':'r'):'',vc=g?(g.verdict==='READY'?'tint':g.verdict==='ALMOST'?'amber':'red'):'';
+      h+=`<section class="box cert-card mb"><div class="cc-head">${g?`<span class="ring" role="img" aria-label="${gp}% of readiness checks met" style="--p:${gp};--c:var(--${vc})"><b>${gp}%</b></span>`:''}<div class="cc-title"><h2>${esc(f.cert)}</h2><div class="tiny dim">${esc(ex.label||code)}${g?` <span class="tag ${vt}">${g.verdict}</span>`:''}</div></div></div>`;
+      h+=`<div class="cc-stats"><div><b>${all.total}</b><span>questions</span></div><div><b>${all.seen}</b><span>seen</span></div><div><b>${pct(all.acc)}</b><span>accuracy</span></div></div>`;
       h+=this.covPractice(f);
-      h+=`<details class="mt"><summary class="small"><b>Objective-by-objective detail</b> <span class="tiny dim">${(ex.domains||[]).length} domains</span></summary>`;
+      h+=`<details class="row-disc"><summary><b>Objective-by-objective detail</b><span class="sum-r">${(ex.domains||[]).length} domains</span></summary><div class="disc-body">`;
       (ex.domains||[]).forEach(d=>{
         const dl=mine.filter(m=>m.d===d.short),ds=stat(dl);
         h+=`<div class="mt"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(d.id)} ${esc(d.title)} <span class="tiny dim">· ${+d.weight||0}% of exam</span></b><span class="tiny">${ds.total} q · ${ds.seen} seen · ${pct(ds.acc)}</span></div>`;
@@ -226,7 +232,8 @@ Object.assign(app,{
         if(!(d.objectives||[]).length)h+=`<div class="tiny dim">Objective list for this exam version is not loaded; domain totals only.</div>`;
         h+=`</div>`;
       });
-      h+=`</details></div>`;
+      h+=`</div></details>`;
+      h+=`<details class="row-disc"><summary>Source and version</summary><div class="disc-body tiny dim">objectives checked ${esc(ex.checked||f.checked||'?')}${f.rev?' · pack '+esc(f.rev):''}${ex.status?'<br>'+esc(ex.status)+(ex.source?` · <a href="${esc(ex.source)}" target="_blank" rel="noopener noreferrer">official page</a>`:''):''}${f.review?`<div class="a" style="margin-top:6px">${esc(f.review)}</div>`:''}</div></details></section>`;
     }
     h+=this.covChart();h+=this.covNotebook();
     const errs=(C.errs||[]).map(x=>x.replace(/^~/,''));

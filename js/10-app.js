@@ -1,6 +1,6 @@
 'use strict';
 /* ============ APP ============ */
-const DEFAULT_STATE=()=>({v:3,seenWelcome:false,xp:0,streak:0,bestStreak:0,lastActive:null,freezes:1,ui:{fs:'m',theme:'dark',fx:'on'},ios:{},lastBackup:null,bkSnooze:null,track:'Mixed',ptr:{Mixed:0,'Security+':0,CCNA:0},done:{},domains:{},sr:{},ach:{},log:[],completed:0,bossBeaten:0,labsPerfect:0,subnetCorrect:0,graduated:0,drillXp:{date:'',xp:0},lessons:{},seen:[],cached:null,examDate:'2026-12-31',examDates:{},hist:{},myCerts:[],lv:{},aiq:[],aqs:{},notes:[],verify:true,flagged:[],hidden:[],qbank:{},exams:[],packs:[],packQ:{mcq:[],pbq:[]},secVer:'V8',qs:{},sync:{rev:0,hash:'',at:'',auto:false},autoBackup:false,backupEnc:false,apiKey:'',model:'gemini-3-flash-preview',provider:'gemini',baseUrl:'',provs:{},difficulty:'Normal',adaptive:true,sound:true});
+const DEFAULT_STATE=()=>({v:3,seenWelcome:false,xp:0,streak:0,bestStreak:0,lastActive:null,freezes:1,ui:{fs:'m',theme:'auto',fx:'on'},ios:{},lastBackup:null,bkSnooze:null,track:'Mixed',ptr:{Mixed:0,'Security+':0,CCNA:0},done:{},domains:{},sr:{},ach:{},log:[],completed:0,bossBeaten:0,labsPerfect:0,subnetCorrect:0,graduated:0,drillXp:{date:'',xp:0},lessons:{},seen:[],cached:null,examDate:'2026-12-31',examDates:{},hist:{},myCerts:[],lv:{},aiq:[],aqs:{},notes:[],verify:true,flagged:[],hidden:[],qbank:{},exams:[],packs:[],packQ:{mcq:[],pbq:[]},secVer:'V8',qs:{},sync:{rev:0,hash:'',at:'',auto:false},autoBackup:false,backupEnc:false,apiKey:'',model:'gemini-3-flash-preview',provider:'gemini',baseUrl:'',provs:{},difficulty:'Normal',adaptive:true,sound:true});
 const DRILL_CAP=200;
 const app={
   state:DEFAULT_STATE(),session:{active:false},chat:[],genToken:0,timer:null,timerLeft:0,
@@ -30,7 +30,7 @@ const app={
       <input id="su-q" class="mt" placeholder="Search certs, e.g. AZ-104, Linux, SAA" data-input="app.suFilter()" aria-label="Search certifications">
       <div class="mt" id="su-list">${[...new Set(all.map(k=>TRACK_META[k].vendor||'Other'))].sort((a,b)=>{const o=['CompTIA','Cisco','AWS','Microsoft','ISC2'],i=o.indexOf(a),j=o.indexOf(b);return (i<0?99:i)-(j<0?99:j)}).map(v=>{const ks=all.filter(k=>(TRACK_META[k].vendor||'Other')===v),n=ks.filter(k=>sel.includes(k)).length;return`<details class="su-v" ${n?'open':''}><summary class="small"><b>${esc(v)}</b> <span class="tiny dim">${ks.length} exams</span> <span class="tiny g su-n">${n?n+' selected':''}</span></summary>`+ks.map(k=>`<label class="su-l" style="display:block;color:var(--text);padding:6px 0"><input type="checkbox" class="su-cert" value="${esc(k)}" ${sel.includes(k)?'checked':''} data-change="app.suCount()"> ${esc(TRACK_META[k].full)}</label>`).join('')+`</details>`}).join('')}</div>
       <label for="su-date" class="mt">Exam date (you can change it per cert later)</label><input type="date" id="su-date" value="${esc(dt)}">
-      <div class="right mt"><button class="btn" data-click="app.dismissWelcome()">Skip</button> <button class="btn lg" data-click="app.finishSetup()">Start</button></div>
+      <div class="right mt"><button class="btn" data-click="app.dismissWelcome()">Skip</button> <button class="btn lg cyan" data-click="app.finishSetup()">Start</button></div>
       <details class="mt small dim"><summary>What else is in here</summary>
         <p>Daily session and review queue (spaced repetition), mock exams, hands-on labs, drills, an incident simulator, interview and helpdesk practice, a study library, and an AI tutor. All are under <b>More practice</b> on the dashboard.</p>
         <p>AI features (tutor, generated questions, graded writing) are optional. Add a key in Settings later if you want them; the thousands of built-in questions work without one.</p></details>`;
@@ -83,7 +83,7 @@ const app={
     if(id==='cov')this.renderCov();
     if(id==='library')this.renderLibrary();
     if(id==='settings')this.fillSettings();
-    window.scrollTo(0,0);this.a11yAfterView(id);
+    window.scrollTo(0,0);this.uiView(id);this.a11yAfterView(id);
   },
 
   /* ---------- syllabus helpers ---------- */
@@ -120,9 +120,9 @@ const app={
     $('v-dash').innerHTML=`
     ${this.dsBanner()}${this.backupNote()}
     <section class="today mb">
-      <div class="eyebrow">${bonus&&!s.cached?'Today · done ✓':'Today'}</div>
+      <div class="eyebrow">${bonus&&!s.cached?'Done for today':'Up next'}</div>
       <div class="row mt" style="margin-top:8px"><span class="tag c">${esc(cert)}</span>${unit.focus?'<span class="tag a">weak-spot focus</span>':''}${bonus?'<span class="tag p">bonus · ½ XP</span>':''}</div>
-      ${bonus&&!s.cached?`<div class="t-title">Today's session is complete</div><div class="t-sub">Streak ${s.streak} 🔥 · Up next: ${esc(unit.sub)}. Come back tomorrow, or do a bonus session for half XP.</div>`:`<div class="t-title">${esc(unit.sub)}</div><div class="t-sub">${esc(unit.domainTitle)}</div>`}
+      ${bonus&&!s.cached?`<div class="t-title">Today's session is complete</div><div class="t-sub">Streak ${s.streak} · Up next: ${esc(unit.sub)}. Come back tomorrow, or do a bonus session for half XP.</div>`:`<div class="t-title">${esc(unit.sub)}</div><div class="t-sub">${esc(unit.domainTitle)}</div>`}
       <div class="t-actions">
         ${s.cached?`<button class="btn lg block cyan" data-click="app.resume()">▶ Resume session (${s.cached.step+1}/${s.cached.steps.length}) · ${esc(s.cached.label)}</button>`:`<button class="btn lg block ${bonus?'':'cyan'}" data-click="app.startDaily()">${bonus?'Bonus session (½ XP)':"Start today's session"}</button>`}
         ${this.quickBtn().replace(' mt"','"')}
@@ -130,37 +130,36 @@ const app={
       <div class="t-more"><span>Track</span>${trackSelect}${s.cached?'<a href="#" class="dim" data-click="event.preventDefault();app.discard()">discard saved session</a>':''}</div>
     </section>
     <div class="stats mb">
-      <div class="stat"><div class="k">Streak</div><div class="v a">${s.streak} 🔥</div><div class="s">best ${s.bestStreak} · ❄ ${s.freezes} freeze${s.freezes===1?'':'s'}</div></div>
-      <div class="stat"><div class="k">XP · ${esc(rk.name)}</div><div class="v g">${s.xp}</div><div class="bar mt" style="margin-top:8px"><i style="width:${rk.pct}%"></i></div><div class="s">${rk.next?`${rk.next.t-s.xp} XP to ${esc(rk.next.n)}`:'Max rank'}</div></div>
-      <div class="stat"><div class="k">${exam?'Exam readiness':'Mastery'}</div><div class="v c">${rd}%</div><div class="s">${wk?`weakest: ${esc(wk.domain)} (${Math.round(wk.p*100)}%)`:(exam?'weighted by exam domains':'accuracy across domains')}</div>${cd?`<div class="s a">${cd}</div>`:''}</div>
-      <div class="stat"><div class="k">Review queue</div><div class="v ${due?'a':'dim'}">${due} due</div><div class="s">${queued} item${queued===1?'':'s'} tracked</div></div>
+      <div class="stat"><div class="k">Streak</div><div class="v a">${ic('flame')}${s.streak}</div><div class="s" title="${s.freezes} streak freeze${s.freezes===1?'':'s'} available">Best ${s.bestStreak}</div></div>
+      <div class="stat"><div class="k">Level</div><div class="v g">${s.xp}<span class="u">XP</span></div><div class="bar"><i style="width:${rk.pct}%"></i></div><div class="s" title="${rk.next?`${rk.next.t-s.xp} XP to ${esc(rk.next.n)}`:'Max rank'}">${esc(rk.name)}</div></div>
+      <div class="stat"><div class="k">${exam?'Readiness':'Mastery'}</div><div class="v"><span class="ring" style="--p:${Math.max(0,Math.min(100,rd))}"><b>${rd}%</b></span></div><div class="s" title="${wk?`weakest: ${esc(wk.domain)} (${Math.round(wk.p*100)}%)`:''}">${cd?esc(cd.split(' · ')[0]):(exam?'of the exam':'accuracy')}</div></div>
     </div>
     ${this.dashHeroOpen()}
     <section class="dash-practice mb">
-      <div class="section-heading"><div><div class="eyebrow">Choose one next step</div><h2>Practice</h2></div><span class="tiny dim">You can find every mode below</span></div>
+      <div class="section-heading"><div><div class="eyebrow">Choose one next step</div><h2>Practice</h2></div></div>
       <div class="practice-choices">
-        <button class="practice-choice ${due?'hot':''}" data-click="app.startReview()"><span class="choice-icon">↻</span><span><b>Review queue</b><small>${queued?`${due} due now`:'Nothing due yet'}</small></span><span class="choice-arrow">→</span></button>
-        <button class="practice-choice" data-click="app.startQuick()"><span class="choice-icon">⚡</span><span><b>5-minute focus</b><small>Work on weak spots</small></span><span class="choice-arrow">→</span></button>
-        <button class="practice-choice" data-click="app.examSetup()"><span class="choice-icon">✓</span><span><b>Exam simulator</b><small>${(s.exams||[]).filter(x=>x.track===s.track).length?'Timed practice exam':'Try a timed mock'}</small></span><span class="choice-arrow">→</span></button>
+        <button class="practice-choice ${due?'hot':''}" data-click="app.startReview()"><span class="choice-icon">${ic('refresh')}</span><span><b>Review queue</b><small>${queued?`${due} due now`:'Nothing due yet'}</small></span><span class="choice-arrow">→</span></button>
+        <button class="practice-choice" data-click="app.startQuick()"><span class="choice-icon">${ic('bolt')}</span><span><b>5-minute focus</b><small>Work on weak spots</small></span><span class="choice-arrow">→</span></button>
+        <button class="practice-choice" data-click="app.examSetup()"><span class="choice-icon">${ic('check')}</span><span><b>Exam simulator</b><small>${(s.exams||[]).filter(x=>x.track===s.track).length?'Timed practice exam':'Try a timed mock'}</small></span><span class="choice-arrow">→</span></button>
       </div>
       <details class="practice-more"><summary>Explore other practice modes</summary><div class="practice-groups">
-        <div><div class="eyebrow">Hands-on</div><div class="grid g2">
-          <button class="hub" data-click="app.startIncident()"><b>Incident Response</b><span>Make decisions in a live scenario</span></button>
-          <button class="hub" data-click="app.startPbqLab()"><b>PBQ Lab</b><span>Matching, ordering and firewall tasks</span></button>
-          <button class="hub" data-click="app.startHelpdesk()"><b>Helpdesk Simulator</b><span>Resolve realistic support tickets</span></button>
-          <button class="hub" data-click="app.startInterview()"><b>Interview Simulator</b><span>Practice open questions</span></button>
+        <div><div class="eyebrow">Hands-on</div><div class="practice-choices">
+          <button class="practice-choice" data-click="app.startIncident()"><span class="choice-icon">${ic('alert')}</span><span><b>Incident Response</b><small>Make decisions in a live scenario</small></span><span class="choice-arrow">→</span></button>
+          <button class="practice-choice" data-click="app.startPbqLab()"><span class="choice-icon">${ic('puzzle')}</span><span><b>PBQ Lab</b><small>Matching, ordering and firewall tasks</small></span><span class="choice-arrow">→</span></button>
+          <button class="practice-choice" data-click="app.startHelpdesk()"><span class="choice-icon">${ic('headset')}</span><span><b>Helpdesk Simulator</b><small>Resolve realistic support tickets</small></span><span class="choice-arrow">→</span></button>
+          <button class="practice-choice" data-click="app.startInterview()"><span class="choice-icon">${ic('mic')}</span><span><b>Interview Simulator</b><small>Practice open questions</small></span><span class="choice-arrow">→</span></button>
         </div></div>
-        <div><div class="eyebrow">Quick drills</div><div class="grid g2">
-          <button class="hub" data-click="app.startSubnet()"><b>Subnet Gym</b><span>Unlimited offline drills</span></button>
-          <button class="hub" data-click="app.startPorts()"><b>Port Drill</b><span>10 rapid-fire questions</span></button>
-          <button class="hub ${bossReady?'hot':'lock'}" data-click="app.startBoss()"><b>${bossReady?'Boss Battle':'Boss Battle locked'}</b><span>${bossReady?'10 timed questions':'Unlocks every 7th session'}</span></button>
-          <button class="hub" data-click="app.showView('library')"><b>Study Library</b><span>Reference guides and saved notes</span></button>
+        <div><div class="eyebrow">Quick drills</div><div class="practice-choices">
+          <button class="practice-choice" data-click="app.startSubnet()"><span class="choice-icon">${ic('network')}</span><span><b>Subnet Gym</b><small>Unlimited offline drills</small></span><span class="choice-arrow">→</span></button>
+          <button class="practice-choice" data-click="app.startPorts()"><span class="choice-icon">${ic('port')}</span><span><b>Port Drill</b><small>10 rapid-fire questions</small></span><span class="choice-arrow">→</span></button>
+          <button class="practice-choice ${bossReady?'hot':'lock'}" data-click="app.startBoss()"><span class="choice-icon">${ic('trophy')}</span><span><b>${bossReady?'Boss Battle':'Boss Battle locked'}</b><small>${bossReady?'10 timed questions':'Unlocks every 7th session'}</small></span><span class="choice-arrow">→</span></button>
+          <button class="practice-choice" data-click="app.showView('library')"><span class="choice-icon">${ic('book')}</span><span><b>Study Library</b><small>Reference guides and saved notes</small></span><span class="choice-arrow">→</span></button>
         </div></div>
-        <div class="mt"><div class="eyebrow">Drill arcade</div><div class="grid g4">${arcade}</div><div class="tiny dim mt">Arcade drills do not change mastery stats.</div></div>
+        <div class="mt"><div class="eyebrow">Drill arcade</div><div class="grid g2">${arcade}</div><div class="tiny dim mt">Arcade drills do not change mastery stats.</div></div>
       </div></details>
     </section>
     ${this.iosPanel()}
-    <details class="more-sec mb"><summary>Progress &amp; more</summary><div class="inner">
+    <details class="more-sec"><summary>Progress &amp; more</summary><div class="inner">
       ${this.dashPractice()}
       <div class="box"><h2>Skill mastery</h2><div class="grid g6">${heat}</div></div>
       <div class="grid g2">

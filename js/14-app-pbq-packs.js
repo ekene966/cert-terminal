@@ -23,7 +23,7 @@ Object.assign(app,{
     const S=this.session;
     if(S.pstStep!==S.step||!S.pst){S.pst=pbqInit(q);S.pstStep=S.step;S.checked=false}
     const locked=S.checked;
-    $('step-area').innerHTML=`<div style="max-width:760px;margin:0 auto"><div class="box mb"><span class="tiny a upper">${esc(q.domain)} · performance task</span><h3 style="margin:6px 0">${esc(q.title)}</h3><p class="small">${esc(q.scenario)}</p></div>${pbqBody(q,S.pst,locked)}<div id="pbq-fb"></div><div class="row mt">${locked?'<button class="btn lg" data-click="app.advance()">'+(S.step>=S.steps.length-1?'Finish':'Next')+'</button>':'<button class="btn lg" data-click="app.pbqCheck()">Check answer</button>'}</div></div>`;
+    $('step-area').innerHTML=`<div style="max-width:760px;margin:0 auto"><div class="box mb"><span class="tiny a upper">${esc(q.domain)} · performance task</span><h3 style="margin:6px 0">${esc(q.title)}</h3><p class="small">${esc(q.scenario)}</p></div>${pbqBody(q,S.pst,locked)}<div id="pbq-fb"></div><div class="row mt">${locked?'<button class="btn lg" data-click="app.advance()">'+(S.step>=S.steps.length-1?'Finish':'Next')+'</button>':'<button class="btn lg cyan" data-click="app.pbqCheck()">Check answer</button>'}</div></div>`;
     this.rampPbq(q);
     if(locked)this.pbqShowFb(q);
   },

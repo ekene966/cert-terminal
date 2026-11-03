@@ -15,7 +15,7 @@ setTimeout(async()=>{const w=dom.window,a=w.eval('app'),s=a.state;s.track='Linux
  // fake yesterday and two days ago
  const y=w.eval("addDays(localDate(),-1)"),y2=w.eval("addDays(localDate(),-2)");
  s.hist[y]={n:12,c:8,rd:{'Linux+':20,'CISSP':15}};s.hist[y2]={n:5,c:2,rd:{'Linux+':10}};
- a.showView('cov');const svg=w.document.querySelector('#v-cov svg');
+ a.showView('cov');const svg=w.document.querySelector('#v-cov svg.chart');
  ok(!!svg&&svg.querySelectorAll('rect').length===3&&svg.querySelectorAll('polyline').length===2,'chart: 3 bars, 2 lines');
  ok(!/NaN|undefined/.test(svg.outerHTML),'chart has no NaN/undefined');
  // flag a content question

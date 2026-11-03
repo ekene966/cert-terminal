@@ -1,6 +1,6 @@
 {
   "_note": "status: passing = verification steps were run and succeeded; untested = built but not verified on real device/host; todo = not started. Never mark passing without running the verify steps.",
-  "version": "14.38.0",
+  "version": "14.39.0",
   "features": [
     {
       "id": "offline-bank",
@@ -240,9 +240,9 @@
     },
     {
       "id": "ui-redesign",
-      "name": "Design system, sidebar and tab-bar navigation, focused Dash, card Settings",
+      "name": "Apple-style design system: large titles, grouped lists, switches, light/dark/auto",
       "status": "passing",
-      "verify": "node tests/e2e-responsive.cjs; node tests/v19d.js; view at 390, 820 and 1280px"
+      "verify": "node tests/v23a.js; node tests/e2e-a11y.cjs; node tests/e2e-responsive.cjs; view at 390, 820 and 1280 px in light and dark"
     },
     {
       "id": "done-for-today",
@@ -281,4 +281,4 @@
       "verify": "node tests/v22a.js; confirm delivery on a phone"
     }
   ]
-}\n
+}
