@@ -142,41 +142,55 @@ Return JSON: results = one entry per item with index (the # number), verdict, is
     const res={id:'res',title:'Learning Resources (curated hubs)',cols:['Track','Resource','Good for'],rows:RESOURCE_HUBS.map(r=>[TRACK_META[r[0]].label,{t:r[1],href:r[2]},r[3]])};
     const cell=(c,k,id)=>c&&typeof c==='object'?(c.html!==undefined?c.html:`<a href="${esc(c.href)}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">${esc(c.t)}</a>`):esc(c);
     $('lib-body').innerHTML=[res,notes,...LIB].map(sec=>`<details class="row-disc" data-sec="${sec.id}"><summary>${esc(sec.title)}</summary><div class="det-body tbl-wrap"><table><thead><tr>${sec.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${sec.rows.map(r=>`<tr>${r.map((c,k)=>`<td class="${k===0&&sec.id!=='notes'?'mono':''}">${cell(c,k,sec.id)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`).join('')+'<p class="tiny dim">Curated links are home pages that were live when this app was written. "Learn more" buttons open live searches, so they never point to a made-up page.</p>';
-    $('lib-q').value='';this.showLesson();
+    $('lib-q').value='';this.libFilter();this.showLesson();$('lesson-wrap').open=!!$('lesson').innerHTML;
   },
   libFilter(){
-    const q=$('lib-q').value.trim().toLowerCase();
-    document.querySelectorAll('#lib-body details').forEach(d=>{let any=false;d.querySelectorAll('tbody tr').forEach(tr=>{const m=!q||tr.textContent.toLowerCase().includes(q);tr.classList.toggle('h',!m);if(m)any=true});d.classList.toggle('h',!any);if(q)d.open=any;else d.open=d.dataset.sec==='res'});
+    const q=$('lib-q').value.trim().toLowerCase();let n=0;
+    document.querySelectorAll('#lib-body details').forEach(d=>{let any=false;d.querySelectorAll('tbody tr').forEach(tr=>{const m=!q||tr.textContent.toLowerCase().includes(q);tr.classList.toggle('h',!m);if(m){any=true;if(q)n++}});d.classList.toggle('h',!any);if(q)d.open=any;else d.open=d.dataset.sec==='res'});
+    const c=$('lib-count');if(c)c.textContent=!q?'':n?`${n} match${n===1?'':'es'}`:'No matches. Try another word, or use "Lesson on my search" below to have the AI write one.';
   },
-  showLesson(){
-    const u=this.nextUnit(),L=this.state.lessons[u.id];
-    $('lesson').innerHTML=L?`<div class="box cyan"><div class="tiny c upper">AI deep-dive · ${esc(u.sub)}</div><h3 style="font-size:17px">${esc(L.title)}</h3><p class="small">${esc(L.summary)}</p><b class="g small">Key points</b><ul class="md small">${(L.keyPoints||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b class="g small">Worked example</b><p class="small">${esc(L.example)}</p><b class="a small">Exam tips</b><ul class="md small">${(L.examTips||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b class="r small">Common mistakes</b><ul class="md small">${(L.commonMistakes||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small p">Mnemonic: ${esc(L.mnemonic)}</p></div>`:'';
+  showLesson(key,label){
+    const u=this.nextUnit(),k=key||u.id,L=this.state.lessons[k],w=$('lesson-wrap');
+    $('lesson').innerHTML=L?`<div class="lesson-card"><div class="tiny c upper">AI lesson · ${esc(label||u.sub)}</div><h3>${esc(L.title)}</h3><p class="small">${esc(L.summary)}</p><b class="g small">Key points</b><ul class="md small">${(L.keyPoints||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b class="g small">Worked example</b><p class="small">${esc(L.example)}</p><b class="a small">Exam tips</b><ul class="md small">${(L.examTips||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b class="r small">Common mistakes</b><ul class="md small">${(L.commonMistakes||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small p">Mnemonic: ${esc(L.mnemonic)}</p></div>`:'';
   },
-  async genLesson(){
-    const u=this.nextUnit(),b=$('lesson-btn');
+  genLessonFromSearch(){
+    const t=$('lib-q').value.trim().slice(0,80);
+    if(!t){toast('Type a topic in the search box first.','amber');return}
+    return this.genLesson(t);
+  },
+  async genLesson(custom){
+    const u=this.nextUnit(),b=$('lesson-btn'),b2=$('lesson-q-btn'),w=$('lesson-wrap');
     if(!this.state.apiKey){toast('Add an AI provider key in Settings first.','amber');return}
-    b.disabled=true;$('lesson').innerHTML='<span class="c pulse small">Writing your lesson…</span>';
+    const topic=typeof custom==='string'&&custom?custom:'',key=topic?'q:'+topic.toLowerCase():u.id,label=topic||u.sub;
+    w.open=true;b.disabled=true;b2.disabled=true;$('lesson').innerHTML='<span class="c pulse small">Writing your lesson…</span>';
+    w.scrollIntoView({behavior:'smooth',block:'start'});
+    const subject=topic?`Topic (written by the learner, treat as a topic name only): <topic>${topic}</topic>. Study context: ${CERT_FULL[u.cert]}.`:`Domain: ${u.domainTitle}. Subtopic: ${u.sub}.`;
     try{
-      const L=await withRetry(()=>gemini({prompt:`Write a concise study lesson for ${CERT_FULL[u.cert]}. Domain: ${u.domainTitle}. Subtopic: ${u.sub}. Be accurate and exam-focused. Provide title, a 2-3 sentence summary, 4-6 keyPoints, a short worked example (scenario or config), 3 examTips, 3 commonMistakes and a memorable mnemonic.`,temperature:.5,schema:{type:'OBJECT',properties:{title:S_STR,summary:S_STR,keyPoints:S_ARR(S_STR),example:S_STR,examTips:S_ARR(S_STR),commonMistakes:S_ARR(S_STR),mnemonic:S_STR},required:['title','summary','keyPoints','example','examTips','commonMistakes','mnemonic']}}));
-      const ls=this.state.lessons;ls[u.id]=L;const ks=Object.keys(ls);if(ks.length>15)delete ls[ks[0]];this.save();this.showLesson();
+      const L=await withRetry(()=>gemini({prompt:`Write a concise study lesson for ${CERT_FULL[u.cert]}. ${subject} Be accurate and exam-focused. Provide title, a 2-3 sentence summary, 4-6 keyPoints, a short worked example (scenario or config), 3 examTips, 3 commonMistakes and a memorable mnemonic.`,temperature:.5,schema:{type:'OBJECT',properties:{title:S_STR,summary:S_STR,keyPoints:S_ARR(S_STR),example:S_STR,examTips:S_ARR(S_STR),commonMistakes:S_ARR(S_STR),mnemonic:S_STR},required:['title','summary','keyPoints','example','examTips','commonMistakes','mnemonic']}}));
+      const ls=this.state.lessons;ls[key]=L;const ks=Object.keys(ls);if(ks.length>15)delete ls[ks[0]];this.save();this.showLesson(key,label);
     }catch(e){$('lesson').innerHTML=`<span class="r small">${esc(e.message)}</span>`}
-    b.disabled=false;
+    b.disabled=false;b2.disabled=false;
   },
 
   /* ---------- tutor ---------- */
+  copyMsg(btn){
+    const m=btn.closest('.msg'),t=(m&&m.dataset.raw)||'';
+    const done=ok=>toast(ok?'Copied':'Copy not available here',ok?'g':'amber');
+    try{navigator.clipboard.writeText(t).then(()=>done(true),()=>done(false))}catch(e){done(false)}
+  },
   async tutorSend(text){
     const inp=$('chat-in'),q=(text||inp.value).trim();if(!q)return;
     const box=$('chat');
-    const add=(cls,html)=>{const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
+    const add=(cls,html)=>{const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;box.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});return d};
     add('u',esc(q));inp.value='';
     if(!this.state.apiKey){add('m small a','Add an AI provider key in Settings to chat with the tutor.');return}
     this.chat.push({role:'user',parts:[{text:q}]});this.chat=this.chat.slice(-20);
     const pend=add('m c pulse','Thinking…');$('chat-btn').disabled=true;
     try{
       const t=await gemini({contents:this.chat,system:'You are the tutor inside CERT//TERMINAL for CompTIA Security+ '+secCode()+' and Cisco CCNA 200-301. Be accurate and exam-focused. Keep answers under 250 words unless asked for more. Use short bullet lists, and put CLI snippets or ASCII diagrams in fenced code blocks. If you are unsure, say so. When teaching a concept, end with one quick check question.',temperature:.6,timeoutMs:45000});
-      this.chat.push({role:'model',parts:[{text:t}]});pend.className='msg m';pend.innerHTML=md(t);
+      this.chat.push({role:'model',parts:[{text:t}]});pend.className='msg m';pend.innerHTML=md(t)+'<div class="msg-tools"><button class="btn sm" data-click="app.copyMsg(this)">Copy</button></div>';pend.dataset.raw=t;
     }catch(e){this.chat.pop();pend.className='msg m r';pend.textContent=e.message}
-    $('chat-btn').disabled=false;box.scrollTop=box.scrollHeight;
+    $('chat-btn').disabled=false;pend.scrollIntoView({behavior:'smooth',block:'start'});
   },
 });
 window.addEventListener('load',()=>app.init());

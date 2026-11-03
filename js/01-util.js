@@ -24,7 +24,10 @@ function md(src){
     let t=esc(part);
     t=t.replace(/^#{1,3} (.+)$/gm,'<b class="c">$1</b>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>');
     t=t.replace(/^\s*[-*] (.+)$/gm,'<li>$1</li>').replace(/(?:<li>.*<\/li>\n?)+/g,m=>'<ul class="md">'+m.replace(/\n/g,'')+'</ul>');
-    return t.replace(/\n/g,'<br>');
+    t=t.replace(/^\s*\d{1,2}[.)] (.+)$/gm,'<oli>$1</oli>').replace(/(?:<oli>.*<\/oli>\n?)+/g,m=>'<ol class="md">'+m.replace(/\n/g,'').replace(/<(\/?)oli>/g,'<$1li>')+'</ol>');
+    t=t.replace(/^-{3,}$/gm,'<hr>');
+    t=t.replace(/(?:^[ \t]*\|.+\|[ \t]*$\n?){2,}/gm,blk=>{const rows=blk.trim().split('\n').map(r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));const sep=rows.length>1&&rows[1].every(c=>/^:?-{2,}:?$/.test(c));const head=sep?rows[0]:null,body=rows.filter((r,i)=>!(sep&&(i===0||i===1)));return '<div class="tbl-wrap"><table class="md-t">'+(head?'<thead><tr>'+head.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+body.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'});
+    return t.replace(/\n/g,'<br>').replace(/<br>(<(?:ul|ol|div|hr)\b)/g,'$1').replace(/(<\/(?:ul|ol|div)>|<hr>)<br>/g,'$1');
   }).join('');
 }
 

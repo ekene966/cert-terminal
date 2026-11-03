@@ -246,3 +246,8 @@ Triggered by the engineering review. What changed, what was not done.
 - **Accessibility:** the redesign was driven through the axe audit: 0 serious or critical issues in all screens, both themes, phone and desktop; contrast tokens were tuned for text on tinted backgrounds.
 - **Tests:** new tests/v23a.js (shell, themes, no external fonts, Progress structure, consistent rows, switches). Updated, same intent: content11 and v12d (numbers read from the stat tiles; chart has class "chart"), r11_r101_test7 (Today card and main action), v14a (default theme is auto), v19d and v19f (new class names / selectors), e2e-a11y (focus goes to the screen title).
 - Not verified on a real phone or iPad; the Android app has not been re-built with this CSS yet (CI will). The IOS terminal and flashcards keep their terminal/card look by design.
+
+## v14-40: Library search and Tutor answers
+- Library: search sits above the reference tables; the AI lesson moved to a collapsed "AI lesson" section below them. Search shows a match count and an empty state. "Next topic in my plan" (was "Today's topic") plus "Lesson on my search" (custom topic, cached under `q:<topic>`).
+- Tutor: answers render as readable cards (no fixed-height inner scroll, scroll to the start of the answer, Copy button). `md()` now supports ordered lists, tables and rules, all still escaped.
+- Tests: `tests/v23c.js`. Full `npm test` passes. SW VER v14-40.
