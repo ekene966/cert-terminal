@@ -84,7 +84,7 @@ S(N,"5.9","A small office wants the strongest practical Wi-Fi protection for sta
 S(U,"6.4","A script requests a resource and receives HTTP status 404. What does this mean?",
  "The requested resource was not found",["The request succeeded|That is 200.","The server needs authentication|That is 401.","The server had an internal error|That is 500."],
  "404 means the URL does not exist on the server.")
-S(U,"6.6","Which JSON snippet is valid?",
+S(U,"6.6","A script reads a device record from a controller. Which snippet is valid JSON for a device named R1 with ports 1 and 2?",
  "{\"name\": \"R1\", \"ports\": [1, 2]}",["{name: R1, ports: [1, 2]}|Keys and strings need quotes.","{'name': 'R1', 'ports': (1, 2)}|JSON does not use single quotes or tuples.","<name>R1</name>|That is XML."],
  "JSON uses double-quoted keys, strings and square-bracket arrays.")
 S(U,"6.2","A company moves from configuring each switch separately at the command line to defining policy once in a controller. Which benefit is MOST direct?",

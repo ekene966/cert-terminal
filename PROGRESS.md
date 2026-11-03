@@ -269,3 +269,9 @@ Triggered by the engineering review. What changed, what was not done.
 - New `js/36-exam-style.js`: "Scenario practice" button on each cert card in Progress (situation + BEST/FIRST/MOST items only, weakest/unseen first). Test `tests/v23d.js` (7 checks); full `npm test` passes. `features.json`: scenario-practice passing.
 - Decisions recorded in `CLAUDE.md` (Question style) and `audit/BANK-STYLE.md` (style comparison). Evidence on competitors was thin, so only Boson's published guidance and general item-writing rules were used.
 - Queue: Security+ scenario batch, then CCNA, AWS CCP, Linux+, more CISSP; multi-select/ordering engine; richer `why` on old items.
+
+## Scenario batches across all 22 certs (VER v14-43)
+- New files: Security+ c18 (42), CCNA c13 (30), AWS CCP c8 (32), Linux+ c9 (30), CISSP c9 (42, earlier), plus 10 to 12 each for A+ Core 1/2, Network+, CCST, AWS AIF/CloudOps/DVA/SAA, AZ-900/104/305, SC-900/300, DevNet, CyberOps, ENCOR, CySA+. About 390 new questions in total; bank is 23,001. Full `npm test` passes.
+- Honest result: overall scenario share moved from 2.0% to about 2.6%. The core five are still far below target (Security+ 8.3%, CCNA 3.3%, CISSP 0.9%, Linux+ 1.1%, AWS CCP 1.5%). The non-core batches are mostly short need-based items ("a company wants X, which service?"), better than term recall but weaker than full exam scenarios, and the audit heuristic counts few of them.
+- Pre-existing: 222 stems are shared by more than one question (progress ids use the stem text, so those share progress). One new collision was found and reworded.
+- Not expert-reviewed. Next: longer, multi-sentence scenarios for the core five; multi-select/ordering engine; fix the 222 shared stems.
