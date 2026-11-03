@@ -281,3 +281,7 @@ Triggered by the engineering review. What changed, what was not done.
 - Scenario share (heuristic): Security+ 8.9%, CCNA 3.8%, AWS CCP 2.4%, Linux+ 1.7%, CISSP 1.4%; all 2.8%. Still far below the targets in `audit/BANK-STYLE.md`; each core cert needs several hundred more.
 - Decision: the 222 cross-cert shared stems (same concept, different certs, none inside one cert) are left alone. Rewording would reset progress on those items; the shared progress is low harm.
 - Next: more long scenarios per core cert, one cert per round; multi-select and ordering engine.
+
+## Round 3: CISSP and Linux+ (VER v14-45)
+- CISSP c11 (21 long scenarios), Linux+ c11 (13 scenarios with command output). Bank: 23,104. Full `npm test` passes. Shares now: CISSP 1.9%, Linux+ 2.4%, overall 2.9%.
+- Shares are still low (see `audit/BANK-STYLE.md`); the gap to the targets needs many more rounds. Not expert-reviewed.
