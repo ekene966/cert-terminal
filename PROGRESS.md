@@ -285,3 +285,7 @@ Triggered by the engineering review. What changed, what was not done.
 ## Round 3: CISSP and Linux+ (VER v14-45)
 - CISSP c11 (21 long scenarios), Linux+ c11 (13 scenarios with command output). Bank: 23,104. Full `npm test` passes. Shares now: CISSP 1.9%, Linux+ 2.4%, overall 2.9%.
 - Shares are still low (see `audit/BANK-STYLE.md`); the gap to the targets needs many more rounds. Not expert-reviewed.
+
+## Round 4: Security+ and CCNA (VER v14-46)
+- Owner priority: Security+ first, then CCNA. Security+ c20 (34 long scenarios on certificates, vishing/MFA, DNS tunnelling, DLP, RTO/RPO, SPF/DKIM/DMARC, order of volatility, third-party and privacy risk), CCNA c15 (22 scenarios/exhibits: subnetting, EtherChannel mode mismatch, STP, HSRP preempt, floating static, NAT/NTP output, ACL, BPDU guard, HTTP 201, JSON indexing).
+- Full `npm test` passes. Shares: Security+ 10.1%, CCNA 4.4%, overall 3.1%; bank 23,157. Still far below the 40% and 35% targets. Not expert-reviewed.
