@@ -27,3 +27,8 @@ Heuristic classification (tools/bank-audit.py). `*` = core cert. All questions a
 | sc-300 | 656 | 0 | 0 | 0 | 636 | 15 | 5 | 0.0% | 71 |
 | sc-900 | 563 | 0 | 0 | 0 | 540 | 21 | 2 | 0.0% | 74 |
 | **all** | 22691 | | | | | | | 2.0% | |
+
+## Style comparison and decisions
+Evidence is thin: the search returned Boson's own guidance (detailed explanation and reference for every question; stages of diagnostic, topic-focused, then timed full simulation; mixed question types) and general item-writing guidance (distractors from real misconceptions; keep a balance of recall and higher-order items; avoid negative stems). It returned nothing usable on Pocket Prep or Dion features, so no claim is made about them.
+Adopted for this app: (1) scenario items with qualifiers and misconception distractors, (2) one distinct reason per wrong option plus a teaching `why`, (3) the staged study path, (4) a Scenario practice drill so the new items are practised on their own (js/36-exam-style.js), (5) the audit as a standing measure of scenario share.
+Still to do: multi-select and ordering formats (engine change), more scenario batches per cert, richer `why` text on old template items.

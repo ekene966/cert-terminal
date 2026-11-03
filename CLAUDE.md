@@ -59,6 +59,11 @@ You solve the whole problem with the least new code. Where these overlap "How to
 - A built content file may hold up to 6000 questions (`packParse` takes `maxQ`); imported user packs keep the 2000 cap.
 - Adding a cert needs: `addCert()` block and `addWrites` prompts in `js/25-certs-extra.js`, objectives, questions, the cert key in `tests/v16a.js`, and domain `short` names that are globally unique.
 
+## Question style (decided from the exam-format research; see audit/BANK-STYLE.md)
+- New items are scenario style: a situation, a qualifier (BEST, FIRST, MOST likely), plausible distractors built from real misconceptions (a true statement that does not answer the question, a right action at the wrong time), one distinct reason per wrong option, and a `why` that teaches the rule. Original wording only; never reproduce real exam content.
+- Run `python3 tools/bank-audit.py --md audit/BANK-STYLE.md` after each content round and record the scenario share in `PROGRESS.md`.
+- Study path (Boson-style stages): diagnostic first, topic or weakest-objective drills, then Scenario practice, then full timed mocks in the Exam Simulator near the exam date.
+
 ## Study aids added (js/26 to js/30)
 Learning ramp for hard items (26), mistake log + exam technique + last-48-hours pack (27), confidence rating (28), readiness gate (29), setup search/presets and Dash hero (30). Settings toggles: `state.ramp`, `state.conf`, `state.mlogPrompt` (absent means on). New additive state keys: `pqs`, `mlog`, `clog`, `sample`, `gateTarget`. Old data and backups must keep loading.
 
