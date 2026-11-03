@@ -5,10 +5,10 @@ Heuristic classification (tools/bank-audit.py). `*` = core cert. All questions a
 | cert | questions | scenario+qualifier | scenario | exhibit | template | recall | other | scenario share | avg stem chars |
 |---|---|---|---|---|---|---|---|---|---|
 | aws-ccp * | 1098 | 23 | 3 | 0 | 803 | 165 | 104 | 2.4% | 73 |
-| ccna * | 2154 | 13 | 1 | 67 | 1690 | 306 | 77 | 3.8% | 70 |
+| ccna * | 2176 | 19 | 3 | 73 | 1690 | 307 | 84 | 4.4% | 71 |
 | cissp * | 3064 | 56 | 1 | 0 | 2734 | 195 | 78 | 1.9% | 80 |
 | linux-plus * | 1781 | 23 | 1 | 18 | 1399 | 290 | 50 | 2.4% | 65 |
-| security-plus * | 1947 | 93 | 61 | 19 | 1255 | 219 | 300 | 8.9% | 86 |
+| security-plus * | 1978 | 115 | 66 | 19 | 1255 | 219 | 304 | 10.1% | 87 |
 | a-plus-core1 | 945 | 99 | 3 | 0 | 106 | 437 | 300 | 10.8% | 87 |
 | a-plus-core2 | 985 | 56 | 2 | 0 | 368 | 490 | 69 | 5.9% | 67 |
 | aws-aif | 737 | 6 | 0 | 0 | 585 | 121 | 25 | 0.8% | 72 |
@@ -26,4 +26,4 @@ Heuristic classification (tools/bank-audit.py). `*` = core cert. All questions a
 | network-plus | 1460 | 18 | 2 | 0 | 575 | 746 | 119 | 1.4% | 64 |
 | sc-300 | 666 | 4 | 1 | 0 | 636 | 15 | 10 | 0.8% | 71 |
 | sc-900 | 573 | 4 | 0 | 0 | 540 | 21 | 8 | 0.7% | 74 |
-| **all** | 23104 | | | | | | | 2.9% | |
+| **all** | 23157 | | | | | | | 3.1% | |
