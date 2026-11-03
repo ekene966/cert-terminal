@@ -256,3 +256,7 @@ Triggered by the engineering review. What changed, what was not done.
 - Checked: no eval/inline handlers, all `target=_blank` links have noopener, no dependency advisories (`npm audit`), unescaped interpolations only reach prompts/toasts/confirm (not HTML), CSP `blob:` is needed for the Pyodide worker. `check_globals` clean.
 - Fixed: `test.yml` now has least-privilege `permissions: contents: read`; stale facts in `CLAUDE.md` (script range, SW VER, question count).
 - Left as is (known, documented): `style-src 'unsafe-inline'`, `connect-src https:`, layered legacy CSS in `app.css` under `ui.css`, ~70 deliberate empty `catch` blocks around storage/toast calls.
+
+## Bank style audit (step 1 of exam-realism work)
+- Added `tools/bank-audit.py` and `audit/BANK-STYLE.md`: classifies every question as scenario/exhibit/template/recall. Result: about 2% scenario overall (Security+ 7.2%, CCNA 3.0%, CISSP 0.4%, Linux+ 0.3%, AWS CCP 0.6%); all 22,649 are single-answer MCQ.
+- Next (needs owner go-ahead): (2) multi-select and ordering formats in the engine, (3) scenario batches for the core five, (4) align simulator length/time/pass mark.
