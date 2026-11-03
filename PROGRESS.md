@@ -251,3 +251,8 @@ Triggered by the engineering review. What changed, what was not done.
 - Library: search sits above the reference tables; the AI lesson moved to a collapsed "AI lesson" section below them. Search shows a match count and an empty state. "Next topic in my plan" (was "Today's topic") plus "Lesson on my search" (custom topic, cached under `q:<topic>`).
 - Tutor: answers render as readable cards (no fixed-height inner scroll, scroll to the start of the answer, Copy button). `md()` now supports ordered lists, tables and rules, all still escaped.
 - Tests: `tests/v23c.js`. Full `npm test` passes. SW VER v14-40.
+
+## Code review pass (hygiene)
+- Checked: no eval/inline handlers, all `target=_blank` links have noopener, no dependency advisories (`npm audit`), unescaped interpolations only reach prompts/toasts/confirm (not HTML), CSP `blob:` is needed for the Pyodide worker. `check_globals` clean.
+- Fixed: `test.yml` now has least-privilege `permissions: contents: read`; stale facts in `CLAUDE.md` (script range, SW VER, question count).
+- Left as is (known, documented): `style-src 'unsafe-inline'`, `connect-src https:`, layered legacy CSS in `app.css` under `ui.css`, ~70 deliberate empty `catch` blocks around storage/toast calls.

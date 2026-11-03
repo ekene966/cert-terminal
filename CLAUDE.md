@@ -7,11 +7,11 @@ Offline-first spaced-repetition trainer for IT certs (Security+, CCNA, AWS CCP, 
 Core promise: fully usable offline with the built-in bank; AI is optional. Goal: help the owner pass certification exams on the first try.
 
 ## State (verify, do not assume)
-- Classic scripts `js/01..30` in ONE shared global scope, fixed load order, registered in `index.html` AND in the `sw.js` SHELL list. No ES modules, no bundler unless the owner asks.
+- Classic scripts `js/00..35` in ONE shared global scope, fixed load order, registered in `index.html` AND in the `sw.js` SHELL list. No ES modules, no bundler unless the owner asks.
 - CSP enforced. Events use delegation (`js/19-events.js`, `data-click`/`data-change`/`data-input`; arguments limited to literals, `this`, `this.value`). No inline handlers.
-- `sw.js` is network-first. Bump `VER` on any cached-file change (currently `cert-terminal-v14-22`).
+- `sw.js` is network-first. Bump `VER` on any cached-file change (check `sw.js`; was `cert-terminal-v14-40` at last edit).
 - Content: `content/*.json` is BUILT from `content-src/`. Edit sources, rebuild, never hand-edit `content/*.json`.
-- About 21,945 questions across 22 certs (CCNA 1996, AWS CCP 1040, Linux+ 1710, CISSP 2962, Security+ 1648; added certs about 500 to 1,450). All AI-written and AI-checked, NOT expert-reviewed; many are definition recall from fact tables. Say so honestly; the "98% accuracy" idea is unmeasured.
+- About 22,649 questions across 22 certs (CCNA 1996, AWS CCP 1040, Linux+ 1710, CISSP 2962, Security+ 1648; added certs about 500 to 1,450). All AI-written and AI-checked, NOT expert-reviewed; many are definition recall from fact tables. Say so honestly; the "98% accuracy" idea is unmeasured.
 - Deploy = `index.html`, `sw.js`, manifest, icons, `css/`, `js/`, `content/` ONLY (`node tools/build-web.js` builds `www/`). Never deploy `proxy/`, `packs/`, `content-src/`, `tests/`, `tools/`, `.github/`.
 
 ## Roadmap (in order; do not skip ahead)
