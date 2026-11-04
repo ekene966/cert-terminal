@@ -307,3 +307,7 @@ Triggered by the engineering review. What changed, what was not done.
 ## Round 7: Security+ and CCNA on new topics (VER v14-50)
 - Security+ c24 (attacks, protocols, ICS/OT, mobile, PKI, forensics, compliance; 8 multi-select + 23 scenarios), CCNA c19 (IPv6, RSTP, OSPF, syslog, SNMPv3, SSH hardening, wireless, tooling; 8 multi-select + 20 scenarios). Bank 23,397. Full `npm test` passes; shares Security+ 12.3%, CCNA 5.3%, 77 multi-select items.
 - Next needs the owner: spot-check about 30 questions per cert against the official objectives before more content. Not expert-reviewed.
+
+## Round 8: coverage gaps (VER v14-51)
+- Measured per-objective gaps first. Security+ c25 (25: AI-related threats 2.6 which had 4 applied items, plus 4.5, 3.1, 3.3, 5.1, 5.5, 4.3, 3.4, 4.6) and CCNA c20 (25: TCP/UDP capture, MAC table, virtualisation, wireless, IPv6/private ranges, WLC/CAPWAP, SDN north/southbound, social engineering; objectives that had none). Bank 23,447, 82 multi-select. Full `npm test` passes; Security+ 12.7%, CCNA 5.4%.
+- Not expert-reviewed. Owner review of a sample is still the best next step.
