@@ -303,3 +303,7 @@ Triggered by the engineering review. What changed, what was not done.
 ## Round 6 (VER v14-49): Security+, CCNA, then AWS CCP, Linux+, CISSP
 - Security+ c23 (34 scenarios, 11 multi-select), CCNA c18 (20 scenarios/exhibits, 8 multi-select), AWS CCP c11 (6 multi-response, 8 scenarios), Linux+ c13 (6 multi-select, 6 scenarios), CISSP c12 (12 long scenarios). Bank: 23,338; multi-select items: 61. Full `npm test` passes.
 - Shares (heuristic): Security+ 11.8%, CCNA 5.2%, AWS CCP 2.9%, Linux+ 2.7%, CISSP 2.2%; overall 3.4%. Still below targets; not expert-reviewed. `tools/bank-audit.py` now also reports the multi-select count.
+
+## Round 7: Security+ and CCNA on new topics (VER v14-50)
+- Security+ c24 (attacks, protocols, ICS/OT, mobile, PKI, forensics, compliance; 8 multi-select + 23 scenarios), CCNA c19 (IPv6, RSTP, OSPF, syslog, SNMPv3, SSH hardening, wireless, tooling; 8 multi-select + 20 scenarios). Bank 23,397. Full `npm test` passes; shares Security+ 12.3%, CCNA 5.3%, 77 multi-select items.
+- Next needs the owner: spot-check about 30 questions per cert against the official objectives before more content. Not expert-reviewed.
