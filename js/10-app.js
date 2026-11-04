@@ -370,7 +370,7 @@ Return JSON with:
       }catch(e){if(tok!==this.genToken)return;toast('AI boss generation failed: '+e.message+' Using the offline bank.','amber')}
     }
     if(!qs){
-      const hid=hiddenSet(),vis=MCQ_BANK.filter(m=>!hid.has(bankId(m.q))),inTrack=vis.filter(m=>doms.includes(m.d)),rest=s.track==='Mixed'?vis.filter(m=>!doms.includes(m.d)&&(SHORT2CERT[m.d]==='Security+'||SHORT2CERT[m.d]==='CCNA')):[];
+      const hid=hiddenSet(),vis=MCQ_BANK.filter(m=>!m.ax&&!hid.has(bankId(m.q))),inTrack=vis.filter(m=>doms.includes(m.d)),rest=s.track==='Mixed'?vis.filter(m=>!doms.includes(m.d)&&(SHORT2CERT[m.d]==='Security+'||SHORT2CERT[m.d]==='CCNA')):[];
       qs=[...shuffle(inTrack),...shuffle(rest)].slice(0,10).map(m=>shuffleMCQ({type:'mcq',question:m.q,options:m.o,correctIndex:m.a,correctExplanation:m.why,wrongExplanations:m.w,domain:m.d}));
     }
     if(tok!==this.genToken)return;
@@ -424,6 +424,7 @@ Return JSON with:
     this.xpBadge();const stepNo=S.step;setTimeout(()=>{if(this.session===S&&S.active&&S.step===stepNo)this.advance()},250);
   },
   render_mcq(st){
+    if(isMulti(st))return this.mxRender(st);
     const S=this.session,opts=st.options.map((o,i)=>`<button class="btn opt" data-click="app.answerMCQ(${i})"><span class="dim">[${i+1}]</span> ${esc(o)}</button>`).join('');
     $('step-area').innerHTML=`<div style="max-width:760px;margin:0 auto">
       ${st.story?`<div class="box dim mb small"><span class="tag a">briefing</span><p class="mb" style="margin-bottom:0">${esc(st.story)}</p></div>`:''}

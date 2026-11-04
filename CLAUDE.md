@@ -64,6 +64,10 @@ You solve the whole problem with the least new code. Where these overlap "How to
 - Run `python3 tools/bank-audit.py --md audit/BANK-STYLE.md` after each content round and record the scenario share in `PROGRESS.md`.
 - Study path (Boson-style stages): diagnostic first, topic or weakest-objective drills, then Scenario practice, then full timed mocks in the Exam Simulator near the exam date.
 
+## Multi-select questions (js/37)
+- Author with `M(dom,obj,"... Select TWO.",[correct1,correct2],[(wrong,reason)x3],why)` from qlib (5 or 6 options, 2 or 3 correct, the stem must say Select TWO/THREE). Built JSON adds `correctIndexes`; `correctIndex` stays as the first correct one so old code never breaks. The bank item carries `ax`; steps carry `correctIndexes`.
+- Scoring is exact match, no partial credit. Practice, the review queue and the exam simulator handle it; drills, boss and AI-session builders skip multi items on purpose (`!m.ax`).
+
 ## Study aids added (js/26 to js/30)
 Learning ramp for hard items (26), mistake log + exam technique + last-48-hours pack (27), confidence rating (28), readiness gate (29), setup search/presets and Dash hero (30). Settings toggles: `state.ramp`, `state.conf`, `state.mlogPrompt` (absent means on). New additive state keys: `pqs`, `mlog`, `clog`, `sample`, `gateTarget`. Old data and backups must keep loading.
 

@@ -293,3 +293,9 @@ Triggered by the engineering review. What changed, what was not done.
 ## Round 5: gap-targeted Security+ and CCNA (VER v14-47)
 - Coverage-driven: counted scenario items per objective, then wrote to the emptiest ones. Security+ c21 (29: threat actors 2.1, models 3.1, data protection 3.3, policies 5.1, third-party 5.3, compliance 5.4, assets 4.2, IAM 4.6, concepts 1.2). CCNA c16 (23: components, cabling/duplex, TCP, wireless bands/channels, virtualisation, MAC learning, WLC management, security concepts, VPN, AAA, QoS, TFTP, SNMP, FHRP, SDN).
 - These are mostly shorter need-based items (they fill objective coverage rather than raise the long-scenario share much). Full `npm test` passes.
+
+## Multi-select engine (VER v14-48)
+- New `js/37-multi-select.js` (isMulti/mxAns/mxExact, `app.mxRender/mxToggle/mxSubmit`), hooks: `render_mcq` (10-app), `shuffleMCQ`/`mkMcqStep` (04-ai), `packMcq` (09-packs: 5-6 options + `correctIndexes`, additive), `ansDone` (08), exam answer/score/review (15-app-exam), keyboard (17), label helpers (05). qlib `M()` for authoring; stem must say Select TWO/THREE.
+- Content: 28 multi-select items (Security+ 8, AWS CCP 8, Linux+ 6, CCNA 6). Old data and packs load unchanged; the review queue stores `correctIndexes` additively.
+- Tests: `tests/v24a.js` (21 checks) and `tests/e2e-multi.cjs` (real browser under CSP).
+- Left out on purpose: drills/boss/AI session builders skip multi items; no partial credit; no timer on multi steps.

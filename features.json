@@ -285,6 +285,12 @@
       "name": "Scenario practice drill (situation + BEST/FIRST/MOST questions only)",
       "status": "passing",
       "verify": "node tests/v23d.js (jsdom); open Progress, a cert card, tap Scenario practice"
+    },
+    {
+      "id": "multi-select",
+      "name": "Choose-TWO/THREE questions (exact-match scoring) in practice, review queue and exam simulator",
+      "status": "passing",
+      "verify": "node tests/v24a.js (jsdom, 21 checks) and node tests/e2e-multi.cjs (real browser, CSP); open a cert exam and look for Select TWO"
     }
   ]
 }

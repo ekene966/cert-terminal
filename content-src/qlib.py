@@ -5,6 +5,10 @@ DOMS={"Concepts","Threats","Architecture","Operations","Governance"}
 def Q(dom,obj,question,correct,wrongs,why,ref=None,exams=None,grp=None):
     assert len(wrongs)==3,question
     ALL.append(dict(dom=dom,obj=obj,q=question,c=correct,w=wrongs,why=why,ref=ref,exams=exams,grp=grp))
+def M(dom,obj,question,corrects,wrongs,why,ref=None,exams=None):
+    """Multi-select ('Select TWO/THREE'): corrects=[text,..] (2 or 3), wrongs=[(text,reason),..] so that 5 or 6 options in total. Scored exact-match."""
+    assert 2<=len(corrects)<=3 and 5<=len(corrects)+len(wrongs)<=6,question
+    ALL.append(dict(dom=dom,obj=obj,q=question,c=corrects[0],cs=list(corrects),w=wrongs,why=why,ref=ref,exams=exams,grp=None))
 import random,hashlib
 _GN=[0]
 def Facts(dom,obj,pairs,fwd,back=None,why="{a}: {b}.",rsn="{ob} belongs to {oa}, not to {a}.",rsn_back="{oa} goes with {ob}, not with {b}.",ref=None,exams=None,pool=None):
@@ -48,24 +52,34 @@ def enrich_reason(r,why):
 def build(track="Security+",domains=DOMS,seed=0):
     out=[];errs=[]
     for i,x in enumerate(ALL):
-        t=(i+seed)%4
-        opts=[None]*4;wr=['']*4
-        opts[t]=x['c']
-        slots=[j for j in range(4) if j!=t]
-        for s,(wt,wreason) in zip(slots,x['w']):
-            opts[s]=wt;wr[s]=enrich_reason(wreason,x['why'])
+        multi=bool(x.get('cs'))
+        if multi:
+            n=len(x['cs'])+len(x['w']);rng=random.Random(hashlib.md5(x['q'].encode()).hexdigest())
+            cpos=sorted(rng.sample(range(n),len(x['cs'])));t=cpos[0]
+            opts=[None]*n;wr=['']*n
+            for pz,ct in zip(cpos,x['cs']):opts[pz]=ct
+            for sl,(wt,wreason) in zip([j for j in range(n) if j not in cpos],x['w']):opts[sl]=wt;wr[sl]=enrich_reason(wreason,x['why'])
+        else:
+            t=(i+seed)%4
+            opts=[None]*4;wr=['']*4
+            opts[t]=x['c']
+            slots=[j for j in range(4) if j!=t]
+            for s,(wt,wreason) in zip(slots,x['w']):
+                opts[s]=wt;wr[s]=enrich_reason(wreason,x['why'])
         d={"type":"mcq","domain":x['dom'],"objective":x['obj'],"question":x['q'],"options":opts,"correctIndex":t,"explanation":x['why'],"wrong":wr}
+        if multi:d['correctIndexes']=cpos
         if x['ref']:d['ref']=x['ref']
         if x['exams']:d['exams']=x['exams']
         # validation
         if x['dom'] not in domains:errs.append((i,'domain',x['dom']))
         if not 10<=len(x['q'])<=900:errs.append((i,'qlen'))
-        if len({o.lower() for o in opts})!=4 or any(not o or len(o)>300 for o in opts):errs.append((i,'opts',x['q'][:50]))
+        if len({o.lower() for o in opts})!=len(opts) or any(not o or len(o)>300 for o in opts):errs.append((i,'opts',x['q'][:50]))
         if len(x['why'])>800 or not x['why']:errs.append((i,'why'))
-        if any(not r or len(r)>400 for j,r in enumerate(wr) if j!=t):errs.append((i,'wrong reason',x['q'][:50]))
+        if any(not r or len(r)>400 for j,r in enumerate(wr) if j not in (cpos if multi else [t])):errs.append((i,'wrong reason',x['q'][:50]))
         # option length giveaway: correct strictly the longest by a wide margin
         L=[len(o) for o in opts]
-        if L[t]==max(L) and L[t]>1.8*sorted(L)[-2] and L[t]>40:errs.append((i,'giveaway length',x['q'][:50]))
+        if not multi and L[t]==max(L) and L[t]>1.8*sorted(L)[-2] and L[t]>40:errs.append((i,'giveaway length',x['q'][:50]))
+        if multi and not re.search(r'select (two|three)',x['q'],re.I):errs.append((i,'multi stem must say Select TWO/THREE',x['q'][:50]))
         out.append(d)
     # near-duplicate check
     ns=[norm(re.sub(r'```.*?```','',x['q'],flags=re.S)) for x in ALL]   # exhibits are shared between questions on purpose: compare the prose only
