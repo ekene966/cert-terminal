@@ -174,7 +174,7 @@ const SESSION_SCHEMA_W={type:'OBJECT',properties:{flashcards:FLASH_SCHEMA,mcqs:S
 /* ---- payload validation / normalisation ---- */
 function shuffleMCQ(q){
   const idx=shuffle(q.options.map((_,i)=>i)),o=idx.map(i=>q.options[i]),w=idx.map(i=>(q.wrongExplanations||[])[i]||''),cr=q.credits?idx.map(i=>q.credits[i]):undefined;
-  return{...q,options:o,wrongExplanations:w,credits:cr,correctIndex:idx.indexOf(q.correctIndex)};
+  return{...q,options:o,wrongExplanations:w,credits:cr,correctIndex:idx.indexOf(q.correctIndex),...(q.correctIndexes?{correctIndexes:q.correctIndexes.map(i=>idx.indexOf(i)).sort((a,b)=>a-b)}:{})};
 }
 function cleanMCQ(q,domain){
   if(!q||typeof q.question!=='string'||!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>=q.options.length||typeof q.correctExplanation!=='string')throw new Error('Malformed question from AI.');
@@ -207,7 +207,7 @@ function normalizeDaily(d,unit){
 const bankId=t=>hash('n'+t);
 const hiddenSet=()=>new Set((typeof app!=='undefined'&&app.state&&app.state.hidden)||[]);
 function mkFlashStep(f){return{type:'flash',front:f.f,back:f.b,say:f.s||'',domain:f.d,src:'bank'}}
-function mkMcqStep(m){return shuffleMCQ({type:'mcq',question:m.q,options:m.o,correctIndex:m.a,correctExplanation:m.why,wrongExplanations:m.w,domain:m.d,src:'bank'})}
+function mkMcqStep(m){return shuffleMCQ({type:'mcq',question:m.q,options:m.o,correctIndex:m.a,...(m.ax?{correctIndexes:m.ax}:{}),correctExplanation:m.why,wrongExplanations:m.w,domain:m.d,src:'bank'})}
 function offlineDaily(unit,seen){
   const meta=TRACK_META[unit.cert],ofCert=x=>SHORT2CERT[x.d]===unit.cert;
   const lv=d=>(DOMAINS.find(z=>z.short===d)||{}).lvl||0,maxLv=lv(unit.domain),okLv=x=>!meta.ordered||lv(x.d)<=maxLv;
@@ -215,7 +215,7 @@ function offlineDaily(unit,seen){
   const hid=hiddenSet(),take=(pool,key,n)=>{pool=pool.filter(ofCert).filter(okLv);const vis=pool.filter(x=>!hid.has(bankId(key(x))));if(vis.length>=n)pool=vis;const m=notSeen(pool.filter(x=>x.d===unit.domain),key),rest=notSeen(pool.filter(x=>x.d!==unit.domain),key);return[...shuffle(m),...shuffle(rest)].slice(0,n)};
   let fl=take(FLASH_BANK,x=>x.f,2).map(f=>({type:'flash',front:f.f,back:f.b,say:f.s||'',domain:f.d}));
   if(fl.length<2)fl=fl.concat(take(MCQ_BANK,x=>x.q,2-fl.length).map(m=>({type:'flash',front:m.q,back:`${m.o[m.a]}. ${m.why||''}`.trim(),say:'',domain:m.d})));
-  const mq=take(MCQ_BANK,x=>x.q,3).map(m=>shuffleMCQ({type:'mcq',question:m.q,options:m.o,correctIndex:m.a,correctExplanation:m.why,wrongExplanations:m.w,domain:m.d}));
+  const mq=take(MCQ_BANK.filter(m=>!m.ax),x=>x.q,3).map(m=>shuffleMCQ({type:'mcq',question:m.q,options:m.o,correctIndex:m.a,correctExplanation:m.why,wrongExplanations:m.w,domain:m.d}));
   let last;
   if(meta.kind==='write'||meta.kind==='code'){const w=take(WRITE_BANK,x=>x.prompt,1)[0]||{prompt:'In your own words, explain the most important idea you studied today and give one example.',instr:'3-5 sentences.',model:'A strong answer states the concept precisely, explains why it matters, and gives a concrete example from a real system.',rubric:'Accurate concept; clear reasoning; one concrete example.',d:unit.domain};last={type:'write',prompt:w.prompt,instr:w.instr,model:w.model,rubric:w.rubric,domain:w.d};if(w.code){last.code=true;last.cl=w.cl;last.ticket=w.ticket;if(w.tests){last.entry=w.entry;last.tests=w.tests;last.setup=w.setup}}}
   else{const lb=take(LAB_BANK,x=>x.scenario,1)[0];last={type:'cli',lab:{scenario:lb.scenario,env:lb.env,host:lb.host,start:lb.start,steps:lb.steps,why:lb.why,domain:lb.d}}}

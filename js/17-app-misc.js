@@ -85,7 +85,7 @@ Return JSON: results = one entry per item with index (the # number), verdict, is
       if(k===' '||k==='Enter'){if(tag==='button')return;e.preventDefault();this.flip()}
       else if($('fc')&&$('fc').classList.contains('flipped')){if(k==='g'||k==='G'||k==='1')this.rateFlash(true);if(k==='m'||k==='M'||k==='2')this.rateFlash(false)}
     }else if(st.type==='mcq'&&S.answered&&(k==='u'||k==='U')&&$('undo-btn')){this.undoLast()
-    }else if(st.type==='mcq'&&!S.answered&&/^[1-9]$/.test(k)&&+k<=st.options.length)this.answerMCQ(+k-1);
+    }else if(st.type==='mcq'&&!S.answered&&/^[1-9]$/.test(k)&&+k<=st.options.length)isMulti(st)?this.mxToggle(+k-1):this.answerMCQ(+k-1);
     else if(nextBtn&&k==='Enter'&&tag!=='button'){e.preventDefault();nextBtn.click()}
   },
 

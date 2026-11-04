@@ -1,7 +1,7 @@
 'use strict';
 /* ============ PBQ ENGINE (performance-based questions) ============ */
 const f1=x=>Math.round(x*10)/10;
-const ansDone=a=>typeof a==='number'?a>=0:!!(a&&a.t);
+const ansDone=a=>typeof a==='number'?a>=0:Array.isArray(a)?a.length>0:!!(a&&a.t);
 const ipToInt=s=>{const p=String(s).trim().split('.');if(p.length!==4)return null;let n=0;for(const x of p){if(!/^\d{1,3}$/.test(x)||+x>255)return null;n=n*256+ +x}return n};
 const intToIp=n=>[24,16,8,0].map(b=>Math.floor(n/2**b)%256).join('.');
 function subnetInfo(ip,prefix){

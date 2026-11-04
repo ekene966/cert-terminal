@@ -60,7 +60,7 @@ function kwFor(st){
   const quoted=t=>{const m=String(t).match(/["'“‘]([^"'”’]+)["'”’]/);return m?m[1]:''};
   if(st.kw)k=st.kw;
   else if(st.type==='flash')k=st.front.replace(/\s*\(.*?\)\s*$/,'');
-  else if(st.type==='mcq')k=meta.lang?(quoted(st.question)||st.question):st.options[st.correctIndex];
+  else if(st.type==='mcq')k=meta.lang?(quoted(st.question)||st.question):mxAns(st);
   else if(st.type==='write')k=quoted(st.prompt)||dom;
   else if(st.type==='cli')k=st.lab.scenario;
   else if(st.type==='type')k=st.prompt;
@@ -69,14 +69,14 @@ function kwFor(st){
 function sayText(st){
   if(st.say)return st.say;
   if(st.type==='flash')return '';
-  if(st.type==='mcq')return st.options[st.correctIndex];
+  if(st.type==='mcq')return mxAns(st);
   if(st.type==='write')return st.model;
   return '';
 }
 function noteFrom(st){
   const base={kw:kwFor(st),domain:st.domain||(st.lab&&st.lab.domain)||''};
   if(st.type==='flash')return{...base,id:hash('n'+st.front),text:st.front,answer:st.back};
-  if(st.type==='mcq')return{...base,id:hash('n'+st.question),text:st.question,answer:`${st.options[st.correctIndex]}: ${st.correctExplanation}`};
+  if(st.type==='mcq')return{...base,id:hash('n'+st.question),text:st.question,answer:`${mxAns(st)}: ${st.correctExplanation}`};
   if(st.type==='write')return{...base,id:hash('n'+st.prompt),text:st.prompt,answer:st.model};
   if(st.type==='type')return{...base,id:hash('n'+st.prompt),text:st.prompt,answer:`${st.accept[0]}. ${st.explain}`};
   if(st.type==='cli')return{...base,id:hash('n'+st.lab.scenario),text:st.lab.scenario,answer:st.lab.steps.map(x=>x.command).join(' → ')};

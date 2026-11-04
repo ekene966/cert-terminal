@@ -25,16 +25,19 @@ function packMcq(r,track0,seen){
   if(!d)throw new Error('unknown domain "'+(r.domain||'')+'" (valid: '+DOMAINS.filter(x=>!track||x.cert===track).map(x=>x.short).join(', ')+')');
   const q=String(r.question||'').trim();if(q.length<10||q.length>900)throw new Error('question must be 10-900 characters');
   const o=(Array.isArray(r.options)?r.options:[]).map(x=>String(x??'').trim());
-  if(o.length!==4||o.some(x=>!x||x.length>300))throw new Error('needs exactly 4 non-empty options (max 300 characters each)');
-  if(new Set(o.map(x=>x.toLowerCase())).size!==4)throw new Error('the 4 options must be different');
-  let a=r.correctIndex;
+  const mx=Array.isArray(r.correctIndexes)?[...new Set(r.correctIndexes)].sort((x,y)=>x-y):null;
+  if(mx){if(o.length<5||o.length>6||o.some(x=>!x||x.length>300)||mx.length<2||mx.length>3||mx.some(i=>!Number.isInteger(i)||i<0||i>=o.length))throw new Error('multi-select needs 5-6 non-empty options and 2-3 correct answers')}
+  else if(o.length!==4||o.some(x=>!x||x.length>300))throw new Error('needs exactly 4 non-empty options (max 300 characters each)');
+  if(new Set(o.map(x=>x.toLowerCase())).size!==o.length)throw new Error('the options must be different');
+  let a=mx?mx[0]:r.correctIndex;
   if(a===undefined&&r.correct!==undefined){const c=String(r.correct).trim().toUpperCase();a='ABCD'.includes(c)&&c.length===1?'ABCD'.indexOf(c):(/^[1-4]$/.test(c)?+c-1:-1)}
-  if(!Number.isInteger(a)||a<0||a>3)throw new Error('correct answer must be A, B, C or D');
+  if(!mx&&(!Number.isInteger(a)||a<0||a>3))throw new Error('correct answer must be A, B, C or D');
   const why=String(r.explanation||'').trim();if(!why)throw new Error('explanation is required');if(why.length>800)throw new Error('explanation is over 800 characters');
   const id=bankId(q)+'|'+bankId(o.join('\u0001'));if(seen.has(id))throw new Error('duplicate of an existing question');seen.add(id);
   const wr=Array.isArray(r.wrong)?r.wrong:[];
   const ob=/^\d{1,2}\.\d{1,2}$/.test(String(r.objective||'').trim())?String(r.objective).trim():'',rf=/^https:\/\/[^\s"'<>]{4,200}$/.test(String(r.ref||'').trim())?String(r.ref).trim():'';
-  const out={d:d.short,q,o,a,why,w:o.map((_,i)=>i===a?'':String(wr[i]||'').slice(0,400))};
+  const out={d:d.short,q,o,a,why,w:o.map((_,i)=>(mx?mx.includes(i):i===a)?'':String(wr[i]||'').slice(0,400))};
+  if(mx)out.ax=mx;
   if(ob)out.ob=ob;if(rf)out.rf=rf;
   return out;
 }
