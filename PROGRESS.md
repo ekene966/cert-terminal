@@ -299,3 +299,7 @@ Triggered by the engineering review. What changed, what was not done.
 - Content: 28 multi-select items (Security+ 8, AWS CCP 8, Linux+ 6, CCNA 6). Old data and packs load unchanged; the review queue stores `correctIndexes` additively.
 - Tests: `tests/v24a.js` (21 checks) and `tests/e2e-multi.cjs` (real browser under CSP).
 - Left out on purpose: drills/boss/AI session builders skip multi items; no partial credit; no timer on multi steps.
+
+## Round 6 (VER v14-49): Security+, CCNA, then AWS CCP, Linux+, CISSP
+- Security+ c23 (34 scenarios, 11 multi-select), CCNA c18 (20 scenarios/exhibits, 8 multi-select), AWS CCP c11 (6 multi-response, 8 scenarios), Linux+ c13 (6 multi-select, 6 scenarios), CISSP c12 (12 long scenarios). Bank: 23,338; multi-select items: 61. Full `npm test` passes.
+- Shares (heuristic): Security+ 11.8%, CCNA 5.2%, AWS CCP 2.9%, Linux+ 2.7%, CISSP 2.2%; overall 3.4%. Still below targets; not expert-reviewed. `tools/bank-audit.py` now also reports the multi-select count.
