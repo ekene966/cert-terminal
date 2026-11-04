@@ -311,3 +311,7 @@ Triggered by the engineering review. What changed, what was not done.
 ## Round 8: coverage gaps (VER v14-51)
 - Measured per-objective gaps first. Security+ c25 (25: AI-related threats 2.6 which had 4 applied items, plus 4.5, 3.1, 3.3, 5.1, 5.5, 4.3, 3.4, 4.6) and CCNA c20 (25: TCP/UDP capture, MAC table, virtualisation, wireless, IPv6/private ranges, WLC/CAPWAP, SDN north/southbound, social engineering; objectives that had none). Bank 23,447, 82 multi-select. Full `npm test` passes; Security+ 12.7%, CCNA 5.4%.
 - Not expert-reviewed. Owner review of a sample is still the best next step.
+
+## Round 9 (VER v14-52)
+- Security+ c26 (28: policy/governance, central firewall management, ZTNA, CSPM, hot/cold sites, 3-2-1, MFA fatigue, audit evidence, automation testing, privacy right of access; 3 multi-select) and CCNA c21 (25: IPsec IKE mismatch exhibit, SSL VPN, ESP vs AH, QoS policy map, CDP/LLDP, JSON/HTTP 400, cabling and CRC, MAC flapping, DHCP option 43, BGP route code, VPN and QoS multi-select). Full `npm test` passes. Bank 23,499; Security+ 13.5%, CCNA 5.9%; 87 multi-select.
+- Note: the audit heuristic only counts long situational stems, so many short applied items are not reflected in the share; treat the percentage as a floor.
