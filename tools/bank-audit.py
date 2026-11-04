@@ -27,9 +27,11 @@ out=['| cert | questions | scenario+qualifier | scenario | exhibit | template | 
 for slug,(t,c,a) in sorted(rows.items(),key=lambda x:(x[0] not in core,x[0])):
     sc=c['scenario+qualifier']+c['scenario']+c['exhibit']
     out.append(f"| {slug}{' *' if slug in core else ''} | {t} | {c['scenario+qualifier']} | {c['scenario']} | {c['exhibit']} | {c['template']} | {c['recall']} | {c['other']} | {100*sc/t:.1f}% | {a} |")
+MULTI=sum(1 for f in glob.glob('content/*.json') if not f.endswith('manifest.json') for q in json.load(open(f))['questions'] if q.get('correctIndexes'))
 T=sum(r[0] for r in rows.values());S=sum(r[1]['scenario+qualifier']+r[1]['scenario']+r[1]['exhibit'] for r in rows.values())
 out.append(f"| **all** | {T} | | | | | | | {100*S/T:.1f}% | |")
+out.append(f"\nMulti-select items (choose TWO/THREE): {MULTI}")
 txt='\n'.join(out);print(txt)
 if '--md' in sys.argv:
     p=sys.argv[sys.argv.index('--md')+1]
-    open(p,'w').write("# Bank style audit\n\nHeuristic classification (tools/bank-audit.py). `*` = core cert. All questions are single-answer multiple choice (`mcq`); multi-select, ordering and fill-in do not exist yet.\n\n"+txt+"\n")
+    open(p,'w').write("# Bank style audit\n\nHeuristic classification (tools/bank-audit.py). `*` = core cert. Questions are multiple choice (`mcq`); a few are choose-TWO/THREE (see the count below). Ordering and fill-in do not exist yet.\n\n"+txt+"\n")
