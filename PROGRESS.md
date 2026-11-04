@@ -289,3 +289,7 @@ Triggered by the engineering review. What changed, what was not done.
 ## Round 4: Security+ and CCNA (VER v14-46)
 - Owner priority: Security+ first, then CCNA. Security+ c20 (34 long scenarios on certificates, vishing/MFA, DNS tunnelling, DLP, RTO/RPO, SPF/DKIM/DMARC, order of volatility, third-party and privacy risk), CCNA c15 (22 scenarios/exhibits: subnetting, EtherChannel mode mismatch, STP, HSRP preempt, floating static, NAT/NTP output, ACL, BPDU guard, HTTP 201, JSON indexing).
 - Full `npm test` passes. Shares: Security+ 10.1%, CCNA 4.4%, overall 3.1%; bank 23,157. Still far below the 40% and 35% targets. Not expert-reviewed.
+
+## Round 5: gap-targeted Security+ and CCNA (VER v14-47)
+- Coverage-driven: counted scenario items per objective, then wrote to the emptiest ones. Security+ c21 (29: threat actors 2.1, models 3.1, data protection 3.3, policies 5.1, third-party 5.3, compliance 5.4, assets 4.2, IAM 4.6, concepts 1.2). CCNA c16 (23: components, cabling/duplex, TCP, wireless bands/channels, virtualisation, MAC learning, WLC management, security concepts, VPN, AAA, QoS, TFTP, SNMP, FHRP, SDN).
+- These are mostly shorter need-based items (they fill objective coverage rather than raise the long-scenario share much). Full `npm test` passes.
