@@ -315,3 +315,7 @@ Triggered by the engineering review. What changed, what was not done.
 ## Round 9 (VER v14-52)
 - Security+ c26 (28: policy/governance, central firewall management, ZTNA, CSPM, hot/cold sites, 3-2-1, MFA fatigue, audit evidence, automation testing, privacy right of access; 3 multi-select) and CCNA c21 (25: IPsec IKE mismatch exhibit, SSL VPN, ESP vs AH, QoS policy map, CDP/LLDP, JSON/HTTP 400, cabling and CRC, MAC flapping, DHCP option 43, BGP route code, VPN and QoS multi-select). Full `npm test` passes. Bank 23,499; Security+ 13.5%, CCNA 5.9%; 87 multi-select.
 - Note: the audit heuristic only counts long situational stems, so many short applied items are not reflected in the share; treat the percentage as a floor.
+
+## Self-review pass (VER v14-53)
+- Re-read a random sample of 30 new Security+/CCNA items and all 87 multi-select items for factual errors and ambiguity (exact-match scoring punishes ambiguity). Fixed four: Security+ stolen-passwords pair (lockout is not an answer; now conditional access), social-engineering pair (replaced shoulder surfing), Linux+ "modern Linux" address commands (ifconfig replaced by hostname -I), CCNA AAA accounting stem (no longer implies RADIUS per-command accounting). Also scanned for absolute wording in correct answers: nothing wrong found.
+- This is a self-review by the same author, so it is weak evidence. An independent check by the owner is still the real safeguard.

@@ -6,8 +6,8 @@ def X(dom,obj,q,cs,w,why):
     M(dom,obj,q,cs,[tuple(t.split("|",1)) for t in w],why)
 Y="LX-Sys";V="LX-Svc";E="LX-Sec";P="LX-Script";R="LX-Trouble"
 X(Y,"1.6","Which TWO commands can be used to display the IP addresses assigned to interfaces on a modern Linux system? Select TWO.",
- ["ip addr show","ifconfig"],["lsblk|It lists block devices.","df -h|It shows disk usage.","mount|It shows mounts."],
- "ip addr and ifconfig show interface addresses.")
+ ["ip addr show","hostname -I"],["lsblk|It lists block devices.","df -h|It shows disk usage.","mount|It shows mounts."],
+ "ip addr show and hostname -I list the addresses on the interfaces.")
 X(R,"5.3","A service cannot be reached from another host. Select TWO checks that help locate the problem.",
  ["Confirm the service is listening with ss -tlnp","Check the host firewall rules"],["Run fsck on the root file system|It checks disks.","Change the system timezone|It does not affect reachability.","Reset the root password|It does not affect reachability."],
  "A listening service and open firewall are the first things to verify.")

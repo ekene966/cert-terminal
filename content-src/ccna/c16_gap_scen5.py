@@ -48,7 +48,7 @@ S(N,"5.5","A company wants remote employees to connect to the corporate network 
 S(N,"5.5","Two company sites need a permanent encrypted connection across the internet with no software on the PCs. Which solution fits BEST?",
  "A site-to-site IPsec VPN",["A client VPN on every PC|It requires client software.","A leased console cable|It is not a site link.","A hub between the sites|It does not encrypt."],
  "Site-to-site VPNs protect traffic between networks transparently.")
-S(N,"5.8","A router uses RADIUS for login. A user logs in and the AAA server records the user's commands and session length. Which AAA function does the recording?",
+S(N,"5.8","A router uses an AAA server for login. After a user signs in, the server records when the session started and how long it lasted. Which AAA function does the recording?",
  "Accounting",["Authentication|It verifies identity.","Authorisation|It grants permissions.","Association|It is not an AAA function."],
  "Accounting tracks what users do and for how long.")
 S(V,"4.7","A company's voice traffic must be marked so routers give it priority over email. Which mechanism marks packets for this?",

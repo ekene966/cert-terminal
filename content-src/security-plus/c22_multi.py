@@ -4,8 +4,8 @@ def X(dom,obj,q,cs,w,why):
     M(dom,obj,q,cs,[tuple(t.split("|",1)) for t in w],why)
 C="Concepts";T="Threats";A="Architecture";O="Operations";G="Governance"
 X(C,"1.1","A company wants to reduce the chance that stolen passwords can be used to sign in. Select TWO controls that BEST help.",
- ["Multi-factor authentication","Account lockout after repeated failures"],["A longer screen saver timeout|It does not affect sign-in with stolen credentials.","A faster password reset email|It does not stop misuse of stolen passwords.","A larger monitor for administrators|It does not affect authentication."],
- "MFA blocks a stolen password alone, and lockouts limit guessing against accounts.")
+ ["Multi-factor authentication","Conditional access that challenges unfamiliar devices or locations"],["A longer screen saver timeout|It does not affect sign-in with stolen credentials.","A faster password reset email|It does not stop misuse of stolen passwords.","A larger monitor for administrators|It does not affect authentication."],
+ "A second factor and context checks stop a stolen password being enough to sign in.")
 X(T,"2.2","Which TWO of the following are common attack vectors for introducing malware into a corporate network? Select TWO.",
  ["A phishing email with a malicious attachment","An infected USB drive left in a car park"],["A signed software update from a verified vendor|It is a trusted channel.","A scheduled backup job to an approved server|It is normal activity.","A change request approved by the change board|It is a governance process."],
  "Email attachments and removable media are classic delivery vectors.")
