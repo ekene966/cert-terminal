@@ -319,3 +319,6 @@ Triggered by the engineering review. What changed, what was not done.
 ## Self-review pass (VER v14-53)
 - Re-read a random sample of 30 new Security+/CCNA items and all 87 multi-select items for factual errors and ambiguity (exact-match scoring punishes ambiguity). Fixed four: Security+ stolen-passwords pair (lockout is not an answer; now conditional access), social-engineering pair (replaced shoulder surfing), Linux+ "modern Linux" address commands (ifconfig replaced by hostname -I), CCNA AAA accounting stem (no longer implies RADIUS per-command accounting). Also scanned for absolute wording in correct answers: nothing wrong found.
 - This is a self-review by the same author, so it is weak evidence. An independent check by the owner is still the real safeguard.
+
+## Round 10 (VER v14-54)
+- Security+ c27 (32: control types, zero trust components, vectors, data states, sanitisation, monitoring, IR exercises, risk register/appetite, MSA/SOW, pen test vs social engineering) and CCNA c22 (26: DTP/trunks, PAgP/LACP, EUI-64, IPv6 static routes, OSPF cost, SCP/SFTP, enable secret, spine-leaf, WLC/WLAN mapping, Terraform/Puppet, wildcard masks). One duplicate caught by the build was removed. Re-read 24 of the 59 new items after writing: no errors found. Full `npm test` passes. Bank 23,558; Security+ 13.8%, CCNA 6.4%; 93 multi-select.
