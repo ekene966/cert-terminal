@@ -24,7 +24,7 @@ X(O,"4.8","Which TWO items are important when collecting digital evidence? Selec
  ["Document the chain of custody","Create a forensic image and verify it with a hash"],["Edit the original files to fix errors|It alters evidence.","Share evidence freely by email|It breaks control.","Delete temporary files first|It destroys evidence."],
  "Custody records and hashed images preserve evidence integrity.")
 X(T,"2.2","An attacker tries to get staff to reveal a password. Select TWO methods that are social engineering.",
- ["Pretexting by phone","Shoulder surfing at a desk"],["SQL injection|It is technical.","Port scanning|It is technical.","Packet sniffing|It is technical."],
+ ["Pretexting by phone","Impersonating IT support in person"],["SQL injection|It is technical.","Port scanning|It is technical.","Packet sniffing|It is technical."],
  "Impersonation and observation exploit people rather than software.")
 X(C,"1.3","Which TWO are purposes of a certificate authority in a PKI? Select TWO.",
  ["Issue digital certificates","Revoke certificates when needed"],["Store users' private keys by default|Private keys stay with their owners.","Encrypt all internet traffic centrally|CAs do not do that.","Host the company's website|CAs do not do that."],
