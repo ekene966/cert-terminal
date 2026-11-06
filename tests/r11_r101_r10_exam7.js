@@ -41,7 +41,8 @@ setTimeout(async()=>{try{
  app.globalKey(ev('p'));ok(S.exam.i===0,'p moves back');
  app.examAnswer(1);ok(S.exam.ans[0]===-1,'clicking selected option clears it');app.examAnswer(1);
  // answer first 14 correctly (index = correctIndex), 3 wrong, rest blank
- S.steps.forEach((q,k)=>{S.exam.ans[k]=k<14?q.correctIndex:(k<17?(q.correctIndex+1)%4:-1)});
+ const rightAns=q=>q.correctIndexes?q.correctIndexes:q.correctIndex,wrongAns=q=>q.correctIndexes?[[...q.options.keys()].find(i=>!q.correctIndexes.includes(i))]:(q.correctIndex+1)%4; // choose-TWO items take an array answer
+ S.steps.forEach((q,k)=>{S.exam.ans[k]=k<14?rightAns(q):(k<17?wrongAns(q):-1)});
  let confirmMsg='';w.confirm=m=>{confirmMsg=m;return true};
  const xp0=app.state.xp,sr0=Object.keys(app.state.sr).length,doms0=JSON.stringify(app.state.domains);
  app.examFinish(false);ok(/3 unanswered/.test(confirmMsg)&&/marked/.test(confirmMsg),'finish confirms with unanswered/marked counts');

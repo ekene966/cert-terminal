@@ -20,7 +20,11 @@ setTimeout(async()=>{const w=dom.window,a=w.eval('app'),s=a.state;s.track='Linux
  ok(!/NaN|undefined/.test(svg.outerHTML),'chart has no NaN/undefined');
  // flag a content question
  a.startWeak('linux-plus');a.flagItem();const fl=s.flagged[s.flagged.length-1];
- ok(fl.file==='linux-plus'&&fl.objective&&fl.options.length===4&&fl.markedCorrect,'flag report carries file, objective, options, marked answer');
+ ok(fl.file==='linux-plus'&&fl.objective&&fl.options.length>=4&&fl.options.length<=6&&fl.markedCorrect,'flag report carries file, objective, options (4, or 5-6 for choose-TWO), marked answer');
+ // a choose-TWO item must report every correct option (this used to depend on which random question was drawn)
+ w.eval("MCQ_BANK.push({q:'Which TWO of these are valid test options for the flag report? Select TWO.',o:['alpha one','beta two','gamma three','delta four','epsilon five'],a:1,ax:[1,3],why:'w',w:['n','','n','','n'],d:'LX-Sys',cp:'linux-plus',ob:'1.1'})");a.buildIdx();
+ a.startRun({mode:'daily',steps:[w.eval("mkMcqStep(MCQ_BANK[MCQ_BANK.length-1])")]});a.flagItem();const fm=s.flagged[s.flagged.length-1];
+ ok(fm.options.length===5&&fm.markedCorrect==='beta two; delta four','flag report for a choose-TWO item lists all correct options');
  let dl=null;w.HTMLAnchorElement.prototype.click=function(){dl=this.download};a.downloadFlagReport();ok(/reports.*\.json/.test(dl||''),'report file downloads');
  ok(a.missedIds('linux-plus').every(m=>true),'misses ok');
  // history survives save/load

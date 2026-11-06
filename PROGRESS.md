@@ -329,3 +329,7 @@ Triggered by the engineering review. What changed, what was not done.
 - A PIN is a salted PBKDF2 hash, a privacy gate for shared devices, not encryption (stated in the UI and SECURITY.md). Wrong-PIN delay after 5 tries (in-memory only).
 - Found and fixed while testing: wiping a profile's backup handle could leave an unhandled promise rejection when IndexedDB is blocked.
 - Tests: `tests/v25a.js` (24 checks), `tests/e2e-profiles.cjs` (real browser under CSP). Next for this feature: optional cross-device sync of a profile via the existing passphrase sync; then CCNA ordering questions; then the next content round.
+
+## CI flake traced to multi-select (found via the PR #38 check, VER v14-55)
+- One CI run on `main` after PR #36 failed `v12d` ("flag report carries ... options"), while twin runs on the same code passed. Cause: `startWeak('linux-plus')` draws random questions and Linux+ now has choose-TWO items (5 to 6 options); the test required exactly 4 options. The same gap was real in the app: the in-app flag report recorded only one correct option for a choose-TWO item.
+- Fixed: `js/17-app-misc.js` flag record lists every correct option for choose-TWO items; `tests/v12d.js` accepts 4 to 6 options and adds a deterministic choose-TWO flag check; `tests/r11_r101_r10_exam7.js` and `tests/r11_r101_r10_pbq9.js` now answer choose-TWO items with the array form (they could fail whenever one was drawn). Lesson: tests that draw random bank questions must handle choose-TWO items.

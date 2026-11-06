@@ -17,7 +17,7 @@ Object.assign(app,{
     const i=s.flagged.findIndex(f=>f.id===n.id);
     if(i>=0){s.flagged.splice(i,1);s.hidden=s.hidden.filter(h=>h!==n.id);toast('Report removed.','amber')}
     else{
-      const cm=this.objIdx&&this.objIdx.get(n.id),rec={id:n.id,text:n.text.slice(0,300),answer:String(n.answer).slice(0,300),track:s.track,src:st.src||'drill',ts:localDate()};if(cm&&cm.cp){rec.file=cm.cp;rec.objective=cm.ob||'';rec.question=cm.q;rec.options=cm.o;rec.markedCorrect=cm.o[cm.a];rec.text=cm.q.slice(0,300)}s.flagged.push(rec);s.flagged=s.flagged.slice(-100);
+      const cm=this.objIdx&&this.objIdx.get(n.id),rec={id:n.id,text:n.text.slice(0,300),answer:String(n.answer).slice(0,300),track:s.track,src:st.src||'drill',ts:localDate()};if(cm&&cm.cp){rec.file=cm.cp;rec.objective=cm.ob||'';rec.question=cm.q;rec.options=cm.o;rec.markedCorrect=cm.ax?cm.ax.map(i=>cm.o[i]).join('; '):cm.o[cm.a];rec.text=cm.q.slice(0,300)}s.flagged.push(rec);s.flagged=s.flagged.slice(-100);
       if(!s.hidden.includes(n.id))s.hidden.push(n.id);
       for(const k of Object.keys(s.sr)){const it=s.sr[k];if(bankId(it.kind==='flash'?it.data.front:it.data.question)===n.id)delete s.sr[k]}
       toast('⚑ Reported and hidden for you. To send it to the app owner: Settings, Content, Copy report.','amber');

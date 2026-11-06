@@ -121,8 +121,8 @@ setTimeout(async()=>{try{
  // keyboard on PBQ must not throw
  app.examKey({key:'1',preventDefault(){}});app.examKey({key:'f',preventDefault(){}});app.examFlag();
  // answer an MCQ right and one wrong
- const mi=S.steps.findIndex(x=>x.type==='mcq');app.examGo(mi);app.examAnswer(S.steps[mi].correctIndex);
- const mj=S.steps.findIndex((x,k)=>x.type==='mcq'&&k!==mi);app.examGo(mj);app.examAnswer((S.steps[mj].correctIndex+1)%4);
+ const mi=S.steps.findIndex(x=>x.type==='mcq');app.examGo(mi);[].concat(S.steps[mi].correctIndexes||S.steps[mi].correctIndex).forEach(k=>app.examAnswer(k)); // a choose-TWO item needs every correct option
+ const mj=S.steps.findIndex((x,k)=>x.type==='mcq'&&k!==mi);app.examGo(mj);app.examAnswer(S.steps[mj].correctIndexes?[...S.steps[mj].options.keys()].find(i=>!S.steps[mj].correctIndexes.includes(i)):(S.steps[mj].correctIndex+1)%4);
  app.examFinish(true);
  const ex_=s.exams.at(-1),rh=d.getElementById('v-results').innerHTML;
  ok(ex_&&rh.includes('Exam_Complete'),'exam finishes and stores result ('+(ex_&&ex_.pct)+'%)');
