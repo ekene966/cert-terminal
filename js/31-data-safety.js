@@ -5,7 +5,7 @@
    - Failed saves (storage full or blocked) are reported instead of swallowed.
    - A save written by a newer app version is preserved and flagged.
    Keys: certTerminalState (live), .prev (last good, rotated at most every 2 minutes), .corrupt (unreadable raw text), .newer. */
-const DS_KEY='certTerminalState',DS_ROT_MS=120000;
+const DS_KEY=CT_PROF.key,DS_ROT_MS=120000;
 Object.assign(app,{
   dsBlocked:false,dsLastRot:0,dsErrN:0,dsWarned:false,
   dsGet(k){try{return localStorage.getItem(k)}catch(e){return null}},

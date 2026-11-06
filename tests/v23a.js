@@ -15,7 +15,7 @@ const mk=(dark)=>new Promise(res=>{
  const titles={dash:'Today',cov:'Progress',library:'Library',tutor:'Tutor',settings:'Settings'};
  let good=true;for(const [v,x] of Object.entries(titles)){t.a.showView(v);if(t.D.getElementById('lt-h').textContent!==x||t.D.body.dataset.view!==v)good=false}
  ok(good,'each main screen sets its large title (Today, Progress, Library, Tutor, Settings)');
- ok([...t.D.querySelectorAll('h1')].filter(h=>!h.closest('#lock')).length===1,'exactly one page heading (the large title); the lock screen has its own');
+ ok([...t.D.querySelectorAll('h1')].filter(h=>!h.closest('#lock')&&!h.closest('#signin')).length===1,'exactly one page heading (the large title); the lock and sign-in screens have their own');
  t.a.uiView('session');ok(t.D.body.dataset.view==='session','session view is marked so CSS can hide the title and tab bar');
  // ---- theme: auto follows the system and updates the browser chrome colour
  ok(t.a.state.ui.theme==='auto'&&t.D.documentElement.dataset.theme==='light'&&t.D.querySelector('meta[name="theme-color"]').getAttribute('content')==='#f2f2f7','default theme is auto; light system resolves to light and light browser chrome');

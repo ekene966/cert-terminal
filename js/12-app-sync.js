@@ -10,10 +10,10 @@ Object.assign(app,{
   snapHash(snap){const t=canon(snap);return hash(t)+':'+t.length},
   passphrase(){
     const el=$('sync-pass');if(el&&el.value)return el.value;
-    try{return sessionStorage.getItem('certTerminalPass')||''}catch(e){return ''}
+    try{return sessionStorage.getItem('certTerminalPass'+CT_PROF.sfx)||''}catch(e){return ''}
   },
   rememberPass(){
-    try{if($('sync-remember').checked&&$('sync-pass').value)sessionStorage.setItem('certTerminalPass',$('sync-pass').value);else sessionStorage.removeItem('certTerminalPass');localStorage.removeItem('certTerminalPass')}catch(e){}
+    try{if($('sync-remember').checked&&$('sync-pass').value)sessionStorage.setItem('certTerminalPass'+CT_PROF.sfx,$('sync-pass').value);else sessionStorage.removeItem('certTerminalPass'+CT_PROF.sfx);localStorage.removeItem('certTerminalPass')}catch(e){}
     this.renderBackup();
   },
   summ(p){return `XP ${p.xp}, streak ${p.streak||0}, ${p.completed||0} sessions, last active ${p.lastActive||'never'}`},
@@ -61,16 +61,16 @@ Object.assign(app,{
     if(!window.showSaveFilePicker){toast('This browser cannot keep a backup file linked (use Chrome or Edge). Use "Back up now" instead.','amber');return}
     try{
       const h=await window.showSaveFilePicker({suggestedName:'cert-terminal-backup.ctbak',types:[{description:'CERT//TERMINAL backup',accept:{'application/json':['.ctbak','.json']}}]});
-      this.fileHandle=h;this.backupPerm=true;try{await idbSet('backupHandle',h)}catch(e){}
+      this.fileHandle=h;this.backupPerm=true;try{await idbSet('backupHandle'+CT_PROF.sfx,h)}catch(e){}
       this.state.autoBackup=true;this.state.backupEnc=!!this.passphrase();this.save();
       await this.writeBackupFile(true);
     }catch(e){if(e&&e.name!=='AbortError')toast('Could not link the file: '+e.message,'red')}
     this.renderBackup();
   },
-  async unlinkBackupFile(){this.fileHandle=null;this.state.autoBackup=false;this.state.backupEnc=false;try{await idbDel('backupHandle')}catch(e){}this.save();this.renderBackup()},
+  async unlinkBackupFile(){this.fileHandle=null;this.state.autoBackup=false;this.state.backupEnc=false;try{await idbDel('backupHandle'+CT_PROF.sfx)}catch(e){}this.save();this.renderBackup()},
   async loadBackupHandle(){
     if(!this.state.autoBackup||this.fileHandle)return;
-    try{this.fileHandle=(await idbGet('backupHandle'))||null}catch(e){this.fileHandle=null}
+    try{this.fileHandle=(await idbGet('backupHandle'+CT_PROF.sfx))||null}catch(e){this.fileHandle=null}
     if(!this.fileHandle){this.state.autoBackup=false;this.save()}else await this.checkBackupPerm(false);
     this.renderBackup();
   },

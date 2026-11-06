@@ -68,6 +68,11 @@ You solve the whole problem with the least new code. Where these overlap "How to
 - Author with `M(dom,obj,"... Select TWO.",[correct1,correct2],[(wrong,reason)x3],why)` from qlib (5 or 6 options, 2 or 3 correct, the stem must say Select TWO/THREE). Built JSON adds `correctIndexes`; `correctIndex` stays as the first correct one so old code never breaks. The bank item carries `ax`; steps carry `correctIndexes`.
 - Scoring is exact match, no partial credit. Practice, the review queue and the exam simulator handle it; drills, boss and AI-session builders skip multi items on purpose (`!m.ax`).
 
+## Profiles (js/00-profile.js, js/38-profiles.js)
+- Several people can share a device; each profile has its own saved state, Keystore slot, backup-file handle and sync-passphrase session key. The first profile `p1` uses the original storage key, so old data loads unchanged. Switching reloads the page.
+- Any NEW per-user storage must derive its key from `CT_PROF.key` (localStorage) or append `CT_PROF.sfx` (other stores). Device-level settings (app lock, diagnostics) stay global on purpose.
+- A PIN is a salted PBKDF2 hash used as a privacy gate on a shared device. It is NOT encryption of the data; never describe it as protection against someone with access to the device's files.
+
 ## Study aids added (js/26 to js/30)
 Learning ramp for hard items (26), mistake log + exam technique + last-48-hours pack (27), confidence rating (28), readiness gate (29), setup search/presets and Dash hero (30). Settings toggles: `state.ramp`, `state.conf`, `state.mlogPrompt` (absent means on). New additive state keys: `pqs`, `mlog`, `clog`, `sample`, `gateTarget`. Old data and backups must keep loading.
 

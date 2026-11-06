@@ -1,0 +1,33 @@
+// Real-browser check (CSP enforced): create a profile, set a PIN, sign out, unlock, switch profiles; no console errors.
+const {chromium}=require('playwright');
+const http=require('http'),fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'..','www');
+const types={'.js':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html','.png':'image/png','.svg':'image/svg+xml'};
+let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};
+const srv=http.createServer((q,r)=>{let p=path.join(root,q.url.split('?')[0]);if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');fs.readFile(p,(e,d)=>{if(e){r.writeHead(404);r.end()}else{r.writeHead(200,{'content-type':types[path.extname(p)]||'application/octet-stream'});r.end(d)}})}).listen(0,async()=>{
+ const b=await chromium.launch(),pg=await (await b.newContext({viewport:{width:390,height:844}})).newPage(),errs=[];
+ pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+ await pg.goto('http://localhost:'+srv.address().port+'/');await pg.waitForTimeout(800);
+ const skip=pg.locator('button',{hasText:/skip/i}).first();if(await skip.count())await skip.click().catch(()=>{});
+ await pg.evaluate(()=>{app.state.xp=500;app.save();app.showView('settings')});
+ ok(!(await pg.evaluate(()=>document.documentElement.hasAttribute('data-signin'))),'one profile, no PIN: no sign-in screen');
+ await pg.fill('#pf-new','Sam');await pg.locator('button',{hasText:'Add profile'}).click();await pg.waitForTimeout(150);
+ ok(await pg.locator('#pf-body .row.small').count()===2,'a second profile appears in the list');
+ await pg.fill('#pf-pin1','secret1');await pg.fill('#pf-pin2','secret1');await pg.locator('button',{hasText:'Set PIN'}).click();await pg.waitForTimeout(500);
+ ok(await pg.evaluate(()=>!!CT_PROF.cur.pin&&!JSON.stringify(CT_PROF.reg).includes('secret1')),'a PIN is set and stored only as a hash');
+ await Promise.all([pg.waitForNavigation(),pg.locator('button',{hasText:'Sign out'}).click()]);await pg.waitForTimeout(600);
+ ok(await pg.evaluate(()=>document.documentElement.hasAttribute('data-signin'))&&await pg.locator('#signin-list button').count()===2,'after sign out the profile picker shows both profiles');
+ ok(!(await pg.locator('#v-dash').isVisible().catch(()=>false)),'the app content is hidden behind the sign-in screen');
+ await pg.locator('#signin-list button',{hasText:'Me'}).click();
+ ok(await pg.locator('#signin-pin').isVisible(),'picking a profile with a PIN asks for it');
+ await pg.fill('#signin-pin','nope');await pg.locator('#signin-pin-row button').click();await pg.waitForTimeout(500);
+ ok(/not right/.test(await pg.locator('#signin-msg').textContent()),'a wrong PIN is refused');
+ await pg.fill('#signin-pin','secret1');await pg.locator('#signin-pin-row button').click();await pg.waitForTimeout(500);
+ ok(!(await pg.evaluate(()=>document.documentElement.hasAttribute('data-signin')))&&await pg.evaluate(()=>app.state.xp)===500,'the right PIN opens the profile with its progress');
+ await pg.evaluate(()=>app.showView('settings'));
+ await Promise.all([pg.waitForNavigation(),pg.locator('#pf-body button',{hasText:'Switch'}).click()]);await pg.waitForTimeout(600);
+ ok(await pg.evaluate(()=>CT_PROF.cur.name==='Sam'&&app.state.xp===0&&!document.documentElement.hasAttribute('data-signin')),'switching opens the other profile, empty and separate');
+ ok(await pg.evaluate(()=>JSON.parse(localStorage.getItem('certTerminalState')).xp===500),'the first profile\'s progress is still stored');
+ ok(errs.length===0,'no console or page errors under CSP '+errs.join(' | ').slice(0,200));
+ await b.close();srv.close();process.exit(bad?1:0);
+});

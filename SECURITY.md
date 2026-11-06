@@ -11,6 +11,8 @@ What the app protects, what it does not, and the choices that were made on purpo
 
 - **Android app:** API keys are stored in the Android Keystore (AES-GCM, hardware-backed where available) and never written to the app's normal storage; the web passphrase vault is not used there. **App lock** (fingerprint, face or device PIN, with a 30-second grace) hides the content from the first frame and in the recent-apps view, and blocks screenshots while on. Android backup is disabled, so progress and keys cannot be pulled with adb. Permissions are limited to internet, notifications, vibration, boot/wake (for reminders) and biometrics; the exact-alarm permission is removed.
 
+- **Local profiles and PINs:** profiles keep each person's progress, settings, API key and backups apart on a shared device. A profile PIN is stored only as a salted PBKDF2 hash and gates the sign-in screen. It is a privacy gate, not encryption: someone with access to the browser's or device's files can still read the data. For stronger protection use the passphrase-encrypted backup or sync, the optional API-key vault, and the device lock (the Android app also has a biometric app lock).
+
 ## Accepted risks (and why)
 - **API key in the browser.** On the web without the vault, a key sits unencrypted in `localStorage`; any script running on the page (including a browser extension) could read it. The vault reduces this but cannot defend against malware on the device. Use a restricted key with a spending cap. The native app (roadmap step 5) should use the system keychain/keystore.
 - **`connect-src https:`** allows connections to any HTTPS host. This is needed for the bring-your-own-provider feature (custom Base URL, own proxy). Removing custom providers would allow a fixed allow-list.

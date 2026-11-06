@@ -421,3 +421,13 @@ pre code{background:none;padding:0;color:inherit}
 .lesson-card b.small{display:block;margin-top:12px}
 #lesson-wrap .row{gap:8px;flex-wrap:wrap}
 #lib-q{margin-top:4px}
+
+/* ---- profiles: sign-in overlay (mirrors the app-lock overlay) ---- */
+#signin{display:none;position:fixed;inset:0;z-index:20001;align-items:center;justify-content:center;background:var(--bg);padding:24px;text-align:center;overflow:auto}
+html[data-signin] #signin{display:flex}
+html[data-signin] body>*:not(#signin):not(#lock){visibility:hidden!important}
+.signin-list{display:grid;gap:10px;max-width:360px;margin:16px auto}
+#signin-pin-row{max-width:360px;margin:12px auto;text-align:left}
+#signin-pin-row .row{gap:8px}
+#pf-body .row{gap:8px;flex-wrap:wrap}
+#pf-body input{min-width:0}
