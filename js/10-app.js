@@ -6,7 +6,7 @@ const app={
   state:DEFAULT_STATE(),session:{active:false},chat:[],genToken:0,timer:null,timerLeft:0,
   /* ---------- boot / state ---------- */
   init(){
-    this.loadState();this.dsAfterLoad();this.natBoot();this.applyUi();this.rebuildAiIdx();applySecVer(this.state.secVer);this.rebuildPacks();this.migrateModels();this.streakCheck();this.loadContent();
+    this.loadState();this.dsAfterLoad();this.natBoot();this.pfInit();this.applyUi();this.rebuildAiIdx();applySecVer(this.state.secVer);this.rebuildPacks();this.migrateModels();this.streakCheck();this.loadContent();
     $('sys-date').textContent=localDate();
     this.updateAll();this.showView('dash');
     if(!this.state.seenWelcome)this.openSetup();
@@ -45,7 +45,7 @@ const app={
   },
   loadState(){
     try{
-      const raw=localStorage.getItem('certTerminalState');if(!raw)return;
+      const raw=localStorage.getItem(DS_KEY);if(!raw)return;
       const p=JSON.parse(raw),d=DEFAULT_STATE();this.dsCheckNewer(p);
       if(p.v<3){ // migrate v2
         d.xp=p.xp||0;d.streak=p.streak||0;d.bestStreak=p.streak||0;d.lastActive=p.lastActive||null;d.freezes=p.freezeTokens??1;d.apiKey=p.apiKey||'';d.model=p.model||d.model;d.difficulty=p.difficulty||'Normal';d.track=p.track||'Mixed';d.seenWelcome=!!p.hasSeenWelcome;
@@ -173,7 +173,7 @@ const app={
   discard(){if(confirm('Discard the saved session?')){this.state.cached=null;this.save();this.renderDash()}},
 
   /* ---------- settings ---------- */
-  fillSettings(){const s=this.state;this.dsRenderRecovery();this.dsRenderKeyLock();this.dxRender();this.natRender();this.provFill();try{$('cfg-secver').value=s.secVer||'V8'}catch(e){}this.renderPacks();this.fillUi();try{localStorage.removeItem('certTerminalPass');const p=sessionStorage.getItem('certTerminalPass');if(p&&!$('sync-pass').value){$('sync-pass').value=p;$('sync-remember').checked=true}}catch(e){}this.renderBackup();this.renderOffline();$('cfg-diff').value=s.difficulty;$('cfg-adapt').checked=s.adaptive;$('cfg-sound').checked=s.sound;$('cfg-ramp').checked=s.ramp!==false;$('cfg-conf').checked=s.conf!==false;$('cfg-mlog').checked=s.mlogPrompt!==false;$('cfg-exam').value=s.examDate||'';$('cfg-verify').checked=s.verify!==false;this.renderFlags();$('cfg-test').textContent=''},
+  fillSettings(){const s=this.state;this.pfRender();this.dsRenderRecovery();this.dsRenderKeyLock();this.dxRender();this.natRender();this.provFill();try{$('cfg-secver').value=s.secVer||'V8'}catch(e){}this.renderPacks();this.fillUi();try{localStorage.removeItem('certTerminalPass');const p=sessionStorage.getItem('certTerminalPass');if(p&&!$('sync-pass').value){$('sync-pass').value=p;$('sync-remember').checked=true}}catch(e){}this.renderBackup();this.renderOffline();$('cfg-diff').value=s.difficulty;$('cfg-adapt').checked=s.adaptive;$('cfg-sound').checked=s.sound;$('cfg-ramp').checked=s.ramp!==false;$('cfg-conf').checked=s.conf!==false;$('cfg-mlog').checked=s.mlogPrompt!==false;$('cfg-exam').value=s.examDate||'';$('cfg-verify').checked=s.verify!==false;this.renderFlags();$('cfg-test').textContent=''},
   saveSettings(){const s=this.state;this.readProvider();s.difficulty=$('cfg-diff').value;s.adaptive=$('cfg-adapt').checked;s.sound=$('cfg-sound').checked;s.ramp=$('cfg-ramp').checked;s.conf=$('cfg-conf').checked;s.mlogPrompt=$('cfg-mlog').checked;s.examDate=$('cfg-exam').value;s.verify=$('cfg-verify').checked;this.save();toast('Configuration saved.')},
   clearKey(){
     const s=this.state,P=PROVIDERS[s.provider];$('cfg-key').value='';s.apiKey=P.noKey?NO_KEY:'';
@@ -240,7 +240,7 @@ const app={
     r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(typeof p.v!=='number'||typeof p.xp!=='number'||p.v<3)throw 0;this.dsStash('beforerestore');this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:this.state.apiKey,provider:this.state.provider,model:this.state.model,baseUrl:this.state.baseUrl,provs:this.state.provs,cached:null,sync:this.state.sync,autoBackup:this.state.autoBackup,backupEnc:this.state.backupEnc,keyVault:this.state.keyVault},this.dvKeep(this.state));this.dsUnblock();this.state.ptr=Object.assign({Mixed:0,'Security+':0,CCNA:0},p.ptr);this.rebuildPacks();this.save();toast('Progress imported.');this.showView('dash')}catch(x){toast('Invalid or unsupported save file (v3 exports only).','red')}e.target.value=''};
     r.readAsText(f);
   },
-  resetData(){if(confirm('DANGER: wipe ALL local data including your API key?')){this.dsWipeAll();location.reload()}},
+  resetData(){if(confirm('DANGER: wipe ALL local data'+(CT_PROF.reg.list.length>1?' of this profile':'')+' including your API key?')){this.dsWipeAll();location.reload()}},
 
   /* ---------- spaced repetition ---------- */
   srAdd(kind,data,domain){

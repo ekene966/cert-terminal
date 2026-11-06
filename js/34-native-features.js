@@ -5,7 +5,7 @@
    - Study reminders: local notifications planned for the next 7 days; today's is skipped once you have studied.
    - Haptics on correct / wrong answers.
    Plugins are reached through window.Capacitor.Plugins (no bundler): SecureStorage, BiometricAuthNative, LocalNotifications, Haptics, App, PrivacyScreen. */
-const NAT_GRACE_MS=30000,RM_DAYS=7,RM_BASE_ID=9100,RM_CHANNEL='study',NK_KEY='ct_keys';
+const NAT_GRACE_MS=30000,RM_DAYS=7,RM_BASE_ID=9100,RM_CHANNEL='study',NK_KEY='ct_keys'+CT_PROF.sfx;
 const RM_LINES=['Your daily session is ready. About 10 minutes.','Keep your streak going: one session today.','A short review now beats a long one later.','Time to study. Your review queue is waiting.'];
 Object.assign(app,{
   natP(n){return this.nativePlugin?this.nativePlugin(n):null},

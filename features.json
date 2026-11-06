@@ -291,6 +291,12 @@
       "name": "Choose-TWO/THREE questions (exact-match scoring) in practice, review queue and exam simulator",
       "status": "passing",
       "verify": "node tests/v24a.js (jsdom, 21 checks) and node tests/e2e-multi.cjs (real browser, CSP); open a cert exam and look for Select TWO"
+    },
+    {
+      "id": "local-profiles",
+      "name": "Local profiles with sign-in screen and optional PIN (per-person progress, settings, API key, backups)",
+      "status": "passing",
+      "verify": "node tests/v25a.js (jsdom, 24 checks) and node tests/e2e-profiles.cjs (real browser, CSP); Settings > Profile"
     }
   ]
 }

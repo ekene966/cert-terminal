@@ -322,3 +322,10 @@ Triggered by the engineering review. What changed, what was not done.
 
 ## Round 10 (VER v14-54)
 - Security+ c27 (32: control types, zero trust components, vectors, data states, sanitisation, monitoring, IR exercises, risk register/appetite, MSA/SOW, pen test vs social engineering) and CCNA c22 (26: DTP/trunks, PAgP/LACP, EUI-64, IPv6 static routes, OSPF cost, SCP/SFTP, enable secret, spine-leaf, WLC/WLAN mapping, Terraform/Puppet, wildcard masks). One duplicate caught by the build was removed. Re-read 24 of the 59 new items after writing: no errors found. Full `npm test` passes. Bank 23,558; Security+ 13.8%, CCNA 6.4%; 93 multi-select.
+
+## Local profiles and sign-in (VER v14-55)
+- Decision (engineer's call): local profiles first, with optional passphrase sync later, not server accounts. It keeps the offline-first promise, stores no passwords on a server and needs no new privacy disclosures. Real email accounts remain a separate, bigger project.
+- New `js/00-profile.js` (head registry: first profile keeps the original key, so existing data loads unchanged; nothing is written for users who never add a profile) and `js/38-profiles.js` (sign-in overlay, Settings > Profile: rename, add up to 8, switch, PIN, sign out, export, delete). Per-profile: saved state and recovery copies, Keystore slot (`ct_keys.<id>`), backup-file handle, sync-passphrase session key. Device-level (app lock, diagnostics) stay global.
+- A PIN is a salted PBKDF2 hash, a privacy gate for shared devices, not encryption (stated in the UI and SECURITY.md). Wrong-PIN delay after 5 tries (in-memory only).
+- Found and fixed while testing: wiping a profile's backup handle could leave an unhandled promise rejection when IndexedDB is blocked.
+- Tests: `tests/v25a.js` (24 checks), `tests/e2e-profiles.cjs` (real browser under CSP). Next for this feature: optional cross-device sync of a profile via the existing passphrase sync; then CCNA ordering questions; then the next content round.

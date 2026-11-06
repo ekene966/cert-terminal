@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file: blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' file: 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script src="js/00-lock-guard.js"></script>
+<script src="js/00-profile.js"></script>
 <title>CERT//TERMINAL</title>
 <meta name="theme-color" content="#050505">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,6 +13,7 @@
 <link rel="stylesheet" href="css/ui.css">
 </head>
 <body>
+<div id="signin" role="dialog" aria-modal="true" aria-labelledby="signin-h"><div class="lock-in"><div class="lock-mark" aria-hidden="true">&gt;_</div><h1 id="signin-h">Who is studying?</h1><div id="signin-list" class="signin-list"></div><div id="signin-pin-row" class="h"><label for="signin-pin" id="signin-who">PIN</label><div class="row"><input id="signin-pin" type="password" autocomplete="current-password" data-keydown="event.preventDefault(); app.pfPinSubmit()" data-key="Enter"><button class="btn cyan" data-click="app.pfPinSubmit()">Open</button></div></div><p id="signin-msg" class="small" role="status"></p></div></div>
 <div id="lock" role="dialog" aria-modal="true" aria-label="App locked"><div class="lock-in"><div class="lock-mark" aria-hidden="true">&gt;_</div><h1>CERT//TERMINAL is locked</h1><p>Use your fingerprint, face or device PIN to continue.</p><button class="btn lg cyan" data-click="app.lkTry()">Unlock</button><p id="lock-msg" class="small" role="status"></p></div></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="crt"></div><canvas id="confetti" aria-hidden="true"></canvas><div id="toast" class="toast h" role="status" aria-live="polite"></div>
@@ -111,6 +113,7 @@
         <div class="row mt"><button class="btn cyan sm" data-click="$('pack-imp').click()">Import pack (.json / .csv)</button><input type="file" id="pack-imp" class="h" accept=".json,.csv,text/csv,application/json" data-change="app.importPack(event)"><button class="btn sm" data-click="app.downloadExamplePack()">Example pack</button><button class="btn sm" data-click="app.exportCachePack()">Export my AI cache</button></div>
         <p class="tiny dim">Packs add multiple-choice and performance questions to daily sessions, drills and exams, offline. Imported questions are only as good as their author: use ⚑ Report on anything wrong.</p>
     </div>
+    <div class="set-card box" id="pf-card"><h2>Profile</h2><div id="pf-body"></div></div>
     <div class="set-card box"><h2>Your data and backup</h2>
         <label class="mt">Progress data (API key is never exported)</label>
         <div class="row"><button class="btn cyan sm" data-click="app.exportData()">Export JSON</button><button class="btn cyan sm" data-click="$('imp').click()">Import JSON</button><input type="file" id="imp" class="h" accept=".json" data-change="app.importData(event)"><button class="btn red sm" data-click="app.resetData()">Factory reset</button></div>
@@ -198,5 +201,6 @@
 <script src="js/35-ui-shell.js"></script>
 <script src="js/36-exam-style.js"></script>
 <script src="js/37-multi-select.js"></script>
+<script src="js/38-profiles.js"></script>
 </body>
 </html>
