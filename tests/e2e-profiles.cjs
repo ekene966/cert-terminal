@@ -28,6 +28,21 @@ const srv=http.createServer((q,r)=>{let p=path.join(root,q.url.split('?')[0]);if
  await Promise.all([pg.waitForNavigation(),pg.locator('#pf-body button',{hasText:'Switch'}).click()]);await pg.waitForTimeout(600);
  ok(await pg.evaluate(()=>CT_PROF.cur.name==='Sam'&&app.state.xp===0&&!document.documentElement.hasAttribute('data-signin')),'switching opens the other profile, empty and separate');
  ok(await pg.evaluate(()=>JSON.parse(localStorage.getItem('certTerminalState')).xp===500),'the first profile\'s progress is still stored');
+ // ---- restore from the cloud on a brand-new device (a fake sync endpoint answers over https; real WebCrypto)
+ const ctx2=await b.newContext({viewport:{width:390,height:844}}),p2=await ctx2.newPage(),errs2=[];
+ p2.on('pageerror',e=>errs2.push(e.message));p2.on('console',m=>{if(m.type()==='error'&&!/status of 401/.test(m.text()))errs2.push(m.text())}); // the wrong-code probe returns a deliberate 401
+ await p2.goto('http://localhost:'+srv.address().port+'/');await p2.waitForTimeout(800);
+ const sk2=p2.locator('button',{hasText:/skip/i}).first();if(await sk2.count())await sk2.click().catch(()=>{});
+ const blob=await p2.evaluate(async()=>{const snap=Object.assign(app.snapshot(),{xp:321,streak:5,completed:3,log:[{d:'2026-10-24',m:'daily',p:80,x:50}]});return encryptJSON(snap,'pw-123456')});
+ let probes=0;await p2.route('https://proxy.example/v1/sync',r=>{probes++;const h=r.request().headers();r.fulfill({status:h.authorization==='Bearer good-code'?200:401,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},body:JSON.stringify(h.authorization==='Bearer good-code'?{rev:1,blob}:{error:{message:'no'}})})});
+ await p2.evaluate(()=>app.showView('settings'));await p2.locator('summary',{hasText:'Restore from cloud'}).click();
+ await p2.fill('#pf-rs-url','https://proxy.example/v1');await p2.fill('#pf-rs-code','bad-code');await p2.fill('#pf-rs-pass','pw-123456');await p2.click('#pf-rs-btn');await p2.waitForTimeout(600);
+ ok(/did not accept that access code/.test(await p2.locator('#pf-rs-msg').textContent())&&await p2.evaluate(()=>app.state.xp)===0,'a wrong access code is refused and nothing changes');
+ await p2.fill('#pf-rs-code','good-code');await p2.fill('#pf-rs-pass','nope');await p2.click('#pf-rs-btn');await p2.waitForTimeout(800);
+ ok(/does not open/.test(await p2.locator('#pf-rs-msg').textContent())&&await p2.evaluate(()=>app.state.xp)===0,'a wrong passphrase is refused and nothing changes');
+ await p2.fill('#pf-rs-pass','pw-123456');await p2.click('#pf-rs-btn');await p2.waitForTimeout(1500);
+ ok(await p2.evaluate(()=>app.state.xp===321&&app.state.streak===5&&app.state.provs.proxy.key==='good-code'),'the right details restore the cloud progress into the empty profile');
+ ok(probes>=3&&errs2.length===0,'the restore works under CSP with no console errors '+errs2.join(' | ').slice(0,200));
  ok(errs.length===0,'no console or page errors under CSP '+errs.join(' | ').slice(0,200));
  await b.close();srv.close();process.exit(bad?1:0);
 });

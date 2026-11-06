@@ -297,6 +297,12 @@
       "name": "Local profiles with sign-in screen and optional PIN (per-person progress, settings, API key, backups)",
       "status": "passing",
       "verify": "node tests/v25a.js (jsdom, 24 checks) and node tests/e2e-profiles.cjs (real browser, CSP); Settings > Profile"
+    },
+    {
+      "id": "profile-cloud-restore",
+      "name": "Restore a profile from the cloud on a new device (checks first, then restores)",
+      "status": "passing",
+      "verify": "node tests/v26a.js (two devices against the real Worker code) and node tests/e2e-profiles.cjs; Settings > Profile > Restore from cloud"
     }
   ]
 }

@@ -13,6 +13,8 @@ What the app protects, what it does not, and the choices that were made on purpo
 
 - **Local profiles and PINs:** profiles keep each person's progress, settings, API key and backups apart on a shared device. A profile PIN is stored only as a salted PBKDF2 hash and gates the sign-in screen. It is a privacy gate, not encryption: someone with access to the browser's or device's files can still read the data. For stronger protection use the passphrase-encrypted backup or sync, the optional API-key vault, and the device lock (the Android app also has a biometric app lock).
 
+- **Restore from cloud:** the cloud copy is the existing end-to-end encrypted sync (the server only ever holds ciphertext). The restore screen checks the access code and passphrase before anything on the device changes. When it has to create a new profile it hands the access code to the next page load through `sessionStorage` for a moment (and the passphrase through the existing "remember until I close this tab" slot), never `localStorage`.
+
 ## Accepted risks (and why)
 - **API key in the browser.** On the web without the vault, a key sits unencrypted in `localStorage`; any script running on the page (including a browser extension) could read it. The vault reduces this but cannot defend against malware on the device. Use a restricted key with a spending cap. The native app (roadmap step 5) should use the system keychain/keystore.
 - **`connect-src https:`** allows connections to any HTTPS host. This is needed for the bring-your-own-provider feature (custom Base URL, own proxy). Removing custom providers would allow a fixed allow-list.

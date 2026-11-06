@@ -71,6 +71,7 @@ You solve the whole problem with the least new code. Where these overlap "How to
 ## Profiles (js/00-profile.js, js/38-profiles.js)
 - Several people can share a device; each profile has its own saved state, Keystore slot, backup-file handle and sync-passphrase session key. The first profile `p1` uses the original storage key, so old data loads unchanged. Switching reloads the page.
 - Any NEW per-user storage must derive its key from `CT_PROF.key` (localStorage) or append `CT_PROF.sfx` (other stores). Device-level settings (app lock, diagnostics) stay global on purpose.
+- Cross-device: `pfRestore()` (Settings > Profile > Restore from cloud) probes the user's own Worker (one end-to-end encrypted copy per access code), checks the passphrase, then restores into the empty profile or, if the device already has progress, into a new profile via a one-time `sessionStorage` hand-off (`ctJoin`, cleared on boot by `pfJoinBoot`). Identity is the Worker access code plus the sync passphrase; there is no account server.
 - A PIN is a salted PBKDF2 hash used as a privacy gate on a shared device. It is NOT encryption of the data; never describe it as protection against someone with access to the device's files.
 
 ## Study aids added (js/26 to js/30)
