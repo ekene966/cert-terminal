@@ -333,6 +333,12 @@
       "name": "Report and retry offline study-content download",
       "status": "passing",
       "verify": "node tests/v27c.js; Settings > Offline"
+    },
+    {
+      "id": "pbq-more",
+      "name": "45 more performance-based questions (CCNA 22, CISSP 9, Linux+ 8, AWS CCP 6)",
+      "status": "passing",
+      "verify": "node tests/v28a.js; start a CCNA exam in the Exam Simulator and look for Performance questions"
     }
   ]
 }
