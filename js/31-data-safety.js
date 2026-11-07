@@ -11,11 +11,49 @@ Object.assign(app,{
   dsGet(k){try{return localStorage.getItem(k)}catch(e){return null}},
   dsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},
   dsParse(raw){try{const p=JSON.parse(raw);return p&&typeof p==='object'&&typeof p.v==='number'&&typeof p.xp==='number'?p:null}catch(e){return null}},
+  /* ONE validation boundary for saved state: local load, import, recovery copy, backup restore and decrypted sync payload all pass through here.
+     Returns a cleaned shallow copy (parse into a temp value, commit only after this returns) or throws an Error with a user-readable reason. */
+  dsValidate(p){
+    const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),bad=m=>{throw new Error(m)};
+    if(!isObj(p)||typeof p.v!=='number'||!Number.isFinite(p.xp))bad('This is not a CERT//TERMINAL save.');
+    if(p.v>DEFAULT_STATE().v)bad('This save is from a newer version of the app (v'+p.v+'). Update the app first; nothing was changed.');
+    if(p.v<3)bad('This save is too old to import (v'+p.v+').');
+    const d=DEFAULT_STATE(),o={...p};
+    if(p.track==null||p.track==='')o.track='Mixed';
+    else if(p.track!=='Mixed'&&!(typeof p.track==='string'&&Object.prototype.hasOwnProperty.call(TRACK_META,p.track)))bad('This save uses an unknown track ("'+String(p.track).slice(0,40)+'"). Nothing was changed.');
+    if(p.myCerts!=null){
+      if(!Array.isArray(p.myCerts))bad('Field "myCerts" is damaged (expected a list).');
+      const known=EXAM_TRACKS(),unk=p.myCerts.find(c=>typeof c!=='string'||!known.includes(c));
+      if(unk!==undefined)bad('This save lists an unknown certification ("'+String(unk).slice(0,40)+'"). Nothing was changed.');
+      o.myCerts=[...new Set(p.myCerts)];
+    }
+    for(const k of ['done','domains','sr','ach','lessons','hist','lv','aqs','examDates','qbank','qs','ptr','ui','ios','drillXp','packQ']){
+      if(o[k]==null)o[k]=d[k]??{};else if(!isObj(o[k]))bad('Field "'+k+'" is damaged (expected an object).');
+    }
+    for(const k of ['log','seen','notes','flagged','hidden','exams','packs','myCerts','aiq']){
+      if(o[k]==null)o[k]=[];else if(!Array.isArray(o[k]))bad('Field "'+k+'" is damaged (expected a list).');
+    }
+    // Drop rows that would crash rendering or scoring instead of rejecting a whole backup over one bad row.
+    const num=x=>typeof x==='number'&&Number.isFinite(x),day=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x),keep=(m,f)=>Object.fromEntries(Object.entries(m).filter(([k,v])=>f(v,k)));
+    o.sr=keep(o.sr,v=>isObj(v)&&isObj(v.data)&&(typeof v.data.question==='string'||typeof v.data.front==='string')&&day(v.due));
+    o.sr=Object.fromEntries(Object.entries(o.sr).map(([k,v])=>[k,{...v,box:num(v.box)?v.box:0}]));
+    o.domains=keep(o.domains,v=>isObj(v)&&num(v.correct)&&num(v.total));
+    o.hist=keep(o.hist,v=>isObj(v)&&num(v.n)&&num(v.c));o.hist=Object.fromEntries(Object.entries(o.hist).map(([k,v])=>[k,{...v,rd:isObj(v.rd)?v.rd:{}}]));
+    o.lv=keep(o.lv,num);o.examDates=keep(o.examDates,day);o.qbank=keep(o.qbank,isObj);
+    o.log=o.log.filter(isObj);
+    // AI-question cache: same shape cleanMCQ() demands. A bad entry is a regenerable cache row, so drop it (progress is untouched) and count it.
+    const str=x=>typeof x==='string',aq=e=>isObj(e)&&str(e.q)&&e.q&&Array.isArray(e.o)&&e.o.length>=2&&e.o.every(str)&&Number.isInteger(e.a)&&e.a>=0&&e.a<e.o.length&&str(e.cp)&&str(e.ob);
+    o.aiq=o.aiq.filter(aq).map(e=>({...e,d:str(e.d)?e.d:'',why:str(e.why)?e.why:'',w:Array.isArray(e.w)?e.w:[]}));
+    this.dsDropped={aiq:p.aiq==null?0:p.aiq.length-o.aiq.length};
+    o.aqs=keep(o.aqs,v=>isObj(v)&&num(v.n)&&num(v.c));
+    o.exams=o.exams.filter(e=>isObj(e)&&typeof e.track==='string'&&num(e.pct)&&num(e.n)&&num(e.secs)).map(e=>({...e,by:isObj(e.by)?keep(e.by,v=>Array.isArray(v)&&v.length===2&&num(v[0])&&num(v[1])):{}}));
+    return o;
+  },
   /* called when loadState() throws: keep the evidence, try the previous copy, otherwise block saving */
   dsLoadFailed(err){
     const raw=this.dsGet(DS_KEY);
     if(raw)this.dsSet(DS_KEY+'.corrupt',raw);
-    const prev=this.dsGet(DS_KEY+'.prev'),p=prev&&this.dsParse(prev);
+    let prev=this.dsGet(DS_KEY+'.prev'),p=prev&&this.dsParse(prev);if(p)try{p=this.dsValidate(p)}catch(e){p=null}
     if(p){
       this.state=Object.assign(DEFAULT_STATE(),p);
       this.dsRecovered=true;
@@ -77,7 +115,7 @@ Object.assign(app,{
     el.innerHTML=rows.length?`<label class="mt">Recovery copies on this device</label>${rows.join('')}<p class="tiny dim">The app keeps these automatically. Restoring first saves your current progress as a recovery copy.</p>`:'';
   },
   dsRestore(kind){
-    const p=this.dsParse(this.dsGet(DS_KEY+'.'+kind));if(!p){toast('That copy is no longer readable.','red');return}
+    let p=this.dsParse(this.dsGet(DS_KEY+'.'+kind));if(p)try{p=this.dsValidate(p)}catch(e){toast('That copy cannot be restored: '+e.message,'red');return}if(!p){toast('That copy is no longer readable.','red');return}
     if(this.busy&&this.busy()){toast('Finish or pause your session first.','amber');return}
     if(!confirm('Replace your current progress with this copy? Your current progress is saved as a recovery copy first.'))return;
     const cur=this.state;if(!this.dsBlocked)this.dsStash('beforerestore');
@@ -100,9 +138,11 @@ Object.assign(app,{
   },
   dsPayload(){const s=this.state,o={apiKey:(s.apiKey&&s.apiKey!==NO_KEY)?s.apiKey:'',provs:{}};for(const [k,v] of Object.entries(s.provs||{}))if(v&&v.key&&v.key!==NO_KEY)o.provs[k]=v.key;return o},
   dsAfterLoad(){if(this.state.keyVault){this.keyLocked=true;this.vaultPass='';const s=this.state;s.apiKey=this.dsStripKey(s.apiKey);for(const v of Object.values(s.provs||{}))if(v)v.key=this.dsStripKey(v.key)}},
+  /* a real key typed while the vault is locked is never written (dsSerialize strips it), so say so once */
   dsKeyWarn(){
-    if(this.keyLocked&&!this.dsLockWarned&&this.dsStripKey(this.state.apiKey)===''&&this.state.apiKey&&this.state.apiKey!==NO_KEY)return;
-    if(this.keyLocked&&this.state.apiKey&&this.state.apiKey!==NO_KEY&&!this.dsLockWarned){this.dsLockWarned=true;try{toast('Your API key is locked. Unlock it first, or a key typed now will not be kept.','amber')}catch(e){}}
+    if(!this.keyLocked||this.dsLockWarned)return;
+    const s=this.state,real=k=>!!k&&k!==NO_KEY;
+    if(real(s.apiKey)||Object.values(s.provs||{}).some(v=>v&&real(v.key))){this.dsLockWarned=true;try{toast('Your API key vault is locked, so a key typed now will not be kept. Unlock it first (Settings), then enter the key.','amber')}catch(e){}}
   },
   async dsReseal(){
     if(this.dsSealing||!this.state.keyVault||!this.vaultPass)return;

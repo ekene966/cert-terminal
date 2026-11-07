@@ -14,6 +14,9 @@
 // Optional cloud sync of your progress: bind a Workers KV namespace named SYNC. The app encrypts the data in the browser,
 // so this Worker only ever stores ciphertext. Each access code gets its own private slot.
 //   RATE_PER_MIN     requests per minute per access code, per isolate (default 20)
+// Recommended for sync: bind a Durable Object namespace SYNC_DO (class SyncSlot, SQLite-backed, see proxy/README.md). Each access code
+// then gets one object that does the revision check and the write as one step (no lost updates between two devices) and keeps the
+// last SYNC_KEEP encrypted versions (default 5, max 50) so a bad sync can be rolled back. Without SYNC_DO the old KV path is used.
 // For hard daily spend caps also set a budget on the provider key itself; this proxy limits abuse, the provider limits money.
 
 const buckets = new Map();
@@ -61,10 +64,19 @@ async function sha256hex(s) {
 
 // GET -> {rev, updatedAt, blob} or 404.  PUT {expectRev, blob} -> {rev}; 409 if expectRev is stale.
 async function handleSync(req, env, code, headers) {
-  if (!env.SYNC) return json(501, { error: { message: 'Sync storage is not configured (bind a KV namespace named SYNC)' } }, headers);
+  if (!env.SYNC && !env.SYNC_DO) return json(501, { error: { message: 'Sync storage is not configured (bind a Durable Object SYNC_DO, or a KV namespace named SYNC)' } }, headers);
   const key = 'u:' + await sha256hex(code);
-  const cur = await env.SYNC.get(key, 'json');
+  const useDO = !!env.SYNC_DO;
+  // Durable Object path: legacy KV record (if any) is handed over once so the first request migrates it.
+  const slot = body => env.SYNC_DO.get(env.SYNC_DO.idFromName(key)).fetch('https://slot/sync', { method: 'POST', body: JSON.stringify({ keep: env.SYNC_KEEP, ...body }) });
+  const legacy = async () => env.SYNC ? await env.SYNC.get(key, 'json') : null;
+  const cur = useDO ? null : await env.SYNC.get(key, 'json');
   if (req.method === 'GET') {
+    if (useDO) {
+      const q = new URL(req.url).searchParams, rev = q.get('rev');
+      const r = await slot({ op: 'get', rev: rev === null ? null : Number(rev), list: q.get('versions') === '1', legacy: await legacy() });
+      return json(r.status, await r.json(), headers);
+    }
     if (!cur) return json(404, { error: { message: 'Nothing stored yet' } }, headers);
     return json(200, cur, headers);
   }
@@ -75,11 +87,53 @@ async function handleSync(req, env, code, headers) {
   try { body = JSON.parse(raw); } catch { return json(400, { error: { message: 'Invalid JSON' } }, headers); }
   if (!body || typeof body !== 'object' || !body.blob || typeof body.blob !== 'object' || body.blob.format !== 'cert-terminal-backup' || body.blob.enc !== 'aes-gcm-pbkdf2')
     return json(400, { error: { message: 'Only encrypted backups are accepted' } }, headers);
+  if (useDO) {
+    const r = await slot({ op: 'put', expectRev: body.expectRev, blob: body.blob, legacy: await legacy() });
+    return json(r.status, await r.json(), headers);
+  }
   const curRev = cur ? cur.rev : 0;
   if (body.expectRev !== curRev) return json(409, { rev: curRev, updatedAt: cur ? cur.updatedAt : null, error: { message: 'Stale revision' } }, headers);
   const next = { rev: curRev + 1, updatedAt: new Date().toISOString(), blob: body.blob };
   await env.SYNC.put(key, JSON.stringify(next));
   return json(200, { rev: next.rev, updatedAt: next.updatedAt }, headers);
+}
+
+// One instance per access code. A Durable Object runs one request at a time and the check + write below touch only storage, so two
+// devices holding the same expectRev can never both succeed. Versions are stored in 1 MB pieces to stay under per-value limits.
+const PIECE = 1000000, pad = n => String(n).padStart(9, '0');
+export class SyncSlot {
+  constructor(state) { this.st = state.storage; this.q = Promise.resolve(); }
+  fetch(req) { const run = this.q.then(() => this.handle(req)); this.q = run.catch(() => {}); return run; }
+  reply(status, o) { return new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } }); }
+  async save(rev, updatedAt, blob) {
+    const text = JSON.stringify(blob), n = Math.max(1, Math.ceil(text.length / PIECE)), put = { ['m:' + pad(rev)]: { rev, updatedAt, n, bytes: text.length } };
+    for (let i = 0; i < n; i++) put['b:' + pad(rev) + ':' + i] = text.slice(i * PIECE, (i + 1) * PIECE);
+    put.cur = { rev, updatedAt };
+    await this.st.put(put);
+  }
+  async load(rev) {
+    const m = await this.st.get('m:' + pad(rev)); if (!m) return null;
+    let text = ''; for (let i = 0; i < m.n; i++) text += (await this.st.get('b:' + pad(rev) + ':' + i)) || '';
+    return { rev: m.rev, updatedAt: m.updatedAt, blob: JSON.parse(text) };
+  }
+  async handle(req) {
+    const b = await req.json(), keep = Math.max(1, Math.min(50, Math.floor(Number(b.keep)) || 5));
+    let cur = await this.st.get('cur');
+    const lg = b.legacy;
+    if (!cur && lg && Number.isInteger(lg.rev) && lg.rev > 0 && lg.blob && typeof lg.blob === 'object') { await this.save(lg.rev, lg.updatedAt || null, lg.blob); cur = { rev: lg.rev, updatedAt: lg.updatedAt || null }; }
+    if (b.op === 'get') {
+      if (b.list) { const ms = [...(await this.st.list({ prefix: 'm:' })).values()].map(m => ({ rev: m.rev, updatedAt: m.updatedAt, bytes: m.bytes })); return this.reply(200, { current: cur ? cur.rev : 0, versions: ms }); }
+      const v = b.rev == null ? (cur ? await this.load(cur.rev) : null) : await this.load(b.rev);
+      return v ? this.reply(200, v) : this.reply(404, { error: { message: b.rev == null ? 'Nothing stored yet' : 'No such version' } });
+    }
+    const curRev = cur ? cur.rev : 0;
+    if (b.expectRev !== curRev) return this.reply(409, { rev: curRev, updatedAt: cur ? cur.updatedAt : null, error: { message: 'Stale revision' } });
+    const rev = curRev + 1, updatedAt = new Date().toISOString();
+    await this.save(rev, updatedAt, b.blob);
+    const old = [...(await this.st.list({ prefix: 'm:' })).values()].map(m => m.rev).sort((x, y) => x - y).slice(0, -keep);
+    for (const r of old) { const m = await this.st.get('m:' + pad(r)); await this.st.delete(['m:' + pad(r), ...Array.from({ length: m ? m.n : 0 }, (_, i) => 'b:' + pad(r) + ':' + i)]); }
+    return this.reply(200, { rev, updatedAt });
+  }
 }
 
 export default {

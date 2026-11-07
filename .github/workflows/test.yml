@@ -2,6 +2,7 @@ name: Test
 on:
   push:
   pull_request:
+  workflow_call:   # pages.yml runs this same job first, so a deploy can never skip the tests
 permissions:
   contents: read
 jobs:
@@ -13,7 +14,7 @@ jobs:
         with: { python-version: '3.x' }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - run: npm install
+      - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Tests (logic, content, real-browser with CSP)
         run: npm test

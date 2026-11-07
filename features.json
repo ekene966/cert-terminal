@@ -303,6 +303,36 @@
       "name": "Restore a profile from the cloud on a new device (checks first, then restores)",
       "status": "passing",
       "verify": "node tests/v26a.js (two devices against the real Worker code) and node tests/e2e-profiles.cjs; Settings > Profile > Restore from cloud"
+    },
+    {
+      "id": "sync-atomic-do",
+      "name": "Cloud sync revision check and write are atomic (Durable Object) with bounded encrypted version history",
+      "status": "untested",
+      "verify": "node proxy/test-proxy.mjs (in-memory); node proxy/verify-runtime.mjs against wrangler dev --local (passed once locally); NOT deployed to Cloudflare"
+    },
+    {
+      "id": "state-validation",
+      "name": "One saved-state validation boundary for load, import, restore, recovery and sync",
+      "status": "passing",
+      "verify": "node tests/v27b.js, v27d.js and v27e.js"
+    },
+    {
+      "id": "gate-evidence",
+      "name": "Readiness gate needs timed mocks and enough evidence in every domain",
+      "status": "passing",
+      "verify": "node tests/v19c.js and v19d.js"
+    },
+    {
+      "id": "locked-key-warning",
+      "name": "Warn when a key is typed while the key vault is locked",
+      "status": "passing",
+      "verify": "node tests/v27a.js"
+    },
+    {
+      "id": "offline-content-status",
+      "name": "Report and retry offline study-content download",
+      "status": "passing",
+      "verify": "node tests/v27c.js; Settings > Offline"
     }
   ]
 }

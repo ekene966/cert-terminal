@@ -3,7 +3,7 @@
 The single file `index.html` still works by double-clicking it. To **install** it and use it **offline**, it has to be served over https (service workers do not run from `file://`). Free, simple option: GitHub Pages.
 
 1. Create a GitHub repository and push this whole folder (the repo keeps everything; only the deploy files are published).
-2. Every push to `main` runs `.github/workflows/pages.yml`, which runs `node tools/build-web.js` (copies only index.html, sw.js, manifest, icons, css/, js/, content/ into `www/`) and publishes it. The workflow enables GitHub Pages automatically when repository permissions and the plan allow it; otherwise set Repository Settings -> Pages -> Source to **GitHub Actions** once. Address: `https://YOURNAME.github.io/REPO/`. Local preview: `npm run build:web`, then serve `www/`.
+2. Every push to `main` runs `.github/workflows/pages.yml`. Its `test` job calls `test.yml` (full `npm test`, same commit) and the `deploy` job `needs` it, so a failing test blocks the publish. Deploy then runs `node tools/build-web.js` (copies only index.html, sw.js, manifest, icons, css/, js/, content/ into `www/`) and publishes it. The workflow enables GitHub Pages automatically when repository permissions and the plan allow it; otherwise set Repository Settings -> Pages -> Source to **GitHub Actions** once. Address: `https://YOURNAME.github.io/REPO/`. Local preview: `npm run build:web`, then serve `www/`.
 3. Chrome/Edge: use the install icon in the address bar (or Settings -> Offline & install -> Install app). On Android: browser menu -> Install app. On iPhone/iPad: Share -> Add to Home Screen.
 4. Open Settings -> **Download Python for offline use** once while online (about 13 MB). After that the app, the exam simulator, PBQs, packs and Python tickets all work with no connection. AI features still need internet (or a local model such as Ollama).
 5. Optional: Settings -> **Keep my data** asks the browser not to clear your progress when space is low.
@@ -63,7 +63,7 @@ js/18-app-levels.js holds this code.
 The design comes from a sibling branch of the app. I removed its `http://[::1]:*` entry because Chromium rejects it. A test injects an inline handler into the page and checks the browser blocks it.
 
 ## Tests (v12.4)
-`npm install` then `npm test`. It builds the single-file copy, runs 17 test files (about 600 checks), the duplicate-name check, and a real-Chromium test with the CSP enforced (clicks through navigation and a flashcard, checks for CSP violations). GitHub Actions (`.github/workflows/test.yml`) runs the same on every push. Not covered: Pyodide download, live sync, real phones.
+`npm install` then `npm test`. It builds the single-file copy, runs 17 test files (about 600 checks), the duplicate-name check, and a real-Chromium test with the CSP enforced (clicks through navigation and a flashcard, checks for CSP violations). GitHub Actions (`.github/workflows/test.yml`, installed with `npm ci`) runs the same on every push and pull request. **Owner action (not done by Claude):** in Settings -> Branches add a rule for `main` that requires the `test` status check before merging. Not covered: Pyodide download, live sync, real phones.
 
 ## Comfort features (v12.5)
 - Settings > Display: text size (small to extra large), theme (dark terminal, light, high contrast) and an effects switch that turns off scanlines and animation. Changes apply at once and are remembered. If your device asks for reduced motion, animation is already off unless you turn effects on.

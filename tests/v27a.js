@@ -1,0 +1,17 @@
+const fs=require('fs');const {JSDOM}=require('jsdom');
+const B=''+process.env.CT_SINGLE+'/';const html=fs.readFileSync(B+'index.html','utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',beforeParse(w){w.scrollTo=()=>{};w.confirm=()=>true;w.HTMLCanvasElement.prototype.getContext=()=>null;
+ w.fetch=async(u)=>{const path=B+String(u).replace(/^\.?\//,'');if(!fs.existsSync(path))return{ok:false,status:404,json:async()=>({})};return{ok:true,status:200,json:async()=>JSON.parse(fs.readFileSync(path,'utf8'))}}}});
+let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
+setTimeout(async()=>{const w=dom.window,a=w.eval('app'),s=a.state;
+ const E=w.eval,KEY='sk-test-synthetic-1234567890',ls=()=>E('Object.values(localStorage).join("|")');
+ E('window.__t=[];toast=function(m){window.__t.push(m)}');
+ const T=()=>E('window.__t');
+ a.keyLocked=false;a.state.apiKey=KEY;a.dsLockWarned=false;a.dsKeyWarn();ok(T().length===0,'unlocked vault: no warning');
+ a.state.keyVault={enc:1};a.keyLocked=true;a.state.apiKey='';a.dsLockWarned=false;a.dsKeyWarn();ok(T().length===0,'locked vault, no key typed: no warning');
+ a.state.apiKey=KEY;a.dsKeyWarn();ok(T().length===1&&/locked/.test(T()[0])&&/not be kept/.test(T()[0]),'locked vault + new key typed: warns that it will not be kept');
+ a.dsKeyWarn();ok(T().length===1,'warning shows once');
+ a.dsLockWarned=false;a.state.apiKey='';a.state.provs={openai:{key:KEY}};a.dsKeyWarn();ok(T().length===2,'a provider key typed while locked also warns');
+ a.state.apiKey=KEY;a.save();ok(!ls().includes(KEY)&&!a.dsSerialize().includes(KEY),'plaintext key is never persisted while locked');
+ console.log(fails?'FAILS '+fails:'ALL PASS');
+},1500);
