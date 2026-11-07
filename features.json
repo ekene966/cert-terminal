@@ -307,7 +307,7 @@
     {
       "id": "sync-atomic-do",
       "name": "Cloud sync revision check and write are atomic (Durable Object) with bounded encrypted version history",
-      "status": "untested-deployment",
+      "status": "untested",
       "verify": "node proxy/test-proxy.mjs (in-memory stand-in; real Durable Object not provisioned)"
     },
     {
