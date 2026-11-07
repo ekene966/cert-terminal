@@ -19,16 +19,29 @@ Object.assign(app,{
     if(p.v>DEFAULT_STATE().v)bad('This save is from a newer version of the app (v'+p.v+'). Update the app first; nothing was changed.');
     if(p.v<3)bad('This save is too old to import (v'+p.v+').');
     const d=DEFAULT_STATE(),o={...p};
-    if(p.track!=null&&p.track!=='Mixed'&&!(typeof p.track==='string'&&Object.prototype.hasOwnProperty.call(TRACK_META,p.track)))bad('This save uses an unknown track ("'+String(p.track).slice(0,40)+'"). Nothing was changed.');
+    if(p.track==null||p.track==='')o.track='Mixed';
+    else if(p.track!=='Mixed'&&!(typeof p.track==='string'&&Object.prototype.hasOwnProperty.call(TRACK_META,p.track)))bad('This save uses an unknown track ("'+String(p.track).slice(0,40)+'"). Nothing was changed.');
+    if(p.myCerts!=null){
+      if(!Array.isArray(p.myCerts))bad('Field "myCerts" is damaged (expected a list).');
+      const known=EXAM_TRACKS(),unk=p.myCerts.find(c=>typeof c!=='string'||!known.includes(c));
+      if(unk!==undefined)bad('This save lists an unknown certification ("'+String(unk).slice(0,40)+'"). Nothing was changed.');
+      o.myCerts=[...new Set(p.myCerts)];
+    }
     for(const k of ['done','domains','sr','ach','lessons','hist','lv','aqs','examDates','qbank','qs','ptr','ui','ios','drillXp','packQ']){
       if(o[k]==null)o[k]=d[k]??{};else if(!isObj(o[k]))bad('Field "'+k+'" is damaged (expected an object).');
     }
     for(const k of ['log','seen','notes','flagged','hidden','exams','packs','myCerts','aiq']){
       if(o[k]==null)o[k]=[];else if(!Array.isArray(o[k]))bad('Field "'+k+'" is damaged (expected a list).');
     }
-    // drop entries that would crash later code instead of rejecting a whole backup over one bad row
-    o.sr=Object.fromEntries(Object.entries(o.sr).filter(([,v])=>isObj(v)&&isObj(v.data)));
-    o.exams=o.exams.filter(e=>isObj(e)&&typeof e.track==='string'&&Number.isFinite(e.pct));
+    // Drop rows that would crash rendering or scoring instead of rejecting a whole backup over one bad row.
+    const num=x=>typeof x==='number'&&Number.isFinite(x),day=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x),keep=(m,f)=>Object.fromEntries(Object.entries(m).filter(([k,v])=>f(v,k)));
+    o.sr=keep(o.sr,v=>isObj(v)&&isObj(v.data)&&(typeof v.data.question==='string'||typeof v.data.front==='string')&&day(v.due));
+    o.sr=Object.fromEntries(Object.entries(o.sr).map(([k,v])=>[k,{...v,box:num(v.box)?v.box:0}]));
+    o.domains=keep(o.domains,v=>isObj(v)&&num(v.correct)&&num(v.total));
+    o.hist=keep(o.hist,v=>isObj(v)&&num(v.n)&&num(v.c));o.hist=Object.fromEntries(Object.entries(o.hist).map(([k,v])=>[k,{...v,rd:isObj(v.rd)?v.rd:{}}]));
+    o.lv=keep(o.lv,num);o.examDates=keep(o.examDates,day);o.qbank=keep(o.qbank,isObj);
+    o.log=o.log.filter(isObj);
+    o.exams=o.exams.filter(e=>isObj(e)&&typeof e.track==='string'&&num(e.pct)&&num(e.n)&&num(e.secs)).map(e=>({...e,by:isObj(e.by)?keep(e.by,v=>Array.isArray(v)&&v.length===2&&num(v[0])&&num(v[1])):{}}));
     return o;
   },
   /* called when loadState() throws: keep the evidence, try the previous copy, otherwise block saving */

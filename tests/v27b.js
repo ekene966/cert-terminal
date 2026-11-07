@@ -14,7 +14,7 @@ setTimeout(async()=>{const w=dom.window,a=w.eval('app'),s=a.state;
  ok(/not a CERT/.test(V([]).err||'')&&/not a CERT/.test(V(null).err||'')&&/not a CERT/.test(V({v:3,xp:'9'}).err||''),'non-objects and missing xp rejected');
  ok(/"sr"/.test(V({...good,sr:[]}).err||'')&&/"exams"/.test(V({...good,exams:{}}).err||''),'wrong-typed collections rejected by name');
  const n=V({...good,sr:null,log:null,exams:null,done:null}).ok;ok(n&&Array.isArray(n.log)&&Array.isArray(n.exams)&&n.sr&&typeof n.sr==='object'&&!Array.isArray(n.sr),'null collections become empty ones');
- const dirty=V({...good,sr:{a:null,b:{id:'b',data:{question:'q'}},c:{id:'c'}},exams:[null,{track:'CCNA',pct:70},{track:5,pct:'x'}]}).ok;
+ const dirty=V({...good,sr:{a:null,b:{id:'b',due:'2026-01-01',data:{question:'q'}},c:{id:'c'}},exams:[null,{track:'CCNA',pct:70,n:10,secs:5},{track:5,pct:'x'}]}).ok;
  ok(Object.keys(dirty.sr).join()==='b'&&dirty.exams.length===1,'rows that would crash later code are dropped, good rows kept');
  // rejected restore leaves live progress untouched
  s.xp=777;a.dsBlocked=false;let msg='';try{a.applySnapshot({...good,v:9,xp:1})}catch(e){msg=e.message}

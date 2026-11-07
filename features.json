@@ -308,13 +308,13 @@
       "id": "sync-atomic-do",
       "name": "Cloud sync revision check and write are atomic (Durable Object) with bounded encrypted version history",
       "status": "untested",
-      "verify": "node proxy/test-proxy.mjs (in-memory stand-in; real Durable Object not provisioned)"
+      "verify": "node proxy/test-proxy.mjs (in-memory); node proxy/verify-runtime.mjs against wrangler dev --local (passed once locally); NOT deployed to Cloudflare"
     },
     {
       "id": "state-validation",
       "name": "One saved-state validation boundary for load, import, restore, recovery and sync",
       "status": "passing",
-      "verify": "node tests/v27b.js"
+      "verify": "node tests/v27b.js and tests/v27d.js"
     },
     {
       "id": "gate-evidence",

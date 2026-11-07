@@ -258,7 +258,9 @@ Object.assign(app,{
   async offContent(){
     try{
       if(typeof caches==='undefined'||!/^https?:$/.test(location.protocol))return null;
-      const m=await(await fetch('./content/manifest.json')).json(),fs=(m.files||[]).filter(f=>/^[a-z0-9][a-z0-9._-]*\.json$/i.test(f)),miss=[];
+      const mr=await fetch('./content/manifest.json');if(!mr.ok)return null;
+      const fs=this.parseManifest(await mr.json()).map(e=>e.file),miss=[];
+      if(!fs.length)return null; // an empty or unreadable manifest is "unknown", never "all stored"
       for(const f of fs)if(!(await caches.match('./content/'+f)))miss.push(f);
       return{total:fs.length,have:fs.length-miss.length,missing:miss};
     }catch(e){return null}
