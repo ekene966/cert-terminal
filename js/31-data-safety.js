@@ -41,6 +41,11 @@ Object.assign(app,{
     o.hist=keep(o.hist,v=>isObj(v)&&num(v.n)&&num(v.c));o.hist=Object.fromEntries(Object.entries(o.hist).map(([k,v])=>[k,{...v,rd:isObj(v.rd)?v.rd:{}}]));
     o.lv=keep(o.lv,num);o.examDates=keep(o.examDates,day);o.qbank=keep(o.qbank,isObj);
     o.log=o.log.filter(isObj);
+    // AI-question cache: same shape cleanMCQ() demands. A bad entry is a regenerable cache row, so drop it (progress is untouched) and count it.
+    const str=x=>typeof x==='string',aq=e=>isObj(e)&&str(e.q)&&e.q&&Array.isArray(e.o)&&e.o.length>=2&&e.o.every(str)&&Number.isInteger(e.a)&&e.a>=0&&e.a<e.o.length&&str(e.cp)&&str(e.ob);
+    o.aiq=o.aiq.filter(aq).map(e=>({...e,d:str(e.d)?e.d:'',why:str(e.why)?e.why:'',w:Array.isArray(e.w)?e.w:[]}));
+    this.dsDropped={aiq:p.aiq==null?0:p.aiq.length-o.aiq.length};
+    o.aqs=keep(o.aqs,v=>isObj(v)&&num(v.n)&&num(v.c));
     o.exams=o.exams.filter(e=>isObj(e)&&typeof e.track==='string'&&num(e.pct)&&num(e.n)&&num(e.secs)).map(e=>({...e,by:isObj(e.by)?keep(e.by,v=>Array.isArray(v)&&v.length===2&&num(v[0])&&num(v[1])):{}}));
     return o;
   },

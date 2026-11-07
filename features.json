@@ -314,7 +314,7 @@
       "id": "state-validation",
       "name": "One saved-state validation boundary for load, import, restore, recovery and sync",
       "status": "passing",
-      "verify": "node tests/v27b.js and tests/v27d.js"
+      "verify": "node tests/v27b.js, v27d.js and v27e.js"
     },
     {
       "id": "gate-evidence",
