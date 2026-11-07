@@ -19,7 +19,7 @@ Object.assign(app,{
   summ(p){return `XP ${p.xp}, streak ${p.streak||0}, ${p.completed||0} sessions, last active ${p.lastActive||'never'}`},
   busy(){return this.session&&this.session.active},
   applySnapshot(p){
-    if(!p||typeof p.v!=='number'||typeof p.xp!=='number'||p.v<3)throw new Error('This is not a CERT//TERMINAL save.');
+    p=this.dsValidate(p);
     const cur=this.state;
     this.state=Object.assign(DEFAULT_STATE(),p,{apiKey:cur.apiKey,provider:cur.provider,model:cur.model,baseUrl:cur.baseUrl,provs:cur.provs,cached:null,sync:cur.sync,autoBackup:cur.autoBackup,backupEnc:cur.backupEnc,keyVault:cur.keyVault},this.dvKeep(cur));this.dsUnblock();
     this.state.ptr=Object.assign({Mixed:0,'Security+':0,CCNA:0},p.ptr);
@@ -52,7 +52,7 @@ Object.assign(app,{
   },
   async restoreText(text,pass,silent){
     if(this.busy())throw new Error('Finish or pause your current session first.');
-    const p=await openBackupText(text,pass);
+    const p=this.dsValidate(await openBackupText(text,pass));
     if(!silent&&!confirm(`Replace the progress on this device with this backup?\n\nBackup: ${this.summ(p)}\nThis device: ${this.summ(this.state)}\n\nYour API keys stay as they are.`))return false;
     this.dsStash('beforerestore');this.applySnapshot(p);toast('Backup restored.','g');this.showView('dash');return true;
   },

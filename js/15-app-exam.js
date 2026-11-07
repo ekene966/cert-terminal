@@ -150,7 +150,7 @@ Do not copy real exam questions; write original ones.`,temperature:.85,timeoutMs
     const room=Math.max(0,DRILL_CAP-s.drillXp.xp),xp=Math.min(Math.round(correct*2),room);s.drillXp.xp+=xp;s.xp+=xp;
     // misses go to the spaced-repetition queue (answered-wrong first)
     wrong.filter(k=>ansDone(e.ans[k])).concat(wrong.filter(k=>!ansDone(e.ans[k]))).slice(0,15).forEach(k=>{const q=S.steps[k];if(q.type==='pbq')return;this.srAdd('mcq',{question:q.question,options:q.options,correctIndex:q.correctIndex,...(isMulti(q)?{correctIndexes:q.correctIndexes}:{}),correctExplanation:q.correctExplanation,wrongExplanations:q.wrongExplanations},q.domain)});
-    s.exams=(s.exams||[]).concat({d:today,track:e.track,n,pct,secs,by:Object.fromEntries(Object.entries(by).map(([k,v])=>[k,[f1(v.c),v.t]]))}).slice(-30);
+    s.exams=(s.exams||[]).concat({d:today,track:e.track,n,pct,secs,timed:!!e.endAt,by:Object.fromEntries(Object.entries(by).map(([k,v])=>[k,[f1(v.c),v.t]]))}).slice(-30);
     s.log.push({d:today,m:'exam',p:pct,x:xp});s.log=s.log.slice(-150);s.cached=null;this.save();
     const band=pct>=85?['g','Strong: you are scoring comfortably above where practice exams usually need to be.']:pct>=70?['a','Borderline: keep drilling your weakest domains and retake.']:['r','Not ready yet: focus on the weakest domains below, then retake.'];
     const doms=DOMAINS.filter(d=>d.cert===e.track),rows=doms.map(d=>{const b=by[d.short]||{c:0,t:0},p=b.t?Math.round(100*b.c/b.t):null;return{d,b,p}}).sort((a,b)=>(a.p===null?101:a.p)-(b.p===null?101:b.p));

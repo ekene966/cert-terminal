@@ -245,11 +245,32 @@ Object.assign(app,{
     const el=$('off-status');if(!el)return;
     const rows=[],https=/^https?:$/.test(location.protocol),sw='serviceWorker' in navigator;
     rows.push(!https?'⚠ Opened as a file: installing and offline use need the app hosted (see DEPLOY.md).':!sw?'⚠ This browser has no service worker support.':navigator.serviceWorker.controller?'✓ The app opens offline (service worker active).':'… Registering the service worker; reload once.');
+    const oc=await this.offContent();let retry=false;
+    if(oc){retry=oc.missing.length>0;rows.push(retry?`⚠ Study content is NOT fully stored for offline use: ${oc.have} of ${oc.total} question files saved. Offline, the missing certs have no questions.`:`✓ All ${oc.total} question files are stored: study works offline.`)}
+    else if(https&&sw)rows.push('… Could not check offline study content (no connection to the file list yet).');
     const py=await pyCacheInfo();
     rows.push(py.ok?`✓ Python runtime stored (${py.mb} MB): Python tickets work offline.`:'○ Python runtime not stored yet.');
     try{if(navigator.storage&&navigator.storage.persisted)rows.push((await navigator.storage.persisted())?'✓ Storage is persistent.':'○ The browser may clear storage when space is low.')}catch(e){}
-    el.innerHTML=rows.map(r=>`<div class="small">${esc(r)}</div>`).join('');
+    el.innerHTML=rows.map(r=>`<div class="small">${esc(r)}</div>`).join('')+(retry?'<button class="btn sm mt" data-click="app.offRetry()">Retry downloading study content</button>':'');
     const b=$('btn-install');if(b)b.classList.toggle('h',!(this.pwa&&this.pwa.prompt));
+  },
+  /* which manifest question files are in the offline cache: separate from "the app shell is installed" */
+  async offContent(){
+    try{
+      if(typeof caches==='undefined'||!/^https?:$/.test(location.protocol))return null;
+      const m=await(await fetch('./content/manifest.json')).json(),fs=(m.files||[]).filter(f=>/^[a-z0-9][a-z0-9._-]*\.json$/i.test(f)),miss=[];
+      for(const f of fs)if(!(await caches.match('./content/'+f)))miss.push(f);
+      return{total:fs.length,have:fs.length-miss.length,missing:miss};
+    }catch(e){return null}
+  },
+  async offRetry(){
+    const oc=await this.offContent();if(!oc||!oc.missing.length){this.renderOffline();return}
+    toast(`Downloading ${oc.missing.length} study file${oc.missing.length>1?'s':''}…`,'c');
+    // the service worker caches each successful response; without one (first visit) the user is told to reload
+    const r=await Promise.allSettled(oc.missing.map(f=>fetch('./content/'+f,{cache:'reload'}).then(x=>{if(!x.ok)throw new Error(x.status)})));
+    const bad=r.filter(x=>x.status==='rejected').length;
+    toast(bad?`${bad} file${bad>1?'s':''} still failed. Check your connection and retry.`:(navigator.serviceWorker&&navigator.serviceWorker.controller?'Study content saved for offline use.':'Downloaded. Reload once so the offline copy is kept.'),bad?'amber':'g');
+    this.renderOffline();
   },
   async installApp(){const p=this.pwa&&this.pwa.prompt;if(!p)return;p.prompt();try{await p.userChoice}catch(e){}this.pwa.prompt=null;this.renderOffline()},
   async downloadPython(){

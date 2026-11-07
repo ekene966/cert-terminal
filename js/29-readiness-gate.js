@@ -5,13 +5,13 @@
    and an adjustable mock target (state.gateTarget, default 80).
    The bars are this app's own heuristics, not vendor passing scores (real exams use scaled scoring). */
 Object.assign(app,{
-  GATE:{domFloor:70,sample:75,minMocks:3,freshDays:14,sampleDays:45},
+  GATE:{domFloor:70,domMin:3,sample:75,minMocks:3,freshDays:14,sampleDays:45},
   gateTarget(){const t=+this.state.gateTarget;return t>=60&&t<=95?Math.round(t):80},
   gateDays(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||'')?Math.round((new Date(localDate()+'T00:00:00')-new Date(d+'T00:00:00'))/864e5):9999},
-  /* real format and finished inside the time limit (+10%) */
+  /* real format, timer on (e.timed, recorded since v14-57; older attempts lack it and do not qualify) and finished inside the time limit (+10%) */
   gateMocks(cert){
     const sp=EXAM_SPEC[cert];if(!sp)return[];
-    return(this.state.exams||[]).filter(e=>e.track===cert&&e.n>=Math.floor(sp.n*.9)&&e.secs<=sp.min*60*1.1);
+    return(this.state.exams||[]).filter(e=>e.track===cert&&e.timed===true&&e.n>=Math.floor(sp.n*.9)&&e.secs<=sp.min*60*1.1);
   },
   gateEval(cert){
     const G=this.GATE,T=this.gateTarget(),M=this.gateMocks(cert),last=M.slice(-G.minMocks),checks=[];
@@ -19,8 +19,9 @@ Object.assign(app,{
     const scoresOk=last.length>=G.minMocks&&last.every(e=>e.pct>=T);
     checks.push({ok:scoresOk,txt:`Last ${G.minMocks} mocks: ${last.length?last.map(e=>e.pct+'%').join(', '):'none yet'} (need ${T}% or more on each)`,fix:'Drill your weakest objectives, then retake a full mock.'});
     const agg={};last.forEach(e=>Object.entries(e.by||{}).forEach(([d,v])=>{const a=agg[d]||(agg[d]=[0,0]);a[0]+=+v[0]||0;a[1]+=+v[1]||0}));
-    const doms=Object.entries(agg).filter(([,v])=>v[1]>=3),low=doms.filter(([,v])=>v[0]/v[1]*100<G.domFloor).map(([d])=>d);
-    checks.push({ok:doms.length>0&&!low.length,txt:doms.length?`Every domain at ${G.domFloor}% or more${low.length?'. Below: '+low.join(', '):''}`:`Every domain at ${G.domFloor}% or more (no mock data yet)`,fix:low.length?'Drill: '+low.join(', ')+'.':'Take a full-length mock first.'});
+    const exp=DOMAINS.filter(d=>d.cert===cert).map(d=>d.short),n=d=>(agg[d]||[0,0])[1],pc=d=>agg[d][0]/agg[d][1]*100;
+    const thin=exp.filter(d=>n(d)<G.domMin),low=exp.filter(d=>n(d)>=G.domMin&&pc(d)<G.domFloor);
+    checks.push({ok:exp.length>0&&!thin.length&&!low.length,txt:`Every domain at ${G.domFloor}% or more`+(!last.length?' (no timed mock data yet)':(thin.length?`. Not enough evidence (under ${G.domMin} questions): ${thin.join(', ')}`:'')+(low.length?'. Below: '+low.join(', '):'')),fix:low.length?'Drill: '+low.join(', ')+'.':'Take full-length timed mocks so every domain has at least '+G.domMin+' questions.'});
     const sm=(this.state.sample||{})[cert],smOk=!!sm&&sm.pct>=G.sample&&this.gateDays(sm.date)<=G.sampleDays;
     checks.push({ok:smOk,txt:sm?`Official sample test: ${sm.pct}% on ${sm.date} (need ${G.sample}% or more within ${G.sampleDays} days)`:`Official sample test: no score entered (need ${G.sample}% or more)`,fix:'Take the vendor\'s own free sample or practice test and enter your score below. This is the check against our AI-written questions.'});
     const age=M.length?this.gateDays(M[M.length-1].d):9999;

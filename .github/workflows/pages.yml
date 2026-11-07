@@ -11,7 +11,11 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  # Same commit, same tests as test.yml. Deploy only starts if this passes.
+  test:
+    uses: ./.github/workflows/test.yml
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     environment:
       name: github-pages

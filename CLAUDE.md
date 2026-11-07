@@ -77,6 +77,10 @@ You solve the whole problem with the least new code. Where these overlap "How to
 ## Study aids added (js/26 to js/30)
 Learning ramp for hard items (26), mistake log + exam technique + last-48-hours pack (27), confidence rating (28), readiness gate (29), setup search/presets and Dash hero (30). Settings toggles: `state.ramp`, `state.conf`, `state.mlogPrompt` (absent means on). New additive state keys: `pqs`, `mlog`, `clog`, `sample`, `gateTarget`. Old data and backups must keep loading.
 
+## Saved-state rules
+- Every path that replaces live state (local load, import, restore, recovery copy, sync pull) must go through `app.dsValidate(p)` in `js/31-data-safety.js`; do not add a new `Object.assign(DEFAULT_STATE(),p)` without it. Exam records carry `timed`; the readiness gate counts only `timed===true` full-length mocks.
+- Cloud sync: the Worker's atomic path needs the `SYNC_DO` Durable Object binding (`proxy/README.md`); without it the KV path can lose a simultaneous write.
+
 ## Never break
 - Offline use with the built-in bank. Existing progress data, backups and pack formats (version and migrate any change).
 - Keys are never logged, exported, committed or included in backups. Backup/sync stays client-side encrypted.
