@@ -207,7 +207,7 @@ function normalizeDaily(d,unit){
 const bankId=t=>hash('n'+t);
 const hiddenSet=()=>new Set((typeof app!=='undefined'&&app.state&&app.state.hidden)||[]);
 function mkFlashStep(f){return{type:'flash',front:f.f,back:f.b,say:f.s||'',domain:f.d,src:'bank'}}
-function mkMcqStep(m){return shuffleMCQ({type:'mcq',question:m.q,options:m.o,correctIndex:m.a,...(m.ax?{correctIndexes:m.ax}:{}),correctExplanation:m.why,wrongExplanations:m.w,domain:m.d,src:'bank'})}
+function mkMcqStep(m){return shuffleMCQ({type:'mcq',question:m.q,options:m.o,correctIndex:m.a,...(m.ax?{correctIndexes:m.ax}:{}),correctExplanation:m.why,wrongExplanations:m.w,domain:m.d,src:'bank',...(m.ob?{ob:m.ob,cp:m.cp}:{})})}
 function offlineDaily(unit,seen){
   const meta=TRACK_META[unit.cert],ofCert=x=>SHORT2CERT[x.d]===unit.cert;
   const lv=d=>(DOMAINS.find(z=>z.short===d)||{}).lvl||0,maxLv=lv(unit.domain),okLv=x=>!meta.ordered||lv(x.d)<=maxLv;

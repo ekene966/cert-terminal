@@ -77,6 +77,10 @@ You solve the whole problem with the least new code. Where these overlap "How to
 ## Study aids added (js/26 to js/30)
 Learning ramp for hard items (26), mistake log + exam technique + last-48-hours pack (27), confidence rating (28), readiness gate (29), setup search/presets and Dash hero (30). Settings toggles: `state.ramp`, `state.conf`, `state.mlogPrompt` (absent means on). New additive state keys: `pqs`, `mlog`, `clog`, `sample`, `gateTarget`. Old data and backups must keep loading.
 
+## Fixed mock exams (js/40-mock-blueprint.js)
+- Exam Simulator > Exam type > "Fixed mock 1..5": built-in content only (no AI, no packs), slots by domain weight then dealt round-robin across each domain's objectives (`mockPlan`, pure and seeded). Chosen ids are stored in `state.mocks['<cert>|<k>|<count>']` so a mock keeps its questions when content changes; removed questions are replaced individually. Exam steps carry `ob` and `cp`, so every results screen shows a by-objective breakdown. New additive state key `mocks` is validated in `dsValidate`.
+- `tests/v29b.js` fails if any shipped question lacks a valid objective or sits in the wrong domain, and (core five only) if any objective has no question.
+
 ## Saved-state rules
 - Every path that replaces live state (local load, import, restore, recovery copy, sync pull) must go through `app.dsValidate(p)` in `js/31-data-safety.js`; do not add a new `Object.assign(DEFAULT_STATE(),p)` without it. Exam records carry `timed`; the readiness gate counts only `timed===true` full-length mocks.
 - Cloud sync: the Worker's atomic path needs the `SYNC_DO` Durable Object binding (`proxy/README.md`); without it the KV path can lose a simultaneous write.
