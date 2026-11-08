@@ -339,6 +339,12 @@
       "name": "45 more performance-based questions (CCNA 22, CISSP 9, Linux+ 8, AWS CCP 6)",
       "status": "passing",
       "verify": "node tests/v28a.js; start a CCNA exam in the Exam Simulator and look for Performance questions"
+    },
+    {
+      "id": "fixed-mocks",
+      "name": "Fixed, objective-balanced mock exams (Mock 1 to 5) with by-objective results and a question-to-objective tracing test",
+      "status": "passing",
+      "verify": "node tests/v29a.js and tests/v29b.js; Exam Simulator > Exam type > Fixed mock 1"
     }
   ]
 }
