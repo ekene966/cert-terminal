@@ -345,6 +345,12 @@
       "name": "Fixed, objective-balanced mock exams (Mock 1 to 5) with by-objective results and a question-to-objective tracing test",
       "status": "passing",
       "verify": "node tests/v29a.js and tests/v29b.js; Exam Simulator > Exam type > Fixed mock 1"
+    },
+    {
+      "id": "weight-caveats",
+      "name": "Exam setup labels approximate domain weights and the Security+ V7/V8 timing",
+      "status": "passing",
+      "verify": "node tests/v30a.js; Exam Simulator, pick AZ-900 or Security+ (V8) and read the note"
     }
   ]
 }
