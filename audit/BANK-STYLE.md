@@ -5,7 +5,7 @@ Heuristic classification (tools/bank-audit.py). `*` = core cert. Questions are m
 | cert | questions | scenario+qualifier | scenario | exhibit | template | recall | other | scenario share | avg stem chars |
 |---|---|---|---|---|---|---|---|---|---|
 | aws-ccp * | 1120 | 29 | 3 | 0 | 803 | 173 | 112 | 2.9% | 74 |
-| ccna * | 2338 | 49 | 8 | 92 | 1690 | 346 | 153 | 6.4% | 74 |
+| ccna * | 2429 | 57 | 8 | 94 | 1690 | 384 | 196 | 6.5% | 75 |
 | cissp * | 3076 | 66 | 1 | 0 | 2734 | 195 | 80 | 2.2% | 80 |
 | linux-plus * | 1799 | 28 | 2 | 18 | 1399 | 297 | 55 | 2.7% | 65 |
 | security-plus * | 2239 | 224 | 88 | 19 | 1255 | 237 | 416 | 14.8% | 93 |
@@ -26,6 +26,6 @@ Heuristic classification (tools/bank-audit.py). `*` = core cert. Questions are m
 | network-plus | 1460 | 18 | 2 | 0 | 575 | 746 | 119 | 1.4% | 64 |
 | sc-300 | 666 | 4 | 1 | 0 | 636 | 15 | 10 | 0.8% | 71 |
 | sc-900 | 573 | 4 | 0 | 0 | 540 | 21 | 8 | 0.7% | 74 |
-| **all** | 23632 | | | | | | | 3.9% | |
+| **all** | 23723 | | | | | | | 3.9% | |
 
-Multi-select items (choose TWO/THREE): 101
+Multi-select items (choose TWO/THREE): 107
