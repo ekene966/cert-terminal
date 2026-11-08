@@ -8,7 +8,7 @@ Heuristic classification (tools/bank-audit.py). `*` = core cert. Questions are m
 | ccna * | 2338 | 49 | 8 | 92 | 1690 | 346 | 153 | 6.4% | 74 |
 | cissp * | 3076 | 66 | 1 | 0 | 2734 | 195 | 80 | 2.2% | 80 |
 | linux-plus * | 1799 | 28 | 2 | 18 | 1399 | 297 | 55 | 2.7% | 65 |
-| security-plus * | 2165 | 196 | 84 | 19 | 1255 | 233 | 378 | 13.8% | 92 |
+| security-plus * | 2239 | 224 | 88 | 19 | 1255 | 237 | 416 | 14.8% | 93 |
 | a-plus-core1 | 945 | 99 | 3 | 0 | 106 | 437 | 300 | 10.8% | 87 |
 | a-plus-core2 | 985 | 56 | 2 | 0 | 368 | 490 | 69 | 5.9% | 67 |
 | aws-aif | 737 | 6 | 0 | 0 | 585 | 121 | 25 | 0.8% | 72 |
@@ -26,6 +26,6 @@ Heuristic classification (tools/bank-audit.py). `*` = core cert. Questions are m
 | network-plus | 1460 | 18 | 2 | 0 | 575 | 746 | 119 | 1.4% | 64 |
 | sc-300 | 666 | 4 | 1 | 0 | 636 | 15 | 10 | 0.8% | 71 |
 | sc-900 | 573 | 4 | 0 | 0 | 540 | 21 | 8 | 0.7% | 74 |
-| **all** | 23558 | | | | | | | 3.8% | |
+| **all** | 23632 | | | | | | | 3.9% | |
 
-Multi-select items (choose TWO/THREE): 93
+Multi-select items (choose TWO/THREE): 101
