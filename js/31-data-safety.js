@@ -27,7 +27,7 @@ Object.assign(app,{
       if(unk!==undefined)bad('This save lists an unknown certification ("'+String(unk).slice(0,40)+'"). Nothing was changed.');
       o.myCerts=[...new Set(p.myCerts)];
     }
-    for(const k of ['done','domains','sr','ach','lessons','hist','lv','aqs','examDates','qbank','qs','ptr','ui','ios','drillXp','packQ']){
+    for(const k of ['done','domains','sr','ach','lessons','hist','lv','aqs','examDates','qbank','qs','ptr','ui','ios','drillXp','packQ','mocks']){
       if(o[k]==null)o[k]=d[k]??{};else if(!isObj(o[k]))bad('Field "'+k+'" is damaged (expected an object).');
     }
     for(const k of ['log','seen','notes','flagged','hidden','exams','packs','myCerts','aiq']){
@@ -43,6 +43,7 @@ Object.assign(app,{
     o.log=o.log.filter(isObj);
     // AI-question cache: same shape cleanMCQ() demands. A bad entry is a regenerable cache row, so drop it (progress is untouched) and count it.
     const str=x=>typeof x==='string',aq=e=>isObj(e)&&str(e.q)&&e.q&&Array.isArray(e.o)&&e.o.length>=2&&e.o.every(str)&&Number.isInteger(e.a)&&e.a>=0&&e.a<e.o.length&&str(e.cp)&&str(e.ob);
+    o.mocks=keep(o.mocks,v=>isObj(v)&&num(v.n)&&Array.isArray(v.ids)&&v.ids.every(str)&&Array.isArray(v.pbq)&&v.pbq.every(str));
     o.aiq=o.aiq.filter(aq).map(e=>({...e,d:str(e.d)?e.d:'',why:str(e.why)?e.why:'',w:Array.isArray(e.w)?e.w:[]}));
     this.dsDropped={aiq:p.aiq==null?0:p.aiq.length-o.aiq.length};
     o.aqs=keep(o.aqs,v=>isObj(v)&&num(v.n)&&num(v.c));
