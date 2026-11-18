@@ -104,3 +104,6 @@ See SECURITY.md. Owner tasks before store submission: run `bash tools/pyodide-pi
 - Settings, "On this device" (Android app only): app lock, hide in recents and block screenshots, daily reminder with a time, haptics. The API key is stored in the Android Keystore automatically.
 - Reminders are local notifications planned for the next 7 days each time the app opens or you finish a session. Android may deliver them a few minutes late when the phone is idle (they are intentionally not exact-time alarms).
 - The APK build fails in CI if it requests an unexpected permission (see "Check the permissions" in `.github/workflows/android.yml`).
+
+## Link preview image
+`og-preview.png` (1200x630) is the picture shown when the link is shared. The `og:image` and `twitter:image` tags in `index.html` use the absolute GitHub Pages URL (`https://ekene966.github.io/cert-terminal/og-preview.png`) because social sites need an absolute address. If you host the app somewhere else, change those two URLs. `marketing/` holds the phone screenshots it was built from; it is not deployed.
