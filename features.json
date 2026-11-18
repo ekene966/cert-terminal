@@ -351,6 +351,12 @@
       "name": "Exam setup labels approximate domain weights and the Security+ V7/V8 timing",
       "status": "passing",
       "verify": "node tests/v30a.js; Exam Simulator, pick AZ-900 or Security+ (V8) and read the note"
+    },
+    {
+      "id": "link-preview",
+      "name": "Link-preview image and tags, plus store screenshots",
+      "status": "passing",
+      "verify": "node tests/v31a.js; after deploy open https://ekene966.github.io/cert-terminal/og-preview.png and paste the app link into a chat app"
     }
   ]
 }
