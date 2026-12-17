@@ -63,7 +63,7 @@ js/18-app-levels.js holds this code.
 The design comes from a sibling branch of the app. I removed its `http://[::1]:*` entry because Chromium rejects it. A test injects an inline handler into the page and checks the browser blocks it.
 
 ## Tests (v12.4)
-`npm install` then `npm test`. It builds the single-file copy, runs 17 test files (about 600 checks), the duplicate-name check, and a real-Chromium test with the CSP enforced (clicks through navigation and a flashcard, checks for CSP violations). GitHub Actions (`.github/workflows/test.yml`, installed with `npm ci`) runs the same on every push and pull request. **Owner action (not done by Claude):** in Settings -> Branches add a rule for `main` that requires the `test` status check before merging. Not covered: Pyodide download, live sync, real phones.
+`npm install` then `npm test`. It builds the single-file copy, runs about 65 test files, the proxy test, the duplicate-name check, and a real-Chromium test with the CSP enforced (clicks through navigation and a flashcard, checks for CSP violations). GitHub Actions (`.github/workflows/test.yml`, installed with `npm ci`) runs the same on every push and pull request. **Owner action (not done by Claude):** in Settings -> Branches add a rule for `main` that requires the `test` status check before merging. Not covered: Pyodide download, live sync, real phones.
 
 ## Comfort features (v12.5)
 - Settings > Display: text size (small to extra large), theme (dark terminal, light, high contrast) and an effects switch that turns off scanlines and animation. Changes apply at once and are remembered. If your device asks for reduced motion, animation is already off unless you turn effects on.
@@ -98,7 +98,7 @@ See SECURITY.md. Owner tasks before store submission: run `bash tools/pyodide-pi
 - After changing web files, run `node tools/build-web.js && npx cap sync android` so the app bundle picks them up.
 - **Proxy Worker:** add `https://localhost` to `ALLOWED_ORIGINS` (this is the origin of the Android app) next to your GitHub Pages origin.
 - Files the app saves (backups, exports, reports) open the Android share sheet instead of downloading, because the WebView cannot download blobs.
-- Not done yet: release signing and an `.aab` for Google Play (needs a keystore kept outside the repo), push reminders, biometric lock and the native key store (roadmap step 5), iOS.
+- Not done yet: release signing and an `.aab` for Google Play (needs a keystore kept outside the repo), and iOS. The native key store, biometric lock and study reminders exist (see "Native features" below) but have not been verified on a device.
 
 ## Native features (v14-38)
 - Settings, "On this device" (Android app only): app lock, hide in recents and block screenshots, daily reminder with a time, haptics. The API key is stored in the Android Keystore automatically.
