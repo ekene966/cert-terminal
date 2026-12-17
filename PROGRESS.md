@@ -1,9 +1,11 @@
 # PROGRESS
 
-## Current: v13.0.0 (baseline, step 1 of roadmap done)
-- Green baseline: `npm test` all passed (24 test files incl. Chromium e2e under CSP).
-- Content: 1,164 questions (Sec+ 298, CCNA 246, CISSP 228, Linux+ 200, AWS CCP 192), 12 IOS labs, 32 Sec+ PBQs.
-- SW VER: cert-terminal-v13-0.
+## Current (refreshed 2026-12-17, VER v14-66 live; PRs #46 and #47 open)
+- Green: the full `npm test` (about 65 test files plus 8 real-browser tests under CSP) passed on every merged PR; GitHub CI runs it before every Pages deploy.
+- Content: 23,723 questions across 22 exams (Security+ 2,239, CCNA 2,429, AWS CCP 1,120, Linux+ 1,799, CISSP 3,076), 107 choose-TWO items, about 100 built-in performance-based questions, 12 IOS labs. Scenario share is still low (Security+ 14.8%, CCNA 6.5%); all AI-written, not expert-reviewed.
+- Shipped since the v13 baseline: multi-cert (22 exams), profiles and cloud restore, choose-TWO engine, fixed objective-balanced mocks, saved-state validation, atomic-sync Worker code (not deployed), offline content status, link-preview tags (PR #47, not merged).
+- Not verified: a real phone, live Cloudflare sync, the Android app on a device, Pyodide offline download. Owner actions open: Cloudflare staging test, branch rule requiring the `test` check, phone check.
+- The sections below are the history, oldest first within each heading.
 
 ## IN PROGRESS: multi-cert expansion (user said: act as agent, finish everything, keep going)
 - Template per cert: content-src/<slug>/objectives.json (+ c*.py question files using qlib.Q) ; register in js/25-certs-extra.js via addCert(); `python3 content-src/build.py . <slug>` (run a full build at the end); fix 'giveaway length' errors by making distractors as long as the correct answer.

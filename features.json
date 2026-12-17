@@ -93,8 +93,8 @@
     },
     {
       "id": "multi-cert",
-      "name": "Multi-cert expansion (16 new certs, ~900 Qs each)",
-      "status": "in-progress",
+      "name": "Multi-cert expansion (22 exams in total; added certs 500 to 1,460 questions each)",
+      "status": "passing",
       "verify": "A+ Core 1 and 2 done (npm test green). Remaining certs per PROGRESS.md; per cert: build.py passes, audit pass, tests"
     },
     {

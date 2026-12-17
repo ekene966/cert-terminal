@@ -7,11 +7,11 @@ Offline-first spaced-repetition trainer for IT certs (Security+, CCNA, AWS CCP, 
 Core promise: fully usable offline with the built-in bank; AI is optional. Goal: help the owner pass certification exams on the first try.
 
 ## State (verify, do not assume)
-- Classic scripts `js/00..35` in ONE shared global scope, fixed load order, registered in `index.html` AND in the `sw.js` SHELL list. No ES modules, no bundler unless the owner asks.
+- Classic scripts `js/00..40` in ONE shared global scope, fixed load order, registered in `index.html` AND in the `sw.js` SHELL list. No ES modules, no bundler unless the owner asks.
 - CSP enforced. Events use delegation (`js/19-events.js`, `data-click`/`data-change`/`data-input`; arguments limited to literals, `this`, `this.value`). No inline handlers.
-- `sw.js` is network-first. Bump `VER` on any cached-file change (check `sw.js`; was `cert-terminal-v14-40` at last edit).
+- `sw.js` is network-first. Bump `VER` on any cached-file change (check `sw.js` for the current value).
 - Content: `content/*.json` is BUILT from `content-src/`. Edit sources, rebuild, never hand-edit `content/*.json`.
-- About 22,649 questions across 22 certs (CCNA 1996, AWS CCP 1040, Linux+ 1710, CISSP 2962, Security+ 1648; added certs about 500 to 1,450). All AI-written and AI-checked, NOT expert-reviewed; many are definition recall from fact tables. Say so honestly; the "98% accuracy" idea is unmeasured.
+- About 23,700 questions across 22 certs (Security+ 2,239, CCNA 2,429, AWS CCP 1,120, Linux+ 1,799, CISSP 3,076; added certs about 500 to 1,460; run `python3 tools/bank-audit.py` for exact counts). All AI-written and AI-checked, NOT expert-reviewed; many are definition recall from fact tables. Say so honestly; the "98% accuracy" idea is unmeasured.
 - Deploy = `index.html`, `sw.js`, manifest, icons, `css/`, `js/`, `content/` ONLY (`node tools/build-web.js` builds `www/`). Never deploy `proxy/`, `packs/`, `content-src/`, `tests/`, `tools/`, `.github/`.
 
 ## Roadmap (in order; do not skip ahead)
@@ -101,4 +101,4 @@ Keep every prompt in one place, versioned: role, task, constraints, input in del
 Apple 4.2 (not a bare web wrapper), privacy policy, data-collection and AI disclosures, in-app purchase rules, accessibility. Exam questions must be original or licensed. Use cert names (CompTIA, Cisco, AWS, Microsoft, ISC2) descriptively only; never imply affiliation or endorsement.
 
 ## Known gaps
-Not verified: a real phone, the hosted GitHub Pages deploy, Pyodide offline download, live Cloudflare sync. Not built: the iOS/Android wrappers, maskable icon, optional distractor-plausibility audit.
+Not verified: a real phone, the hosted GitHub Pages deploy, Pyodide offline download, live Cloudflare sync. Not built or not released: the iOS wrapper, an Android release build for the Play Store, an optional distractor-plausibility audit. The Android debug app, the maskable icon and the native features exist but are unverified on a device.

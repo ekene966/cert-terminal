@@ -2,7 +2,7 @@
   "name": "cert-terminal",
   "version": "13.0.0",
   "private": true,
-  "description": "Gamified study app for IT certifications. Static site, no build step.",
+  "description": "Offline-first study app for IT certifications. Static site; build:web copies the deploy files.",
   "scripts": {
     "test": "node tests/run-all.cjs",
     "build:content": "python3 content-src/build.py content-bundle-check",
