@@ -1,6 +1,6 @@
 'use strict';
 /* ============ APP ============ */
-const DEFAULT_STATE=()=>({v:3,seenWelcome:false,xp:0,streak:0,bestStreak:0,lastActive:null,freezes:1,ui:{fs:'m',theme:'auto',fx:'on'},ios:{},lastBackup:null,bkSnooze:null,track:'Mixed',ptr:{Mixed:0,'Security+':0,CCNA:0},done:{},domains:{},sr:{},ach:{},log:[],completed:0,bossBeaten:0,labsPerfect:0,subnetCorrect:0,graduated:0,drillXp:{date:'',xp:0},lessons:{},seen:[],cached:null,examDate:'2026-12-31',examDates:{},hist:{},myCerts:[],lv:{},aiq:[],aqs:{},notes:[],verify:true,flagged:[],hidden:[],qbank:{},exams:[],packs:[],packQ:{mcq:[],pbq:[]},secVer:'V8',qs:{},sync:{rev:0,hash:'',at:'',auto:false},autoBackup:false,backupEnc:false,apiKey:'',model:'gemini-3-flash-preview',provider:'gemini',baseUrl:'',provs:{},difficulty:'Normal',adaptive:true,sound:true});
+const DEFAULT_STATE=()=>({v:3,seenWelcome:false,xp:0,streak:0,bestStreak:0,lastActive:null,freezes:1,ui:{fs:'m',theme:'auto',fx:'on'},ios:{},lastBackup:null,bkSnooze:null,track:'Mixed',ptr:{Mixed:0,'Security+':0,CCNA:0},done:{},domains:{},sr:{},ach:{},log:[],completed:0,bossBeaten:0,labsPerfect:0,subnetCorrect:0,graduated:0,drillXp:{date:'',xp:0},lessons:{},seen:[],cached:null,examDate:addDays(localDate(),90),examDates:{},hist:{},myCerts:[],lv:{},aiq:[],aqs:{},notes:[],verify:true,flagged:[],hidden:[],qbank:{},exams:[],packs:[],packQ:{mcq:[],pbq:[]},secVer:'V8',qs:{},sync:{rev:0,hash:'',at:'',auto:false},autoBackup:false,backupEnc:false,apiKey:'',model:'gemini-3-flash-preview',provider:'gemini',baseUrl:'',provs:{},difficulty:'Normal',adaptive:true,sound:true});
 const DRILL_CAP=200;
 const app={
   state:DEFAULT_STATE(),session:{active:false},chat:[],genToken:0,timer:null,timerLeft:0,
@@ -23,7 +23,7 @@ const app={
   dismissWelcome(){$('welcome').classList.add('h');this.state.seenWelcome=true;this.save()},
   openSetup(){
     const s=this.state,all=EXAM_TRACKS(),sel=s.myCerts.length?s.myCerts:(s.track&&all.includes(s.track)?[s.track]:[]);
-    const dt=this.examDateFor(sel[0]||'Security+')||'2026-12-31';
+    const dt=this.examDateFor(sel[0]||'Security+')||addDays(localDate(),90);
     $('welcome-box').innerHTML=`<h2>Set up</h2>
       <p>Two steps: <b>1.</b> pick the certification(s) you are studying, <b>2.</b> set your exam date. Everything else is optional and you can change it later in Settings.</p>
       <div class="row mt" style="gap:6px;flex-wrap:wrap"><span class="tiny dim">Quick picks</span><button class="btn sm" data-click="app.suPreset('Security+')">Security+</button><button class="btn sm" data-click="app.suPreset('CCNA')">CCNA</button><button class="btn sm" data-click="app.suPreset('AWS CCP')">AWS Cloud Practitioner</button><button class="btn sm" data-click="app.suPreset('Security+,CCNA')">Security+ &amp; CCNA</button></div>
